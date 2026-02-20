@@ -1,0 +1,561 @@
+﻿
+@{
+    ViewBag.Title = "vShift";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Shift</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+    <style>
+        .checkbox-wrapper-31:hover .check {
+            stroke-dashoffset: 0;
+        }
+
+        .checkbox-wrapper-31 {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+        }
+
+            .checkbox-wrapper-31 .background {
+                fill: #ccc;
+                transition: ease all 0.6s;
+                -webkit-transition: ease all 0.6s;
+            }
+
+            .checkbox-wrapper-31 .stroke {
+                fill: none;
+                stroke: #fff;
+                stroke-miterlimit: 10;
+                stroke-width: 2px;
+                stroke-dashoffset: 100;
+                stroke-dasharray: 100;
+                transition: ease all 0.6s;
+                -webkit-transition: ease all 0.6s;
+            }
+
+            .checkbox-wrapper-31 .check {
+                fill: none;
+                stroke: #fff;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-width: 2px;
+                stroke-dashoffset: 22;
+                stroke-dasharray: 22;
+                transition: ease all 0.6s;
+                -webkit-transition: ease all 0.6s;
+            }
+
+            .checkbox-wrapper-31 input[type=checkbox] {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                left: 0;
+                top: 0;
+                margin: 0;
+                opacity: 0;
+                -appearance: none;
+                -webkit-appearance: none;
+            }
+
+                .checkbox-wrapper-31 input[type=checkbox]:hover {
+                    cursor: pointer;
+                }
+
+                .checkbox-wrapper-31 input[type=checkbox]:checked + svg .background {
+                    fill: #6cbe45;
+                }
+
+                .checkbox-wrapper-31 input[type=checkbox]:checked + svg .stroke {
+                    stroke-dashoffset: 0;
+                }
+
+                .checkbox-wrapper-31 input[type=checkbox]:checked + svg .check {
+                    stroke-dashoffset: 0;
+                }
+    </style>
+
+
+
+</head>
+<body>
+
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Time Check (ช่วงเวลาเช็ค)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Time Check (เพิ่ม ช่วงเวลาเช็ค)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค) <span style="color: red;">*</span></label>
+                                                <select id="select_add_shift_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Time Check (ช่วงเวลาเช็ค) <span style="color: red;">*</span></label>
+                                                <input type="text" id="input_shift_name" class="form-control">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span></label>
+                                                <select id="select_add_shift_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+
+
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4" style=" display: flex; flex-direction: column; align-items: center; ">
+
+                                                <label for="select2-single-input-sm" class="control-label">Condition Stock (เงื่อนไขสต๊อก)</label>
+                                                <div class="checkbox-wrapper-31">
+                                                    <input id="con_stock" type="checkbox" />
+                                                    <svg viewBox="0 0 35.6 35.6">
+                                                        <circle class="background" cx="17.8" cy="17.8" r="17.8"></circle>
+                                                        <circle class="stroke" cx="17.8" cy="17.8" r="14.37"></circle>
+                                                        <polyline class="check" points="11.78 18.12 15.55 22.23 25.17 12.87"></polyline>
+                                                    </svg>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_shift" onclick="save_shift_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Time Check List (รายการ ช่วงเวลาเช็ค)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="shift_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th style="max-width: 100px;"> Project </th>
+                        <th> Time Check </th>
+                        <th style="max-width: 150px;"> Condition Stock </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="shift_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_shift" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Time Check (แก้ไข ช่วงเวลาเช็ค)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style=" display: none; ">
+                                    <label class="control-label">Time Check ID (รหัส กะ/ช่วงเวลา) <span style="color: red;">*</span></label>
+                                    <input type="text" id="input_shift_id_edit" class="form-control" disabled>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)<span style="color: red;">*</span></label>
+                                    <select id="select_add_shift_project_edit" class=" form-control input-sm select2-multiple" disabled></select>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)<span style="color: red;">*</span></label>
+                                    <select id="select_add_shift_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Time Check (ช่วงเวลาเช็ค)<span style="color: red;">*</span></label>
+                                    <input type="text" id="input_shift_name_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label class="control-label">Condition Stock (เงื่อนไขสต๊อก</label>
+                                    <div class="checkbox-wrapper-31">
+                                        <input id="con_stock_E" type="checkbox" />
+                                        <svg viewBox="0 0 35.6 35.6">
+                                            <circle class="background" cx="17.8" cy="17.8" r="17.8"></circle>
+                                            <circle class="stroke" cx="17.8" cy="17.8" r="14.37"></circle>
+                                            <polyline class="check" points="11.78 18.12 15.55 22.23 25.17 12.87"></polyline>
+                                        </svg>
+                                    </div>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_shift()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var load_shift;
+    var V_Name;
+    var ES_ID;
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide()
+            load_data_table_shift()
+            Get_DDl_project_TC();
+        });
+
+//--------------------- get ddl project --------------------//
+
+        var ProjectTCs = [];
+
+        function Get_DDl_project_TC() {
+
+            ProjectTCs = [
+                           {
+                               "project_id": "2",
+                               "project_name": "MFP",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:06",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "4",
+                               "project_name": "KINGSTON",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:31",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "6",
+                               "project_name": "ttt",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "12/12/2024 17:20:03",
+                               "update_by": "",
+                               "update_date": ""
+                           }
+                       ];
+                       console.log("ProjectTCs", ProjectTCs);
+
+                       $('#select_add_shift_project').empty();
+                       $('#select_add_shift_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_add_shift_project_edit').empty();
+                       $('#select_add_shift_project_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(ProjectTCs, function (index, e) {
+                           $('#select_add_shift_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                           $('#select_add_shift_project_edit').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                    });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_shift_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                    $('#myLoader').hide();
+
+
+        }
+
+
+
+
+//-----------------------------------------------------------//
+//-- event --//
+
+        var TC_ID = '';
+
+        $('#select_add_shift_project').change(function () {
+
+            TC_ID = $('#select_add_shift_project').val();
+            load_data_table_shift();
+
+        });
+
+//------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+function load_data_table_shift() {
+
+    $('#shift_list_table').DataTable().destroy();
+    var table = $('#shift_list_table').DataTable({
+    paging: true
+    });
+
+    $('#myLoader').show()
+    // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    load_shift = [
+                {
+                    "shift_id": "3",
+                    "shift_name": "AM",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": "",
+                    "condition_stock": "N",
+                    "condition_stock_text": "No",
+                    "project_name": "MFP",
+                    "project_id": "2"
+                },
+                {
+                    "shift_id": "4",
+                    "shift_name": "PM",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": "",
+                    "condition_stock": "N",
+                    "condition_stock_text": "No",
+                    "project_name": "MFP",
+                    "project_id": "2"
+                },
+                {
+                    "shift_id": "5",
+                    "shift_name": "OT",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": "",
+                    "condition_stock": "N",
+                    "condition_stock_text": "No",
+                    "project_name": "MFP",
+                    "project_id": "2"
+                },
+                {
+                    "shift_id": "6",
+                    "shift_name": "LAST",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": "",
+                    "condition_stock": "N",
+                    "condition_stock_text": "No",
+                    "project_name": "MFP",
+                    "project_id": "2"
+                },
+                {
+                    "shift_id": "7",
+                    "shift_name": "Model Change",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": "",
+                    "condition_stock": "Y",
+                    "condition_stock_text": "Yes",
+                    "project_name": "MFP",
+                    "project_id": "2"
+                }
+            ];
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            load_shift.forEach(function (item, index) {
+
+                var editButton = '<img src="assets/pages/img/pencil.png" shift_id="' + item.shift_id + '" onclick="openModal_edit_shift(' + item.shift_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" shift_id="' + item.shift_id + '" onclick="deleteShift(' + item.shift_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.project_name,
+                    item.shift_name,
+                    item.condition_stock_text,
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                // เข้าถึงเซลล์สุดท้ายของแถวที่เพิ่มลงในตารางและกำหนดสีพื้นหลัง
+                var cell = table.cell(index, 4).node(); // 4 คือ index ของคอลัมน์ Status
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+            $('#myLoader').hide()
+
+}
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- save product master start --------------------------------------------------//
+function save_shift_new() {
+   
+}
+//---------------------------------------------- save product master end --------------------------------------------------//
+//---------------------------------------------- delete product master start --------------------------------------------------//
+        function deleteShift(id) {
+
+           
+        }
+//---------------------------------------------- delete product master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        function openModal_edit_shift(id) {
+            console.log('id', id);
+            ES_ID = id;
+            $('#edit_shift').modal('show');
+
+
+            V_Name = [
+                        {
+                            "project_id": null,
+                            "shift_id": "3",
+                            "shift_name": "AM"
+                        }
+                    ];
+                    console.log("V_Name", V_Name);
+
+            for (var i = 0; i < load_shift.length; i++) {
+                if (load_shift[i].shift_id == id) {
+                    $('#input_shift_id_edit').val(load_shift[i].shift_id);
+                    $('#input_shift_name_edit').val(load_shift[i].shift_name);
+                    $('#select_add_shift_status_edit').val(load_shift[i].status).trigger('change');
+                    $('#select_add_shift_project_edit').val(load_shift[i].project_id).trigger('change');
+
+                   
+                    if (load_shift[i].condition_stock == 'Y') {
+
+                        $('#con_stock_E').prop('checked', true);
+
+                    } else {
+
+                        $('#con_stock_E').prop('checked', false);
+
+                    }
+
+
+                }
+            }
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+        function save_edit_shift() {
+
+            
+        }
+
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+    </script>
+}

@@ -1,0 +1,783 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Project";
+}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Project</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Project</p>
+    <button id="add_new_pj" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Project </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1;">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px; min-width: 100px;" class="control-label">More Master :</label>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+    </div>
+</div>
+
+<div id="div_search_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Project
+        </div>
+        <div class="tools">
+            <a id="oh_serach_pj" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_pj" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <select id="s_dll_dppj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section</label>
+                            <select id="s_dll_spj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Project</label>
+                            <select id="s_dll_project_pj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_stpj" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div style=" margin-top: 30px; " class="col-sm-8">
+                            <button id="s_btn_pj_clear" onclick="clear_pj_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="s_btn_pj_search" onclick="search_pj()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_add_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Project
+        </div>
+        <div class="tools">
+            <a id="oh_add_pj" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_pj" class="portlet-body form" style="display:none;">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_dppj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_spj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Project</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input type="text" id="dll_project_pj" class=" form-control">
+                        </div>
+
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_stpj" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div style=" margin-top: 30px; " class="col-sm-8">
+                            <button id="switch_btn_pj" onclick="switch_button_pj()" type="button" class="fa fa-remove stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"></button>
+                            <button id="btn_add_pj" onclick="save_pj_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                            <button id="btn_edit_pj" onclick="edit_pj_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> บันทึก </button>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Project List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="pj_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 100;"> Department </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="width: 100;"> Section </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="3" aria-label=" Browser : activate to sort column ascending" style="width: 100;"> Project </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="5" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="pj_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            getDDL();
+            load_data_table_pj();
+            clear_input_pj();
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+            $('#HmyLoader').hide();
+        }
+    }
+
+    // ---------- clear_input_pj ---------- //
+
+    function clear_input_pj() {
+
+        $('#dll_project_pj').val('');
+        $('#dll_dppj').val(' ').trigger('change');
+        $('#ddl_stpj').val('Y').trigger('change');
+        $('#dll_spj').val(' ').trigger('change');
+
+        if (getCookie('role_id') != '1' && (getCookie('PositionID') == 'P11' || getCookie('PositionID') == 'P04' || getCookie('PositionID') == 'P03')) {
+
+            setTimeout(function () {
+                $('#s_dll_dppj').val(getCookie('DepartmentID')).trigger('change');
+                $('#dll_dppj').val(getCookie('DepartmentID')).trigger('change');
+                setTimeout(function () {
+                    $('#s_dll_spj').val(getCookie('Section_Id')).trigger('change');
+                    $('#dll_spj').val(getCookie('Section_Id')).trigger('change');
+                }, 200);
+            }, 200);
+
+            $('#s_dll_dppj').attr('disabled', true);
+            $('#s_dll_spj').attr('disabled', true);
+            $('#dll_dppj').attr('disabled', true);
+            $('#dll_spj').attr('disabled', true);
+        }
+
+    }
+
+    function clear_pj_value() {
+
+        $('#s_dll_dppj').val(' ').trigger('change');
+        $('#s_ddl_stpj').val(' ').trigger('change');
+        $('#s_dll_spj').val(' ').trigger('change');
+        $('#s_dll_project_pj').val(' ').trigger('change');
+
+        load_data_table_pj();
+
+    }
+
+    function add_new() {
+
+        $('#oh_add_pj').addClass('collapse');
+        $('#box_add_pj').css('display', 'block');
+        ScrollHelper.toElement('div_add_pj');
+
+    }
+
+    // ---------- search ---------- //
+
+    function search_pj() {
+
+        load_data_table_pj();
+        ScrollHelper.toElement('div_list_pj');
+
+    }
+
+    // ----------  getDDL ---------- //
+
+    var DDL_DEPARTMENT = [];
+    var DDL_SECTION = [];
+    var DDL_PROJECT = [];
+
+    function getDDL() {
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDL", "cMaster_Project")",
+            dataType: "json",
+            success: function (model) {
+
+                DDL_DEPARTMENT, DDL_SECTION, DDL_PROJECT = [];
+                DDL_DEPARTMENT = model.DDL_DEPARTMENT
+                DDL_SECTION = model.DDL_SECTION
+                DDL_PROJECT = model.DDL_PROJECT
+
+                $(`#s_dll_dppj, #s_dll_spj, #s_dll_project_pj,#dll_dppj, #dll_spj, #dll_project_pj`).empty();
+                $(`#s_dll_dppj, #s_dll_spj, #s_dll_project_pj,#dll_dppj, #dll_spj, #dll_project_pj`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(DDL_DEPARTMENT, function (index, e) {
+                    $(`#s_dll_dppj, #dll_dppj`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $('#HmyLoader').hide();
+            }
+        });
+
+    }
+
+    $('#s_dll_dppj').change(async function () {
+
+        $(`#s_dll_spj`).empty();
+        $(`#s_dll_spj`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        var dept_id = $('#s_dll_dppj').val();
+        var filter_sec = [];
+        if (DDL_SECTION.length > 0) {
+
+            filter_sec = DDL_SECTION.filter(p =>
+                p.Dept_Id === dept_id
+            );
+
+            if (filter_sec.length > 0) {
+
+                $.each(filter_sec, function (index, e) {
+                    $(`#s_dll_spj`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        }
+ 
+    });
+
+    $('#s_dll_spj').change(async function () {
+
+        $(`#s_dll_project_pj`).empty();
+        $(`#s_dll_project_pj`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        var sec_id = $('#s_dll_project_pj').val();
+        var filter_pj = [];
+        if (DDL_PROJECT.length > 0) {
+
+            filter_pj = DDL_PROJECT.filter(p =>
+                p.section_id === sec_id
+            );
+
+            if (filter_pj.length > 0) {
+
+                $.each(filter_pj, function (index, e) {
+                    $(`#s_dll_project_pj`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                });
+
+            }
+        }
+
+    });
+
+    $('#dll_dppj').change(async function () {
+
+        $(`#dll_spj`).empty();
+        $(`#dll_spj`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        var dept_id = $('#dll_dppj').val();
+        var filter_sec = [];
+        if (DDL_SECTION.length > 0) {
+
+            filter_sec = DDL_SECTION.filter(p =>
+                p.Dept_Id === dept_id
+            );
+
+            if (filter_sec.length > 0) {
+
+                $.each(filter_sec, function (index, e) {
+                    $(`#dll_spj`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        }
+
+    });
+
+
+    // ---------- load data table ---------- //
+
+    var LOAD_DATA_PROJECT = [];
+
+    function load_data_table_pj() {
+
+        var p_dept = ($('#s_dll_dppj').val() || '').trim();
+        var p_sec = ($('#s_dll_spj').val() || '').trim();
+        var p_project = ($('#s_dll_project_pj').val() || '').trim();
+        var p_status = ($('#s_ddl_stpj').val() || '').trim();
+
+        var data = {
+            p_dept: p_dept,
+            p_sec: p_sec,
+            p_project: p_project,
+            p_status: p_status
+        };
+
+        $('#pj_list_table').DataTable().destroy();
+        var table = $('#pj_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_pj", "cMaster_Project")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                LOAD_DATA_PROJECT = model.LOAD_DATA_PROJECT;
+
+                table.clear().draw();
+
+                LOAD_DATA_PROJECT.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.project_id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.project_id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var rae_p = item.project_id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_pj(\'' + rae_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deletepj(\'' + rae_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.Dept_Full_Name,
+                        item.Section_Full_Name,
+                        item.project_name,
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 4).node(); // 4 คือ index ของคอลัมน์ Status
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+                });
+
+                $('#HmyLoader').hide();
+            },
+            error: function (xhr, status, error) {
+                $('#HmyLoader').hide();
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+    }
+
+
+    // ---------- save new data ---------- 
+
+    function save_pj_new() {
+
+        var p_dept = ($('#dll_dppj').val() || '').trim();
+        var p_sec = ($('#dll_spj').val() || '').trim();
+        var p_project = ($('#dll_project_pj').val() || '').trim(); 
+        var p_status = ($('#ddl_stpj').val() || '').trim();
+        var p_create_by = getCookie('Employee_No');
+
+        var data = {
+            p_dept: p_dept,
+            p_sec: p_sec,
+            p_project: p_project,
+            p_status: p_status,
+            p_create_by: p_create_by
+        };
+
+        $('#HmyLoader').show();
+
+        var filter_pj = [];
+
+        if (p_project) {
+            filter_pj = LOAD_DATA_PROJECT.filter(p =>
+                p.project_name === p_project
+            );
+        }
+
+
+        if (!p_dept || !p_sec || !p_project || !p_status) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากรอกข้อมูลให้ครบ!',
+                confirmButtonText: 'ตกลง'
+            });
+        } else if (filter_pj.length > 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: `มี Project นี้แล้ว!`,
+                confirmButtonText: 'ตกลง'
+            });
+
+            $('#dll_project_pj').val('');
+
+        } else if (!p_create_by.trim()) {
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login();
+                }
+            });
+        } else {
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("save_pj_new", "cMaster_Project")',
+                data: data,
+                dataType: 'json',
+                contentType: 'application/x-www-form-urlencoded',
+                success: function (model) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'สำเร็จ',
+                        text: 'การบันทึกข้อมูลเสร็จสิ้น!',
+                        confirmButtonText: 'ตกลง'
+                    });
+
+                    load_page();
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ล้มเหลว',
+                        text: 'การบันทึกข้อมูลล้มเหลว!',
+                        confirmButtonText: 'ตกลง'
+                    });
+                }
+            });
+        }
+
+        $('#HmyLoader').hide();
+
+    }
+
+    // ---------- delete data ---------- //
+    function deletepj(id) {
+
+        Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            cancelButtonText: "ยกเลิก",
+            confirmButtonText: "ตกลง",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                             $.ajax({
+                                type: "POST",
+                                url: '@Url.Action("deletepj", "cMaster_Project")',
+                                data: { id: id },
+                                dataType: "json",
+                                contentType: "application/x-www-form-urlencoded",
+                                success: function (model) {
+
+                                    clear_input_pj();
+                                    load_page();
+
+                                    Swal.fire({
+                                        title: "ลบข้อมูล!",
+                                        text: "การลบข้อมูลเสร็จสิ้น",
+                                        icon: "success",
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                },
+                                error: function (xhr, status, error) {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "ล้มเหลว",
+                                        text: "การลบข้อมูลล้มเหลว!",
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                }
+                            });
+
+        
+
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Swal.fire({
+                    title: "ยกเลิก",
+                    text: "ข้อมูลยังไม่ถูกลบ",
+                    icon: "error",
+                    confirmButtonText: 'ตกลง'
+                });
+            }
+        });
+    }
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+
+    function set_edit_pj(id) {
+
+        LOAD_DATA_PROJECT.forEach(function (item, index) {
+
+            if (id == item.project_id) {
+
+                $('#dll_project_pj').val(item.project_name);
+                $('#dll_dppj').val(item.dept_id || ' ').trigger('change');
+                $('#ddl_stpj').val(item.status || ' ').trigger('change');
+                $('#dll_spj').val(item.section_id || ' ').trigger('change');
+
+                edit_no = item.project_id;
+                edit_pj = item.project_name;
+
+                $('#btn_add_pj').hide();
+                $('#btn_edit_pj').show();
+                $('#switch_btn_pj').show();
+            }
+        });
+        $('#oh_add_pj').addClass('collapse');
+        $('#box_add_pj').css('display', 'block');
+        ScrollHelper.toElement('div_add_pj');
+    }
+
+    function switch_button_pj() {
+
+        $('#switch_btn_pj').hide();
+        $('#btn_add_pj').show();
+        $('#btn_edit_pj').hide();
+
+        edit_no = '';
+
+        clear_input_pj();
+
+        ScrollHelper.toElement('div_list_pj');
+
+    }
+
+    // ---------- edit data ---------- //
+
+    function edit_pj_new() {
+
+        if (edit_no == '') {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "ไม่พบข้อมูลที่จะแก้ไข!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else {
+
+            var p_dept = ($('#dll_dppj').val() || '').trim();
+            var p_sec = ($('#dll_spj').val() || '').trim();
+            var p_project = ($('#dll_project_pj').val() || '').trim();
+            var p_status = ($('#ddl_stpj').val() || '').trim();
+            var p_create_by = getCookie('Employee_No');
+
+            var data = {
+                p_dept: p_dept,
+                p_sec: p_sec,
+                p_project: p_project,
+                p_status: p_status,
+                p_create_by: p_create_by,
+                edit_no: edit_no,
+            };
+
+            var filter_pj = [];
+            if (LOAD_DATA_PROJECT.length > 0) {
+
+                filter_pj = (p_project.trim()) ?
+                    LOAD_DATA_PROJECT.filter(p => {
+                        return (p_project ? p.project_name === p_project : true)
+                    })
+                    : [];
+
+            }
+
+            if (!p_dept || !p_dept || !p_status || !p_sec || !p_project) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณากรอกข้อมูลให้ครบ!",
+                    confirmButtonText: 'ตกลง'
+                });
+            } else if (filter_pj.length > 0 && p_project != edit_pj) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: `มี project นี้อยู่ในระบบแล้ว!`,
+                    confirmButtonText: 'ตกลง'
+                });
+
+                $('#dll_project_pj').val(edit_name).trigger('change');
+
+            } else if (!p_create_by.trim()) {
+                Swal.fire({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                    icon: 'warning',
+                    confirmButtonText: 'ตกลง'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        go_Login();
+                    }
+                });
+            } else {
+
+                    $('#HmyLoader').show();
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("edit_pj_new", "cMaster_Project")',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+
+                            load_page();
+
+                            Swal.fire({
+                                icon: "success",
+                                title: "สำเร็จ",
+                                text: "การแก้ไขข้อมูลเสร็จสิ้น!",
+                                confirmButtonText: 'ตกลง'
+                            });
+
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "การแก้ไขข้อมูลล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    });
+                    $('#HmyLoader').hide();
+                    switch_button_pj();
+                }
+        }
+    }
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+

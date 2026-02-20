@@ -1,0 +1,300 @@
+﻿.style-div {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.3s ease;
+}
+
+.upload-div {
+    width: 100%;
+    height: 250px;
+    align-items: flex-start;
+    padding:20px;
+}
+
+.plan-div {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.plan-main-div {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+}
+
+.save-div {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.save-main-div {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+}
+
+#dropzone_Budget_Request .dz-success-mark {
+    display: none !important;
+}
+
+#dropzone_Budget_Request .dz-error-mark {
+    display: none !important;
+}
+
+
+/* Search label */
+.dataTables_filter label {
+    font-size: 14px !important;
+    color: #7d7d7d !important;
+    font-weight: bold !important;
+    text-shadow: 1px 1px 1px #FFF !important;
+    margin: 0 !important;
+}
+
+/* Info text (Showing X to Y ...) */
+.dataTables_info {
+    font-size: 14px !important;
+    color: #7d7d7d !important;
+    font-weight: bold !important;
+    text-shadow: 1px 1px 1px #FFF !important;
+    margin: 0 !important;
+}
+
+/* Pagination text */
+.dataTables_paginate .paginate_button {
+    font-size: 14px !important;
+    color: #7d7d7d !important;
+    font-weight: bold !important;
+    text-shadow: 1px 1px 1px #FFF !important;
+    margin: 0 !important;
+}
+
+.dataTables_length {
+    color: #7d7d7d !important;
+    font-weight: bold !important;
+    text-shadow: 1px 1px 1px #FFF !important;
+    margin: 0 !important;
+}
+
+    .dataTables_length select {
+        color: #7d7d7d !important;
+        font-weight: bold !important;
+        text-shadow: 1px 1px 1px #FFF !important;
+        margin: 0 !important;
+    }
+
+th.th-no {
+
+}
+
+th.th-status {
+    min-width: 70px;
+}
+
+th.th-cover {
+
+}
+
+th.th-detail {
+}
+
+th.th-vdr {
+    min-width: 500px;
+}
+
+.DateCover-Style {
+    color: black;
+    border-radius: 20px !important;
+    padding: 5px 10px;
+    width: auto;
+    text-align: center;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor:pointer;
+}
+
+    .DateCover-Style:hover {
+        transform: translateY(-2px);
+    }
+
+
+/* CSS สำหรับ slide-down + fade */
+.slide-down {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.8s ease, opacity 1s ease;
+}
+
+    .slide-down.open {
+        max-height: 1000px; /* สูงพอสำหรับ content */
+        opacity: 1;
+    }
+
+
+
+
+
+/* Tooltip */
+
+.tooltip-box-download {
+    color: #004080; /* ฟ้าเข้ม สำหรับข้อความ */
+    font-weight: bold !important;
+    text-shadow: none;
+    text-align: center;
+    position: absolute;
+    background: #cce0ff; /* ฟ้าอ่อนนวลตา */
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 30px !important;
+    white-space: nowrap;
+    z-index: 99;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 128, 0.2), 0 2px 4px rgba(0, 0, 128, 0.1);
+    border: 1px solid #3399ff; /* ขอบฟ้าเข้ม */
+    animation: bounceIn 0.4s ease forwards;
+}
+
+    .tooltip-box-download.show {
+        display: block;
+    }
+
+.tooltip-box-usedata {
+    color: #1a4d1a; /* เขียวเข้ม สำหรับข้อความ */
+    font-weight: bold !important;
+    text-shadow: none;
+    text-align: center;
+    position: absolute;
+    background: #d4fcd4; /* เขียวอ่อนนวลตา */
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 30px !important;
+    white-space: nowrap;
+    z-index: 99;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(34, 139, 34, 0.2), 0 2px 4px rgba(34, 139, 34, 0.2);
+    border: 1px solid #1a4d1a; /* ขอบเขียวเข้ม */
+    animation: bounceIn 0.4s ease forwards;
+}
+
+    .tooltip-box-usedata.show {
+        display: block;
+    }
+
+.tooltip-box-delete {
+    color: #8b0000; /* แดงเข้ม สำหรับข้อความ */
+    font-weight: bold !important;
+    text-shadow: none;
+    text-align: center;
+    position: absolute;
+    background: #ffcccc; /* พื้นหลังแดงอ่อน */
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 30px !important;
+    white-space: nowrap;
+    z-index: 99;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(220, 20, 60, 0.2), 0 2px 4px rgba(220, 20, 60, 0.1);
+    border: 1px solid #b22222; /* ขอบแดงเข้ม */
+    animation: bounceIn 0.4s ease forwards;
+}
+
+    .tooltip-box-delete.show {
+        display: block;
+    }
+
+
+.tooltip-box-note {
+    color: #333333; /* สีข้อความเทาเข้ม */
+    font-weight: bold !important;
+    text-shadow: none;
+    text-align: center;
+    position: absolute;
+    background: #e0e0e0; /* สีเทาอ่อน */
+    padding: 8px 14px;
+    font-size: 13px;
+    border-radius: 30px !important;
+    white-space: nowrap;
+    z-index: 99;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #999999; /* ขอบเทาเข้ม */
+    animation: bounceIn 0.4s ease forwards;
+}
+
+    .tooltip-box-note.show {
+        display: block;
+    }
+
+
+
+/* Animation เด้งเบา ๆ */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20%) scale(0.95); /* เริ่มจากด้านล่าง */
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-10%) scale(1.05); /* กระเด้งขึ้นเล็กน้อย */
+    }
+
+    80% {
+        transform: translateY(5%) scale(0.98); /* ย่อตัวกลับเล็กน้อย */
+    }
+
+    100% {
+        transform: translateY(0%) scale(1); /* หยุดที่ตำแหน่งปกติ */
+    }
+}
+
+
+@keyframes coin-flip {
+    0% {
+        transform: translateY(-50%) rotateY(0deg);
+    }
+
+    100% {
+        transform: translateY(-50%) rotateY(180deg);
+    }
+}
+
+.data-status-Original{
+    margin-right: 10px;
+    background-color: #91cb8d;
+    padding: 5px 7px;
+    border-radius: 50% !important;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.data-status-Fixed {
+    margin-right: 10px;
+    background-color: #cb8d8d;
+    padding: 5px 7px;
+    border-radius: 50% !important;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}

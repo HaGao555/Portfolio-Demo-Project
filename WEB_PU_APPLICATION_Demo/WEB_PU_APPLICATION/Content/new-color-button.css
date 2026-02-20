@@ -1,0 +1,271 @@
+﻿/*ปุ่มสีเขียว*/
+
+.btn-Green-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #C6EFCE;*/
+    padding: 10px;
+    background-color: #C6EFCE;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Green-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Green-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(85%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+
+.label-Green-Color {
+    cursor: pointer;
+    color: #083800;
+}
+
+.img-Green-Color {
+    width: 30px;
+    height: 30px;
+}
+
+/*ปุ่มสีแดง*/
+
+.btn-Red-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #FFCCCC;*/
+    padding: 10px;
+    background-color: #FFCCCC;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Red-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Red-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(85%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Red-Color {
+    cursor: pointer;
+    color: #8B0000;
+}
+
+.img-Red-Color {
+    width: 30px;
+    height: 30px;
+}
+
+/*ปุ่มสีฟ้า*/
+
+.btn-Blue-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #CCE5FF;*/
+    padding: 10px;
+    background-color: #CCE5FF;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Blue-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Blue-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(85%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Blue-Color {
+    cursor: pointer;
+    color: #003366;
+}
+
+.img-Blue-Color {
+    width: 30px;
+    height: 30px;
+}
+
+
+
+/*ปุ่มสีเหลือง*/
+
+.btn-Yellow-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #FFF3CD;*/
+    padding: 10px;
+    background-color: #FFF3CD;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Yellow-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Yellow-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(90%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Yellow-Color {
+    cursor: pointer;
+    color: #996600; /* เหลืองทองเข้ม */
+}
+
+.img-Yellow-Color {
+    width: 30px;
+    height: 30px;
+}
+
+
+/*ปุ่มสีเทา*/
+
+.btn-Grey-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #E0E0E0;*/
+    padding: 10px;
+    background-color: #E0E0E0;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Grey-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Grey-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(90%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Grey-Color {
+    cursor: pointer;
+    color: #4D4D4D; /* เทาเข้ม */
+}
+
+.img-Grey-Color {
+    width: 30px;
+    height: 30px;
+}
+
+
+/*ปุ่มสีน้ำตาล*/
+
+.btn-Brown-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #EED9C4;*/ /* น้ำตาลอ่อน */
+    padding: 10px;
+    background-color: #EED9C4; /* น้ำตาลอ่อน */
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Brown-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Brown-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(90%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Brown-Color {
+    cursor: pointer;
+    color: #5C4033; /* น้ำตาลเข้ม */
+}
+
+.img-Brown-Color {
+    width: 30px;
+    height: 30px;
+}
+
+
+/*ปุ่มสีม่วง*/
+
+.btn-Purple-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #E6CCFF;*/ /* ม่วงอ่อน */
+    padding: 10px;
+    background-color: #E6CCFF; /* ม่วงอ่อน */
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Purple-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Purple-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(90%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Purple-Color {
+    cursor: pointer;
+    color: #4B0082; /* ม่วงเข้ม */
+}
+
+.img-Purple-Color {
+    width: 30px;
+    height: 30px;
+}
+
+
+/*ปุ่มสีส้ม*/
+
+.btn-Orange-Color {
+    cursor: pointer;
+    width: fit-content;
+    /*border: solid 1px #FFD9B3;*/ /* ส้มอ่อน */
+    padding: 10px;
+    background-color: #FFD9B3; /* ส้มอ่อน */
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    border-radius: 10px !important;
+    transition: all 0.05s ease;
+}
+
+    .btn-Orange-Color:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-Orange-Color:active {
+        transform: translateY(0) scale(0.96);
+        filter: brightness(90%);
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 2px, rgba(0, 0, 0, 0.3) 0px 4px 6px -3px, rgba(0, 0, 0, 0.2) 0px -2px 0px inset;
+    }
+
+.label-Orange-Color {
+    cursor: pointer;
+    color: #FF6600; /* ส้มเข้ม */
+}
+
+.img-Orange-Color {
+    width: 30px;
+    height: 30px;
+}
+

@@ -1,0 +1,31 @@
+﻿.main-div {
+    width: 100%;
+    height: auto;
+}
+
+.second-div {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+    width: 100%;
+    height: 200px;
+    border-radius: 10px !important;
+    transition: all 0.3s ease;
+    margin-bottom:20px;
+}
+
+
+    .second-div:hover {
+        transform: translateY(-2px);
+    }
+
+.content-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.content-label {
+    color: #7d7d7d;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #FFF;
+}

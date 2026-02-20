@@ -1,0 +1,855 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Time";
+}
+
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li> 
+        <li>
+            <span style=" color: #000382;">Master Time Period</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Time Period</p>
+    <button id="add_new_t" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Time Period </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px;overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1; ">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px;min-width: 100px; " class="control-label">More Master :</label>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+        @*<button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time </button>*@
+
+
+    </div>
+</div>
+
+<div id="div_search_t" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Time Period
+        </div>
+        <div class="tools">
+            <a id="oh_search_t" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_t" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Time Description</label>
+                            <select id="s_select_td" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_status_t" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="btn_clear_t" onclick="clear_t_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="btn_search_t" onclick="search_t()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_add_t" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Time Period
+        </div>
+        <div class="tools">
+            <a id="oh_add_t" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_t" class="portlet-body form" style="display:none;">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-md-4">
+                            <div style=" width: 100%; " class="input-group">
+                                <label class="control-label">Start Time</label>
+                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                <input type="text" id="input_t_starttime" class="form-control timepicker timepicker-24">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div style=" width: 100%; " class="input-group">
+                                <label class="control-label">End Time</label>
+                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                <input type="text" id="input_t_endtime" class="form-control timepicker timepicker-24">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Time Description</label>
+                            <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                            <input disabled type="text" id="input_t_td" class=" form-control">
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Total Hours</label>
+                            <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                            <input disabled type="text" id="input_t_tth" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Day Type</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_daytype_t" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="W">Workingday</option>
+                                <option value="H">Holiday</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_status_t" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: flex-end;">
+
+                        <div class="col-sm-4">
+                            <div style="display: flex;align-items: center;flex-direction: row-reverse;">
+                                <div style=" margin-top: 10px; " class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="s_switch_rs"
+                                           id="s_switch_rs"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="s_switch_rs"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                                <label style="font-weight:500; color: #281835; margin-top: 10px; margin-right:20px;" for="select2-single-input-sm" class="control-label">Back Ward</label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="switch_btn_t" onclick="switch_button_t()" type="button" class="fa fa-remove stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"></button>
+                            <button id="btn_add_t" onclick="save_t_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                            <button id="btn_edit_t" onclick="edit_t_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> บันทึก </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_t" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Time Period List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="t_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 100px;"> Time Description </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Day Type </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Back Ward </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="6" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="t_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        load_data_table_t();
+        clear_input_t();
+        getDDLt();
+        $(`#ddl_status_t`).val('Y').trigger('change');
+        $('#HmyLoader').hide();
+
+    }
+
+    // ---------- add new ---------- //
+
+    function add_new() {
+
+        $('#oh_add_t').addClass('collapse');
+        $('#box_add_t').css('display', 'block');
+        ScrollHelper.toElement('div_add_t');
+
+    }
+
+    // ---------- search sec ---------- //
+
+    function search_t() {
+
+        load_data_table_t();
+        ScrollHelper.toElement('div_list_t');
+
+    }
+
+    // ---------- clear sec value ---------- //
+
+    function clear_t_value() {
+
+        $(`#s_ddl_status_t,#s_select_td`).val(' ').trigger('change');
+
+        load_data_table_t();
+
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_t = [];
+
+    function getDDLt() {
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLt", "cMaster_Time")",
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_t = [];
+                ddl_list_t = model.List_t;
+
+                $(`#s_select_td`).empty();
+                $(`#s_select_td`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_list_t, function (index, e) {
+                    $(`#s_select_td`).append($('<option></option>').attr('value', e.time_id).text(e.time_description));
+                });
+
+                $('#HmyLoader').hide();
+            }
+        });
+    }
+
+    $(`#input_t_starttime,#input_t_endtime`).on('change', function () {
+
+        var st = $('#input_t_starttime').val();
+        var StartTime = formateTime(st);
+
+        var et = $('#input_t_endtime').val();
+        var EndTime = formateTime(et);
+
+        $('#input_t_td').val(StartTime + ' - ' + EndTime);
+
+        var dt;
+        if (dt != '') {
+            dt = $('#ddl_daytype_t').val();
+        } else {
+            dt = 'W';
+        }
+
+        var Hours = calculateHours(st, et, dt)
+        $('#input_t_tth').val(Hours);
+
+    });
+
+    $(`#ddl_daytype_t`).on('change', function () {
+
+        var st = $('#input_t_starttime').val();
+        var StartTime = formateTime(st);
+
+        var et = $('#input_t_endtime').val();
+        var EndTime = formateTime(et);
+
+        var dt;
+        if (dt != '') {
+            dt = $('#ddl_daytype_t').val();
+        } else {
+            dt = 'W';
+        }
+
+        var Hours = calculateHours(st, et, dt)
+        $('#input_t_tth').val(Hours);
+
+    });
+
+    function formateTime(t) {
+
+        var parts = t.split(':');
+        var hour = parts[0].padStart(2, '0');
+        var minute = parts[1]/*.padStart(2, '0');*/
+        var Time = hour + ':' + minute;
+
+        return Time
+
+    }
+
+    function calculateHours(startTime, endTime,dayType) {
+        const [startHour, startMinute] = startTime.split(":").map(Number);
+        const [endHour, endMinute] = endTime.split(":").map(Number);
+
+        const now = new Date();
+        const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), startHour, startMinute);
+        let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), endHour, endMinute);
+
+        if (endDate < startDate) {
+            endDate.setDate(endDate.getDate() + 1);
+        }
+
+        var diffInMs = endDate - startDate;
+        var diffInHours;
+        if (diffInMs == 0) {
+            diffInHours = 0
+        } else {
+            diffInHours = Math.floor(diffInMs / (1000 * 60 * 60)); // ปัดเศษลงเป็นชั่วโมง
+        }
+
+        if (dayType == 'H' && (startHour < 12 && endHour > 12)) {
+            diffInHours -= 1;
+        }
+
+        const breakStart = new Date(startDate);
+        breakStart.setHours(0, 0, 0, 0); // 00:00
+
+        const breakEnd = new Date(startDate);
+        breakEnd.setHours(1, 0, 0, 0); // 01:00
+        if (breakEnd < startDate) breakEnd.setDate(breakEnd.getDate() + 1);
+        if (breakStart < startDate) breakStart.setDate(breakStart.getDate() + 1);
+
+        if (dayType === 'H' && startDate < breakEnd && endDate > breakStart) {
+            diffInHours -= 1;
+        }
+
+        return diffInHours;
+    }
+
+    // ---------- clear ---------- //
+
+    function clear_input_t() {
+
+        $(`#input_t_starttime,#input_t_endtime,#input_t_td,#input_t_tth`).val('');
+        $(`#ddl_daytype_t`).val(' ').trigger('change');
+        $('#s_switch_rs').prop('checked', false);
+        $(`#ddl_status_t`).val('Y').trigger('change');
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_t = [];
+
+    function load_data_table_t() {
+
+        var p_td = ($('#s_select_td').val() || '').trim();
+        var p_status = ($('#s_ddl_status_t').val() || '').trim();
+
+        var data = {
+            p_td: p_td,
+            p_status: p_status
+        };
+
+        $('#t_list_table').DataTable().destroy();
+        var table = $('#t_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_t", "cMaster_Time")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                load_t = model.load_t;
+
+                table.clear().draw();
+
+                load_t.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.time_id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.time_id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var t_Id_p = item.time_id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_t(\'' + t_Id_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deletet(\'' + t_Id_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    var statusBackgroundColor2 = (item.day_type_text === "Workingday") ? "#6a008d" : "#cb5e00";
+                    var status_style2 = 'border: solid 1px ' + statusBackgroundColor2 + '; background-color: ' + statusBackgroundColor2 + '; color: white; border-radius: 20px !important; padding: 5px 10px 5px 10px; width: fit-content; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    var statusBackgroundColor3 = (item.retrospect_text === "Yes") ? "#009b00" : "#ae1100";
+                    var status_style3 = 'border: solid 1px ' + statusBackgroundColor3 + '; background-color: ' + statusBackgroundColor3 + '; color: white; border-radius: 20px !important; padding: 5px 10px 5px 10px; width: fit-content; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.time_description,
+                        '<div style="display: flex;justify-content: center;align-items: center;"><div style="' + status_style2 + '">' + item.day_type_text + '</div></div>',
+                        '<div style="display: flex;justify-content: center;align-items: center;"><div style="' + status_style3 + '">' + item.retrospect_text + '</div></div>',
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 4).node();
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+
+
+
+                });
+
+                $('#HmyLoader').hide();
+            },
+            error: function (xhr, status, error) {
+                $('#HmyLoader').hide();
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+    }
+
+    // ---------- save new data ---------- //
+    function save_t_new() {
+
+        var p_st = ($('#input_t_starttime').val() || '').trim();
+        var p_et = ($('#input_t_endtime').val() || '').trim();
+        var p_td = ($('#input_t_td').val() || '').trim();
+        var p_dt = ($('#ddl_daytype_t').val() || '').trim();
+        var p_status = ($('#ddl_status_t').val() || '').trim();
+
+        var p_retrospect;
+        if ($('#s_switch_rs').prop('checked') == true) {
+            p_retrospect = 'Y';
+        } else {
+            p_retrospect = 'N';
+        }
+
+        var create_by = getCookie('Employee_No');
+
+        var data = {
+            p_st: p_st,
+            p_et: p_et,
+            p_td: p_td,
+            p_dt: p_dt,
+            p_retrospect: p_retrospect,
+            p_status: p_status,
+            create_by: create_by,
+            edit_no: edit_no
+        };
+
+        $('#HmyLoader').show();
+
+        var filter_id = [];
+        if (load_t.length > 0) {
+
+            filter_id = (p_td.trim()) ?
+                load_t.filter(p => p_td.trim() ? p.time_description.trim() === p_td.trim() : true
+                )
+                : [];
+
+        }
+        if (!p_st || !p_et || !p_status || !p_dt) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณากรอกข้อมูลให้ครบ!",
+                    confirmButtonText: 'ตกลง'
+                });
+        } else if (filter_id.length > 0) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "มี Time Period นี้อยู่ในระบบแล้ว!",
+                    confirmButtonText: 'ตกลง'
+            });
+
+            //getIDdivision();
+            $(`#input_t_starttime,#input_t_endtime,#input_t_td,#input_t_tth`).val('');
+
+            } else if (!create_by.trim()) {
+                Swal.fire({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                    icon: 'warning',
+                    confirmButtonText: 'ตกลง'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        go_Login();
+                    }
+                });
+            } else {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("save_t_new", "cMaster_Time")',
+                    data: data,
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        Swal.fire({
+                            icon: "success",
+                            title: "สำเร็จ",
+                            text: "การบันทึกข้อมูลเสร็จสิ้น!",
+                            confirmButtonText: 'ตกลง'
+                        });
+
+                        load_data_table_t();
+                        //getIDdivision();
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การบันทึกข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+
+            clear_input_t();
+
+        }
+        $('#HmyLoader').hide();
+    }
+
+    // ---------- delete data ---------- //
+    function deletet(id) {
+
+        Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $('#HmyLoader').show();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("deletet", "cMaster_Time")',
+                    data: { id: id },
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        load_data_table_t();
+
+                        Swal.fire({
+                            title: "ลบข้อมูล!",
+                            text: "การลบข้อมูลเสร็จสิ้น",
+                            icon: "success",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การลบข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+
+                $('#HmyLoader').hide();
+
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Swal.fire({
+                    title: "ยกเลิก",
+                    text: "ข้อมูลยังไม่ถูกลบ",
+                    icon: "error",
+                    confirmButtonText: 'ตกลง'
+                });
+            }
+        });
+    }
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+    var edit_name;
+
+    function set_edit_t(id) {
+
+        load_t.forEach(function (item, index) {
+
+            if (id == item.time_id) {
+                $('#input_t_starttime').val(item.start_time);
+                $('#input_t_endtime').val(item.end_time);
+                $('#ddl_status_t').val(item.status).trigger('change');
+                $('#ddl_daytype_t').val(item.day_type).trigger('change');
+
+                if (item.retrospect == 'Y') {
+                    $('#s_switch_rs').prop('checked', true);
+                } else {
+                    $('#s_switch_rs').prop('checked', false);
+                }
+
+                edit_no = item.time_id;
+                //edit_name = item.destination;
+
+                $('#switch_btn_t').show();
+                $('#btn_add_t').hide();
+                $('#btn_edit_t').show();
+
+                var st = $('#input_t_starttime').val();
+                var StartTime = formateTime(st);
+
+                var et = $('#input_t_endtime').val();
+                var EndTime = formateTime(et);
+
+                $('#input_t_td').val(StartTime + ' - ' + EndTime);
+
+            }
+        });
+        $('#oh_add_t').addClass('collapse');
+        $('#box_add_t').css('display', 'block');
+        ScrollHelper.toElement('div_add_t');
+    }
+
+    function switch_button_t() {
+
+        $('#switch_btn_t').hide();
+        $('#btn_add_t').show();
+        $('#btn_edit_t').hide();
+
+        edit_no = '';
+
+        clear_input_t();
+
+        ScrollHelper.toElement('div_list_t');
+
+    }
+
+    // ---------- edit data ---------- //
+
+    function edit_t_new() {
+
+        if (edit_no == '') {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "ไม่พบข้อมูลที่จะแก้ไข!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else {
+
+            var p_st = ($('#input_t_starttime').val() || '').trim();
+            var p_et = ($('#input_t_endtime').val() || '').trim();
+            var p_td = ($('#input_t_td').val() || '').trim();
+            var p_dt = ($('#ddl_daytype_t').val() || '').trim();
+            var p_status = ($('#ddl_status_t').val() || '').trim();
+            var create_by = getCookie('Employee_No');
+
+            var p_retrospect;
+            if ($('#s_switch_rs').prop('checked') == true) {
+                p_retrospect = 'Y';
+            } else {
+                p_retrospect = 'N';
+            }
+
+            var data = {
+                p_st: p_st,
+                p_et: p_et,
+                p_td: p_td,
+                p_dt: p_dt,
+                p_retrospect: p_retrospect,
+                p_status: p_status,
+                create_by: create_by,
+                edit_no: edit_no
+            };
+
+            var filter_id = [];
+            if (p_st.trim() && p_et.trim()) {
+                filter_id = load_t.filter(p =>
+                    p.start_time.trim() === p_st.trim() &&
+                    p.end_time.trim() === p_et.trim() &&
+                    p.time_id.trim() != edit_no.trim()
+                );
+            }
+
+            if (!p_st || !p_et || !p_status || !p_dt) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณากรอกข้อมูลให้ครบ!",
+                    confirmButtonText: 'ตกลง'
+                });
+            } else if (filter_id.length > 0) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "มี Time Period นี้อยู่ในระบบแล้ว!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+            } else if (!create_by.trim()) {
+                    Swal.fire({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                        icon: 'warning',
+                        confirmButtonText: 'ตกลง'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            go_Login();
+                        }
+                    });
+                } else {
+
+                    $('#HmyLoader').show();
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("edit_t_new", "cMaster_Time")',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+
+                            load_data_table_t();
+
+                            Swal.fire({
+                                icon: "success",
+                                title: "สำเร็จ",
+                                text: "การแก้ไขข้อมูลเสร็จสิ้น!",
+                                confirmButtonText: 'ตกลง'
+                            });
+
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "การแก้ไขข้อมูลล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    });
+                    $('#HmyLoader').hide();
+                    switch_button_t();
+                }
+        }
+    }
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

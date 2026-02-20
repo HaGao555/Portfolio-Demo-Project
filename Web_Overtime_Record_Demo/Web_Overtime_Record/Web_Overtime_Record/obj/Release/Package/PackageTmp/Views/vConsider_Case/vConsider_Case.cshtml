@@ -1,0 +1,2922 @@
+﻿
+@{
+    ViewBag.Title = "vConsider_Case";
+}
+
+<style>
+
+    .disabled-div {
+        pointer-events: none;
+        background-color: #d9d9d9 !important;
+    }
+
+    .disabled-label {
+        position: absolute;
+        top: 50%;
+        left: 30%;
+        transform: translate(-50%, -50%) rotate(-10deg);
+        font-size: 18px;
+        color: #ee8300;
+        font-weight: bold;
+        background-color: rgba(255, 255, 255, 0.00);
+        padding: 4px 8px;
+        border: 2px solid #ee8300;
+        border-radius: 5px !important;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        pointer-events: none;
+        
+    }
+
+
+    .disabled-div2 {
+        pointer-events: none;
+        background-color: #d9d9d9 !important;
+    }
+
+    .disabled-label2 {
+        position: absolute;
+        top: 50%;
+        left: 30%;
+        transform: translate(-50%, -50%) rotate(-10deg);
+        font-size: 18px;
+        color: red;
+        font-weight: bold;
+        background-color: rgba(255, 255, 255, 0.00);
+        padding: 4px 8px;
+        border: 2px solid red;
+        border-radius: 5px !important;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        pointer-events: none;
+        background-color: #d9d9d9 !important;
+    }
+
+    [id^="btn_Person_CL_Approve_"], [id^="btn_CFC_"], [id^="btn_Approve_"], [id^="btn_PersonApprove_"] {
+        display: block;
+        margin-left: 10px;
+        color: #009b00 !important;
+        border: 1px solid #009b00 !important;
+        background: #ffffff !important;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease;
+    }
+
+        [id^="btn_Person_CL_Approve_"]:hover, [id^="btn_CFC_"]:hover, [id^="btn_Approve_"]:hover, [id^="btn_PersonApprove_"]:hover {
+            background: #009b00 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+        .approveactive {
+            background: #009b00 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+
+    [id^="btn_Person_CL_Reject_"], [id^="btn_Reject_"], [id^="btn_PersonReject_"] {
+        display: block;
+        margin-left: 10px;
+        color: #ae1100 !important;
+        border: 1px solid #ae1100 !important;
+        background: #ffffff !important;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease;
+    }
+
+        [id^="btn_Person_CL_Reject_"]:hover, [id^="btn_Reject_"]:hover, [id^="btn_PersonReject_"]:hover {
+            background: #ae1100 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+
+    [id^="btn_CLC_"] {
+        display: block;
+        margin-left: 10px;
+        color: #909090 !important;
+        border: 1px solid #909090 !important;
+        background: #ffffff !important;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease;
+    }
+
+        [id^="btn_CLC_"]:hover {
+            background: #909090 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+    [id^="btn_LReCheckCase_"] {
+        display: block;
+        margin-left: 10px;
+        color: red !important;
+        border: 1px solid red !important;
+        background: #ffffff !important;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease;
+    }
+
+        [id^="btn_LReCheckCase_"]:hover {
+            background: red !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+    [id^="btn_notiCase_"] {
+        display: block;
+        margin-left: 10px;
+        color: #ee8300 !important;
+        border: 1px solid #ee8300 !important;
+        background: #ffffff !important;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease;
+    }
+
+        [id^="btn_notiCase_"]:hover {
+            background: #ee8300 !important;
+            color: #ffffff !important;
+            cursor: pointer;
+        }
+
+    .rejectactive {
+        background: #ae1100 !important;
+        color: #ffffff !important;
+        cursor: pointer;
+    }
+
+
+    .radio-inputsS {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        border-radius: 0.5rem !important;
+        background-color: #EEE;
+        box-sizing: border-box;
+        box-shadow: 0 0 0px 1px rgba(0, 0, 0, 0.06);
+        padding: 0.25rem;
+        font-size: 14px;
+    }
+
+        .radio-inputsS .radioS {
+            flex: 1 1 auto;
+            text-align: center;
+            margin-bottom: 0px;
+        }
+
+            .radio-inputsS .radioS #Sgroup, #Sperson, #CLperson {
+                display: none;
+            }
+
+            .radio-inputsS .radioS .nameS {
+                display: flex;
+                cursor: pointer;
+                align-items: center;
+                justify-content: center;
+                border-radius: 0.5rem !important;
+                border: none;
+                padding: 0.5rem;
+                color: #000382;
+                transition: all .15s ease-in-out;
+            }
+
+            .radio-inputsS .radioS input:checked + .nameS {
+                background-color: #fff;
+                font-weight: 600;
+            }
+
+
+    /* From Uiverse.io by mRcOol7 */
+    .tooltip-container {
+        position: relative;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 17px;
+        border-radius: 10px;
+    }
+
+    .tooltip {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        /*padding: 5px;*/
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s;
+        border-radius: 10px !important;
+        box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    }
+
+    .profile {
+        background: #3b5998;
+        border-radius: 10px !important;
+        padding: 5px;
+        border: 1px solid #29487d;
+    }
+
+    .tooltip-container:hover .tooltip {
+        top: -120px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .user {
+        display: flex;
+        gap: 10px;
+    }
+
+    .img {
+        width: 100px;
+        height: 100px;
+        font-size: 25px;
+        font-weight: 700;
+        border: 1px solid #001dff;
+        border-radius: 10px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+    }
+
+    .name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #1877f2;
+    }
+
+    .details {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        color: #fff;
+    }
+
+    .about {
+        color: #ccc;
+        padding-top: 5px;
+    }
+
+
+</style>
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">พิจารณาใบคำขอ</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">รายการรอพิจารณาใบคำขอ</p>
+    @*<button id="add_new_otplan" onclick="go_OT_Plan()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> OT Plan </button>*@
+</div>
+
+<div class="row" style="margin-bottom: 20px;">
+
+    <div class="col-sm-3">
+        <label for="select2-single-input-sm" class="control-label">Department</label>
+        <select id="s_ddl_dept" class=" form-control input-sm select2-multiple"></select>
+    </div>
+
+    <div class="col-sm-3">
+        <label for="select2-single-input-sm" class="control-label">Section</label>
+        <select id="s_ddl_section" class=" form-control input-sm select2-multiple"></select>
+    </div>
+
+    <div class="col-sm-3">
+        <label for="select2-single-input-sm" class="control-label">Group</label>
+        <select id="s_ddl_group" class=" form-control input-sm select2-multiple"></select>
+    </div>
+
+    <div class="col-sm-3">
+        <label for="select2-single-input-sm" class="control-label">วันที่ขอ OT</label>
+        <input type="date" id="date_request" class="form-control">
+    </div>
+
+</div>
+
+<div class="row" style="margin-bottom: 20px;">
+
+    <div class="col-sm-5">
+        <div class="radio-inputsS">
+            <label class="radioS">
+                <input onchange="CheckActiveSearch()" id="Sgroup" type="radio" name="radioS" checked="">
+                <span class="nameS">กลุ่ม &nbsp;<span id="txt_task_group" style=" background-color: #d9e5ff; padding: 3px 8px 3px 8px; font-size: 12px; border-radius: 50% !important; color: #ff0000; "><strong>1</strong></span></span>
+            </label>
+            <label class="radioS">
+                <input onchange="CheckActiveSearch()" id="Sperson" type="radio" name="radioS">
+                <span class="nameS">ส่วนบุคคล &nbsp;<span id="txt_task_personal" style=" background-color: #d9e5ff; padding: 3px 8px 3px 8px; font-size: 12px; border-radius: 50% !important; color: #ff0000; "><strong>1</strong></span> </span>
+            </label>
+            <label class="radioS">
+                <input onchange="CheckActiveSearch()" id="CLperson" type="radio" name="radioS">
+                <span style="color:#ae1100;" class="nameS">ขอยกเลิก OT &nbsp;<span id="txt_task_cancel" style=" background-color: #d9e5ff; padding: 3px 8px 3px 8px; font-size: 12px; border-radius: 50% !important; color: #ff0000; "><strong>1</strong></span></span>
+            </label>
+        </div>
+
+    </div>
+
+</div>
+
+<hr style="margin: 10px 0; border-top: 1px solid #ccc;">
+
+<div class="row" style="margin-bottom: 20px;display: flex;align-items: flex-end;">
+
+    <div class="col-sm-2">
+        <label for="select2-single-input-sm" class="control-label">รายการ</label>
+        <input type="number" id="s_ddl_list" class="form-control">
+    </div>
+
+    <div class="col-sm-2" style=" display: flex; ">
+        <button id="btn_SearchBill" onclick="load_Data()" type="button" class="stlye_snow_button stlye_snow btn green" style="display:block; margin-right:10px;"> ค้นหา </button>
+        <button id="btn_ClearBill" onclick="ClearInput()" type="button" class="stlye_snow_button stlye_snow btn green" style="display:block;"> ล้างค่าค้นหา </button>
+    </div>
+
+</div>
+
+<div id="div_main_list" class="row">
+
+</div>
+
+<div id="div_pagging" style=" display: flex; justify-content: center; align-items: center; " class="row">
+
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center" id="pagination"></ul>
+    </nav>
+
+
+</div>
+
+
+<script type="text/javascript">
+
+    var urlParams = new URLSearchParams(window.location.search);
+    var send_emp_no = urlParams.get('send_emp_no');
+    var send_request_date = urlParams.get('send_request_date');
+    var send_gid = urlParams.get('send_gid');
+    var send_type = urlParams.get('send_type');
+    var send_emp_no2 = urlParams.get('send_emp_no2');
+
+    $(document).ready(function () {
+
+        load_pageCon();
+
+    });
+
+    // ----------- LOAD DATA ---------- //
+
+    async function load_pageCon() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            await setValueOnLoad();
+            await LOAD_DATA_TRANSECTION_GROUP(1);
+            var p_position = getCookie('PositionID');
+            if (p_position == 'P03' || p_position == 'P04' || p_position == 'P05' || p_position == 'P06') {
+                await loadTask();
+            } 
+            await getDDLDept();
+
+            if (send_emp_no || send_request_date || send_gid || send_type) {
+
+                await setUrlParam();
+                await focusDetail();
+            }
+
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+            $('#HmyLoader').hide();
+        }
+    }
+
+    async function load_Data() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            await LOAD_DATA_TRANSECTION_GROUP(1);
+            await loadTask();
+
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+            $('#HmyLoader').hide();
+        }
+    }
+
+    // ---------- focusDetail ----------- //
+
+    function focusDetail() {
+
+        if (send_type == 'G') {
+
+            setTimeout(function () {
+                $(`#div_head_bill_${send_gid}`).click();
+                GotoElement(`div_bill_main_${send_gid}`);
+            }, 300);
+
+
+        } else if (send_type == 'P') {
+
+            var regdate = new Date(send_request_date).toISOString().split('T')[0];
+            regdate = regdate.split('-');
+            regdate = regdate[2] + regdate[1] + regdate[0];
+
+            setTimeout(function () {
+                GotoElement(`detail_emp_${regdate}_${send_emp_no2}`);
+            }, 300);
+
+        } else if (send_type == 'C') {
+
+            var regdate = new Date(send_request_date).toISOString().split('T')[0];
+            regdate = regdate.split('-');
+            regdate = regdate[2] + regdate[1] + regdate[0];
+
+            setTimeout(function () {
+                GotoElement(`detail_emp_${regdate}_${send_emp_no2}`);
+            }, 300);
+
+        }
+
+ 
+    }
+
+    // ----------- setUrlParam ---------- //
+
+    function setUrlParam() {
+
+        if (send_request_date) {
+            $('#date_request').val(send_request_date);
+        }
+
+        if (send_type == 'P') {
+            $('#Sperson').prop('checked', true);
+        } else if (send_type == 'G') {
+            $('#Sgroup').prop('checked', true);
+        } else if (send_type == 'C') {
+            $('#CLperson').prop('checked', true);
+        }
+
+        load_Data();
+
+    }
+
+    // ---------- ClearInput ---------- //
+
+    function ClearInput() {
+
+        $(`#s_ddl_dept,#s_ddl_section,#s_ddl_group`).val(' ').trigger('change');
+        $('#date_request').val('');
+        $('#s_ddl_list').val(10);
+
+        if ($('#Sgroup').prop('chacked') == true) {
+            $('#Sgroup').prop('chacked', true);
+        } else {
+            $('#Sperson').prop('chacked', true);
+        }
+
+        load_Data();
+
+    }
+
+    // ---------- loadTask ---------- //
+
+    var txt_count = [];
+
+    function loadTask() {
+
+        var p_create_by = getCookie('Employee_No');
+        var p_position = getCookie('PositionID');
+
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("loadTask", "cConsider_Case")",
+                data: { p_create_by: p_create_by, p_position: p_position},
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    txt_count = model.txt_count || [];
+
+                    if (txt_count.length > 0) {
+                        if (txt_count[0].count_group == '0') {
+                            $('#txt_task_group').hide();
+                        } else {
+                            $('#txt_task_group').text(txt_count[0].count_group);
+                        }
+
+                        if (txt_count[0].count_personal == '0') {
+                            $('#txt_task_personal').hide();
+                        } else {
+                            $('#txt_task_personal').text(txt_count[0].count_personal);
+                        }
+
+                        if (txt_count[0].count_cancel == '0') {
+                            $('#txt_task_cancel').hide();
+                        } else {
+                            $('#txt_task_cancel').text(txt_count[0].count_cancel);
+                        }
+
+                        if (txt_count[0].total_count == '0') {
+                            $('#txt_task_total').hide();
+                        } else {
+                            $('#txt_task_total').text(txt_count[0].total_count);
+                        }
+                    }
+
+                    resolve();
+                },
+                error: function (xhr, status, error) {
+                    console.error("getDDLDept error:", error);
+                    reject(error); 
+                }
+            });
+        });
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_dept = [];
+    var ddl_sec = [];
+    var ddl_group = [];
+
+    function getDDLDept() {
+        return new Promise(function (resolve, reject) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("getDDLDept", "cList_OT_Plan")",
+                dataType: "json",
+                success: function (model) {
+                    ddl_dept = model.ddl_dept || [];
+
+                    $(`#s_ddl_dept ,#s_ddl_section ,#s_ddl_group`).empty();
+                    $(`#s_ddl_dept ,#s_ddl_section ,#s_ddl_group`)
+                        .append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(ddl_dept, function (index, e) {
+                        $(`#s_ddl_dept`).append($('<option></option>').val(e.Dept_Id).text(e.Dept_Full_Name));
+                    });
+
+                    resolve(); // ✅ สำเร็จ
+                },
+                error: function (xhr, status, error) {
+                    console.error("getDDLDept error:", error);
+                    reject(error); // ❌ ล้มเหลว
+                }
+            });
+        });
+    }
+
+
+    $('#s_ddl_dept').on('change', function () {
+
+        var dept_id = $('#s_ddl_dept').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLSec", "cList_OT_Plan")",
+            data: { dept_id: dept_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_sec = [];
+                ddl_sec = model.ddl_sec;
+
+                $(`#s_ddl_section ,#s_ddl_group`).empty();
+                $(`#s_ddl_section ,#s_ddl_group`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_sec, function (index, e) {
+                    $(`#s_ddl_section`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        });
+
+    });
+
+    $('#s_ddl_section').on('change', function () {
+
+        var sec_id = $('#s_ddl_section').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLGroup", "cList_OT_Plan")",
+            data: { sec_id: sec_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_group = [];
+                ddl_group = model.ddl_group;
+
+                $(`#s_ddl_group`).empty();
+                $(`#s_ddl_group`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_group, function (index, e) {
+                    $(`#s_ddl_group`).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                });
+
+            }
+        });
+
+    });
+
+    // ---------- CheckActiveSearch ---------- //
+
+    function CheckActiveSearch() {
+
+        if ($('#Sgroup').prop('checked') == true) {
+            $('#s_ddl_group').prop('disabled', false);
+        } else {
+            $('#s_ddl_group').prop('disabled', true);
+        }
+
+        $('#s_ddl_group').val(' ').trigger('change');
+
+    }
+
+    // ----------- setvalue ---------- //
+
+    function setValueOnLoad() {
+
+        $('#s_ddl_list').val(10);
+        $('#date_request').val('');
+
+        var CurrentDate = new Date().toISOString().split('T')[0];
+        $('#date_request').val(CurrentDate);
+
+    }
+
+    // ---------- load data table ---------- //
+
+    var LIST_DATA_GROUP = [];
+    var LIST_DATA_EMPLOYEE = [];
+
+    function LOAD_DATA_TRANSECTION_GROUP(pageNumber) {
+        return new Promise(function (resolve, reject) {
+            var p_create_by = getCookie('Employee_No');
+            var p_position_ID = getCookie('PositionID');
+            var p_dept = ($('#s_ddl_dept').val() || '').trim();
+            var p_sec = ($('#s_ddl_section').val() || '').trim();
+            var p_group = ($('#s_ddl_group').val() || '').trim();
+            var p_dateRequest = ($('#date_request').val() || '').trim();
+            var p_limit = ($('#s_ddl_list').val() || 0).trim();
+            var p_page = pageNumber;
+
+            var typeSearch = $('#Sgroup').prop('checked') ? 'Y' :
+                             $('#Sperson').prop('checked') ? 'N' : 'C';
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("LOAD_DATA_TRANSECTION_GROUP", "cConsider_Case")',
+                data: {
+                    p_position_ID, typeSearch, p_create_by, p_dept, p_sec,
+                    p_group, p_dateRequest, p_limit, p_page
+                },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    renderPagination(pageNumber, model.totalItems, p_limit);
+
+                    LIST_DATA_GROUP = model.list_group;
+                    LIST_DATA_EMPLOYEE = model.list_emp_full;
+
+                    $('#div_main_list').empty();
+
+                    if (typeSearch == 'Y' && LIST_DATA_GROUP.length > 0) {
+                        renderGroupOT();
+                    } else if (typeSearch == 'N' && LIST_DATA_EMPLOYEE.length > 0) {
+                        renderPersonOT();
+                    } else if (typeSearch == 'C' && LIST_DATA_EMPLOYEE.length > 0) {
+                        renderCancelPersonOT();
+                    }
+
+                    resolve(); // ✅ สำเร็จ
+                },
+                error: function (xhr, status, error) {
+                    console.error("โหลดข้อมูลล้มเหลว : ", error);
+                    reject(error); // ❌ เกิด error
+                }
+            });
+        });
+    }
+
+
+    // ---------- pagging ----------//
+
+    function renderPagination(currentPage, totalItems, itemsPerPage) {
+        const totalPages = Math.ceil(totalItems / itemsPerPage);
+        const paginationContainer = document.getElementById("pagination");
+        paginationContainer.innerHTML = '';
+
+        // Previous Button
+        const prevDisabled = currentPage <= 1 ? 'disabled' : '';
+        paginationContainer.innerHTML += `
+        <li class="page-item ${prevDisabled}">
+            <a class="page-link" onclick="LOAD_DATA_TRANSECTION_GROUP(${currentPage - 1})"> < </a>
+        </li>
+    `;
+
+        // Page Numbers (limit max display pages, e.g., 5)
+        const maxDisplay = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxDisplay / 2));
+        let endPage = Math.min(totalPages, startPage + maxDisplay - 1);
+        if (endPage - startPage < maxDisplay - 1) {
+            startPage = Math.max(1, endPage - maxDisplay + 1);
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+            paginationContainer.innerHTML += `
+            <li class="page-item ${i === currentPage ? 'active' : ''}">
+                <a class="page-link" onclick="LOAD_DATA_TRANSECTION_GROUP(${i})">${i}</a>
+            </li>
+        `;
+        }
+
+        // Next Button
+        const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
+        paginationContainer.innerHTML += `
+        <li class="page-item ${nextDisabled}">
+            <a class="page-link" onclick="LOAD_DATA_TRANSECTION_GROUP(${currentPage + 1})"> > </a>
+        </li>
+    `;
+    }
+
+    // ---------- render group ---------- //
+
+    function renderGroupOT() {
+
+        if (LIST_DATA_GROUP.length > 0) {
+            for (var i = 0; i < LIST_DATA_GROUP.length; i++) {
+
+                var totalEmp = 0;
+                var p_OTID;
+
+                if (LIST_DATA_EMPLOYEE.length > 0) {
+
+                    p_OTID = LIST_DATA_GROUP[i].ot_group_id;
+
+                    var filteredEmployees = (p_OTID.trim()) ?
+                        LIST_DATA_EMPLOYEE.filter(p => p_OTID.trim() ? p.ot_group_id.trim() === p_OTID.trim() : true
+                        )
+                        : [];
+
+                    if (filteredEmployees.length > 0) {
+                        totalEmp = filteredEmployees.length;
+                    }
+
+                }
+
+                var checkCondition = true; 
+                var filteredCheckEmpAcknow = checkCondition
+                    ? filteredEmployees.filter(p => p.emp_acknow.trim() != 'Y')
+                    : [];
+                var DisabledBtnCF = filteredCheckEmpAcknow.length > 0 ? 'none' : 'block';
+
+                var btn_AddNO = '';
+                var vStatusAck = '0';
+                for (var c = 0; c < filteredEmployees.length; c++) {
+                    if (filteredEmployees[c].emp_acknow == '') {
+                        vStatusAck = '2';
+                    } else if (filteredEmployees[c].emp_acknow == 'N') {
+                        vStatusAck = '1';
+                        break;
+                    }
+                }
+
+                if (vStatusAck == '1') {
+                    btn_AddNO = `<button id="btn_LReCheckCase_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupLreCheckCase('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:block;"> ส่งกลับแก้ไข </button>`;
+                } else if (vStatusAck == '2') {
+                    btn_AddNO = `<button id="btn_notiCase_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupLnotiCase('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:block;"> ส่งแจ้งเตือน </button>`;
+                } else {
+                    btn_AddNO = '';
+                }      
+
+                var text_backward;
+                if (LIST_DATA_GROUP[i].backward_status == 'Y') {
+                    text_backward = `<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#fff67b; " > (ย้อนหลัง)</strong>`;
+                } else {
+                    text_backward = '';
+                }
+
+
+                $('#div_main_list').append(`
+
+        <div id="div_bill_main_${LIST_DATA_GROUP[i].ot_group_id}" class="portlet box red">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="fa fa-tasks"></i>Group : ${LIST_DATA_GROUP[i].gName} &nbsp;&nbsp;|&nbsp;&nbsp; วันที่ : ${LIST_DATA_GROUP[i].request_date} &nbsp;&nbsp;|&nbsp;&nbsp; ใบคำขอที่ ${LIST_DATA_GROUP[i].seq_plan_group} &nbsp; ${text_backward}
+                </div>
+                <div class="tools">
+                    <a id="div_head_bill_${LIST_DATA_GROUP[i].ot_group_id}" class="expand" data-original-title="" title=""> </a>
+                </div>
+                <div class="tools"> </div>
+            </div>
+
+            <div id="div_body_bill_${LIST_DATA_GROUP[i].ot_group_id}" class="portlet-body form" style="display:none;">
+                <form>
+                    <div class="form-body">
+                        <div class="form-group">
+
+                            <div class="row" style="margin-bottom: 5px;">
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>ใบคำขอที่</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_GROUP[i].seq_plan_group}</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>วันที่</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_GROUP[i].request_date}</label>
+                                </div>
+
+                                <div style="display: flex;align-items: center;justify-content: flex-end;flex-direction: row;" class="col-sm-6">
+
+                                    <button id="btn_ApproveAll_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupApproveAll('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:block;"> อนุมัติทั้งหมด </button>
+                                    <button id="btn_RejectAll_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupRejectAll('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:block;"> ไม่อนุมัติทั้งหมด </button>
+
+                                </div>
+
+
+                            </div>
+
+                            <div class="row" style="margin-bottom: 5px;">
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Department</strong>&nbsp;<strong id=totalDept_${ LIST_DATA_GROUP[i].ot_group_id}></strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_GROUP[i].Dept_Full_Name}</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Section</strong>&nbsp;<strong id=totalSec_${ LIST_DATA_GROUP[i].ot_group_id}></strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_GROUP[i].Section_Full_Name}</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Group</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_GROUP[i].gName}</label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style="margin-bottom: 5px;margin-top: 5px;border-top: 1px solid;padding-top: 5px;">
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-6">
+                                    <label style=" font-size: 14px; " class="control-label">รายชื่อพนักงานที่ขอ OT ทั้งหมด จำนวน <strong>${totalEmp}</strong> คน</label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style=" margin-bottom: 5px;display: flex;align-items: center;">
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-1">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">รหัสพนักงาน</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ชื่อ</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-1">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ช่วงเวลา</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-1">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">OT / สัปดาห์</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-1">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">OT / เดือน</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">เหตุผล</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">รายละเอียด</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label"></label>
+                                </div>
+
+                            </div>
+
+
+                            <div id="div_bill_emp_${LIST_DATA_GROUP[i].ot_group_id}">
+
+
+                            </div>
+                        </div>
+
+<div style="display: flex;align-items: center;justify-content: flex-end;flex-direction: row;" class="col-sm-12">
+
+                    ${btn_AddNO}
+                    <button id="btn_CFC_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupConfirmApprove('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:${DisabledBtnCF};"> ยืนยันใบคำขอ </button>
+                    <button id="btn_CLC_${LIST_DATA_GROUP[i].ot_group_id}" onclick="GroupCancelApprove('${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="btn green" style="margin-left: 20px; display:block;"> ปิด </button>
+
+                </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    `);
+
+                if (filteredEmployees.length > 0) {
+
+                    $(`#div_bill_emp_${LIST_DATA_GROUP[i].ot_group_id}`).empty();
+
+                    for (var j = 0; j < filteredEmployees.length; j++) {
+
+                        var OTW = filteredEmployees[j].total_ot_hrs_in_week;
+                        var IntOTW = parseInt(OTW);
+                        var colorOTW;
+
+                        if (IntOTW < 10) {
+                            colorOTW = 'color: #0070ff;';
+                        } else if (IntOTW >= 10 && IntOTW < 31) {
+                            colorOTW = 'color: #14cb00;';
+                        } else if (IntOTW >= 31 && IntOTW < 35) {
+                            colorOTW = 'color: #d7d200;';
+                        } else if (IntOTW >= 35 && IntOTW < 36) {
+                            colorOTW = 'color: #ffa700;';
+                        } else if (IntOTW >= 36) {
+                            colorOTW = 'color: #ff0000;';
+                        }
+
+                        var ApBTN_active;
+                        var ReBTN_active;
+
+                        var blockBGColor;
+
+                        var disabledDIV = '';
+                        var btn_area = ``;
+
+
+                        if (filteredEmployees[j].ot_status == 'WS') {
+                            if (filteredEmployees[j].ssv_status == 'Y') {
+                                blockBGColor = 'background: #c6f1c6;';
+                                ApBTN_active = 'approveactive';
+                                ReBTN_active = '';
+                            } else if (filteredEmployees[j].ssv_status == 'N') {
+                                blockBGColor = 'background: #ffbeb7;';
+                                ReBTN_active = 'rejectactive';
+                                ApBTN_active = '';
+                            } else {
+
+                                if (filteredEmployees[j].personal_status == 'SAP') {
+                                    blockBGColor = 'background: #c6f1c6;';
+                                    ApBTN_active = 'approveactive';
+                                    ReBTN_active = '';
+                                } else if (filteredEmployees[j].personal_status == 'SRJ') {
+                                    blockBGColor = 'background: #ffbeb7;';
+                                    ReBTN_active = 'rejectactive';
+                                    ApBTN_active = '';
+                                } else {
+                                    blockBGColor = 'background: #d9f6ff;';
+                                    ReBTN_active = '';
+                                    ApBTN_active = '';
+                                }
+
+                            }
+  
+                            if (filteredEmployees[j].emp_acknow == '') {
+                                disabledDIV = 'disabled-div';
+                                btn_area = `<span class="disabled-label">รอรับทราบ</span>`;
+                            } else if (filteredEmployees[j].emp_acknow == 'N') {
+                                disabledDIV = 'disabled-div2';
+                                btn_area = `<span class="disabled-label2">ปฏิเสธ</span>`;
+                            } else {
+                                btn_area = `<button id="btn_Approve_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" onclick="GroupApproveEmp('${filteredEmployees[j].emp_no}','${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="${ApBTN_active} btn green" style="margin-left: 5px; display:block;"> อนุมัติ </button>
+                                            <button id="btn_Reject_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" onclick="GroupRejectEmp('${filteredEmployees[j].emp_no}','${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="${ReBTN_active} btn green" style="margin-left: 5px; display:block;"> ไม่อนุมัติ </button>
+                                `;
+                            }
+
+                        } else {
+
+                            if (filteredEmployees[j].mgr_status == 'Y') {
+                                blockBGColor = 'background: #c6f1c6;';
+                                ApBTN_active = 'approveactive';
+                                ReBTN_active = '';
+                            } else if (filteredEmployees[j].mgr_status == 'N') {
+                                blockBGColor = 'background: #ffbeb7;';
+                                ReBTN_active = 'rejectactive';
+                                ApBTN_active = '';
+                            } else {
+                                blockBGColor = 'background: #d9f6ff;';
+                                ReBTN_active = '';
+                                ApBTN_active = '';
+                            }
+
+                            if (filteredEmployees[j].emp_acknow == '') {
+                                disabledDIV = 'disabled-div';
+                                btn_area = `<span class="disabled-label">รอรับทราบ</span>`;
+                            } else if (filteredEmployees[j].emp_acknow == 'N') {
+                                disabledDIV = 'disabled-div2';
+                                btn_area = `<span class="disabled-label2">ปฏิเสธ</span>`;
+                            } else {
+                                btn_area = `<button id="btn_Approve_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" onclick="GroupApproveEmp('${filteredEmployees[j].emp_no}','${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="${ApBTN_active} btn green" style="margin-left: 5px; display:block;"> อนุมัติ </button>
+                                            <button id="btn_Reject_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" onclick="GroupRejectEmp('${filteredEmployees[j].emp_no}','${LIST_DATA_GROUP[i].ot_group_id}')" type="button" class="${ReBTN_active} btn green" style="margin-left: 5px; display:block;"> ไม่อนุมัติ </button>
+                                `;
+                            }
+
+                        }
+
+
+                        //var disabledDIV = '';
+                        //if (filteredEmployees[j].emp_acknow != 'Y') {
+                        //    disabledDIV = 'disabled-div';
+                        //}
+
+                        $(`#div_bill_emp_${LIST_DATA_GROUP[i].ot_group_id}`).append(`
+<div id="detail_emp_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}">
+
+<div id="box_emp_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" class="${disabledDIV} row" style="padding-top: 0px; margin-bottom: 10px;display: flex;align-items: center; ${blockBGColor} border-radius: 10px !important;box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;flex-wrap: wrap;">
+
+                <div style="display: flex;flex-direction: column;align-items: center;" class="col-sm-1">
+
+                    <div class="tooltip-container">
+                        <div class="tooltip">
+                            <div class="img">
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;" src="/Web_Overtime_Record/employee_image/${filteredEmployees[j].emp_no}.jpg" alt="NO IMAGE" />
+                            </div>
+                        </div>
+                        <label style="text-align: center; font-size: 12px;" class="control-label">
+                            <strong>${filteredEmployees[j].emp_no}</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: center;" class="col-sm-2">
+                    <label style="text-align: center; font-size: 12px; " class="control-label"><strong>${filteredEmployees[j].full_name}</strong></label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: center;" class="col-sm-1">
+                    <label style="font-size: 12px;"><strong>${filteredEmployees[j].time_description}</strong></label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: center;" class="col-sm-1">
+                    <label style="font-size: 12px;"><strong style="${colorOTW}">${filteredEmployees[j].total_ot_hrs_in_week}</strong> Hrs.</label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: center;" class="col-sm-1">
+                    <label style="font-size: 12px;"><strong>${filteredEmployees[j].total_ot_hrs_in_month}</strong> Hrs.</label>
+                </div>
+
+                <div style="word-wrap: break-word; display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="font-size: 12px;">${(filteredEmployees[j].reason_description || '')}</label>
+                </div>
+
+       
+                            <div style=" display: flex; flex-direction: column; " class="col-sm-2"> 
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label id="remarkEmp_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}" >${filteredEmployees[j].remark}</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                <div style="display: flex;align-items: center;justify-content: center;flex-direction: row;" class="col-sm-2">
+
+                ${btn_area}                    
+
+                </div>
+
+
+                        </div>
+
+
+
+
+                    </div>
+            `);
+
+                        var postID = getCookie('PositionID');
+
+                
+                        if (postID == 'P05' || postID == 'P06') {
+                            if (filteredEmployees[j].mgr_remark != '') {
+                                $(`#remarkEmp_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}`).val(filteredEmployees[j].mgr_remark);
+                            }                        } else {
+                            if (filteredEmployees[j].ssv_remark != '') {
+                                $(`#remarkEmp_${LIST_DATA_GROUP[i].ot_group_id}_${filteredEmployees[j].emp_no}`).val(filteredEmployees[j].ssv_remark);
+                            }
+                        }
+
+
+                    }
+                }
+            }
+
+        } else {
+            $('#div_main_list').empty();
+            $('#div_main_list').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูล</label>');
+        }
+    }
+
+    // ---------- render person ---------- //
+
+    function renderPersonOT() {
+
+        if (LIST_DATA_EMPLOYEE.length > 0) {
+            for (var i = 0; i < LIST_DATA_EMPLOYEE.length; i++) {
+
+                var OTW = LIST_DATA_EMPLOYEE[i].total_ot_hrs_in_week;
+                var IntOTW = parseInt(OTW);
+                var colorOTW;
+
+                if (IntOTW < 10) {
+                    colorOTW = 'color: #0070ff;';
+                } else if (IntOTW >= 10 && IntOTW < 31) {
+                    colorOTW = 'color: #14cb00;';
+                } else if (IntOTW >= 31 && IntOTW < 35) {
+                    colorOTW = 'color: #d7d200;';
+                } else if (IntOTW >= 35 && IntOTW < 36) {
+                    colorOTW = 'color: #ffa700;';
+                } else if (IntOTW >= 36) {
+                    colorOTW = 'color: #ff0000;';
+                }
+
+                var splitRedate = LIST_DATA_EMPLOYEE[i].request_date.split('/');
+                splitRedate = splitRedate[0] + splitRedate[1] + splitRedate[2];
+
+                var ApBTN_active;
+                var ReBTN_active;
+
+                var blockBGColor;
+
+                if (i%2 == 0) {
+                    blockBGColor = 'background: #f4feff;';
+                } else {
+                    blockBGColor = 'background: #dfecff;';
+                }
+
+                //if (LIST_DATA_EMPLOYEE[i].ot_status == 'WS') {
+                //    if (LIST_DATA_EMPLOYEE[i].ssv_status == 'Y') {
+                //        blockBGColor = 'background: #c6f1c6;';
+                //        ApBTN_active = 'approveactive';
+                //        ReBTN_active = '';
+                //    } else if (LIST_DATA_EMPLOYEE[i].ssv_status == 'N') {
+                //        blockBGColor = 'background: #ffbeb7;';
+                //        ReBTN_active = 'rejectactive';
+                //        ApBTN_active = '';
+                //    } else {
+                //        blockBGColor = 'background: #e3e3e3;';
+                //        ReBTN_active = '';
+                //        ApBTN_active = '';
+                //    }
+                //} else {
+                //    if (LIST_DATA_EMPLOYEE[i].mgr_status == 'Y') {
+                //        blockBGColor = 'background: #c6f1c6;';
+                //        ApBTN_active = 'approveactive';
+                //        ReBTN_active = '';
+                //    } else if (LIST_DATA_EMPLOYEE[i].mgr_status == 'N') {
+                //        blockBGColor = 'background: #ffbeb7;';
+                //        ReBTN_active = 'rejectactive';
+                //        ApBTN_active = '';
+                //    } else {
+                //        blockBGColor = 'background: #e3e3e3;';
+                //        ReBTN_active = '';
+                //        ApBTN_active = '';
+                //    }
+                //}
+
+                var text_backward;
+                if (LIST_DATA_EMPLOYEE[i].backward_status == 'Y') {
+                    text_backward = `
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#fff67b; " > ย้อนหลัง </strong>
+                                </div>`;
+                } else {
+                    text_backward = '';
+                }
+
+
+                $(`#div_main_list`).append(`
+
+<div id="detail_emp_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" class="portlet-body form" style="padding-top: 20px; margin-bottom: 20px;display: flex;align-items: flex-start; ${blockBGColor} border-radius: 10px !important;box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;flex-wrap: wrap;">
+                <form style=" width: 100%; ">
+                    <div class="form-body">
+                        <div style=" margin-bottom: 0px; " class="form-group">
+
+                            <div class="row" style="margin-bottom: 5px;display: flex;align-items: flex-start;justify-content: flex-start;">
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>วันที่</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].request_date}</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Department</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].Dept_Full_Name}</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Section</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].Section_Full_Name}</label>
+                                </div>
+
+                                ${text_backward}
+
+       
+                            </div>
+
+
+<hr style="margin: 5px 0; border-top: 1px solid #ccc;" />
+
+                            <div class="row" style=" display: flex;align-items: center;">
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">รหัสพนักงาน</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ชื่อ</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ช่วงเวลา</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">OT / สัปดาห์</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">OT / เดือน</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">เหตุผล</label>
+                                </div>
+
+
+                            </div>
+
+
+<div class="row" style="padding-top: 0px;display: flex;align-items: center;/* background: #f4feff; */border-radius: 10px !important;/* box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset; */flex-wrap: wrap;">
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+
+                    <div class="tooltip-container">
+                        <div class="tooltip">
+                            <div class="img">
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;" src="/Web_Overtime_Record/employee_image/${LIST_DATA_EMPLOYEE[i].emp_no}.jpg" alt="NO IMAGE" />
+                            </div>
+                        </div>
+                        <label style="text-align: center; font-size: 14px;" class="control-label">
+                            <strong>${LIST_DATA_EMPLOYEE[i].emp_no}</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="text-align: center; font-size: 14px; " class="control-label"><strong>${LIST_DATA_EMPLOYEE[i].full_name}</strong></label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="font-size: 14px;"><strong>${LIST_DATA_EMPLOYEE[i].time_description}</strong></label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="font-size: 14px;"><strong style="${colorOTW}">${LIST_DATA_EMPLOYEE[i].total_ot_hrs_in_week}</strong> Hrs.</label>
+                </div>
+       
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="font-size: 14px;"><strong>${LIST_DATA_EMPLOYEE[i].total_ot_hrs_in_month}</strong> Hrs.</label>
+                </div>
+
+<div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="word-wrap: break-word;font-size: 14px;">[${LIST_DATA_EMPLOYEE[i].reason_description}]</label>
+                </div>
+
+                            
+
+
+                        </div>
+
+<hr style="margin: 5px 0; border-top: 1px solid #ccc;" />
+
+<div class="row" style=" display: flex;align-items: center;">
+
+<div style=" display: flex; flex-direction: column; " class="col-sm-9">
+
+
+                                <div class="row" style="margin-bottom:0px; padding: 0px;">
+                                    <div class="col-sm-12">
+                                        <lable id="PersonremarkEmp_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}">หมายเหตุ : <strong>${LIST_DATA_EMPLOYEE[i].remark}</strong></lable>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+<div style="margin-right: 5px; display: flex;align-items: center;justify-content: flex-end;flex-direction: row;" class="col-sm-3">
+
+                    <button id="btn_PersonApprove_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" onclick="PersonApproveEmp('${LIST_DATA_EMPLOYEE[i].emp_no}','${LIST_DATA_EMPLOYEE[i].request_date}')" type="button" class="${ApBTN_active} btn green" style="margin-left: 20px; display:block;"> อนุมัติ </button>
+                    <button id="btn_PersonReject_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" onclick="PersonRejectEmp('${LIST_DATA_EMPLOYEE[i].emp_no}','${LIST_DATA_EMPLOYEE[i].request_date}','${LIST_DATA_EMPLOYEE[i].seq}')" type="button" class="${ReBTN_active} btn green" style="margin-left: 20px; display:block;"> ไม่อนุมัติ </button>
+
+                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+            `);
+            }
+        } else {
+            $('#div_main_list').empty();
+            $('#div_main_list').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูล</label>');
+        }
+    }
+
+    // ---------- btn inbox function ---------- //
+
+    async function GroupApproveEmp(empno, groupID) {
+
+        $(`#btn_Approve_${groupID}_${empno}`).addClass('approveactive');
+        $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+
+        $(`#box_emp_${groupID}_${empno}`).css({'background':'#c6f1c6'});
+
+        //var remark = $(`#remarkEmp_${groupID}_${empno}`).val();
+
+        var postID = getCookie('PositionID');
+        var st;
+        if (postID == 'P05' || postID == 'P06') {
+            st = 'MAP';
+        } else {
+            st = 'SAP';
+        }
+
+        try {
+            await updatePersonStatusAP(groupID, empno, st);
+        } catch (error) {
+
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+                customClass: {
+                    popup: 'custom-toast'
+                },
+                didOpen: (toast) => {
+                    toast.style.marginTop = "60px";
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                },
+            });
+            Toast.fire({
+                icon: "error",
+                title: "อัพเดทข้อมูลล้มเหลว!"
+            });
+
+            $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#d9f6ff' });
+            $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+
+        }
+
+
+
+    }
+
+    async function GroupRejectEmp(empno, groupID) {
+
+        $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+        $(`#btn_Reject_${groupID}_${empno}`).addClass('rejectactive');
+
+        $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#ffbeb7' });
+        //var remark = $(`#remarkEmp_${groupID}_${empno}`).val();
+
+        var postID = getCookie('PositionID');
+        var st;
+        if (postID == 'P05' || postID == 'P06') {
+            st = 'MRJ';
+        } else {
+            st = 'SRJ';
+        }
+
+        try {
+            await updatePersonStatusRJ(groupID, empno, st);
+        } catch (error) {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 2000,
+                timerProgressBar: true,
+                customClass: {
+                    popup: 'custom-toast'
+                },
+                didOpen: (toast) => {
+                    toast.style.marginTop = "60px";
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                },
+            });
+            Toast.fire({
+                icon: "error",
+                title: "อัพเดทข้อมูลล้มเหลว!"
+            });
+
+            if (st == 'SRJ') {
+
+                var s = LIST_DATA_EMPLOYEE.filter(emp =>
+                    emp.ot_group_id === groupID && emp.emp_no === empno
+                ); 
+
+                console.log(s);
+
+                if (s[0].ssv_status == 'Y') {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#c6f1c6' });
+                    $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).addClass('approveactive');
+
+                } else if (s[0].ssv_status == 'N') {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#ffbeb7' });
+                    $(`#btn_Reject_${groupID}_${empno}`).addClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+
+                } else {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#d9f6ff' });
+                    $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+
+                }
+
+            } else if (st == 'MRJ') {
+
+                var s = LIST_DATA_EMPLOYEE.filter(emp =>
+                    emp.ot_group_id === groupID && emp.emp_no === empno
+                );
+
+                if (s[0].mgr_status == 'Y') {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#c6f1c6' });
+                    $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).addClass('approveactive');
+
+                } else if (s[0].ssv_status == 'N') {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#ffbeb7' });
+                    $(`#btn_Reject_${groupID}_${empno}`).addClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+
+                } else {
+
+                    $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#d9f6ff' });
+                    $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+                    $(`#btn_Approve_${groupID}_${empno}`).removeClass('approveactive');
+
+                }
+
+            } else {
+
+                $(`#box_emp_${groupID}_${empno}`).css({ 'background': '#d9f6ff' });
+                $(`#btn_Reject_${groupID}_${empno}`).removeClass('rejectactive');
+
+            }
+
+            
+
+        }
+    }
+
+    function GroupCancelApprove(groupID) {
+
+        $(`#div_head_bill_${groupID}`).click();
+
+    }
+
+    async function GroupApproveAll(groupID) {
+        const boxes = $(`[id^="box_emp_${groupID}_"]`).toArray();
+
+        var postID = getCookie('PositionID');
+        var st;
+        if (postID == 'P05' || postID == 'P06') {
+            st = 'MAP';
+        } else {
+            st = 'SAP';
+        }
+
+        for (const el of boxes) {
+            const box = $(el);
+            const idParts = box.attr('id').split('_');
+            const empID = idParts[3];
+            //const remark = $(`#remarkEmp_${groupID}_${empID}`).val();
+
+            if (!box.hasClass('disabled-div2') && !box.hasClass('disabled-div')) {
+                $(`#btn_Approve_${groupID}_${empID}`).click();
+
+                try {
+                    await updatePersonStatusAP(groupID, empID, st);
+                } catch (error) {
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast'
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px";
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+                        },
+                    });
+                    Toast.fire({
+                        icon: "error",
+                        title: "อัพเดทข้อมูลล้มเหลว!"
+                    });
+
+                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#d9f6ff' });
+                    $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                }
+            }
+        }
+
+        GotoElement(`btn_CLC_${groupID}`);
+    }
+
+
+    async function GroupRejectAll(groupID) {
+        const boxes = $(`[id^="box_emp_${groupID}_"]`).toArray();
+
+        var postID = getCookie('PositionID');
+        var st;
+        if (postID == 'P05' || postID == 'P06') {
+            st = 'MRJ';
+        } else {
+            st = 'SRJ';
+        }
+
+        const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 2000,
+            timerProgressBar: true,
+            customClass: {
+                popup: 'custom-toast'
+            },
+            didOpen: (toast) => {
+                toast.style.marginTop = "60px";
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            },
+        });
+
+        var remark;// = $(`#remarkEmp_${groupID}_${empID}`).val();
+
+        const { value: textRJ, isConfirmed } = await Swal.fire({
+            title: "เหตุผลไม่อนุมัติ",
+            input: "text",
+            inputLabel: "ระบุเหตุผลไม่อนุมัติ",
+            inputPlaceholder: "กรุณาระบุเหตุผลไม่อนุมัติ...",
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            inputAttributes: {
+                "aria-label": "เหตุผลไม่อนุมัติ"
+            },
+            showCancelButton: true
+        });
+
+        if (isConfirmed) {
+            if (textRJ) {
+                remark = textRJ;
+
+                for (const el of boxes) {
+                    const box = $(el);
+                    const idParts = box.attr('id').split('_');
+                    const empID = idParts[3];
+
+
+                    if (!box.hasClass('disabled-div2') && !box.hasClass('disabled-div')) {
+                        //$(`#btn_Reject_${groupID}_${empID}`).click();
+
+                        try {
+                            await updateGroupStatusRJ(groupID, empID, st, remark);
+
+                            $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#ffbeb7' });
+                            $(`#btn_Reject_${groupID}_${empID}`).addClass('rejectactive');
+                            $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                        } catch (error) {
+
+                            Toast.fire({
+                                icon: "error",
+                                title: "อัพเดทข้อมูลล้มเหลว!"
+                            });
+
+                            if (st == 'SRJ') {
+
+                                var s = LIST_DATA_EMPLOYEE.filter(emp =>
+                                    emp.ot_group_id === groupID && emp.emp_no === empno
+                                );
+
+                                if (s[0].ssv_status == 'Y') {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#c6f1c6' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).removeClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).addClass('approveactive');
+
+                                } else if (s[0].ssv_status == 'N') {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#ffbeb7' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).addClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                                } else {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#d9f6ff' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).removeClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                                }
+
+                            } else if (st == 'MRJ') {
+
+                                var s = LIST_DATA_EMPLOYEE.filter(emp =>
+                                    emp.ot_group_id === groupID && emp.emp_no === empno
+                                );
+
+                                if (s[0].mgr_status == 'Y') {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#c6f1c6' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).removeClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).addClass('approveactive');
+
+                                } else if (s[0].ssv_status == 'N') {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#ffbeb7' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).addClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                                } else {
+
+                                    $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#d9f6ff' });
+                                    $(`#btn_Reject_${groupID}_${empID}`).removeClass('rejectactive');
+                                    $(`#btn_Approve_${groupID}_${empID}`).removeClass('approveactive');
+
+                                }
+
+                            } else {
+
+                                $(`#box_emp_${groupID}_${empID}`).css({ 'background': '#d9f6ff' });
+                                $(`#btn_Reject_${groupID}_${empID}`).removeClass('rejectactive');
+
+                            }
+                        }
+                    }
+                }
+
+            } else {
+                Toast.fire({
+                    icon: "error",
+                    title: "อัพเดทข้อมูลล้มเหลว!"
+                });
+            }
+        }
+
+        GotoElement(`btn_CLC_${groupID}`);
+    }
+
+    async function updateGroupStatusRJ(gID, empno, pst ,remark) {
+        const p_update_by = getCookie('Employee_No');
+        const data = {
+            p_group_ID: gID,
+            p_emp_no: empno,
+            p_update_by: p_update_by,
+            p_personal_status: pst,
+            p_remark: remark
+        };
+
+        // ส่ง ajax ด้วย fetch แทนจะเขียนง่ายและรองรับ async/await ดี
+        const response = await fetch('@Url.Action("updatePersonStatus", "cConsider_Case")', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(data)
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const jsonResult = await response.json();
+
+        if (!jsonResult.success) {
+            throw new Error("Update failed");
+        }
+
+        return jsonResult;
+    }
+
+
+    async function updatePersonStatusRJ(gID, empno, pst) {
+        const p_update_by = getCookie('Employee_No');
+        const data = {
+            p_group_ID: gID,
+            p_emp_no: empno,
+            p_update_by: p_update_by,
+            p_personal_status: pst,
+            p_remark: ''
+        };
+
+        // เรียก Swal.fire ด้วย await ได้เลย เพราะฟังก์ชันนี้เป็น async
+        const { value: textRJ, isConfirmed } = await Swal.fire({
+            title: "เหตุผลไม่อนุมัติ",
+            input: "text",
+            inputLabel: "ระบุเหตุผลไม่อนุมัติ",
+            inputPlaceholder: "กรุณาระบุเหตุผลไม่อนุมัติ...",
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            inputAttributes: {
+                "aria-label": "เหตุผลไม่อนุมัติ"
+            },
+            showCancelButton: true
+        });
+
+        if (!isConfirmed) {
+            // ผู้ใช้กดยกเลิก
+            throw new Error("User cancelled");
+        }
+
+        if (!textRJ) {
+            await Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาระบุเหตุผล!",
+                confirmButtonText: 'ตกลง'
+            });
+            throw new Error("No reason provided");
+        }
+
+        data.p_remark = textRJ;
+
+        // ส่ง ajax ด้วย fetch แทนจะเขียนง่ายและรองรับ async/await ดี
+        const response = await fetch('@Url.Action("updatePersonStatus", "cConsider_Case")', {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(data)
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const jsonResult = await response.json();
+
+        if (!jsonResult.success) {
+            throw new Error("Update failed");
+        }
+
+        return jsonResult;
+    }
+
+    function updatePersonStatusAP(gID, empno, pst) {
+
+        var p_update_by = getCookie('Employee_No');
+        const data = {
+            p_group_ID: gID,
+            p_emp_no: empno,
+            p_update_by: p_update_by,
+            p_personal_status: pst,
+            p_remark: ''
+        };
+
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: '@Url.Action("updatePersonStatus", "cConsider_Case")',
+                type: 'POST',
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (response) {
+                    if (response.success) {
+                        resolve(response);
+                    } else {
+                        reject(new Error("Update failed"));
+                    }
+                },
+                error: function (xhr, status, error) {
+                    reject(new Error("AJAX Error: " + error));
+                }
+            });
+        });
+
+    }
+
+
+
+
+
+    function GotoElement(id) {
+        const element = document.getElementById(id);
+        if (element) {
+            const elementTop = element.getBoundingClientRect().top + window.scrollY;
+            const elementHeight = element.offsetHeight;
+            const windowHeight = window.innerHeight;
+            const y = elementTop - (windowHeight / 2) + (elementHeight / 2);
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        } else {
+
+            console.error(`ไม่พบองค์ประกอบที่มี id="${id}"`);
+
+            Swal.fire({
+                icon: "warning",
+                title: "ไม่พบรายการ",
+                text: "ระบบไม่พบรายการที่ต้องการ!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        }
+    }
+
+
+    function GroupConfirmApprove(groupID) {
+
+        var filterEmp = (groupID.trim()) ?
+            LIST_DATA_EMPLOYEE.filter(p => groupID.trim() ? p.ot_group_id.trim() === groupID.trim() : true
+            )
+            : [];
+
+        var filterGroup = (groupID.trim()) ?
+            LIST_DATA_GROUP.filter(p => groupID.trim() ? p.ot_group_id.trim() === groupID.trim() : true
+            )
+            : [];
+
+        var p_group_ID = groupID;
+        var p_position_ID = getCookie('PositionID');
+        var p_approve_by = getCookie('Employee_No');
+        var P_poscon;
+
+        if (p_position_ID == 'P03' || p_position_ID == 'P04') {
+            P_poscon = 'SSV';
+        } else {
+            P_poscon = 'MGR';
+        }
+
+        var listDataemp = [];
+        if (filterEmp.length > 0) {
+
+            for (var i = 0; i < filterEmp.length; i++) {
+
+                var status;
+                if ($(`#btn_Approve_${filterEmp[i].ot_group_id}_${filterEmp[i].emp_no}`).hasClass('approveactive') == true && 
+                    $(`#btn_Reject_${filterEmp[i].ot_group_id}_${filterEmp[i].emp_no}`).hasClass('rejectactive') == false) {
+
+                    status = 'Y';
+
+                } else if ($(`#btn_Approve_${filterEmp[i].ot_group_id}_${filterEmp[i].emp_no}`).hasClass('approveactive') == false &&
+                    $(`#btn_Reject_${filterEmp[i].ot_group_id}_${filterEmp[i].emp_no}`).hasClass('rejectactive') == true) {
+
+                    status = 'N';
+
+                } else {
+
+                    status = ''
+
+                }
+
+                var remark = $(`#remarkEmp_${filterEmp[i].ot_group_id}_${filterEmp[i].emp_no}`).val();
+
+                var data = {
+                    ot_group_id: filterEmp[i].ot_group_id,
+                    emp_no: filterEmp[i].emp_no,
+                    status: status,
+                    remark: remark
+                };
+
+                listDataemp.push(data);
+
+            }
+        }
+
+        console.log(listDataemp);
+
+        var varidate = true;
+        var emp_approved = 0;
+        var emp_rejected = 0;
+
+        if (listDataemp.length > 0) {
+            for (var i = 0; i < listDataemp.length; i++) {
+
+                if (listDataemp[i].status == 'Y') {
+                    emp_approved++;
+                } else if (listDataemp[i].status == 'N') {
+                    emp_rejected++;
+                }
+
+                if (listDataemp[i].status == '') {
+                    varidate = false;
+                }
+
+            }
+        }
+
+        var data = {
+            p_group_ID: p_group_ID,
+            p_position_ID: p_position_ID,
+            p_approve_by: p_approve_by,
+            P_poscon: P_poscon,
+            emp_approved: emp_approved,
+            emp_rejected: emp_rejected,
+            listDataemp: listDataemp
+        };
+
+        if (varidate == false) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาพิจารณาพนักงานให้ครบทุกคน!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else if (!p_approve_by.trim()) {
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login();
+                }
+            });
+        } else {
+
+            var p_manage;
+
+            Swal.fire({
+                title: "ยืนยันใบคำขอ?",
+                text: "ยืนยันใบคำขอนี้หรือไม่!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "ตกลง",
+                cancelButtonText: "ยกเลิก",
+                reverseButtons: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    if (P_poscon == 'MGR') {
+                        $.ajax({
+                                    url: '@Url.Action("GroupConfirmApprove", "cConsider_Case")',
+                                    type: 'POST',
+                                    data: data,
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (response) {
+                                        if (response.success) {
+
+                                            const Toast = Swal.mixin({
+                                                toast: true,
+                                                position: "top-end",
+                                                showConfirmButton: false,
+                                                timer: 2000,
+                                                timerProgressBar: true,
+                                                customClass: {
+                                                    popup: 'custom-toast'
+                                                },
+                                                didOpen: (toast) => {
+                                                    toast.style.marginTop = "60px";
+                                                    toast.onmouseenter = Swal.stopTimer;
+                                                    toast.onmouseleave = Swal.resumeTimer;
+                                                },
+                                            });
+                                            Toast.fire({
+                                                icon: "success",
+                                                title: "ส่งข้อมูลสำเร็จ!"
+                                            });
+
+                                            load_Data();
+
+                                        } else {
+
+                                            Swal.fire({
+                                                icon: "error",
+                                                title: "ล้มเหลว",
+                                                text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                                                confirmButtonText: 'ตกลง'
+                                            });
+                                        }
+                                    }
+                                });
+                    } else if (emp_rejected > 0) {
+
+                        $.ajax({
+                                    url: '@Url.Action("GroupConfirmApprove", "cConsider_Case")',
+                                    type: 'POST',
+                                    data: data,
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (response) {
+                                        if (response.success) {
+
+                                            const Toast = Swal.mixin({
+                                                toast: true,
+                                                position: "top-end",
+                                                showConfirmButton: false,
+                                                timer: 2000,
+                                                timerProgressBar: true,
+                                                customClass: {
+                                                    popup: 'custom-toast'
+                                                },
+                                                didOpen: (toast) => {
+                                                    toast.style.marginTop = "60px";
+                                                    toast.onmouseenter = Swal.stopTimer;
+                                                    toast.onmouseleave = Swal.resumeTimer;
+                                                },
+                                            });
+                                            Toast.fire({
+                                                icon: "success",
+                                                title: "ส่งข้อมูลสำเร็จ!"
+                                            });
+
+                                            load_Data();
+
+                                        } else {
+
+                                            Swal.fire({
+                                                icon: "error",
+                                                title: "ล้มเหลว",
+                                                text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                                                confirmButtonText: 'ตกลง'
+                                            });
+                                        }
+                                    }
+                                });
+
+                    } else {
+                        Swal.fire({
+                        title: 'เลือก Manager ผู้อนุมัติ',
+                        html: `<select id="select_manage" class="swal2-select" style="width: 100%"></select>`,
+                        confirmButtonText: "ตกลง",
+                        cancelButtonText: "ยกเลิก",
+                        didOpen: () => {
+                            APGETDDL_SUPANDMANAGE(filterGroup[0].dept_id, filterGroup[0].sec_id, filterGroup[0].group_id);
+                            $('#select_manage').select2({
+                                dropdownParent: $('.swal2-popup')
+                            });
+                        },
+                        preConfirm: async () => {
+                            const value = ($('#select_manage').val() || '').trim();
+                            if (!value) {
+                                Swal.showValidationMessage('กรุณาเลือก Manager ผู้อนุมัติ!');
+                                return;
+                            }
+                            return value;
+                        },
+                        showCancelButton: true
+                    }).then((result) => {
+                        if (result.isConfirmed && result.value) {
+
+                            p_manage = result.value;
+
+                            data.p_manage = p_manage;
+
+                                $.ajax({
+                                    url: '@Url.Action("GroupConfirmApprove", "cConsider_Case")',
+                                    type: 'POST',
+                                    data: data,
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (response) {
+                                        if (response.success) {
+
+                                            const Toast = Swal.mixin({
+                                                toast: true,
+                                                position: "top-end",
+                                                showConfirmButton: false,
+                                                timer: 2000,
+                                                timerProgressBar: true,
+                                                customClass: {
+                                                    popup: 'custom-toast'
+                                                },
+                                                didOpen: (toast) => {
+                                                    toast.style.marginTop = "60px";
+                                                    toast.onmouseenter = Swal.stopTimer;
+                                                    toast.onmouseleave = Swal.resumeTimer;
+                                                },
+                                            });
+                                            Toast.fire({
+                                                icon: "success",
+                                                title: "ส่งข้อมูลสำเร็จ!"
+                                            });
+
+                                            load_Data();
+
+                                        } else {
+
+                                            Swal.fire({
+                                                icon: "error",
+                                                title: "ล้มเหลว",
+                                                text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                                                confirmButtonText: 'ตกลง'
+                                            });
+                                        }
+                                    }
+                                });
+
+                        }
+                    });
+                    }
+
+                }
+            });
+
+
+        }
+
+
+    }
+
+    var DDL_SUP = [];
+    var DDL_MANAGE = [];
+
+    function APGETDDL_SUPANDMANAGE(dept_id, sec_id, group_id) {
+
+        var p_dept = dept_id;
+        var p_sec = sec_id;
+        var p_group = group_id;
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GETDDL_SUPANDMANAGE", "cOT_Plan")",
+            data: { p_dept: p_dept, p_sec: p_sec, p_group: p_group },
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded",
+            success: function (model) {
+
+                DDL_SUP = [];
+                DDL_SUP = model.list_sup;
+
+                DDL_MANAGE = [];
+                DDL_MANAGE = model.list_mage;
+
+                $(`#select_sup , #select_manage`).empty();
+                $(`#select_sup , #select_manage`).append($('<option></option>').val(" ").html("กรุณาเลือกผู้อนุมัติ"));
+
+                $.each(DDL_SUP, function (index, e) {
+                    $(`#select_sup`).append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                });
+
+                $.each(DDL_MANAGE, function (index, e) {
+                    $(`#select_manage`).append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                });
+
+            }
+        });
+    }
+
+    // ---------- PersonRejectEmp ----------- //
+
+    async function PersonRejectEmp(emp_no, request_date, seq) {
+
+        var splitRedate = request_date.split('/');
+        splitRedate = splitRedate[0] + splitRedate[1] + splitRedate[2];
+
+        request_date = request_date.split('/')[2] + '-' + request_date.split('/')[1] + '-' + request_date.split('/')[0];
+
+        var p_update_by = getCookie('Employee_No');
+        var position = getCookie('PositionID');
+        var p_position = '';
+        if (position == 'P03' || position == 'P04') {
+            p_position = 'SSV';
+        } else if (position == 'P05' || position == 'P06') {
+            p_position = 'MGR';
+        } 
+
+        var p_remark; // = ($(`#PersonremarkEmp_${splitRedate}_${emp_no}`).val() || '');
+
+        const { value: textRJ } = await Swal.fire({
+            title: "เหตุผลไม่อนุมัติ",
+            input: "text",
+            inputLabel: "ระบุเหตุผลไม่อนุมัติ",
+            inputPlaceholder: "กรุณาระบุเหตุผลไม่อนุมัติ...",
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            inputAttributes: {
+                "aria-label": "เหตุผลไม่อนุมัติ"
+            },
+            showCancelButton: true
+        });
+
+        if (textRJ) {
+
+            p_remark = textRJ;
+
+            Swal.fire({
+            title: 'ยืนยัน',
+            text: 'ยืนยันไม่อนุมัติ',
+            icon: 'warning',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: "ยกเลิก",
+            backdrop: false,
+            showCancelButton: true,
+            customClass: {
+                popup: 'swal-inside-modal'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: '@Url.Action("PersonRejectEmp", "cConsider_Case")',
+                    type: 'POST',
+                            data: { seq:seq,emp_no: emp_no, request_date: request_date, p_update_by: p_update_by, p_position: p_position, p_remark: p_remark},
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (response) {
+                        if (response.success) {
+
+                            const Toast = Swal.mixin({
+                                toast: true,
+                                position: "top-end",
+                                showConfirmButton: false,
+                                timer: 2000,
+                                timerProgressBar: true,
+                                customClass: {
+                                    popup: 'custom-toast'
+                                },
+                                didOpen: (toast) => {
+                                    toast.style.marginTop = "60px";
+                                    toast.onmouseenter = Swal.stopTimer;
+                                    toast.onmouseleave = Swal.resumeTimer;
+                                },
+                            });
+                            Toast.fire({
+                                icon: "success",
+                                title: "ส่งข้อมูลสำเร็จ!"
+                            });
+
+                            load_Data();
+
+                        } else {
+
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    }
+                });
+
+            }
+        });
+
+        } else {
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาระบุเหตุผล!",
+                confirmButtonText: 'ตกลง'
+            });
+        }
+
+
+
+        
+
+    }
+
+    // ----------- PersonApproveEmp ---------- //
+
+    function PersonApproveEmp(emp_no, request_date) {
+
+        var splitRedate = request_date.split('/');
+        splitRedate = splitRedate[0] + splitRedate[1] + splitRedate[2];
+
+        request_date = request_date.split('/')[2] + '-' + request_date.split('/')[1] + '-' + request_date.split('/')[0];
+
+        var p_update_by = getCookie('Employee_No');
+        var position = getCookie('PositionID');
+        var p_position = '';
+        if (position == 'P03' || position == 'P04') {
+            p_position = 'SSV';
+        } else if (position == 'P05' || position == 'P06') {
+            p_position = 'MGR';
+        }
+
+        var p_remark = ($(`#PersonremarkEmp_${splitRedate}_${emp_no}`).val() || '');
+
+        Swal.fire({
+            title: 'ยืนยัน',
+            text: 'ยืนยันการอนุมัติ',
+            icon: 'warning',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: "ยกเลิก",
+            backdrop: false,
+            showCancelButton: true,
+            customClass: {
+                popup: 'swal-inside-modal'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+            url: '@Url.Action("PersonApproveEmp", "cConsider_Case")',
+            type: 'POST',
+            data: { emp_no: emp_no, request_date: request_date, p_update_by: p_update_by, p_position: p_position, p_remark: p_remark},
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded",
+            success: function (response) {
+                if (response.success) {
+
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast'
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px";
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+                        },
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "ส่งข้อมูลสำเร็จ!"
+                    });
+
+                    load_Data();
+
+                } else {
+
+                    Swal.fire({
+                        icon: "error",
+                        title: "ล้มเหลว",
+                        text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                        confirmButtonText: 'ตกลง'
+                    });
+                }
+            }
+        });
+
+            }
+        });
+
+
+    }
+
+    // --------------- GroupLreCheckCase --------------- //
+
+    function GroupLreCheckCase(GID) {
+
+        var p_update_by = getCookie('Employee_No');
+        var data = {
+            p_update_by: p_update_by,
+            p_group_ID: GID
+        };
+
+        Swal.fire({
+                title: "ยืนยันการส่งกลับแก้ไขข้อมูล?",
+                text: "ยืนยันที่จะส่งกลับแก้ไขข้อมูลนี้หรือไม่!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "ตกลง",
+                cancelButtonText: "ยกเลิก",
+                reverseButtons: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    $.ajax({
+                        url: '@Url.Action("GroupLreCheckCase", "cConsider_Case")',
+                        type: 'POST',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (response) {
+
+                            if (response.success) {
+
+                                const Toast = Swal.mixin({
+                                    toast: true,
+                                    position: "top-end",
+                                    showConfirmButton: false,
+                                    timer: 2000,
+                                    timerProgressBar: true,
+                                    customClass: {
+                                        popup: 'custom-toast'
+                                    },
+                                    didOpen: (toast) => {
+                                        toast.style.marginTop = "60px";
+                                        toast.onmouseenter = Swal.stopTimer;
+                                        toast.onmouseleave = Swal.resumeTimer;
+                                    },
+                                });
+                                Toast.fire({
+                                    icon: "success",
+                                    title: "ส่งข้อมูลสำเร็จ!"
+                                });
+
+                                load_Data();
+
+                            } else {
+
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "ล้มเหลว",
+                                    text: response.errorDetails || "การส่งข้อมูลล้มเหลว!",
+                                    confirmButtonText: 'ตกลง'
+                                });
+                            }
+
+                        },
+                        error: function (xhr, status, error) {
+                            reject(new Error("AJAX Error: " + error));
+                        }
+                    });
+                }
+            });
+
+
+    }
+
+    // ---------------------- GroupLnotiCase ----------------------- //
+
+    function GroupLnotiCase(GID) {
+
+        var data = {
+            p_group_ID: GID
+        };
+
+        $.ajax({
+                url: '@Url.Action("GroupLnotiCase", "cConsider_Case")',
+                type: 'POST',
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (response) {
+
+                    if (response.success) {
+
+                        const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 2000,
+                            timerProgressBar: true,
+                            customClass: {
+                                popup: 'custom-toast'
+                            },
+                            didOpen: (toast) => {
+                                toast.style.marginTop = "60px";
+                                toast.onmouseenter = Swal.stopTimer;
+                                toast.onmouseleave = Swal.resumeTimer;
+                            },
+                        });
+                        Toast.fire({
+                            icon: "success",
+                            title: "ส่งแจ้งเตือนสำเร็จ!"
+                        });
+
+                    } else {
+
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: response.errorDetails || "การส่งแจ้งเตือนล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    reject(new Error("AJAX Error: " + error));
+                }
+        });
+
+    }
+
+    // ---------- renderCancelPersonOT ---------- //
+
+    function renderCancelPersonOT() {
+
+        if (LIST_DATA_EMPLOYEE.length > 0) {
+            for (var i = 0; i < LIST_DATA_EMPLOYEE.length; i++) {
+
+                var OTW = LIST_DATA_EMPLOYEE[i].total_ot_hrs_in_week;
+                var IntOTW = parseInt(OTW);
+                var colorOTW;
+
+                if (IntOTW < 10) {
+                    colorOTW = 'color: #0070ff;';
+                } else if (IntOTW >= 10 && IntOTW < 31) {
+                    colorOTW = 'color: #14cb00;';
+                } else if (IntOTW >= 31 && IntOTW < 35) {
+                    colorOTW = 'color: #d7d200;';
+                } else if (IntOTW >= 35 && IntOTW < 36) {
+                    colorOTW = 'color: #ffa700;';
+                } else if (IntOTW >= 36) {
+                    colorOTW = 'color: #ff0000;';
+                }
+
+                var splitRedate = LIST_DATA_EMPLOYEE[i].request_date.split('/');
+                splitRedate = splitRedate[0] + splitRedate[1] + splitRedate[2];
+
+                var ApBTN_active;
+                var ReBTN_active;
+
+                var blockBGColor;
+
+                if (i % 2 == 0) {
+                    blockBGColor = 'background: #fff4f4;';
+                } else {
+                    blockBGColor = 'background: #ffdfdf;';
+                }
+
+                //var statusShow;
+                //if (LIST_DATA_EMPLOYEE[i].ot_status == 'WS') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#fff67b; " > รอ Supervisor พิจารณา </strong>';
+                //} else if (LIST_DATA_EMPLOYEE[i].ot_status == 'WM') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#ffd73d; " > รอ Manager พิจารณา </strong>';
+                //} else if (LIST_DATA_EMPLOYEE[i].ot_status == 'LRC') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#ff9999; " > ใบคำขอที่ต้องแก้ไข </strong>';
+                //} else if (LIST_DATA_EMPLOYEE[i].ot_status == 'CP') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#6dff6c; " > ใบคำขอได้รับการอนุมัติแล้ว </strong>';
+                //} else if (LIST_DATA_EMPLOYEE[i].ot_status == 'RC') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#b2e0fb; " > ยังไม่ส่งอนุมัติ </strong>';
+                //} else if (LIST_DATA_EMPLOYEE[i].ot_status == 'RJ') {
+                //    statusShow = '<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#ff9999; " > ไม่อนุมัติ </strong>';
+                //}
+
+                var text_backward;
+                if (LIST_DATA_EMPLOYEE[i].backward_status == 'Y') {
+                    text_backward = `<strong style="border-radius: 10px !important; padding: 5px 10px 5px 10px; background-color: #000382; color:#fff67b; " > ย้อนหลัง </strong>`;
+                } else {
+                    text_backward = '';
+                }
+
+                $(`#div_main_list`).append(`
+
+<div id="detail_emp_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" class="portlet-body form" style="padding-top: 20px; margin-bottom: 20px;display: flex;align-items: center; ${blockBGColor} border-radius: 10px !important;box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;flex-wrap: wrap;">
+                <form style=" width: 100%; ">
+                    <div class="form-body">
+                        <div style=" margin-bottom: 0px; " class="form-group">
+
+                            <div class="row" style="margin-bottom: 5px;display: flex;align-items: flex-start;justify-content: flex-start;">
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>วันที่</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].request_date}</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Department</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].Dept_Full_Name}</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>Section</strong></label>
+                                    <label style="word-wrap: break-word; font-size: 14px; " class="control-label">${LIST_DATA_EMPLOYEE[i].Section_Full_Name}</label>
+                                </div>
+
+                                <div style=" display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style=" font-size: 14px; " class="control-label"><strong>สถานะ</strong></label>
+                                    <label style=" font-size: 14px; " class="control-label"><strong style="padding: 5px 10px 5px 10px;background-color: #cdcdcd;border-radius: 10px !important;color:#ae1100">ขอยกเลิก OT</strong> ${text_backward} </label> 
+                                </div>
+
+       
+                            </div>
+
+
+<hr style="margin: 5px 0; border-top: 1px solid #ccc;" />
+
+                            <div class="row" style=" display: flex;align-items: center;">
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">รหัสพนักงาน</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ชื่อ</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-2">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">ช่วงเวลา</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">เหตุผล</label>
+                                </div>
+
+                                <div style="align-items: flex-start; display: flex; flex-direction: column; " class="col-sm-3">
+                                    <label style="text-align: center; font-size: 14px; " class="control-label">รายละเอียด</label>
+                                </div>
+
+                            </div>
+
+
+<div class="row" style="padding-top: 0px;display: flex;align-items: center;/* background: #f4feff; */border-radius: 10px !important;/* box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset; */flex-wrap: wrap;">
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+
+                    <div class="tooltip-container">
+                        <div class="tooltip">
+                            <div class="img">
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;" src="/Web_Overtime_Record/employee_image/${LIST_DATA_EMPLOYEE[i].emp_no}.jpg" alt="NO IMAGE" />
+                            </div>
+                        </div>
+                        <label style="text-align: flex-start; font-size: 14px;" class="control-label">
+                            <strong>${LIST_DATA_EMPLOYEE[i].emp_no}</strong>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="text-align: center; font-size: 14px; " class="control-label"><strong>${LIST_DATA_EMPLOYEE[i].full_name}</strong></label>
+                </div>
+
+                <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-2">
+                    <label style="font-size: 14px;"><strong>${LIST_DATA_EMPLOYEE[i].time_description}</strong></label>
+                </div>
+
+<div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-3">
+                    <label style="word-wrap: break-word;font-size: 14px;"><strong>${LIST_DATA_EMPLOYEE[i].reason_description}</strong></label>
+                </div>
+
+                        <div style="display: flex;flex-direction: column;align-items: flex-start;" class="col-sm-3">
+                    <label style="word-wrap: break-word;font-size: 14px;"><strong>${LIST_DATA_EMPLOYEE[i].remark}</strong></label>
+                </div>    
+
+
+                        </div>
+
+<hr style="margin: 5px 0; border-top: 1px solid #ccc;" />
+
+<div class="row" style=" display: flex;align-items: center;justify-content: flex-end;">
+
+
+                                    <div class="col-sm-9">
+                                        <label id="PersonremarkEmp_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}"> หมายเหตุ ยกเลิก : <strong>${LIST_DATA_EMPLOYEE[i].emp_cancel_remark}</strong> </label>
+                                    </div>
+
+<div style="margin-right: 5px; display: flex;align-items: center;justify-content: flex-end;flex-direction: row;" class="col-sm-3">
+
+                    <button id="btn_Person_CL_Approve_${LIST_DATA_EMPLOYEE[i].ot_group_id}_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" onclick="Person_CL_ApproveEmp('${LIST_DATA_EMPLOYEE[i].emp_cancel_remark}','${LIST_DATA_EMPLOYEE[i].ot_group_id}','${LIST_DATA_EMPLOYEE[i].emp_no}','${LIST_DATA_EMPLOYEE[i].request_date}')" type="button" class="${ApBTN_active} btn green" style="margin-left: 20px; display:block;"> อนุมัติ </button>
+                    <button id="btn_Person_CL_Reject_${LIST_DATA_EMPLOYEE[i].ot_group_id}_${splitRedate}_${LIST_DATA_EMPLOYEE[i].emp_no}" onclick="Person_CL_RejectEmp('${LIST_DATA_EMPLOYEE[i].emp_cancel_remark}','${LIST_DATA_EMPLOYEE[i].ot_group_id}','${LIST_DATA_EMPLOYEE[i].emp_no}','${LIST_DATA_EMPLOYEE[i].request_date}')" type="button" class="${ReBTN_active} btn green" style="margin-left: 20px; display:block;"> ไม่อนุมัติ </button>
+
+                </div>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+            `);
+            }
+        } else {
+            $('#div_main_list').empty();
+            $('#div_main_list').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูล</label>');
+        }
+
+    }
+
+
+    // ---------- Person_CL_ApproveEmp --------- //
+
+    async function Person_CL_ApproveEmp(emp_cancel_remark,gid,emp_no,request_date) {
+
+        var pDate = request_date.split('/')[2] + '-' + request_date.split('/')[1] + '-' + request_date.split('/')[0];
+
+        const confirmResult = await Swal.fire({
+            title: "อนุมัติ ขอยกเลิก OT",
+            text: "ยืนยันการ อนุมัติ ขอยกเลิก OT หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        });
+
+        if (confirmResult.isConfirmed) {
+
+            var data = {
+                p_group_ID: gid,
+                p_emp_no: emp_no,
+                p_request_date: pDate,
+                p_remark: emp_cancel_remark,
+                p_update_by: getCookie('Employee_No'),
+                p_position_ID: getCookie('PositionID') };
+
+                    $.ajax({
+                        url: '@Url.Action("Person_CL_ApproveEmp", "cConsider_Case")',
+                        type: 'POST',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (response) {
+                            if (response.success) {
+
+                                Swal.fire({
+                                    icon: "success",
+                                    title: "อนุมัติขอยกเลิก OT แล้ว",
+                                    confirmButtonText: 'ตกลง'
+                                });
+
+                                $('#btn_SearchBill').click();
+
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "การอนุมัติขอยกเลิก OT ล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    });
+            
+        }
+
+    }
+
+    // ---------- Person_CL_RejectEmp --------- //
+
+    async function Person_CL_RejectEmp(emp_cancel_remark,gid,emp_no,request_date) {
+
+        var pDate = request_date.split('/')[2] + '-' + request_date.split('/')[1] + '-' + request_date.split('/')[0];
+
+        var textDate = request_date.split('/')[0] + request_date.split('/')[1] + request_date.split('/')[2];
+
+        const { value: textRJ, isConfirmed, isDismissed  } = await Swal.fire({
+            title: "เหตุผลไม่อนุมัติ",
+            input: "text",
+            inputLabel: "ระบุเหตุผลไม่อนุมัติ",
+            inputPlaceholder: "กรุณาระบุเหตุผลไม่อนุมัติ...",
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            inputAttributes: {
+                "aria-label": "เหตุผลไม่อนุมัติ"
+            },
+            showCancelButton: true
+        });
+
+        var confirmResult;
+        if (isConfirmed) {
+
+            if (!textRJ) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "กรุณาระบุเหตุผลที่ไม่อนุมัติ",
+                    confirmButtonText: 'ตกลง'
+                });
+            } else {
+
+                confirmResult = await Swal.fire({
+                    title: "ไม่อนุมัติ ขอยกเลิก OT",
+                    text: "ยืนยัน ไม่อนุมัติ ขอยกเลิก OT หรือไม่!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "ตกลง",
+                    cancelButtonText: "ยกเลิก",
+                    reverseButtons: false
+                });
+
+            } 
+
+            if (confirmResult.isConfirmed && textRJ) {
+
+            var data = {
+                p_group_ID: gid,
+                p_emp_no: emp_no,
+                p_request_date: pDate,
+                p_remark: emp_cancel_remark,
+                p_update_by: getCookie('Employee_No'),
+                p_position_ID: getCookie('PositionID'),
+                p_remark_rejeck: textRJ
+                    };
+
+               $.ajax({
+                        url: '@Url.Action("Person_CL_RejectEmp", "cConsider_Case")',
+                        type: 'POST',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (response) {
+                            if (response.success) {
+
+                                Swal.fire({
+                                    icon: "success",
+                                    title: "ยกเลิกการขอยกเลิก OT แล้ว",
+                                    confirmButtonText: 'ตกลง'
+                                });
+
+                                $('#btn_SearchBill').click();
+
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "ไม่อนุมัติขอยกเลิก OT ล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    }); 
+
+
+        }
+
+        };
+
+        
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+

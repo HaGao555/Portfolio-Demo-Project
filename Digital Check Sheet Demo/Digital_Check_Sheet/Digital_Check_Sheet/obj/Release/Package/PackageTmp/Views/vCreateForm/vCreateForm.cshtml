@@ -1,0 +1,1740 @@
+﻿
+@{
+    ViewBag.Title = "vCreateForm";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Equipment</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    @*<style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>*@
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Create Check Sheet (เพิ่มเอกสาร)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <select id="select_add_CheckL_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม)</label>
+                                                <select id="select_add_CheckL_conno" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข)</label>
+                                                <select id="select_add_CheckL_revision" class=" form-control input-sm select2-multiple"></select>
+                                                <label id="text_revision" style="display: none; font-size: 12px;color: red;" for="select2-single-input-sm" class="control-label">*** Revision 0 คือการเพิ่ม Check Sheet ใหม่</label>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Effective Date (วันที่มีผล)</label>
+                                                <input type="date" id="select_add_CheckL_effective" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4" style=" margin-top: 30px; font-size: medium; color: red; ">
+                                                <label id="Eff_alert" for="select2-single-input-sm" class="control-label"></label>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Equipment (อุปกรณ์)</label>
+                                                <input type="text" id="input_CheckL_Equip" class="form-control" disabled>
+                                            </div>
+
+                                            <div class="col-sm-8">
+                                                <label class="control-label">Sheet Name (ชื่อเอกสาร)</label>
+                                                <textarea type="text" id="input_CheckL_SheetName" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_CheckList" onclick="load_data_table_project_CF()" type="button" class="btn green pull-right" style="margin-right: 15px;"> นำเข้า </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style=" margin-bottom: 20px;">
+        <button id="btn_addnew_CheckList" onclick="add_new_list_CF()" type="button" class="btn green pull-right" style="margin-right: 15px;"> เพิ่มรายการใหม่ </button>
+    </div>
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Check List (รายการ)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="Check_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Order List </th>
+                        <th> Detail List </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="Check_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div id="edit_CF" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Check List (แก้ไขข้อมูลรายการ)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Order List (ข้อมูลรายการ)</label>
+                                    <textarea type="text" id="input_CF_order_edit" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Detail Order List (ข้อมูลรายละเอียดรายการ)</label>
+                                    <textarea type="text" id="input_CF_detail_edit" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div style="display: flex;justify-content: flex-end;margin-bottom: 10px;margin-right: 15px;">
+
+                    <button onclick="update_list_CF()" type="button" class="btn green">อัพเดท Version</button>
+
+                </div>*@
+
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_CF()" type="button" class="btn green">บันทึก</button>
+                    <button onclick="save_update_CF()" type="button" class="btn green" style="display: none ">อัพเดท</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="add_new_CF" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Add List (เพิ่มข้อมูลรายการ)</h4>
+                </div>
+                <div class="modal-body">
+                    @*<div class="scroller" style="height:700px" data-always-visible="1" data-rail-visible1="1">*@
+                        <div class="row" style=" margin: 0;">
+
+                            <div id="data_list_new">
+
+                                <table class="table table-striped table-bordered table-hover" id="Add_list_table">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <input type="checkbox" id="select_all" />
+                                            </th>
+                                            <th style="max-width: 1px;"> No. </th>
+                                            <th> Order List </th>
+                                            <th> Detail List </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="Add_list_body"></tbody>
+                                </table>
+
+                            </div>
+
+                        </div>
+                    @*</div>*@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_new_List_CF()" type="button" class="btn green">เพิ่ม</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style=" margin-bottom: 20px;">
+        <button id="btn_revision_CF" onclick="save_revision_CF()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+        <button id="btn_update_revision_CF" onclick="update_revision_CF()" type="button" class="btn green pull-right" style="margin-right: 15px; display: none;"> อัพเดท </button>
+        <button id="btn_copy_new_revision" onclick="copy_revision_CF()" type="button" class="fa fa-plus btn green pull-right" style="margin-right: 15px;display: none;"> เพิ่ม Revision ใหม่ </button>
+    </div>
+
+</body>
+
+</html>
+
+@section scripts {
+
+<script type="text/javascript">
+
+    var id_project_id = '@Html.Raw(ViewBag.project_id)';
+    var id_sheet_id = '@Html.Raw(ViewBag.sheet_id)';
+    var id_revision = '@Html.Raw(ViewBag.revision)';
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            GET_DDL_PJCF();
+            setCurrentDate();
+
+
+        });
+
+
+//----------------------------- GET DDL CF --------------------------------//
+
+    var DDL_PJCF;
+
+        function GET_DDL_PJCF() {
+
+
+        $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GET_DDL_PJCF", "cCreateForm")",
+            dataType: "json",
+            success: function (model) {
+                console.log("succcc", model);
+
+                DDL_PJCF = model.PJ_DDL_CFs;
+                console.log("DDL_PJCF", DDL_PJCF);
+
+                $('#select_add_CheckL_project').empty();
+                $('#select_add_CheckL_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(DDL_PJCF, function (index, e) {
+                    $('#select_add_CheckL_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                });
+
+                    if (id_project_id) {
+                        $('#select_add_CheckL_project').val(id_project_id).change();
+                    }
+
+                $('#myLoader').hide();
+            }
+
+        });
+
+
+
+        }
+
+//-------------------------------------------------------------------------//
+//------------------ relet DDL CONNO ----------------//
+
+    var DDL_CNCF;
+
+    $('#select_add_CheckL_project').change(function (){
+
+        load_project_CF = [];
+        $('#Check_list_table tbody').empty();
+
+        $('#select_add_CheckL_conno').empty();
+
+        $('#input_CheckL_Equip').val('');
+        $('#input_CheckL_SheetName').val('');
+
+        var Project_CF = $('#select_add_CheckL_project').val();
+        console.log("Project_CF", Project_CF)
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Conno_DDL_CFs", "cCreateForm")",
+                    data: { Project_CF: Project_CF },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_CNCF = model.Conno_DDL_CFs;
+                        console.log("DDL_CNCF", DDL_CNCF);
+
+                        $('#select_add_CheckL_conno').empty();
+                        $('#select_add_CheckL_conno').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        $('#select_add_CheckL_revision').empty();
+                        $('#select_add_CheckL_revision').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(DDL_CNCF, function (index, e) {
+                            $('#select_add_CheckL_conno').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+                        });
+
+                        if (id_sheet_id) {
+                            $('#select_add_CheckL_conno').val(id_sheet_id).change();
+                        }
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+//-- event --//
+
+    var Conno_Revision;
+
+    $('#select_add_CheckL_conno').change(function () {
+
+        load_project_CF = [];
+        $('#Check_list_table tbody').empty();
+
+        var conno_id = $('#select_add_CheckL_conno').val();
+
+        $('#input_CheckL_Equip').val('');
+        $('#input_CheckL_SheetName').val('');
+
+        $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("Conno_Revision_CFs", "cCreateForm")",
+            data: { conno_id: conno_id },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                Conno_Revision = model.Conno_Revision_CFs;
+                console.log("Conno_Revision", Conno_Revision);
+
+                if (Conno_Revision.length == 1 && (Conno_Revision[0].revision == null || Conno_Revision[0].revision == '')) {
+
+                    $('#select_add_CheckL_revision').empty();
+                    $('#select_add_CheckL_revision').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                    $('#select_add_CheckL_revision').append($('<option></option>').attr('value', '0').text('0'));
+
+                } else {
+
+                    $('#select_add_CheckL_revision').empty();
+                    $('#select_add_CheckL_revision').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(Conno_Revision, function (index, e) {
+                        $('#select_add_CheckL_revision').append($('<option></option>').attr('value', e.revision).text(e.revision));
+                    });
+
+                }
+
+                if (id_revision) {
+                    $('#select_add_CheckL_revision').val(id_revision).change();
+                    load_data_table_project_CF();
+                }
+
+                $('#myLoader').hide();
+            }
+        });
+
+    });
+
+
+
+
+    $('#select_add_CheckL_revision').change(function () {
+
+        load_project_CF = [];
+        $('#Check_list_table tbody').empty();
+
+        var revision = $('#select_add_CheckL_revision').val();
+        var conno_id = $('#select_add_CheckL_conno').val();
+
+        $('#input_CheckL_Equip').val('');
+        $('#input_CheckL_SheetName').val('');
+
+        if (revision == '0') {
+
+            if (DDL_CNCF) {
+
+                for (let i = 0; i < DDL_CNCF.length; i++) {
+
+                    if (conno_id == DDL_CNCF[i].sheet_id) {
+                        $('#input_CheckL_Equip').val(DDL_CNCF[i].equipment_name);
+                        $('#input_CheckL_SheetName').val(DDL_CNCF[i].sheet_name);
+                    }
+                }
+            }
+
+        } else {
+
+            if (Conno_Revision) {
+
+                for (let i = 0; i < Conno_Revision.length; i++) {
+
+                    if (revision == Conno_Revision[i].revision) {
+
+                        var dateString = Conno_Revision[i].effective_date;
+                        dateString = dateString.split(' ');
+
+                        var eff_date = dateString[0];
+
+                        eff_date = eff_date.split('/');
+                        console.log(eff_date);
+                        var effective_date = eff_date[2] + '-' + eff_date[1] + '-' + eff_date[0];
+                        console.log(effective_date);
+
+                        $('#select_add_CheckL_effective').val(effective_date);
+                        $('#input_CheckL_Equip').val(Conno_Revision[i].equipment_name);
+                        $('#input_CheckL_SheetName').val(Conno_Revision[i].sheet_name);
+                    }
+                }
+            }
+
+        }
+
+    });
+
+
+//-----------//
+//------------------------ set eff date ------------------------//
+
+    var Current_date;
+
+    function setCurrentDate() {
+
+            var CR_date = new Date();
+
+            var year = CR_date.getFullYear();
+            var month = ('0' + (CR_date.getMonth() + 1)).slice(-2);
+            var day = ('0' + CR_date.getDate()).slice(-2);
+
+            var formattedDate = year + '-' + month + '-' + day;
+            Current_date = formattedDate;
+            $('#select_add_CheckL_effective').val(formattedDate);
+
+    }
+
+
+    $('#select_add_CheckL_effective').change(function () {
+
+        var date_now = new Date();
+        date_now.setHours(0, 0, 0, 0);
+        var date_input = new Date($('#select_add_CheckL_effective').val());
+        date_input.setHours(0, 0, 0, 0);
+
+        if (date_now > date_input) {
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'Effective Date ต้องมากกว่า หรือ เท่ากับวันปัจจุบัน!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+            $('#select_add_CheckL_effective').val(Current_date);
+
+        }
+    });
+
+//------------------------------------------------------------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+    var load_project_CF = [];
+    var load_header;
+    var load_detail;
+
+
+    function load_data_table_project_CF() {
+
+        var PJ_ID_CF = $('#select_add_CheckL_project').val().trim();
+        var CN_ID_CF = $('#select_add_CheckL_conno').val().trim();
+
+        if ($('#select_add_CheckL_project').val().trim() == '' || $('#select_add_CheckL_conno').val().trim() == '' || $('#select_add_CheckL_revision').val().trim() == '') {
+
+        swal({
+            title: 'เกิดข้อผิดพลาด',
+            text: 'กรุณากรอกข้อมูลให้ครบ!',
+            type: 'warning',
+            customClass: 'swal-overlay',
+            appendTo: '#edit_product'
+        });
+
+        } else if ($('#select_add_CheckL_revision').val() == '0') {
+
+            if ($.fn.DataTable.isDataTable('#Check_list_table')) {
+            $('#Check_list_table').DataTable().destroy();
+            }
+
+        var table = $('#Check_list_table').DataTable({
+        paging: true,
+        rowReorder: {
+            selector: 'td:nth-child(1), td:nth-child(2), td:nth-child(3)'
+        },
+        "language": {
+            "emptyTable": "",
+            "zeroRecords": ""
+        },
+        drawCallback: function () {
+
+
+            var tableData = $('#Check_list_table').DataTable().rows().data().toArray();
+
+            if (load_project_CF !== null && load_project_CF !== undefined && load_project_CF.length > 0) {
+                // ทำงานเมื่อ load_listCF มีค่าและมีสมาชิก
+                for (var i = 0; i < load_project_CF.length; i++) {
+                    load_project_CF[i].sort_app = null;
+                }
+
+                for (var i = 0; i < tableData.length; i++) {
+                    for (var j = 0; j < load_project_CF.length; j++) {
+                        if (tableData[i][2] == load_project_CF[j].listorderdetail_name && tableData[i][1] == load_project_CF[j].listorder_name) {
+                            load_project_CF[j].sort_app = i + 1;
+                        }
+                    }
+                }
+
+                //load_project_CF.sort(function (a, b) {
+                //    return a.sort_app - b.sort_app;
+                //});
+                console.log(load_project_CF);
+            }
+
+            var rows = $('#Check_list_table tbody tr');
+            rows.each(function (index) {
+                $(this).find('td:first-child').text(index + 1);
+            });
+        }
+    });
+
+
+    $('#myLoader').show();
+    // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_project_CF", "cCreateForm")',
+        data: { PJ_ID_CF: PJ_ID_CF, CN_ID_CF: CN_ID_CF },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            load_project_CF = model.Load_Data_CFs;
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            $('#btn_revision_CF').show();
+            $('#btn_update_revision_CF').hide();
+            $('#btn_copy_new_revision').hide();
+
+
+            if (load_project_CF.length === 0) {
+                // กำหนดข้อความสำหรับการแสดงเมื่อไม่มีข้อมูล
+                var colspan = $('#Check_list_table thead th').length;
+                var noDataMessage = '<tr class="odd"><td valign="top" colspan="' + colspan + '" class="text-center">No data available in table</td></tr>';
+
+                $('#Check_list_table tbody').empty();
+                $('#Check_list_table tbody').append(noDataMessage);
+
+            } else {
+
+                // เพิ่มข้อมูลลงในตาราง
+                load_project_CF.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_CF(' + index + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deletelistCF(' + index + ', event)" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.listorder_name,
+                        item.listorderdetail_name,
+                        buttons
+                    ]).draw();
+
+                    //var cell = table.cell(index, 2).node();
+                    //cell.style.backgroundColor = statusBackgroundColor;
+                });
+            }
+
+
+            // Enable jQuery UI Sortable for reordering rows
+            $('#Check_list_table tbody').sortable({
+                handle: 'td:nth-child(2)', // Set handle for dragging and dropping
+                update: function (event, ui) {
+                    // Update row numbering after sorting
+                    var rows = $('#Check_list_table tbody tr');
+                    rows.each(function (index) {
+                        $(this).find('td:first-child').text(index + 1);
+                    });
+                }
+            }).disableSelection();
+
+            $('#myLoader').hide();
+
+        },
+        error: function (xhr, status, error) {
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+        });
+
+        } else {
+
+            if ($.fn.DataTable.isDataTable('#Check_list_table')) {
+                $('#Check_list_table').DataTable().destroy();
+            }
+
+            var table = $('#Check_list_table').DataTable({
+                paging: true,
+                rowReorder: {
+                    selector: 'td:nth-child(1), td:nth-child(2), td:nth-child(3)'
+                },
+                "language": {
+                    "emptyTable": "",
+                    "zeroRecords": ""
+                },
+                drawCallback: function () {
+
+
+                    var tableData = $('#Check_list_table').DataTable().rows().data().toArray();
+
+                    if (load_project_CF !== null && load_project_CF !== undefined && load_project_CF.length > 0) {
+                        // ทำงานเมื่อ load_listCF มีค่าและมีสมาชิก
+                        for (var i = 0; i < load_project_CF.length; i++) {
+                            load_project_CF[i].sort_app = null;
+                        }
+
+                        for (var i = 0; i < tableData.length; i++) {
+                            for (var j = 0; j < load_project_CF.length; j++) {
+                                if (tableData[i][2] == load_project_CF[j].listorderdetail_name && tableData[i][1] == load_project_CF[j].listorder_name) {
+                                    load_project_CF[j].sort_app = i + 1;
+                                }
+                            }
+                        }
+
+                        //load_project_CF.sort(function (a, b) {
+                        //    return a.sort_app - b.sort_app;
+                        //});
+                        console.log(load_project_CF);
+                    }
+
+                    var rows = $('#Check_list_table tbody tr');
+                    rows.each(function (index) {
+                        $(this).find('td:first-child').text(index + 1);
+                    });
+                }
+            });
+
+
+            var revision = $('#select_add_CheckL_revision').val();
+            var conno_id = $('#select_add_CheckL_conno').val();
+
+
+            $('#myLoader').show();
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("load_header_revision", "cCreateForm")',
+                data: { revision: revision, conno_id: conno_id },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    load_header = model.Load_header_RVs;
+
+                        $.ajax({
+                            type: "GET",
+                            url: '@Url.Action("load_detail_revision", "cCreateForm")',
+                            data: { Header_id: load_header[0].header_check_sheet_id },
+                            dataType: "json",
+                            contentType: "application/json",
+                            success: function (model) {
+
+                                load_project_CF = model.Load_detail_RVs;
+
+                                table.clear().draw();
+
+                                $('#btn_revision_CF').hide();
+                                $('#btn_update_revision_CF').show();
+                                $('#btn_copy_new_revision').show();
+
+                                if (load_project_CF.length === 0) {
+                                    // กำหนดข้อความสำหรับการแสดงเมื่อไม่มีข้อมูล
+                                    var colspan = $('#Check_list_table thead th').length;
+                                    var noDataMessage = '<tr class="odd"><td valign="top" colspan="' + colspan + '" class="text-center">No data available in table</td></tr>';
+
+                                    $('#Check_list_table tbody').empty();
+                                    $('#Check_list_table tbody').append(noDataMessage);
+
+                                } else {
+
+                                    // เพิ่มข้อมูลลงในตาราง
+                                    load_project_CF.forEach(function (item, index) {
+
+                                        var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_CF(' + index + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                                        var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deletelistCF(' + index + ', event)" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                                        var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                                        var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                                        table.row.add([
+                                            '<div style="text-align: right;">' + (index + 1) + '</div>',
+                                            item.listorder_name,
+                                            item.listorderdetail_name,
+                                            buttons
+                                        ]).draw();
+
+                                        //var cell = table.cell(index, 2).node();
+                                        //cell.style.backgroundColor = statusBackgroundColor;
+                                    });
+                                }
+
+
+                                // Enable jQuery UI Sortable for reordering rows
+                                $('#Check_list_table tbody').sortable({
+                                    handle: 'td:nth-child(2)', // Set handle for dragging and dropping
+                                    update: function (event, ui) {
+                                        // Update row numbering after sorting
+                                        var rows = $('#Check_list_table tbody tr');
+                                        rows.each(function (index) {
+                                            $(this).find('td:first-child').text(index + 1);
+                                        });
+                                    }
+                                }).disableSelection();
+
+                                $('#myLoader').hide();
+
+                            },
+                            error: function (xhr, status, error) {
+                            $('#myLoader').hide();
+                            console.error("Error loading data:", error);
+
+                            }
+
+                        });
+
+
+
+
+
+                },
+                error: function (xhr, status, error) {
+                    $('#myLoader').hide();
+                    console.error("Error loading data:", error);
+                }
+            });
+
+    }
+
+}
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+    //----- draw table start ----//
+
+    function drawtableCF() {
+
+        $('#Check_list_table').empty()
+        $('#Check_list_table').DataTable().destroy();
+
+        // Destroy existing DataTable, if any
+        if ($.fn.DataTable.isDataTable('#Check_list_table')) {
+            $('#Check_list_table').DataTable().destroy();
+        }
+
+        load_project_CF.sort(function (a, b) {
+            return a.sort_app - b.sort_app;
+        });
+
+
+
+        // Initialize DataTable
+        var table = $('#Check_list_table').DataTable({
+            "language": {
+                "emptyTable": "", // ปิดการแสดงข้อความเริ่มต้น
+                "zeroRecords": "" // ปิดการแสดงข้อความเริ่มต้นเมื่อไม่มีผลลัพธ์จากการค้นหา
+            },
+            paging: true,
+            rowReorder: {
+                selector: 'td:nth-child(1), td:nth-child(2), td:nth-child(3)'
+            },
+            drawCallback: function () {
+
+
+                var tableData = $('#Check_list_table').DataTable().rows().data().toArray();
+
+                if (load_project_CF !== null && load_project_CF !== undefined && load_project_CF.length > 0) {
+                    // ทำงานเมื่อ load_listCF มีค่าและมีสมาชิก
+                    for (var i = 0; i < load_project_CF.length; i++) {
+                        load_project_CF[i].sort_app = null;
+                    }
+
+                    for (var i = 0; i < tableData.length; i++) {
+                        for (var j = 0; j < load_project_CF.length; j++) {
+                            if (tableData[i][2] == load_project_CF[j].listorderdetail_name && tableData[i][1] == load_project_CF[j].listorder_name) {
+                                load_project_CF[j].sort_app = i + 1;
+                            }
+                        }
+                    }
+
+
+                    console.log(load_project_CF);
+                }
+
+                var rows = $('#Check_list_table tbody tr');
+                rows.each(function (index) {
+                    $(this).find('td:first-child').text(index + 1);
+                });
+            }
+        });
+
+        table.clear().draw();
+
+        if (load_project_CF.length === 0) {
+            // กำหนดข้อความสำหรับการแสดงเมื่อไม่มีข้อมูล
+            var colspan = $('#Check_list_table thead th').length;
+            var noDataMessage = '<tr class="odd"><td valign="top" colspan="' + colspan + '" class="text-center">No data available in table</td></tr>';
+
+            $('#Check_list_table tbody').empty();
+            $('#Check_list_table tbody').append(noDataMessage);
+
+        } else {
+
+            // เพิ่มข้อมูลลงในตาราง
+            load_project_CF.forEach(function (item, index) {
+
+                var editButton = '<img src="assets/pages/img/pencil.png"  onclick="openModal_edit_CF(' + index + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png"  onclick="deletelistCF(' + index + ', event)" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.listorder_name,
+                    item.listorderdetail_name,
+                    buttons
+                ]).draw();
+
+                //var cell = table.cell(index, 2).node();
+                //cell.style.backgroundColor = statusBackgroundColor;
+            });
+        }
+        // Enable jQuery UI Sortable for reordering rows
+        $('#Check_list_table tbody').sortable({
+            handle: 'td:nth-child(2)', // Set handle for dragging and dropping
+            update: function (event, ui) {
+                // Update row numbering after sorting
+                var rows = $('#Check_list_table tbody tr');
+                rows.each(function (index) {
+                    $(this).find('td:first-child').text(index + 1);
+                });
+            }
+        }).disableSelection();
+
+    }
+
+
+//----- draw table end ----//
+//---------------------------------------------- delete row data start -----------------------------------------------------//
+    function deletelistCF(id, event) {
+        console.log(event);
+        event.preventDefault();
+        swal({
+            title: 'ยืนยันการลบ?',
+            text: "คุณแน่ใจหรือไม่ที่จะลบรายการนี้!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก',
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: false
+        }, function (willDelete) {
+            if (willDelete) {
+
+                load_project_CF.splice(id, 1)
+                drawtableCF();
+
+            } else {
+                swal("Your imaginary file is safe!");
+            }
+        });
+
+
+    }
+//---------------------------------------------- delete row data end -----------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+
+    var list_id = '';
+
+    function openModal_edit_CF(id) {
+            console.log('id', id)
+            list_id = id;
+            $('#edit_CF').modal('show');
+
+            $('#input_CF_order_edit').val(load_project_CF[id].listorder_name);
+            $('#input_CF_detail_edit').val(load_project_CF[id].listorderdetail_name);
+
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//----------------------------- save edit list -----------------------------//
+
+    function save_edit_CF() {
+
+        var C_listo = true;
+        var C_listd = true;
+
+        for (let i = 0; i < load_project_CF.length; i++) {
+            if (list_id != i) {
+                if ($('#input_CF_order_edit').val().trim() == load_project_CF[i].listorder_name) {
+                    C_listo = false;
+                }
+                if ($('#input_CF_detail_edit').val().trim() == load_project_CF[i].listorderdetail_name) {
+                    C_listd = false;
+                }
+
+            }
+
+        }
+
+
+        if ($('#input_CF_order_edit').val().trim() == '' || $('#input_CF_detail_edit').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากรอกข้อมูลให้ครบ!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (C_listo == false) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'มีรายการซ้ำ!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (C_listd == false) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'มีรายละเอียดรายการซ้ำ!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            load_project_CF[list_id].listorder_name = $('#input_CF_order_edit').val().trim();
+            load_project_CF[list_id].listorderdetail_name = $('#input_CF_detail_edit').val().trim();
+
+            $('#edit_CF').modal('hide');
+
+            drawtableCF();
+
+        }
+
+
+    }
+
+//--------------------------------------------------------------------------//
+//-------------------------------- add_new_list_CF -------------------------------//
+
+    var NotIn_Data_List = [];
+    var add_data_CF = [];
+
+    function add_new_list_CF() {
+
+        if (load_project_CF == undefined || load_project_CF.length == 0) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณานำเข้ารายการก่อน!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            NotIn_Data_List = [];
+
+            for (let i = 0; i < load_project_CF.length; i++) {
+
+                NotIn_Data_List.push(load_project_CF[i].listorderdetail_id);
+
+            }
+
+            var data_String = JSON.stringify(NotIn_Data_List);
+
+            var PJ_ID_CF = $('#select_add_CheckL_project').val().trim();
+            var CN_ID_CF = $('#select_add_CheckL_conno').val().trim();
+
+            add_data_CF = [];
+            $('#myLoader').show();
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("data_addnew_CF", "cCreateForm")',
+                data: { data_String: data_String, PJ_ID_CF: PJ_ID_CF, CN_ID_CF: CN_ID_CF },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    console.log("Success", model);
+                    add_data_CF = model.add_Data_CFs;
+
+                    $('#myLoader').hide();
+                    $('#add_new_CF').modal('show');
+                    $('#select_all').prop('checked', false);
+                    drawtableAdd_newCF();
+                }
+            });
+        }
+
+
+
+
+    }
+
+//--------------------------------------------------------------------------------//
+//----- draw table new list start ----//
+
+    function drawtableAdd_newCF() {
+
+    $('#Add_list_table').DataTable().destroy();
+    var table = $('#Add_list_table').DataTable({
+    paging: true
+    });
+            table.clear().draw();
+
+            add_data_CF.forEach(function (item, index) {
+
+                var cb_box;
+
+                    cb_box = '<input id = "' + 'CB_index_' + index + '" type="checkbox" class="row-select"/>'
+
+                table.row.add([
+                    cb_box,
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.listorder_name,
+                    item.listorderdetail_name,
+                ]).draw();
+
+            });
+
+}
+
+//----- draw table end ----//
+
+    //-- event --//
+
+    $('#select_all').on('click', function () {
+        var isChecked = $('#select_all').is(':checked');
+        $('[id^="CB_index_"]').prop('checked', isChecked);
+    });
+
+
+    //-----------//
+
+//----------------------------------- save new list -------------------------------------//
+
+    function save_new_List_CF() {
+
+        var filter_object = add_data_CF.filter(e => e.listorderdetail_id === load_project_CF.listorderdetail_id);
+        console.log(filter_object);
+
+        if (filter_object.length > 0) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'มีรายการซ้ำ!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            for (let i = 0; i < add_data_CF.length; i++) {
+
+                if ($('#CB_index_' + i).is(':checked') == true) {
+
+                    load_project_CF.push(add_data_CF[i]);
+
+                }
+
+            }
+            $('#add_new_CF').modal('hide');
+            drawtableCF();
+        }
+
+
+
+    }
+
+//---------------------------------------------------------------------------------------//
+//------------------------- save revisiov --------------------------//
+
+    function save_revision_CF() {
+
+        if (DDL_CNCF) {
+
+            var revision_new = DDL_CNCF.filter(e => e.sheet_id === $('#select_add_CheckL_conno').val());
+            console.log(revision_new)
+        }
+
+        if (load_project_CF) {
+
+            var save_datadetail_CF = load_project_CF;
+
+        }
+
+        var project_id_CF = revision_new[0].project_id;
+        var project_name_CF = revision_new[0].project_name;
+        var equipment_id_CF = revision_new[0].equipment_id;
+        var equipment_name_CF = revision_new[0].equipment_name;
+        var control_no_CF = revision_new[0].control_no;
+        var sheet_id_CF = revision_new[0].sheet_id;
+        var sheet_name_CF = $('#input_CheckL_SheetName').val();
+        var status_CF = revision_new[0].status;
+        var revision_CF = $('#select_add_CheckL_revision').val();
+        var effective_date_CF = $('#select_add_CheckL_effective').val();
+        var create_by_CF = Emp_No;
+
+        revision_CF = parseInt(revision_CF) + 1;
+        console.log(revision_CF);
+
+
+        var data = {
+            project_id_CF: project_id_CF,
+            project_name_CF: project_name_CF,
+            equipment_id_CF: equipment_id_CF,
+            equipment_name_CF: equipment_name_CF,
+            control_no_CF: control_no_CF,
+            sheet_id_CF: sheet_id_CF,
+            sheet_name_CF: sheet_name_CF,
+            status_CF: status_CF,
+            revision_CF: revision_CF,
+            effective_date_CF: effective_date_CF,
+            create_by_CF: create_by_CF
+        };
+
+
+        if (!create_by_CF.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+
+        } else if ($('#select_add_CheckL_project').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Project',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#select_add_CheckL_conno').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Control No.',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (!revision_new || $('#select_add_CheckL_revision').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Revision',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#input_CheckL_SheetName').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาใส่ชื่อเอกสาร',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (load_project_CF.length == 0 || load_project_CF == undefined) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเพิ่มรายการ',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            $('#myLoader').show();
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("save_new_revision", "cCreateForm")",
+                data: JSON.stringify({ model: data, List_Detail_CheckSheets: save_datadetail_CF }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (Results) {
+
+                    if (Results.sCode == "error") {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: Results.sMessage,
+                            type: 'error',
+                        });
+
+                    } else {
+
+                        swal({
+                    title: 'บันทึกสำเร็จ',
+                            type: 'success',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (go) {
+
+                    if (go) {
+                        window.location.href = '@Url.Action("Index", "cGetForm")';
+                    }
+
+                });
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+
+                    $('#myLoader').hide();
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'บันทึก ล้มเหลว',
+                        type: 'error',
+                    });
+                }
+            });
+
+        }
+
+}
+
+
+//------------------------------------------------------------------//
+//------------------------- update revisiov --------------------------//
+
+    function update_revision_CF() {
+
+        if (DDL_CNCF) {
+
+            var revision_new = DDL_CNCF.filter(e => e.sheet_id === $('#select_add_CheckL_conno').val());
+            console.log(revision_new)
+        }
+
+        var date_pic = new Date($('#select_add_CheckL_effective').val());
+        date_pic.setHours(0, 0, 0, 0);
+
+        if (Conno_Revision) {
+
+            var date_current = Conno_Revision.filter(e => e.revision === $('#select_add_CheckL_revision').val());
+            console.log(date_current);
+            var date_split1 = date_current[0].effective_date.split(' ');
+            var date_split2 = date_split1[0].split('/');
+            date_split2 = date_split2[2] + '-' + date_split2[1] + '-' + date_split2[0] + ' ' + date_split1[1];
+
+            var date_load = new Date(date_split2);
+
+            var date_show = date_split1[0];
+
+        }
+
+        if (load_project_CF) {
+
+            var save_datadetail_CF = load_project_CF;
+
+        }
+
+        var header_id_CF = load_header[0].header_check_sheet_id;
+        var project_id_CF = revision_new[0].project_id;
+        var project_name_CF = revision_new[0].project_name;
+        var equipment_id_CF = revision_new[0].equipment_id;
+        var equipment_name_CF = revision_new[0].equipment_name;
+        var control_no_CF = revision_new[0].control_no;
+        var sheet_id_CF = revision_new[0].sheet_id;
+        var sheet_name_CF = $('#input_CheckL_SheetName').val();
+        var status_CF = revision_new[0].status;
+        var revision_CF = $('#select_add_CheckL_revision').val();
+        var effective_date_CF = $('#select_add_CheckL_effective').val();
+        var create_by_CF = Emp_No;
+
+        //revision_CF = parseInt(revision_CF) + 1;
+        //console.log(revision_CF);
+
+
+        var data = {
+            project_id_CF: project_id_CF,
+            project_name_CF: project_name_CF,
+            equipment_id_CF: equipment_id_CF,
+            equipment_name_CF: equipment_name_CF,
+            control_no_CF: control_no_CF,
+            sheet_id_CF: sheet_id_CF,
+            sheet_name_CF: sheet_name_CF,
+            status_CF: status_CF,
+            revision_CF: revision_CF,
+            effective_date_CF: effective_date_CF,
+            create_by_CF: create_by_CF,
+            header_id_CF: header_id_CF
+        };
+
+
+
+        if (!create_by_CF.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+
+        } else if ($('#select_add_CheckL_project').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Project',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#select_add_CheckL_conno').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Control No.',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (!revision_new || $('#select_add_CheckL_revision').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Revision',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#input_CheckL_SheetName').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาใส่ชื่อเอกสาร',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (load_project_CF.length == 0 || load_project_CF == undefined) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเพิ่มรายการ',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (date_pic < date_load) {
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'Effective ต้องมากกว่า Revision ปัจจุบัน',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+            $('#Eff_alert').html('<-- วันที่มีผลปัจจุบัน ' + date_show);
+
+        } else {
+
+            $('#myLoader').show();
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("update_new_revision", "cCreateForm")",
+                data: JSON.stringify({ model: data, List_Detail_CheckSheets: save_datadetail_CF }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (Results) {
+
+                    if (Results.sCode == "error") {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: Results.sMessage,
+                            type: 'error',
+                        });
+
+                    } else {
+
+                        swal({
+                    title: 'บันทึกสำเร็จ',
+                            type: 'success',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (go) {
+
+                    if (go) {
+                        window.location.href = '@Url.Action("Index", "cGetForm")';
+                    }
+
+                });
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+
+                    $('#myLoader').hide();
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'บันทึก ล้มเหลว',
+                        type: 'error',
+                    });
+                }
+            });
+
+        }
+
+}
+
+
+//------------------------------------------------------------------//
+//------------------------- copy revisiov --------------------------//
+
+var revision_max;
+
+    function copy_revision_CF() {
+
+    if (DDL_CNCF) {
+
+        var revision_new = DDL_CNCF.filter(e => e.sheet_id === $('#select_add_CheckL_conno').val());
+        console.log(revision_new)
+    }
+
+    var conno_id = $('#select_add_CheckL_conno').val();
+
+        if ($('#select_add_CheckL_project').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Project',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#select_add_CheckL_conno').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Control No.',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (!revision_new || $('#select_add_CheckL_revision').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเลือก Revision',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if ($('#input_CheckL_SheetName').val().trim() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาใส่ชื่อเอกสาร',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else if (load_project_CF.length == 0 || load_project_CF == undefined) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเพิ่มรายการ',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            $('#myLoader').show();
+
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_current_revision", "cCreateForm")',
+        data: { conno_id: conno_id },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+
+            $('#myLoader').hide();
+
+            revision_max = model.Current_Rivisions;
+
+            var date_pic = new Date($('#select_add_CheckL_effective').val());
+            date_pic.setHours(0, 0, 0, 0);
+
+            var date_split2 = revision_max[0].effective_date.split('/');
+            date_split2 = date_split2[2] + '-' + date_split2[1] + '-' + date_split2[0];
+
+            var date_load = new Date(date_split2);
+
+            var date_show = revision_max[0].effective_date;
+
+            var create_by_CF = Emp_No;
+
+            if (!create_by_CF.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+
+            } else if(date_pic <= date_load) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'Effective ต้องมากกว่า Revision ปัจจุบัน',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                 });
+
+            $('#Eff_alert').html('<-- วันที่มีผลปัจจุบัน ' + date_show);
+
+            } else {
+                if (load_project_CF) {
+                    var save_datadetail_CF = load_project_CF;
+                }
+
+                var header_id_CF = load_header[0].header_check_sheet_id;
+                var project_id_CF = revision_new[0].project_id;
+                var project_name_CF = revision_new[0].project_name;
+                var equipment_id_CF = revision_new[0].equipment_id;
+                var equipment_name_CF = revision_new[0].equipment_name;
+                var control_no_CF = revision_new[0].control_no;
+                var sheet_id_CF = revision_new[0].sheet_id;
+                var sheet_name_CF = $('#input_CheckL_SheetName').val();
+                var status_CF = revision_new[0].status;
+                var revision_CF = revision_max[0].revision;
+                var effective_date_CF = $('#select_add_CheckL_effective').val();
+                
+
+                revision_CF = parseInt(revision_CF) + 1;
+                console.log(revision_CF);
+
+                var data = {
+                    project_id_CF: project_id_CF,
+                    project_name_CF: project_name_CF,
+                    equipment_id_CF: equipment_id_CF,
+                    equipment_name_CF: equipment_name_CF,
+                    control_no_CF: control_no_CF,
+                    sheet_id_CF: sheet_id_CF,
+                    sheet_name_CF: sheet_name_CF,
+                    status_CF: status_CF,
+                    revision_CF: revision_CF,
+                    effective_date_CF: effective_date_CF,
+                    create_by_CF: create_by_CF,
+                    header_id_CF: header_id_CF
+                };
+
+                $('#myLoader').show();
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_copy_revision", "cCreateForm")",
+                    data: JSON.stringify({ model: data, List_Detail_CheckSheets: save_datadetail_CF }),
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (Results) {
+                        $('#myLoader').hide();
+
+                        if (Results.sCode == "error") {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error',
+                            });
+                        } else {
+                            swal({
+                    title: 'บันทึกสำเร็จ',
+                                type: 'success',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (go) {
+
+                    if (go) {
+                        window.location.href = '@Url.Action("Index", "cGetForm")';
+                    }
+
+                });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+            }
+        }
+    });
+
+        }
+
+
+
+
+    
+}
+
+
+
+
+//------------------------------------------------------------------//
+
+
+
+
+
+
+
+</script>
+}

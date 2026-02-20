@@ -1,0 +1,305 @@
+﻿
+@{
+    ViewBag.Title = "vProject";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+
+    @*<style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+    </style>*@
+
+
+</head>
+<body>
+
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Project (โปรเจค)
+            </div>
+        </div>
+    </div>
+
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Project (เพิ่มข้อมูลโปรเจค)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <input type="text" id="input_project_name" class="form-control">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_project_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_project" onclick="save_project_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Project List (รายชื่อโปรเจค)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="project_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project Name </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="project_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_project" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Project (แก้ไขข้อมูลโปรเจค)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style=" display: none; ">
+                                    <label class="control-label">Project ID (รหัสโปรเจค)</label>
+                                    <input type="text" id="input_project_id_edit" class="form-control" disabled>
+                                </p>
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_project_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_project_name_edit" class="form-control">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_project()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var load_projects;
+    var CPName;
+    var E_ID;
+    var Check_row_D;
+
+</script>
+
+@section scripts {
+
+<script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            load_data_table_project()
+
+        });
+
+    function back_filter_sheet() {
+        window.history.back();
+    }
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+function load_data_table_project() {
+
+    $('#project_list_table').DataTable().destroy();
+    var table = $('#project_list_table').DataTable({
+    paging: true
+    });
+
+    load_projects = [
+                {
+                    "project_id": "2",
+                    "project_name": "assd",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "project_id": "4",
+                    "project_name": "fvcxvdsf",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "project_id": "6",
+                    "project_name": "aasd",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "12/12/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                }
+            ];
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            load_projects.forEach(function (item, index) {
+
+                var editButton = '<img src="assets/pages/img/pencil.png" project_id="' + item.project_id + '" onclick="openModal_edit_project(' + item.project_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" project_id="' + item.project_id + '" onclick="deleteProject(' + item.project_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    '<a href="' + '@Url.Action("Index", "cProductionLine")' + '?project_id=' + item.project_id + '">' + item.project_name + '</a>',
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                // เข้าถึงเซลล์สุดท้ายของแถวที่เพิ่มลงในตารางและกำหนดสีพื้นหลัง
+                var cell = table.cell(index, 2).node(); // 4 คือ index ของคอลัมน์ Status
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+}
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- save product master start --------------------------------------------------//
+function save_project_new() {
+   
+
+
+}
+//---------------------------------------------- save product master end --------------------------------------------------//
+//---------------------------------------------- delete product master start --------------------------------------------------//
+        function deleteProject(id) {
+
+          
+
+
+        }
+//---------------------------------------------- delete product master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        function openModal_edit_project(id) {
+           
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+        function save_edit_project() {
+
+          
+        }
+
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+</script>
+}

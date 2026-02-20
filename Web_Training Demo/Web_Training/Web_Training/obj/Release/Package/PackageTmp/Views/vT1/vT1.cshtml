@@ -1,0 +1,357 @@
+﻿
+@{
+    ViewBag.Title = "vT1";
+}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Training</title>
+    <link rel="shortcut icon" type="image/png" href="~/assets/images/logos/favicon.png" />
+    <link rel="stylesheet" href="~/assets/css/styles.min.css" />
+    <script src="~/assets/pdfjs-dist/build/pdf.js"></script>
+
+    <style type="text/css">
+
+        .minimalist-theme {
+            font-size: 18px;
+            font-family: 'Arial', sans-serif;
+            color: #4a4a4a;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            border: 1px solid #d6e9f5;
+            border-radius: 10px;
+            background-color: #f0f8ff;
+            max-width: 300px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+
+            .radio-label input[type="radio"] {
+                appearance: none;
+                width: 18px;
+                height: 18px;
+                border: 2px solid #83c4f7;
+                border-radius: 50%;
+                background-color: white;
+                outline: none;
+                cursor: pointer;
+                transition: background-color 0.3s ease, border-color 0.3s ease;
+            }
+
+                .radio-label input[type="radio"]:checked {
+                    background-color: #83c4f7;
+                    border-color: #539ed8;
+                }
+
+            .radio-label span {
+                color: #4a4a4a;
+            }
+
+        /*.radio-label:hover {
+                background-color: #e8f4fc;
+                border-radius: 5px;
+                padding: 5px;
+            }*/
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <!--  Body Wrapper -->
+    <div class="container-fluid">
+        <!--  Row 1 -->
+        <div class="row" style="display:none">
+            <div class="col-lg-12 d-flex align-items-strech" style="display:none">
+                <div class="card w-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between mb-10">
+                            <div class="">
+                                <h5 class="card-title fw-semibold">Profit & Expenses</h5>
+                            </div>
+                            <div class="dropdown">
+                                <button id="dropdownMenuButton1"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false"
+                                        class="rounded-circle btn-transparent rounded-circle btn-sm px-1 btn shadow-none">
+                                    <i class="ti ti-dots-vertical fs-7 d-block"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end"
+                                    aria-labelledby="dropdownMenuButton1">
+                                    <li><a class="dropdown-item" href="#">Action</a></li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">Another action</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">Something else here</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div id="profit"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-4" style="display:none;">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-6">
+                        <!-- Yearly Breakup -->
+                        <div class="card overflow-hidden">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-10 fw-semibold">Traffic Distribution</h5>
+                                <div class="row align-items-center">
+                                    <div class="col-7">
+                                        <h4 class="fw-semibold mb-3">$36,358</h4>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="me-1 rounded-circle bg-light-success round-20 d-flex align-items-center justify-content-center">
+                                                <i class="ti ti-arrow-up-left text-success"></i>
+                                            </span>
+                                            <p class="text-dark me-1 fs-3 mb-0">+9%</p>
+                                            <p class="fs-3 mb-0">last year</p>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <span class="round-8 bg-primary rounded-circle me-2 d-inline-block"></span>
+                                                <span class="fs-2">Oragnic</span>
+                                            </div>
+                                            <div>
+                                                <span class="round-8 bg-danger rounded-circle me-2 d-inline-block"></span>
+                                                <span class="fs-2">Refferal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-5">
+                                        <div class="d-flex justify-content-center">
+                                            <div id="grade"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-sm-6" style="display:none;">
+                        <!-- Monthly Earnings -->
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row alig n-items-start">
+                                    <div class="col-8">
+                                        <h5 class="card-title mb-10 fw-semibold"> Product Sales</h5>
+                                        <h4 class="fw-semibold mb-3">$6,820</h4>
+                                        <div class="d-flex align-items-center pb-1">
+                                            <span class="me-2 rounded-circle bg-light-danger round-20 d-flex align-items-center justify-content-center">
+                                                <i class="ti ti-arrow-down-right text-danger"></i>
+                                            </span>
+                                            <p class="text-dark me-1 fs-3 mb-0">+9%</p>
+                                            <p class="fs-3 mb-0">last year</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="d-flex justify-content-end">
+                                            <div class="text-white bg-danger rounded-circle p-7 d-flex align-items-center justify-content-center">
+                                                <i class="ti ti-currency-dollar fs-6"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="earning"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div id="div_pdf" class="col-lg-12 d-flex align-items-strech">
+        <div class="card w-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-10">
+                    <div style=" display: flex; ">
+                        <h5 id="Htraining" style=" display: flex; align-items: center; " class="card-title fw-semibold">Environmental Training 2024 </h5> &ensp;
+                        <span style=" margin-bottom: 10px; " id="status_train" class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3"> Training completed</span> &ensp; <span style=" margin-bottom: 10px; " id="Quiz_Score" class="badge bg-light-success rounded-pill text-success px-3 py-2 fs-3"> Quiz&ensp;Score&ensp;0/5</span>
+                    </div>
+                </div>
+                <div id="Div-the-canvas">
+
+                    <canvas id="the-canvas" style="border: 1px black;"></canvas>
+
+                </div>
+            </div>
+            @*<div style=" display: flex; justify-content: center; margin: 10px; " class="w3-center">
+                    <button onclick="todo_Quiz()" class="w3-button w3-red" type="button" id="btn_Save" style="top: 550px;position: absolute;display:none;padding: 5px; border-radius: 10px; border: 1px solid #3ea8ff; background: #3ea8ff; color: white; width: 200px; height: 35px;">
+                        ทำแบบทดสอบ
+                    </button>
+                </div>*@
+
+            <div style="display: flex; justify-content: center; margin: 10px;" class="w3-center">
+                <button onclick="todo_Quiz()" class="w3-button w3-red" type="button" id="btn_Save"
+                        style="top: 550px; position: absolute; display: none; padding: 15px; border-radius: 12px;
+        border: none; background: linear-gradient(45deg, #0066ff, #0033cc);
+        color: white; width: 350px; height: 60px; font-size: 20px; font-weight: bold;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); transition: all 0.3s ease;">
+                    คลิกเพื่อทำแบบทดสอบ
+                </button>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <div class="w3-center" style=" display: flex; justify-content: center; align-items: center; flex-direction: column;margin-bottom: 40px; ">
+        <span>Page: <span id="page_num"></span> / <span id="page_count"></span></span>
+        <div class="w3-section">
+            <button style=" padding: 5px; border: 1px solid #3ea8ff; background: #3ea8ff; color: white; border-radius: 10px; width: 80px; height: 35px; " class="w3-button w3-black" id="prev">❮ Prev</button>
+            <button style=" padding: 5px; border: 1px solid #3ea8ff; background: #3ea8ff; color: white; border-radius: 10px; width: 80px; height: 35px; " class="w3-button w3-black" id="next">Next ❯</button>
+
+        </div>
+    </div>
+
+    <div id="div_quiz" style="display:none !important" class="col-lg-12 d-flex align-items-strech">
+        <div class="card w-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-10">
+                    <div class="">
+                        <h5 id="H_quiz" style=" display: flex; align-items: center; " class="card-title fw-semibold">Environmental Training Quiz </h5>
+
+                    </div>
+                </div>
+
+                <table class="table table-bordered" id="tb_TH">
+
+                    <tr>
+                        <td id="explain_txt" colspan="2" style="font-size: 18px;font-weight:bold;">
+                            คำชี้แจง&ensp;:&ensp;ให้เลือกคำตอบที่ถูกต้องเพียงคำตอบเดียว
+                        </td>
+                    </tr>
+                    <tr>
+                        <th id="txt_Quiz" colspan="2" style="background: #bde5ff;font-size: 18px;text-align:center;">คำถาม</th>
+                    </tr>
+                    <tr>
+                        <td id="txt_Q1" style="font-size: 18px;">
+                            1.&ensp;แผนการปฏิบัติการด้านสิ่งแวดล้อมของ&ensp;NEC&ensp;ปี&ensp;2568&ensp;คือ&ensp;ลดความเสี่ยงและผลกระทบต่อสิ่งแวดล้อม&ensp;เพิ่มการมีส่วนร่วมผ่านภาคธุรกิจ&ensp;และสร้างรากฐานการจัดการสิ่งแวดล้อม
+                        </td>
+                        <td width="15%">
+                            <div class="icheck-list minimalist-theme">
+                                <label class="radio-label">
+                                    <input type="radio" name="Q1" class="icheck" id="rdbQ1_Yes" value="Yes">
+                                    <span id="Y_Q1">ใช่</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="Q1" class="icheck" id="rdbQ1_No" value="No">
+                                    <span id="N_Q1">ไม่ใช่</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="txt_Q2" style="font-size: 18px;">
+                            2.&ensp;NEC&ensp;ตั้งเป้าหมายที่จะลดการปล่อยก๊าซ&ensp;คาร์บอนไดออกไซต์&ensp;สุทธิเป็นศูนย์&ensp;(ความเป็นกลางทางคาร์บอน)&ensp;ในห่วงโซ่ทานภายในปี&ensp;2583
+                        </td>
+                        <td>
+
+                            <div class="icheck-list minimalist-theme">
+                                <label class="radio-label">
+                                    <input type="radio" name="Q2" class="icheck" id="rdbQ2_Yes" value="Yes">
+                                    <span id="Y_Q2">ใช่</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="Q2" class="icheck" id="rdbQ2_No" value="No">
+                                    <span id="N_Q2">ไม่ใช่</span>
+                                </label>
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="txt_Q3" style="font-size: 18px;">
+                            3.&ensp;NEC&ensp;กำหนดให้ซัพพลายเออร์ของเราต้องใช้มาตรการต่อต้านการเปลี่ยนแปลงสภาพภูมิอากาศและปฏิบัติตามข้อกำหนดด้านสิ่งแวดล้อมตามเอกสาร&ensp;"Guideline&ensp;for&ensp;Responsible&ensp;Business&ensp;Conduct&ensp;in&ensp;Supply&ensp;Chains"
+                        </td>
+                        <td>
+                            <div class="icheck-list minimalist-theme">
+                                <label class="radio-label">
+                                    <input type="radio" name="Q3" class="icheck" id="rdbQ3_Yes" value="Yes">
+                                    <span id="Y_Q3">ใช่</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="Q3" class="icheck" id="rdbQ3_No" value="No">
+                                    <span id="N_Q3">ไม่ใช่</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="txt_Q4" style="font-size: 18px;">
+                            4.&ensp;NEC&ensp;ได้นำมาตรการรับมือการเปลี่ยนแปลงสภาพภูมิอากาศผ่าน&ensp;ICT&ensp;เพื่อ&ensp;"บรรเทา"&ensp;ในการลดการเปลี่ยนแปลงสภาพภูมิอากาศ&ensp;และ&ensp;"ปรับตัว"&ensp;เพื่อเตรียมรับมือกับภัยธรรมชาติ&ensp;ที่จะเกิดขึ้น
+                        </td>
+                        <td>
+                            <div class="icheck-list minimalist-theme">
+                                <label class="radio-label">
+                                    <input type="radio" name="Q4" class="icheck" id="rdbQ4_Yes" value="Yes">
+                                    <span id="Y_Q4">ใช่</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="Q4" class="icheck" id="rdbQ4_No" value="No">
+                                    <span id="N_Q4">ไม่ใช่</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="txt_Q5" style="font-size: 18px;">
+                            5.&ensp;NEC&ensp;Group&ensp;ได้มีการควบคุมชิ้นส่วนหรือวัตถุดิบ&ensp;จาก&ensp;Supplier&ensp;เพื่อลดความเสี่ยงด้านสิ่งแวดล้อมและการปฏิบัติตามกฏหมาย&ensp;เรื่องสารเคมีปนเปื้ยนในผลิตภัณฑ์
+                        </td>
+                        <td>
+                            <div class="icheck-list minimalist-theme">
+                                <label class="radio-label">
+                                    <input type="radio" name="Q5" class="icheck" id="rdbQ5_Yes" value="Yes">
+                                    <span id="Y_Q5">ใช่</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="Q5" class="icheck" id="rdbQ5_No" value="No">
+                                    <span id="N_Q5">ไม่ใช่</span>
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+                <div style=" display: flex; justify-content: flex-end; margin: 10px; " class="w3-center">
+                    <button onclick="Submit_Answer()" class="w3-button w3-red" type="button" id="btn_Save_Quiz" style="padding: 5px; border-radius: 10px; border: 1px solid #3ea8ff; background: #3ea8ff; color: white; width: 155px; height: 35px;">
+                        ยืนยันคำตอบ
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script type="module" src="~/Scripts/fjs/jsT1.js"></script>
+
+</body>
+
+</html>
+
+
+

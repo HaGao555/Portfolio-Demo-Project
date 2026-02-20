@@ -1,0 +1,521 @@
+﻿
+@{
+    ViewBag.Title = "vOvertime_Form_Information";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Overtime Form Information</span>
+        </li>
+    </ul>
+</div>
+
+<div style="border: none !important;display: flex;justify-content: center;" class="portlet light bordered">
+    <div style="max-width: 850px;width: 100%;border-radius: 10px !important;" class="portlet light bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i style=" color: #000382 !important; " class="fa fa-info-circle"></i>
+                <span style=" color: #000382 !important; " class="caption-subject bold font-green uppercase">Overtime Form Information</span>
+            </div>
+
+        </div>
+        <div class="portlet-body" style="height: auto;">
+            <form id="form_OT_info" class="form-horizontal" role="form" action="#">
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;justify-content: flex-end;">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">รหัสพนักงาน</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="emp_no_select" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">ชื่อ - สกุล</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <input disabled type="text" id="emp_name" class="form-control">
+                    </div>
+
+
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">แผนก</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">ฝ่าย</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">ตำแหน่ง</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_post" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 0px 0;position: relative;">
+                    <span style="font-size:18px;position: relative;top: -0.8em;background: #fff;padding: 0 10px;margin-left: 20px;"><strong> Bus Route </strong></span>
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">สายรถวันทำงาน</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="route_workingday" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">สายรถวันหยุด</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="route_holiday" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 0px 0;position: relative;">
+                    <span style="font-size:18px;position: relative;top: -0.8em;background: #fff;padding: 0 10px;margin-left: 20px;"><strong> Status </strong></span>
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div style=" display: flex; justify-content: flex-end; " class="col-sm-3">
+                        <div style="display: flex;align-items: flex-start;">
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_RB"
+                                       id="switch_RB"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_RB"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div style="display: flex;justify-content: flex-start;" class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label"><strong>Request Bus</strong></label>
+                    </div>
+
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div style=" display: flex; justify-content: flex-end; " class="col-sm-3">
+                        <div style="display: flex;align-items: flex-start;">
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_SIOF"
+                                       id="switch_SIOF"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_SIOF"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex;justify-content: flex-start;" class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label"><strong>Show In Overtime Form</strong></label>
+                    </div>
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 40px 0;position: relative;">
+                </div>
+
+                <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: center;">
+
+                    <div class="col-sm-3">
+                        <button id="btn_SaveInfo" onclick="SaveInfo()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>บันทึก</strong></button>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <button disabled id="btn_DeleteInfo" onclick="DeleteInfo()" style=" margin: 0; width: 100%; " type="button" class="btn green"><strong>ลบ</strong></button>
+                    </div>
+
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            clearInput();
+            GetDDL();
+
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+
+            $('#HmyLoader').hide();
+
+        }
+
+    }
+
+    // ---------- GetDDL ---------- //
+
+        var DDL_dept = [];
+        var DDL_sec = [];
+        var DDL_post = [];
+        var DDL_route = [];
+        var DDL_emp_no = [];
+
+        function GetDDL() {
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GetDDL", "cOvertime_Form_Information")",
+                dataType: "json",
+                success: function (model) {
+
+                    DDL_dept = [];
+                    DDL_dept = model.DDL_dept;
+                    DDL_sec = [];
+                    DDL_sec = model.DDL_sec;
+                    DDL_post = [];
+                    DDL_post = model.DDL_post;
+                    DDL_route = [];
+                    DDL_route = model.DDL_route;
+                    DDL_emp_no = [];
+                    DDL_emp_no = model.DDL_emp_no;
+
+                    $(`#emp_no_select,#emp_dept,#emp_sec,#emp_post,#route_workingday,#route_holiday`).empty();
+                    $(`#emp_no_select,#emp_dept,#emp_sec,#emp_post,#route_workingday,#route_holiday`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(DDL_dept, function (index, e) {
+                        $('#emp_dept').append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                    });
+                    $.each(DDL_sec, function (index, e) {
+                        $('#emp_sec').append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                    });
+                    $.each(DDL_post, function (index, e) {
+                        $('#emp_post').append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+                    });
+                    $.each(DDL_emp_no, function (index, e) {
+                        $('#emp_no_select').append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_No));
+                    });
+                    $.each(DDL_route, function (index, e) {
+                        $(`#route_workingday,#route_holiday`).append($('<option></option>').attr('value', e.code).text(e.destination));
+                    });
+
+
+                }
+            });
+
+        }
+
+    // ---------- Event ---------- //
+
+    var Data_Emp = [];
+    var Emp_Info = [];
+
+    $('#emp_no_select').on('change', function () {
+
+        clearInput();
+
+        var emp_no = $('#emp_no_select').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("GetDataEmp", "cOvertime_Form_Information")",
+            data: { emp_no: emp_no },
+            dataType: "json",
+            success: function (model) {
+
+                Data_Emp = model.Data_Emp;
+                Emp_Info = model.Emp_Info;
+
+                if (Data_Emp.length > 0) {
+
+                    $('#emp_name').val(Data_Emp[0].Prefix_TH + '  ' + Data_Emp[0].Emp_Sur_Name_TH + '  ' + Data_Emp[0].Emp_Last_Name_TH);
+                    $('#emp_dept').val(Data_Emp[0].Dept_Id).trigger('change');
+                    $('#emp_sec').val(Data_Emp[0].Section_Id).trigger('change');
+                    $('#emp_post').val(Data_Emp[0].Position_Id).trigger('change');
+
+                }
+
+                if (Emp_Info.length > 0) {
+
+                    $('#route_workingday').val(Emp_Info[0].bus_route_working_day).trigger('change');
+                    $('#route_holiday').val(Emp_Info[0].bus_route_holi_day).trigger('change');
+
+                    if (Emp_Info[0].request_bus_status == 'Y') {
+                        $('#switch_RB').prop('checked', true);
+                    } else {
+                        $('#switch_RB').prop('checked', false);
+                    }
+
+                    if (Emp_Info[0].show_ot_form_status == 'Y') {
+                        $('#switch_SIOF').prop('checked', true);
+                    } else {
+                        $('#switch_SIOF').prop('checked', false);
+                    }
+
+                    $('#btn_DeleteInfo').prop('disabled',false);
+                } else {
+                    $('#btn_DeleteInfo').prop('disabled', true);
+                }
+
+            }
+        });
+
+    });
+
+    // ---------- clearInput ---------- //
+
+    function clearInput() {
+
+        $(`#route_workingday,#route_holiday`).val(' ').trigger('change');
+        $(`#switch_RB,#switch_SIOF`).prop('checked',false);
+        $('#emp_name').val('');
+
+    }
+
+    // ---------- SaveInfo ---------- //
+
+    function SaveInfo() {
+
+        var p_emp_no = ($('#emp_no_select').val() || '').trim();
+        var p_detp_id = ($('#emp_dept').val() || '').trim();
+        var p_sec_id = ($('#emp_sec').val() || '').trim();
+        var p_post_id = ($('#emp_post').val() || '').trim();
+        var p_bus_workingday = ($('#route_workingday').val() || '').trim();
+        var p_bus_holiday = ($('#route_holiday').val() || '').trim();
+        var p_create_by = getCookie('Employee_No');
+
+        var p_request_bus;
+        if ($('#switch_RB').prop('checked') == true) {
+            p_request_bus = 'Y';
+        } else {
+            p_request_bus = 'N';
+        }
+
+        var p_show_in_ocertime_form;
+        if ($('#switch_SIOF').prop('checked') == true) {
+            p_show_in_ocertime_form = 'Y';
+        } else {
+            p_show_in_ocertime_form = 'N';
+        }
+
+        var data = {
+            p_emp_no: p_emp_no,
+            p_detp_id: p_detp_id,
+            p_sec_id: p_sec_id,
+            p_post_id: p_post_id,
+            p_bus_workingday: p_bus_workingday,
+            p_bus_holiday: p_bus_holiday,
+            p_request_bus: p_request_bus,
+            p_show_in_ocertime_form: p_show_in_ocertime_form,
+            p_create_by: p_create_by
+        };
+
+        if (!p_emp_no) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก พนักงาน!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else if (!p_bus_workingday) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก สายรถวันทำงาน!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else if (!p_bus_holiday) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก สายรถวันหยุด!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else {
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SaveInfo", "cOvertime_Form_Information")',
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    Swal.fire({
+                        icon: "success",
+                        title: "สำเร็จ",
+                        text: "การบันทึกข้อมูลสำเร็จ!",
+                        confirmButtonText: "ตกลง",
+                        backdrop: false,
+                        customClass: {
+                            popup: "swal-inside-modal"
+                        }
+                    });
+
+                    $('#btn_DeleteInfo').prop('disabled', false);
+
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "ล้มเหลว",
+                        text: "การบันทึกข้อมูลล้มเหลว!",
+                        confirmButtonText: "ตกลง",
+                        backdrop: false,
+                        customClass: {
+                            popup: "swal-inside-modal"
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+    // ---------- DeleteInfo ---------- //
+
+    function DeleteInfo() {
+
+        var p_emp_no = ($('#emp_no_select').val() || '').trim();
+
+        Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeleteInfo", "cOvertime_Form_Information")',
+                    data: { p_emp_no: p_emp_no },
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        load_page();
+
+                        Swal.fire({
+                            title: "ลบข้อมูล!",
+                            text: "การลบข้อมูลเสร็จสิ้น",
+                            icon: "success",
+                            confirmButtonText: "ตกลง"
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การลบข้อมูลล้มเหลว!",
+                            confirmButtonText: "ตกลง"
+                        });
+                    }
+                });
+            }
+        });
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

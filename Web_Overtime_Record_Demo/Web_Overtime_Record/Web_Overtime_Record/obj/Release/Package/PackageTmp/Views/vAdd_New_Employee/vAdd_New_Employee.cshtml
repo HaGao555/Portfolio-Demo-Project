@@ -1,0 +1,999 @@
+﻿
+@{
+    ViewBag.Title = "vAdd_New_Employee";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a style=" color: #000382;" onclick="go_Master_Employee()">Master Employee</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Add New Employee</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Add New Employee</p>
+</div>
+
+
+<div style="border: none !important;display: flex;justify-content: center;" class="portlet light bordered">
+    <div style="max-width: 700px;width: 70%;border-radius: 10px !important;" class="portlet light bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i style=" color: #000382 !important; " class="icon-user font-green"></i>
+                <span style=" color: #000382 !important; " class="caption-subject bold font-green uppercase">User Profile</span>
+            </div>
+
+            <div style=" display: flex;justify-content: flex-end; ">
+                <label id="text_status" style="margin-right: 20px;display: flex;align-items: center;" for="select2-single-input-sm" class="control-label">ใช้งาน</label>
+                <div class="switch-wrap">
+                    <input class="switch-input"
+                           aria-label="switch"
+                           name="switch_status"
+                           id="switch_status"
+                           type="checkbox"
+                           hidden="" checked />
+                    <label class="switch-label" for="switch_status"></label>
+                    <span class="switch-marbles"></span>
+                </div>
+            </div>
+
+        </div>
+        <div class="portlet-body" style="height: auto;">
+            <form id="form_input_add" class="form-horizontal" role="form" action="#">
+
+                <div style=" display: flex; justify-content: center; " class="form-group">
+                    <label style=" color: #000382; font-size: 16px; font-weight: 600; margin: -10px; " class="control-label">Upload Image </label>
+                </div>
+
+                <div style=" display: flex; align-items: center; justify-content: center; " class="form-group">
+
+                    <div style="cursor: pointer;display: flex;justify-content: flex-end;align-items: flex-end;" class="profile-pic">
+
+                        <img id="profile-image-preview" alt="User Pic" src="~/assets/pages/img/male-user-100.png" height="100">
+                        <input id="profile-image-upload" class="hidden" accept="image/*" type="file" onchange="previewFile()">
+                        <div style="color:#999;">  </div>
+                        <a style="display:none;position: absolute;color: red;padding: 5px;" id="clear_image" onclick="Clear_previewFile()" class="fa fa-close "></a>
+
+                    </div>
+
+                </div>
+
+                <div style=" display: flex; align-items: flex-end; " class="form-group">
+                    <div class="col-lg-8">
+                        <label class="control-label">Employee No. <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_empno" type="text" placeholder="รหัสพนักงาน" class="form-control">
+                    </div>
+                    <div style=" display: flex; " class="col-lg-4">
+                        <div style=" display: flex; ">
+                            <label style=" margin-right: 20px; " for="select2-single-input-sm" class="control-label">Lock User</label>
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_lockuser"
+                                       id="switch_lockuser"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_lockuser"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-4">
+                        <label class="control-label">Prefix (TH) <span style="color: red;">*</span></label>
+                        <select data-required="true" id="add_prefix_th" class=" form-control input-sm select2-multiple">
+                            <option value=" ">กรุณาเลือก</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Name (TH) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_name_th" type="text" placeholder="ชื่อ ภาษาไทย" class="form-control">
+                        <label id="al_add_name_th" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกชื่อเป็นภาษาไทยเท่านั้น !</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Last Name (TH) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_Lastname_th" type="text" placeholder="นามสกุล ภาษาไทย" class="form-control">
+                        <label id="al_add_Lastname_th" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกนามสกุลเป็นภาษาไทยเท่านั้น !</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-4">
+                        <label class="control-label">Prefix (EN) <span style="color: red;">*</span></label>
+                        <select data-required="true" id="add_prefix_en" class=" form-control input-sm select2-multiple">
+                            <option value=" ">กรุณาเลือก</option>
+                            <option value="Mr.">Mr.</option>
+                            <option value="Mrs.">Mrs.</option>
+                            <option value="Miss">Miss</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Name (EN) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_name_en" type="text" placeholder="ชื่อ ภาษาอังกฤษ" class="form-control">
+                        <label id="al_add_name_en" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกชื่อเป็นภาษาอังกฤษเท่านั้น !</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Last Name (EN) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_Lastname_en" type="text" placeholder="นามสกุล ภาษาอังกฤษ" class="form-control">
+                        <label id="al_add_Lastname_en" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกนามสกุลเป็นภาษาอังกฤษเท่านั้น !</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">Short Name <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_short_name" type="text" placeholder="ชื่อย่อ" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">E-mail</label>
+                        <input id="add_email" type="text" placeholder="กรอกอีเมลของคุณ" class="form-control">
+                    </div>
+                </div>
+
+                <div id="g_pass" class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">New Password <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_npass" type="password" placeholder="รหัสผ่านใหม่" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">Confirm Password <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_cpass" type="password" placeholder="ยืนยันรหัสผ่าน" class="form-control">
+                        <label id="test_alert_cpass" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">รหัสผ่านไม่ตรงกัน</label>
+                    </div>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Department <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_dept" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Section <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_sec" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Position <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_post" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">Unlock Period <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_up" type="text" placeholder="" value="30" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">Change Password Period <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_cp" type="text" placeholder="" value="90" class="form-control">
+                    </div>
+                </div>
+
+                <div class="margin-top-30">
+                    <a id="btn_save_emp" onclick="save_add_emp()" class="btn green">บันทึก</a>
+                    <a id="btn_edit_emp" onclick="edit_add_emp()" style=" display:none; " class="btn green">บันทึก</a>
+                    <a onclick="go_Master_Employee()" style=" border-radius: 10px !important; " class="btn default">ยกเลิก</a>
+                    <a id="btn_changepass_emp" style=" display:none; margin-left:10px;" class="btn green">เปลี่ยรหัสผ่าน</a>
+                    <a id="switch_btn_aep" style="display:none;" class="btn green fa fa-remove"></a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    var id = '@Html.Raw(ViewBag.id)';
+    var action = '@Html.Raw(ViewBag.action)';
+
+    $(document).ready(function () {
+
+        getDDLaddemp();
+
+        if (action == 'EDIT') {
+            setDataEmp();
+
+            $('#btn_changepass_emp').show();
+            $('#btn_edit_emp').show();
+            $('#btn_save_emp').hide();
+
+            $('#add_npass').attr('data-required', false);
+            $('#add_cpass').attr('data-required', false);
+
+            $('#g_pass').hide();
+
+        } else {
+            $('#add_npass').val('password@1');
+            $('#add_cpass').val('password@1');
+        }
+
+    });
+
+    // ---------- edit emp ---------- //
+
+    function edit_add_emp() {
+
+        var p_emp_no = ($('#add_empno').val() || '').trim();
+
+        var p_lock_user;
+        if ($('#switch_lockuser').prop('checked') == true) {
+            p_lock_user = 'Y';
+        } else {
+            p_lock_user = 'N';
+        }
+
+        var p_status;
+        if ($('#switch_status').prop('checked') == true) {
+            p_status = 'Y';
+        } else {
+            p_status = 'N';
+        }
+
+        var p_prefix_th = ($('#add_prefix_th').val() || '').trim();
+        var p_name_th = ($('#add_name_th').val() || '').trim();
+        var p_lastname_th = ($('#add_Lastname_th').val() || '').trim();
+        var p_prefix_en = ($('#add_prefix_en').val() || '').trim();
+        var p_name_en = ($('#add_name_en').val() || '').trim();
+        var p_lastname_en = ($('#add_Lastname_en').val() || '').trim();
+        var p_short_name = ($('#add_short_name').val() || '').trim();
+        var p_email = ($('#add_email').val() || '').trim();
+        var p_password = ($('#add_npass').val() || '').trim();
+        var p_dept = ($('#add_dept').val() || '').trim();
+        var p_sec = ($('#add_sec').val() || '').trim();
+        var p_post = ($('#add_post').val() || '').trim();
+        var p_unlock_period = ($('#add_up').val() || '').trim();
+        var p_change_period = ($('#add_cp').val() || '').trim();
+        var p_cerate_by = getCookie('Employee_No');
+
+        var p_file_upload;
+        if (file) {
+            p_file_upload = file;
+        } else {
+            p_file_upload = '';
+        }
+
+        var c_pass = ($('#add_cpass').val() || '').trim();
+
+
+        var formData = new FormData();
+        formData.append("p_emp_no", p_emp_no);
+        formData.append("p_lock_user", p_lock_user);
+        formData.append("p_prefix_th", p_prefix_th);
+        formData.append("p_name_th", p_name_th);
+        formData.append("p_lastname_th", p_lastname_th);
+        formData.append("p_prefix_en", p_prefix_en);
+        formData.append("p_name_en", p_name_en);
+        formData.append("p_lastname_en", p_lastname_en);
+        formData.append("p_short_name", p_short_name);
+        formData.append("p_email", p_email);
+        formData.append("p_password", p_password);
+        formData.append("p_dept", p_dept);
+        formData.append("p_sec", p_sec);
+        formData.append("p_post", p_post);
+        formData.append("p_unlock_period", p_unlock_period);
+        formData.append("p_change_period", p_change_period);
+        formData.append("p_cerate_by", p_cerate_by);
+        formData.append("p_status", p_status);
+        if (id) {
+            formData.append("p_ID", id);
+        }
+        formData.append("p_act", 'EDIT');
+
+        if (file) {
+            formData.append("p_file_upload", file);
+        }
+
+        if (validateForm() == false) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากรอกข้อมูลให้ครบ!',
+                confirmButtonText: 'ตกลง'
+            })
+
+        } else if (p_password != c_pass) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'ยืนยันรหัสผ่านไม่ถูกต้อง!',
+                confirmButtonText: 'ตกลง'
+            })
+
+        } else if (!p_cerate_by) {
+
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login();
+                }
+               })
+
+        } else {
+
+            $('#HmyLoader').show();
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("edit_add_emp", "cAdd_New_Employee")',
+                data: formData,
+                dataType: 'json',
+                contentType: false,  // ❗ ต้องเป็น false
+                processData: false,  // ❗ ต้องเป็น false
+                success: function (success, message) {
+
+                    if (success.message == 'Y') {
+
+                        Swal.fire({
+                            title: 'สำเร็จ',
+                            text: 'การแก้ไขข้อมูลเสร็จสิ้น!',
+                            icon: 'success',
+                            confirmButtonText: 'ตกลง'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                go_Master_Employee2();
+                            }
+                            })
+
+                    } else {
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'ล้มเหลว',
+                            text: 'การแก้ไขข้อมูลล้มเหลว!',
+                            confirmButtonText: 'ตกลง'
+                        })
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ล้มเหลว',
+                        text: 'การบันทึกข้อมูลล้มเหลว!',
+                        confirmButtonText: 'ตกลง'
+                    })
+
+                }
+            });
+
+            $('#HmyLoader').hide();
+
+        }
+
+    }
+
+    function go_Master_Employee2() {
+        var baseUrl = '@Url.Action("Index", "cEmployee")';
+        window.location.href = baseUrl + '?nocache=' + new Date().getTime();
+        $('#HmyLoader').show();
+    }
+
+    // ---------- setDataEmp ---------- //
+
+    var user_57 = [];
+    var user_4 = [];
+
+    function setDataEmp() {
+
+        if (id != '') {
+
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("setDataEmp", "cAdd_New_Employee")",
+                    data: { id: id },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+
+                        user_57 = [];
+                        user_4 = [];
+
+                        user_57 = model.load_user_57;
+                        user_4 = model.load_user_4;
+
+                        $(`#add_npass,#add_cpass`).prop('disabled',true);
+
+                        if (user_57.length > 0) {
+
+                            if (user_57[0].status == 'Y') {
+                                $('#switch_status').prop('checked', true).trigger('change');
+                            } else {
+                                $('#switch_status').prop('checked', false).trigger('change');
+                            }
+
+                            $('#add_empno').val(user_57[0].Emp_No);
+                            $('#add_prefix_th').val(user_57[0].Prefix_TH).trigger('change');
+                            $('#add_name_th').val(user_57[0].Emp_Sur_Name_TH);
+                            $('#add_Lastname_th').val(user_57[0].Emp_Last_Name_TH);
+                            $('#add_prefix_en').val(user_57[0].Prefix).trigger('change');
+                            $('#add_name_en').val(user_57[0].Emp_Sur_Name);
+                            $('#add_Lastname_en').val(user_57[0].Emp_Last_Name);
+                            $('#add_email').val(user_57[0].Emp_Email);
+
+                            setTimeout(function () {
+                                $('#add_dept').val(user_57[0].Dept_Id).trigger('change');
+                                $('#add_post').val(user_57[0].Position_Id).trigger('change');
+                            }, 200);
+
+                            setTimeout(function () {
+                                $('#add_sec').val(user_57[0].Section_Id).trigger('change');
+                            }, 400);
+
+                        }
+
+                        if (user_4.length > 0) {
+
+                            if (user_4[0].Lock_Status == 'Y') {
+                                $('#switch_lockuser').prop('checked', true);
+                            } else {
+                                $('#switch_lockuser').prop('checked', false);
+                            }
+                                             
+
+                            $('#add_short_name').val(user_4[0].User_Name_Short);
+                            $('#add_up').val(user_4[0].UnLock_Period);
+                            $('#add_cp').val(user_4[0].Pwd_Period);
+                        }
+
+                        findImage(id);
+
+                    }
+                });
+        }
+    }
+
+    async function findImage(id) {
+
+        var preview = document.getElementById('profile-image-preview');
+        var fileExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp']; 
+
+        for (let ext of fileExtensions) {
+            let imageUrl = `/Web_Overtime_Record/employee_image/${id}.${ext}`; // SERVER
+            //let imageUrl = `/employee_image/${id}.${ext}`; // LOCAL
+            try {
+                let response = await fetch(imageUrl, { method: 'HEAD' });
+                if (response.ok) {  
+                    preview.src = imageUrl;
+                    $('#clear_image').hide();
+                    return;
+                }
+            } catch (error) {
+                console.error('Error checking image:', error);
+            }
+        }
+        preview.src = '/Web_Overtime_Record/assets/pages/img/male-user-100.png'; // SERVER
+        //preview.src = '/assets/pages/img/male-user-100.png'; // LOCAL
+    }
+
+    // ---------- save add emp ---------- //
+
+    $("input[data-required='true'], select[data-required='true']").on("input change", function () {
+        $(this).css("border", "");
+
+        if ($(this).hasClass("select2-hidden-accessible")) {
+            $(this).next('.select2').find('.select2-selection').css("border", "");
+        }
+    });
+
+    function validateForm() {
+        let form = document.getElementById("form_input_add");
+        let inputs = form.querySelectorAll("input, select");
+        let isValid = true;
+
+        for (let input of inputs) {
+
+            if (input.dataset.required === "true" && input.value.trim() === "") {
+                isValid = false;
+                input.style.border = "1px solid red";  
+
+                if ($(input).hasClass("select2-hidden-accessible")) {
+                    $(input).next('.select2').find('.select2-selection').css("border", "1px solid red");
+                }
+
+            } else {
+                input.style.border = ""; 
+
+                if ($(input).hasClass("select2-hidden-accessible")) {
+                    $(input).next('.select2').find('.select2-selection').css("border", "");
+                }
+
+            }
+        }
+
+        if (isValid) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function save_add_emp() {
+
+        var p_emp_no = ($('#add_empno').val() || '').trim();
+
+        var p_lock_user;
+        if ($('#switch_lockuser').prop('checked') == true) {
+            p_lock_user = 'Y';
+        } else {
+            p_lock_user = 'N';
+        }
+
+        var p_status;
+        if ($('#switch_status').prop('checked') == true) {
+            p_status = 'Y';
+        } else {
+            p_status = 'N';
+        }
+
+        var p_prefix_th = ($('#add_prefix_th').val() || '').trim();
+        var p_name_th = ($('#add_name_th').val() || '').trim();
+        var p_lastname_th = ($('#add_Lastname_th').val() || '').trim();
+        var p_prefix_en = ($('#add_prefix_en').val() || '').trim();
+        var p_name_en = ($('#add_name_en').val() || '').trim();
+        var p_lastname_en = ($('#add_Lastname_en').val() || '').trim();
+        var p_short_name = ($('#add_short_name').val() || '').trim();
+        var p_email = ($('#add_email').val() || '').trim();
+        var p_password = ($('#add_npass').val() || '').trim();
+        var p_dept = ($('#add_dept').val() || '').trim();
+        var p_sec = ($('#add_sec').val() || '').trim();
+        var p_post = ($('#add_post').val() || '').trim();
+        var p_unlock_period = ($('#add_up').val() || '').trim();
+        var p_change_period = ($('#add_cp').val() || '').trim();
+        var p_cerate_by = getCookie('Employee_No');
+
+        var p_file_upload;
+        if (file) {
+            p_file_upload = file;
+        } else {
+            p_file_upload = '';
+        }
+
+        var c_pass = ($('#add_cpass').val() || '').trim();
+
+
+        var formData = new FormData();
+        formData.append("p_emp_no", p_emp_no);
+        formData.append("p_lock_user", p_lock_user);
+        formData.append("p_prefix_th", p_prefix_th);
+        formData.append("p_name_th", p_name_th);
+        formData.append("p_lastname_th", p_lastname_th);
+        formData.append("p_prefix_en", p_prefix_en);
+        formData.append("p_name_en", p_name_en);
+        formData.append("p_lastname_en", p_lastname_en);
+        formData.append("p_short_name", p_short_name);
+        formData.append("p_email", p_email);
+        formData.append("p_password", p_password);
+        formData.append("p_dept", p_dept);
+        formData.append("p_sec", p_sec);
+        formData.append("p_post", p_post);
+        formData.append("p_unlock_period", p_unlock_period);
+        formData.append("p_change_period", p_change_period);
+        formData.append("p_cerate_by", p_cerate_by);
+        formData.append("p_status", p_status);
+
+        if (file) {
+            formData.append("p_file_upload", file);
+        }
+
+        if (validateForm() == false) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากรอกข้อมูลให้ครบ!',
+                confirmButtonText: 'ตกลง'
+            })
+
+        } else if (p_password != c_pass) {
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'ยืนยันรหัสผ่านไม่ถูกต้อง!',
+                confirmButtonText: 'ตกลง'
+            })
+
+        } else if (!p_cerate_by) {
+
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login()
+                }
+                })
+
+        } else {
+
+            $('#HmyLoader').show();
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("save_add_emp", "cAdd_New_Employee")',
+                data: formData,
+                dataType: 'json',
+                contentType: false,  
+                processData: false,
+                success: function (success, message) {
+
+                    if (success.message == 'Y') {
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'สำเร็จ',
+                            text: 'การบันทึกข้อมูลเสร็จสิ้น!',
+                            confirmButtonText: 'ตกลง'
+                        })
+
+                    } else {
+
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'ล้มเหลว',
+                            text: 'การบันทึกข้อมูลล้มเหลว!',
+                            confirmButtonText: 'ตกลง'
+                        })
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ล้มเหลว',
+                        text: 'การบันทึกข้อมูลล้มเหลว!',
+                        confirmButtonText: 'ตกลง'
+                    })
+
+                }
+            });
+
+            $('#HmyLoader').hide();
+
+        }
+    }
+
+    // ---------- file upload ---------- //
+
+    function Clear_previewFile() {
+        $('#profile-image-upload').val('');
+
+        if (id) {
+            findImage(id);
+        } else {
+            previewFile();
+        }    
+    }
+
+    var file;
+
+    function previewFile() {
+
+        var preview = document.getElementById('profile-image-preview');
+        var fileInput = document.getElementById('profile-image-upload');
+        file = fileInput.files[0];
+        var default_image = '/Web_Overtime_Record/assets/pages/img/male-user-100.png'; // SERVER
+        //var default_image = '/assets/pages/img/male-user-100.png'; // LOCAL
+
+        if (!file) {
+            preview.src = default_image;
+            $('#clear_image').hide();
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือกไฟล์รูปภาพเท่านั้น!",
+                confirmButtonText: 'ตกลง'
+            });
+
+            fileInput.value = ""; 
+            preview.src = default_image;
+            $('#clear_image').hide();
+            return;
+        }
+
+        var reader = new FileReader();
+        reader.onload = function () {
+            preview.src = reader.result;
+            $('#clear_image').show();
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+
+
+    $('#profile-image-preview').on('click', function () {
+        $('#profile-image-upload').click();
+    });
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_dept = [];
+    var ddl_list_sec = [];
+    var ddl_list_post = [];
+
+    function getDDLaddemp() {
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLaddemp", "cAdd_New_Employee")",
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_dept = [];
+                ddl_list_dept = model.ddl_ep_dept
+           
+                ddl_list_post =[];
+                ddl_list_post = model.ddl_ep_post
+
+                $(` #add_post, #add_sec, #add_dept`).empty();
+                $(` #add_post, #add_sec, #add_dept`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_list_dept, function (index, e) {
+                    $(`#add_dept`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $.each(ddl_list_post, function (index, e) {
+                    $(`#add_post`).append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+                });
+
+                $('#HmyLoader').hide();
+            }
+        });
+
+    }
+
+    // --------- event button ---------- //
+
+    $('#add_prefix_th').change(async function () {
+
+        var a = $('#add_prefix_th').val();
+
+        if (a == 'นาย') {
+            $('#add_prefix_en').val('Mr.').trigger('change');
+        } else if (a == 'นาง') {
+            $('#add_prefix_en').val('Mrs.').trigger('change');
+        } else if (a == 'นางสาว') {
+            $('#add_prefix_en').val('Miss').trigger('change');
+        } else {
+            $('#add_prefix_en').val(' ').trigger('change');
+        }
+
+    });
+
+    $('#switch_status').change(async function () {
+
+        if ($('#switch_status').prop('checked') == true) {
+            $('#text_status').text('ใช้งาน');
+        } else {
+            $('#text_status').text('ไม่ใช้งาน');
+        }
+
+    });
+
+    $('#add_dept').change(async function () {
+
+        var p_dept = $('#add_dept').val().trim();
+
+        if (p_dept) {
+
+            $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("relate_DDL_dept", "cAdd_New_Employee")",
+                    data: { p_dept: p_dept },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+   
+                        ddl_list_sec = model.ddl_ep_sec;
+
+                        $('#add_sec').empty();
+                        $('#add_sec').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(ddl_list_sec, function (index, e) {
+                            $('#add_sec').append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Short_Name));
+                        });
+                    }
+                });
+
+        } else {
+
+            $('#add_sec').empty();
+            $('#add_sec').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        } 
+
+    });
+
+    $(`#add_cpass,#add_npass`).on('input', function () {
+
+        var npass = $('#add_npass').val();
+        var cpass = $('#add_cpass').val();
+
+        if (cpass != npass) {
+            $('#add_cpass').css('border', '1px solid red');
+            $('#test_alert_cpass').show();
+        } else {
+            $('#add_cpass').css('border', '');
+            $('#test_alert_cpass').hide();
+        }
+
+    });
+
+
+    $(`#add_name_th,#add_Lastname_th`).on('input', function () {
+
+        var inputVal = $(this).val();
+        var sanitizedVal = inputVal.replace(/[^ก-๙\s!#\$%\^&\*\(\)_\+\-\=]/g, '');
+
+
+        var inputId = this.id;
+
+        if (inputVal !== sanitizedVal) {
+            $(this).val(sanitizedVal); 
+            $('#al_' + inputId).show(); 
+        } else {
+            $('#al_' + inputId).hide();
+        }
+
+    });
+
+    var pre_email;
+    var pre_sname;
+
+    $(`#add_name_en,#add_Lastname_en`).on('input', function () {
+
+        var inputVal = $(this).val();
+        var sanitizedVal = inputVal.replace(/[^a-zA-Z\s!#\$%\^&\*\(\)_\+\-\=]/g, ''); 
+
+        var inputId = this.id;
+
+        if (inputVal !== sanitizedVal) {
+            $(this).val(sanitizedVal); 
+            $('#al_' + inputId).show();
+        } else {
+            $('#al_' + inputId).hide();
+        }
+
+        var p_name = $('#add_name_en').val().trim().toLowerCase();
+
+        var inputVal = $('#add_name_en').val().trim().toLowerCase();
+        var p_name2 = inputVal.length > 0 ? inputVal.charAt(0).toUpperCase() + inputVal.slice(1) : '';
+
+        var p_lastname = $('#add_Lastname_en').val().trim().charAt(0).toLowerCase();
+        var p_lastname2 = $('#add_Lastname_en').val().trim().charAt(0).toUpperCase() + '.';
+
+        if (p_name !== '') {
+            $('#add_email').attr('placeholder', p_name + '@@nec.com');
+
+            if (p_lastname != '') {
+                $('#add_email').attr('placeholder', p_name + '-' + p_lastname + '@@nec.com');
+            }
+
+            pre_email = $('#add_email').attr('placeholder');
+
+        } else {
+            $('#add_email').attr('placeholder', 'กรอกอีเมลของคุณ'); 
+            pre_email = $('#add_email').val();
+        }
+
+        if (p_name2 !== '') {
+            $('#add_short_name').attr('placeholder', p_name2);
+
+            if (p_lastname2 != '') {
+                $('#add_short_name').attr('placeholder', p_name2 + ' ' + p_lastname2);
+            }
+
+            pre_sname = $('#add_short_name').attr('placeholder');
+
+        } else {
+            $('#add_short_name').attr('placeholder', 'ชื่อย่อ'); 
+            pre_sname = $('#add_short_name').val();
+        }
+
+    });
+
+    $(`#add_short_name`).on('click', function () {
+
+        var p_s = $('#add_short_name').val().trim();
+
+        if (p_s == '' && pre_sname != '') {
+
+            $('#add_short_name').val(pre_sname);
+
+        }
+
+    });
+
+    $(`#add_email`).on('click', function () {
+
+        var p_email = $('#add_email').val().trim();
+
+        if (p_email == '' && pre_email != '') {
+
+            $('#add_email').val(pre_email);
+
+        }
+
+    });
+
+    $(`#btn_changepass_emp`).on('click', function () {
+
+        $('#add_npass').prop('disabled', false);
+        $('#add_cpass').prop('disabled', false);
+        $('#switch_btn_aep').show();
+
+        $('#add_npass').attr('data-required', true);
+        $('#add_cpass').attr('data-required', true);
+
+        $('#g_pass').show();
+
+    });
+
+    $(`#switch_btn_aep`).on('click', function () {
+
+        $('#add_npass').val('');
+        $('#add_cpass').val('');
+
+        $('#add_npass').prop('disabled', true);
+        $('#add_cpass').prop('disabled', true);
+
+        $('#add_npass').attr('data-required', false);
+        $('#add_cpass').attr('data-required', false);
+
+        $('#g_pass').hide();
+
+        $('#switch_btn_aep').hide();
+
+    });
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+

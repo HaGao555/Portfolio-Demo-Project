@@ -1,0 +1,563 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Check Sheet</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Styles.Render("~/bundles/jqueryui/css")
+
+
+    @*<link href="../../fonts_googleapi/fonts_googleapi_Prompt.css" rel="stylesheet">*@
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+
+@*<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="font-family: 'Prompt',sans-serif;">*@
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white page-sidebar-closed" style="font-family: 'Prompt',sans-serif;">
+
+    <div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>
+
+
+    <div class="page-wrapper">
+        <!-- BEGIN HEADER -->
+        <div class="page-header navbar navbar-fixed-top">
+            <!-- BEGIN HEADER INNER -->
+            <div class="page-header-inner ">
+                <!-- BEGIN LOGO -->
+                <div class="page-logo" style=" background-color: #ecf0f3; ">
+                    <div class="menu-toggler sidebar-toggler">
+                        <span></span>
+                    </div>
+                </div>
+                <!-- END LOGO -->
+                <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+                <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span></span>
+                </a>
+                <!-- END RESPONSIVE MENU TOGGLER -->
+                <!-- BEGIN TOP NAVIGATION MENU -->
+                <div class="top-menu">
+                    <ul class="nav navbar-nav pull-right">
+                        <!-- BEGIN NOTIFICATION DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after "dropdown-extended" to change the dropdown styte -->
+                        <!-- DOC: Apply "dropdown-hoverable" class after below "dropdown" and remove data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to enable hover dropdown mode -->
+                        <!-- DOC: Remove "dropdown-hoverable" and add data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to the below A element with dropdown-toggle class -->
+                        @*<li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+                                <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                                    <i class="icon-bell"></i>
+                                    <span class="badge badge-default"> 7 </span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li class="external">
+                                        <h3>
+                                            <span class="bold">12 pending</span> notifications
+                                        </h3>
+                                        <a href="page_user_profile_1.html">view all</a>
+                                    </li>
+                                    <li>
+                                        <ul id="header_noti" class="dropdown-menu-list scroller" style="height: 250px;" data-handle-color="#637283">
+
+                                            <li>
+                                                <a href="javascript:;">
+                                                    <span class="time">just now</span>
+                                                    <span class="details">
+                                                        <span class="label label-sm label-icon label-success">
+                                                            <i class="fa fa-exclamation"></i>
+                                                        </span> New user registered.
+                                                    </span>
+                                                </a>
+                                            </li>
+
+
+
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>*@
+                        <!-- END NOTIFICATION DROPDOWN -->
+                        <!-- BEGIN USER LOGIN DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <li class="dropdown dropdown-user">
+                            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+
+                                @*<span style="font-size: 16px;" class="username username-hide-on-mobile" id="text_name_user"></span>*@
+                                @if (Session["FullNameTH"] as string == "-" || Session["FullNameTH"] as string == "")
+                                {
+                                    <span class="username username-hide-on-mobile"> @Session["FullNameEN"] </span>
+
+                                }
+                                else
+                                {
+                                    <span class="username username-hide-on-mobile"> @Session["FullNameTH"] </span>
+
+                                }
+
+
+                                <i class="fa fa-angle-down"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-default">
+                                <li id="pages_Profile">
+                                    <a href="@Url.Action("Index", "cProfile")">
+                                        <i class="icon-user"></i> My Profile
+                                    </a>
+
+                                <li>
+                                    <a href="@Url.Action("Logout", "cLogin")">
+                                        <i class="icon-key"></i> Log Out
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- END USER LOGIN DROPDOWN -->
+                        <!-- BEGIN QUICK SIDEBAR TOGGLER -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <li class="dropdown dropdown-quick-sidebar-toggler">
+                            <a href="@Url.Action("Logout", "cLogin")" class="dropdown-toggle">
+                                <i class="icon-logout"></i>
+                            </a>
+                        </li>
+                        <!-- END QUICK SIDEBAR TOGGLER -->
+                    </ul>
+                </div>
+                <!-- END TOP NAVIGATION MENU -->
+            </div>
+            <!-- END HEADER INNER -->
+        </div>
+        <!-- END HEADER -->
+        <!-- BEGIN HEADER & CONTENT DIVIDER -->
+        <div class="clearfix"> </div>
+        <!-- END HEADER & CONTENT DIVIDER -->
+        <!-- BEGIN CONTAINER -->
+        <div class="page-container">
+            <!-- BEGIN SIDEBAR -->
+            <div class="page-sidebar-wrapper" style="z-index: 999;">
+                <!-- BEGIN SIDEBAR -->
+                <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                <!-- DOC: Change data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                <div class="page-sidebar navbar-collapse collapse" data-auto-scroll="true">
+                    <!-- BEGIN SIDEBAR MENU -->
+                    <!-- DOC: Apply "page-sidebar-menu-light" class right after "page-sidebar-menu" to enable light sidebar menu style(without borders) -->
+                    <!-- DOC: Apply "page-sidebar-menu-hover-submenu" class right after "page-sidebar-menu" to enable hoverable(hover vs accordion) sub menu mode -->
+                    <!-- DOC: Apply "page-sidebar-menu-closed" class right after "page-sidebar-menu" to collapse("page-sidebar-closed" class must be applied to the body element) the sidebar sub menu mode -->
+                    <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                    <!-- DOC: Set data-keep-expand="true" to keep the submenues expanded -->
+                    <!-- DOC: Set data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                    @*<ul class="page-sidebar-menu  page-header-fixed " data-keep-expanded="true" data-auto-scroll="false" data-slide-speed="200">*@
+                    <ul class="page-sidebar-menu  page-header-fixed page-sidebar-menu-closed" data-keep-expanded="true" data-auto-scroll="false" data-slide-speed="200">
+
+                        <!-- DOC: To remove the sidebar toggler from the sidebar you just need to completely remove the below "sidebar-toggler-wrapper" LI element -->
+                        <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+                        <li class="sidebar-toggler-wrapper hide">
+                            <div class="sidebar-toggler">
+                                <span></span>
+                            </div>
+                        </li>
+                        <!-- END SIDEBAR TOGGLER BUTTON -->
+
+                        <li class="nav-item start">
+                            <a class="nav-link nav-toggle">
+                                <i class="icon-home"></i>
+                                <span class="title">Home</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+
+                                <li id="pages_CheckSheetFilter" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cCheckSheetFilter")" class="nav-link ">
+                                        <i class="fa fa-edit"></i>
+                                        <span class="title">Check Sheet Daily</span>
+                                        @*<span class="badge badge-danger">5</span>*@
+                                    </a>
+                                </li>
+
+                                <li id="pages_menu_Monthly_SP" style="display:none" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cMonthlyApproval")" class="nav-link ">
+                                        <i class="fa fa-navicon"></i>
+                                        <span class="title">Sheet Results</span>
+                                        @*<span class="badge badge-danger">5</span>*@
+                                    </a>
+                                </li>
+
+                                @*<li id="menu_Sheet_List_LD" style="display:none" class="nav-item start ">
+                                        <a href="@Url.Action("Index", "cCheckSheetList")" class="nav-link ">
+                                            <i class="fa fa-navicon"></i>
+                                            <span class="title">Check Sheet List</span>
+                                            @*<span class="badge badge-danger">5</span>
+                                        </a>
+                                    </li>*@
+
+                                <li id="pages_menu_NG_LD" style="display:none" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cNGNotification")" class="nav-link ">
+                                        <i class="fa fa-life-buoy"></i>
+                                        <span class="title">NG Notification Leader</span>
+                                        @*<span class="badge badge-danger">5</span>*@
+                                    </a>
+                                </li>
+
+                                <li id="pages_menu_NG_ME" style="display:none" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cNGNEngineer")" class="nav-link ">
+                                        <i class="fa fa-life-buoy"></i>
+                                        <span class="title">NG Notification Engineer</span>
+                                        @*<span class="badge badge-danger">5</span>*@
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item start" id="div_management" style="display: none">
+                            <a class="nav-link nav-toggle">
+                                <i class="fa fa-group"></i>
+                                <span class="title">Management</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+                                @*<li class="nav-item start ">
+                                        <a href="@Url.Action("Index", "cCreateForm")" class="nav-link ">
+                                            @*<i class="icon-bar-chart"></i>
+                                            <span class="title">Create Form</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item start ">
+                                        <a href="@Url.Action("Index", "cGetForm")" class="nav-link ">
+                                            <i class="icon-bulb"></i>
+                                            <span class="title">Get Form</span>
+                                            <span class="badge badge-success">1</span>
+                                        </a>
+                                    </li>*@
+                                <li id="pages_DailyPatternPlan" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cDailyPatternPlan")" class="nav-link ">
+                                        <span class="title">Daily Pattern Plan</span>
+                                    </a>
+                                </li>
+
+                                <li id="pages_OPmanagement" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cOPmanagement")" class="nav-link ">
+                                        <span class="title">Operator Management</span>
+                                    </a>
+                                </li>
+                                <li id="pages_OwnerProductionLine" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cOwnerProductionLine")" class="nav-link ">
+                                        <span class="title">Owner Production Line</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item  " id="div_master" style="display: none">
+                            <a class="nav-link nav-toggle">
+                                <i class="icon-settings"></i>
+                                <span class="title">Master System</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+
+                                @*<li class="nav-item  ">
+                                        <a href="@Url.Action("Index", "cCheckSheetED")" class="nav-link ">
+                                            <span class="title">Check Sheet</span>
+                                        </a>
+                                    </li>*@
+                                <li id="pages_Project" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cProject")" class="nav-link ">
+                                        <span class="title">1 | Project โปรเจค</span>
+                                    </a>
+                                </li>
+                                <li id="pages_ProductionLine" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cProductionLine")" class="nav-link ">
+                                        <span class="title">1.1 | Production Line รายผลิต</span>
+                                    </a>
+                                </li>
+                                <li id="pages_Equipment" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cEquipment")" class="nav-link ">
+                                        <span class="title">2 | Equipment อุปกรณ์</span>
+                                    </a>
+                                </li>
+                                <li id="pages_Machine" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cMachine")" class="nav-link ">
+                                        <span class="title">2.1 | Machine เครื่องจักร</span>
+                                    </a>
+                                </li>
+                                <li id="pages_CheckSheetED" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cCheckSheetED")" class="nav-link ">
+                                        <span class="title">3 | Control No. หมายเลขเอกสาร</span>
+                                    </a>
+                                </li>
+                                @*<li class="nav-item  ">
+                                        <a href="@Url.Action("Index", "cListOrder")" class="nav-link ">
+                                            <span class="title">4 | List Order รายการ</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item  ">
+                                        <a href="@Url.Action("Index", "cListOrderDetail")" class="nav-link ">
+                                            <span class="title">4.1 | List Order Detail รายละเอียดรายการ</span>
+                                        </a>
+                                    </li>*@
+
+                                <li id="pages_Method" class="nav-item  " style=" margin-top: 10px !important; border-top: solid 1px #ababab; padding-top: 10px; ">
+                                    <a href="@Url.Action("Index", "cMethod")" class="nav-link ">
+                                        <span class="title">Method วิธีการตรวจสอบ</span>
+                                    </a>
+                                </li>
+
+                                @*<li class="nav-item  ">
+                                        <a href="@Url.Action("Index", "cWorkingShift")" class="nav-link ">
+                                            <span class="title">Working Shift กะ</span>
+                                        </a>
+                                    </li>*@
+
+                                <li id="pages_Shift" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cShift")" class="nav-link ">
+                                        <span class="title">Time Check ช่วงเวลา</span>
+                                    </a>
+                                </li>
+                                <li id="pages_Frequency" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cFrequency")" class="nav-link ">
+                                        <span class="title">Frequency ความถี่</span>
+                                    </a>
+                                </li>
+                                <li id="pages_SCPoint" class="nav-item  ">
+                                    <a href="@Url.Action("Index", "cSCPoint")" class="nav-link ">
+                                        <span class="title">SC Point</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item" id="div_document" style="display: block">
+                            <a class="nav-link nav-toggle">
+                                <i class="fa fa-file"></i>
+                                <span class="title">Document</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+
+                                <li id="pages_PageReport" class="nav-item start ">
+                                    <a href="@Url.Action("Index", "cPageReport")" class="nav-link ">
+                                        <span class="title">Report</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+
+
+                    </ul>
+                    <!-- END SIDEBAR MENU -->
+                    <!-- END SIDEBAR MENU -->
+                </div>
+                <!-- END SIDEBAR -->
+            </div>
+            <!-- END SIDEBAR -->
+            <!-- BEGIN CONTENT -->
+            <div class="page-content-wrapper">
+                <!-- BEGIN CONTENT BODY -->
+                <div id="con_top_div" class="page-content">
+
+                    @RenderBody()
+
+                </div>
+                <!-- END CONTENT BODY -->
+            </div>
+            <!-- END CONTENT -->
+            <!-- BEGIN QUICK SIDEBAR -->
+            <!-- END QUICK SIDEBAR -->
+        </div>
+        <!-- END CONTAINER -->
+        <!-- BEGIN FOOTER -->
+        <div class="page-footer">
+            <div class="page-footer-inner">
+                @DateTime.Now.Year &copy; Application By SI
+                <a target="_blank" href="http://keenthemes.com">4140  V.beta:30.10.2024</a>
+            </div>
+            <div class="scroll-to-top">
+                <i class="icon-arrow-up"></i>
+            </div>
+        </div>
+        <!-- END FOOTER -->
+    </div>
+
+
+
+
+
+
+
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @*@Scripts.Render("~/bundles/bootstrap")*@
+    @Scripts.Render("~/bundles/jqueryui/js")
+    @RenderSection("scripts", required: false)
+
+
+</body>
+</html>
+
+@using Digital_Check_Sheet.Models.Login;
+@{
+    ViewBag.Title = "vGetForm";
+
+    var userPassListJson = new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(ViewBag.UserPassList ?? new List<CK_user_pass>());
+    var userDetailListJson = new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(ViewBag.UserDetailList ?? new List<CK_user_detail>());
+
+    // Accessing session variables
+    var fullNameTH = Session["FullNameTH"] != null ? Session["FullNameTH"].ToString() : "";
+    var fullNameEN = Session["FullNameEN"] != null ? Session["FullNameEN"].ToString() : "";
+    var empNo = Session["Emp_No"] != null ? Session["Emp_No"].ToString() : "";
+    var Dept_Id = Session["Dept_Id"] != null ? Session["Dept_Id"].ToString() : "";
+    var Position_Id = Session["Position_Id"] != null ? Session["Position_Id"].ToString() : "";
+    var Section_Id = Session["Section_Id"] != null ? Session["Section_Id"].ToString() : "";
+    var Permission_Point = Session["Permission_Point"] != null ? Session["Permission_Point"].ToString() : "";
+
+    var PrefixEN = Session["PrefixEN"] != null ? Session["PrefixEN"].ToString() : "";
+    var Emp_Sur_NameEN = Session["Emp_Sur_NameEN"] != null ? Session["Emp_Sur_NameEN"].ToString() : "";
+    var Emp_Last_NameEN = Session["Emp_Last_NameEN"] != null ? Session["Emp_Last_NameEN"].ToString() : "";
+    var Prefix_TH = Session["Prefix_TH"] != null ? Session["Prefix_TH"].ToString() : "";
+    var Emp_Sur_Name_TH = Session["Emp_Sur_Name_TH"] != null ? Session["Emp_Sur_Name_TH"].ToString() : "";
+    var Emp_Last_Name_TH = Session["Emp_Last_Name_TH"] != null ? Session["Emp_Last_Name_TH"].ToString() : "";
+
+    var EmpEmp_Email_No = Session["EmpEmp_Email_No"] != null ? Session["EmpEmp_Email_No"].ToString() : "";
+
+    var Dept_Short_Name = Session["Dept_Short_Name"] != null ? Session["Dept_Short_Name"].ToString() : "";
+    var Dept_Full_Name = Session["Dept_Full_Name"] != null ? Session["Dept_Full_Name"].ToString() : "";
+    var Position_Name = Session["Position_Name"] != null ? Session["Position_Name"].ToString() : "";
+    var Section_Full_Name = Session["Section_Full_Name"] != null ? Session["Section_Full_Name"].ToString() : "";
+
+
+
+
+}
+
+<script>
+
+    var permission_validate;
+
+    var PrefixEN;
+    var Emp_Sur_NameEN;
+    var Emp_Last_NameEN;
+
+    var Prefix_TH;
+    var Emp_Sur_Name_TH;
+    var Emp_Last_Name_TH;
+
+    var EmpEmp_Email_No;
+
+    var Dept_Short_Name;
+    var Dept_Full_Name;
+    var Position_Name;
+    var Section_Full_Name;
+
+
+
+    var fullNameTH;
+    var fullNameEN;
+    var Emp_No;
+    var Dept;
+    var Position;
+    var Section;
+    var Permission_Point;
+
+
+        $(document).ready(function () {
+        var userPassList = JSON.parse('@Html.Raw(userPassListJson)');
+        var userDetailList = JSON.parse('@Html.Raw(userDetailListJson)');
+
+        // Using the session variables in JavaScript
+         fullNameTH = '@Html.Raw(fullNameTH)';
+         fullNameEN = '@Html.Raw(fullNameEN)';
+            Emp_No = '@Html.Raw(empNo)';
+            Dept = '@Html.Raw(Dept_Id)';
+            Position = '@Html.Raw(Position_Id)';
+            Section = '@Html.Raw(Section_Id)';
+            Permission_Point = '@Html.Raw(Permission_Point)';
+
+             PrefixEN = '@Html.Raw(PrefixEN)';
+             Emp_Sur_NameEN = '@Html.Raw(Emp_Sur_NameEN)';
+             Emp_Last_NameEN = '@Html.Raw(Emp_Last_NameEN)';
+
+             Prefix_TH = '@Html.Raw(Prefix_TH)';
+             Emp_Sur_Name_TH = '@Html.Raw(Emp_Sur_Name_TH)';
+             Emp_Last_Name_TH = '@Html.Raw(Emp_Last_Name_TH)';
+
+             EmpEmp_Email_No = '@Html.Raw(EmpEmp_Email_No)';
+        
+             Dept_Short_Name = '@Html.Raw(Dept_Short_Name)';
+             Dept_Full_Name = '@Html.Raw(Dept_Full_Name)';
+             Position_Name = '@Html.Raw(Position_Name)';
+             Section_Full_Name = '@Html.Raw(Section_Full_Name)';
+
+
+
+        if (userDetailList.length > 0) {
+            $('#text_name_user').text(fullNameTH);
+
+            console.log("Full Name TH: " + fullNameTH);
+            console.log("Full Name EN: " + fullNameEN);
+            console.log("Emp No: " + Emp_No);
+            }
+
+//---------------------------------------------------- permission -------------------------------------------------------//
+
+            if (Dept_Short_Name == 'SI' || Dept_Short_Name == 'ME' || parseInt(Permission_Point) >= 9) {
+
+                $('#div_master').css('display', 'block');
+                $('#div_management').css('display', 'block');
+
+            }
+
+//------------------------------------------------------------------------------------------------------------------------//
+
+            if (Position == 'P18' || Position == 'P01' || parseInt(Permission_Point) >= 7) {
+
+                $('#pages_menu_NG_LD').css('display', 'block');
+                $('#pages_menu_Sheet_List_LD').css('display', 'block');
+                $('#pages_menu_Monthly_SP').css('display', 'block');
+
+            }
+            if (Position == 'P22' || Position == 'P02' || Position == 'P01' || parseInt(Permission_Point) >= 7) {
+
+                $('#pages_menu_NG_ME').css('display', 'block');
+
+            }
+            if (Position == 'P05' || Position == 'P06' || Position == 'P04' || Position == 'P03' || Position == 'P01' || parseInt(Permission_Point) >= 7) {
+
+                $('#pages_menu_Monthly_SP').css('display', 'block');
+
+            }
+
+            $('[id^=pages_]').on('click', function () {
+                $('#myLoader').show();
+            });
+
+
+//------------------------------------------------------------------------------------------------------------------------//
+
+
+
+
+
+        $('#clickmewow').click(function () {
+            $('#radio1003').attr('checked', 'checked');
+        });
+    });
+
+</script>

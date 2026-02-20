@@ -1,0 +1,643 @@
+﻿
+@{
+    ViewBag.Title = "vRole_Management";
+}
+
+<style>
+
+    .custom-toast {
+        z-index: 99999 !important; /* ให้สูงกว่า navbar */
+    }
+
+</style>
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Role Management</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Role Management</p>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style=" margin-bottom: 15px; " class="row">
+
+                    <div style=" font-size: 18px; margin-left: 15px; " class="caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-user-plus font-red"></i>
+                        <span style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Employee</span>
+                    </div>
+
+                </div>
+                <div class="row">
+
+                    <div class="col-sm-6  caption">
+                        <label for="select2-single-input-sm" class="control-label">Search</label>
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="s_rm" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 caption">
+                        <label for="select2-single-input-sm" class="control-label">Department</label>
+                        <select id="select_dm" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                </div>
+                
+            </div>
+
+            <div class="portlet-body form">
+                <form role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="rme_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="width: 10px;"> Image </th>
+                                                    <th style="width: 100px;"> Detail </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="rme_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style=" margin-bottom: 15px; " class="row">
+
+                    <div style=" font-size: 18px; margin-left: 15px; " class="caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-users font-red"></i>
+                        <span id="role_text" style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Role Management (กรุณาเลือก Role)</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6  caption">
+                        <label for="select2-single-input-sm" class="control-label">Search</label>
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="s_rmr" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+                    <div class="col-sm-6 caption">
+                        <label for="select2-single-input-sm" class="control-label">Role</label>
+                        <select id="select_rm" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="portlet-body form">
+                <form role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="rmr_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="width: 10px;"> Image </th>
+                                                    <th style="width: 100px;"> Detail </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="rmr_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- add roleEmp ---------- //
+    let toastIndex = 0; 
+    let lastClickTime = 0;
+    const doubleClickThreshold = 300;
+
+    function add_roleEmp(emp_no) {
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            var p_emp_no = emp_no;
+            var p_role = $('#select_rm').val().trim();
+            var create_by = getCookie('Employee_No');
+
+            var data = {
+                p_emp_no: p_emp_no,
+                p_role: p_role,
+                create_by: create_by
+            };
+
+
+            Swal.fire({
+            title: "ยืนยันการเพิ่มข้อมูล?",
+            text: "ยืนยันที่จะเพิ่มข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+            }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                if (!p_role) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือก Role!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+            } else {
+
+                const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 2000,
+                            timerProgressBar: true,
+                            customClass: {
+                                popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                            },
+                            didOpen: (toast) => {
+                                toast.style.marginTop = "60px"; // ขยับลงมา
+                                toast.onmouseenter = Swal.stopTimer;
+                                toast.onmouseleave = Swal.resumeTimer;
+
+                            },
+                        });
+                        Toast.fire({
+                            icon: "success",
+                            title: "การบันทึกข้อมูลสำเร็จ!"
+                        });
+
+                        load_data_table_rme();
+                        load_data_table_rmr();
+
+            }
+
+
+            }
+        });
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+    }
+
+    function remove_roleEmp(emp_no) {
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะเพิ่มข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+            }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px"; // ขยับลงมา
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+
+                        }
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "การลบข้อมูลสำเร็จ!"
+                    });
+
+                    load_data_table_rme();
+                    load_data_table_rmr();
+
+            }
+        });
+
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+    }
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        load_data_table_rme();
+        getDDLr();
+
+        $('#HmyLoader').hide();
+
+    }
+
+    // ---------- search ---------- //
+
+    $('#s_rm').on('keyup', function () {
+        load_data_table_rme();
+    });
+
+    $('#select_dm').on('change', function () {
+        load_data_table_rme();
+    });
+
+    $('#select_rm').on('change', function () {
+
+        if ($('#select_rm').val().trim() != '') {
+            $('#role_text').text($('#select_rm option:selected').text().trim());
+        } else {
+
+            $('#role_text').text('Role Management (กรุณาเลือก Role)');
+        }
+
+        load_data_table_rmr();
+    });
+
+    $('#s_rmr').on('keyup', function () {
+        load_data_table_rmr();
+    });
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_r = [];
+    var ddl_list_dm = [];
+
+    function getDDLr() {
+
+        ddl_list_r = [
+                    {
+                        "role_id": "1",
+                        "role_name": "System Admin"
+                    },
+                    {
+                        "role_id": "3",
+                        "role_name": "User"
+                    }
+                ];
+
+                ddl_list_dm = [
+                    {
+                        "Dept_Id": "D01",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Dept_Id": "D02",
+                        "Dept_Full_Name": "Finance & Accounting"
+                    },
+                    {
+                        "Dept_Id": "D03",
+                        "Dept_Full_Name": "Purchasing"
+                    },
+                    {
+                        "Dept_Id": "D05",
+                        "Dept_Full_Name": "Business Planning"
+                    },
+                    {
+                        "Dept_Id": "D06",
+                        "Dept_Full_Name": "General Affairs"
+                    },
+                    {
+                        "Dept_Id": "D07",
+                        "Dept_Full_Name": "Human Resources"
+                    },
+                    {
+                        "Dept_Id": "D08",
+                        "Dept_Full_Name": "Internal Audit"
+                    },
+                    {
+                        "Dept_Id": "D09",
+                        "Dept_Full_Name": "ME"
+                    },
+                    {
+                        "Dept_Id": "D10",
+                        "Dept_Full_Name": "Module"
+                    },
+                    {
+                        "Dept_Id": "D11",
+                        "Dept_Full_Name": "Production Planning"
+                    },
+                    {
+                        "Dept_Id": "D12",
+                        "Dept_Full_Name": "Production"
+                    },
+                    {
+                        "Dept_Id": "D13",
+                        "Dept_Full_Name": "Quality Control"
+                    },
+                    {
+                        "Dept_Id": "D15",
+                        "Dept_Full_Name": "Total Productive Management"
+                    },
+                    {
+                        "Dept_Id": "D16",
+                        "Dept_Full_Name": "JP"
+                    },
+                    {
+                        "Dept_Id": "D17",
+                        "Dept_Full_Name": "Managing Director"
+                    },
+                    {
+                        "Dept_Id": "D18",
+                        "Dept_Full_Name": "Administration Division"
+                    }
+                ];
+
+                $(`#select_rm`).empty();
+                $(`#select_rm`).append($('<option></option>').val(" ").html("กรุณาเลือก Role"));
+
+                $(`#select_dm`).empty();
+                $(`#select_dm`).append($('<option></option>').val(" ").html("กรุณาเลือก Department"));
+
+                $.each(ddl_list_r, function (index, e) {
+                    $(`#select_rm`).append($('<option></option>').attr('value', e.role_id).text(e.role_name));
+                });
+
+                $.each(ddl_list_dm, function (index, e) {
+                    $(`#select_dm`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_rme = [];
+
+    function load_data_table_rme() {
+
+        var p_search = ($('#s_rm').val() || '').trim();
+        var p_department = ($('#select_dm').val() || '').trim();
+
+        var data = {
+            p_search: p_search,
+            p_department: p_department
+        };
+
+        $('#rme_list_table').DataTable().destroy();
+        var table = $('#rme_list_table').DataTable({
+            paging: true,
+            searching: false,  
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+        });
+
+        load_rme = [
+                    {
+                        "Emp_No": "342343",
+                        "Emp_Sur_Name_TH": "qwewq",
+                        "Emp_Last_Name_TH": "qweqwe"
+                    },
+                    {
+                        "Emp_No": "343434",
+                        "Emp_Sur_Name_TH": "dggdg",
+                        "Emp_Last_Name_TH": "qweqgdgdgwe"
+                    },
+                    {
+                        "Emp_No": "453442",
+                        "Emp_Sur_Name_TH": "qwetgr",
+                        "Emp_Last_Name_TH": "qwe"
+                    },
+                    {
+                        "Emp_No": "343455",
+                        "Emp_Sur_Name_TH": "qqqqwe",
+                        "Emp_Last_Name_TH": "wwwe"
+                    },
+                    {
+                        "Emp_No": "343235",
+                        "Emp_Sur_Name_TH": "gdfdd",
+                        "Emp_Last_Name_TH": "ssadad"
+                    },
+                    {
+                        "Emp_No": "45454555",
+                        "Emp_Sur_Name_TH": "qwqqws",
+                        "Emp_Last_Name_TH": "zzxc"
+                    },
+                    {
+                        "Emp_No": "43434345",
+                        "Emp_Sur_Name_TH": "fdfsdf",
+                        "Emp_Last_Name_TH": "dffff"
+                    },
+                    {
+                        "Emp_No": "677875",
+                        "Emp_Sur_Name_TH": "dsdsdzz",
+                        "Emp_Last_Name_TH": "hujjr"
+                    },
+                    {
+                        "Emp_No": "4657845",
+                        "Emp_Sur_Name_TH": "gfhfkiut",
+                        "Emp_Last_Name_TH": "kjkhjgf"
+                    },
+                    {
+                        "Emp_No": "676433",
+                        "Emp_Sur_Name_TH": "kjll",
+                        "Emp_Last_Name_TH": "hjlkh"
+                    },
+                    {
+                        "Emp_No": "332342341",
+                        "Emp_Sur_Name_TH": "ewrewrw",
+                        "Emp_Last_Name_TH": "sdfsdf"
+                    },
+                    {
+                        "Emp_No": "9075674",
+                        "Emp_Sur_Name_TH": "dsadee",
+                        "Emp_Last_Name_TH": "gfhfh"
+                    }
+                ];
+
+                table.clear().draw();
+
+                load_rme.forEach(function (item, index) {
+
+                    //var emp_image = findImageRole(item.Emp_No);
+                    var emp_image = '/Web_Overtime_Record/employee_image/' + item.Emp_No + '.jpg' || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                    table.row.add([
+                        '<div onclick="add_roleEmp(\'' + item.Emp_No + '\')" style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                        '<div onclick="add_roleEmp(\'' + item.Emp_No + '\')" style=" height: 100px; cursor: pointer;" > (' + item.Emp_No + ') ' + item.Emp_Sur_Name_TH + '  ' + item.Emp_Last_Name_TH + '</div>',
+                    ]).draw();
+
+                });
+    }
+
+    async function findImageRole(id) {
+        var fileExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        var basePath = '/Web_Overtime_Record/employee_image/';
+
+        for (let ext of fileExtensions) {
+            let imageUrl = `${basePath}${id}.${ext}`;
+            try {
+                let response = await fetch(imageUrl, { method: 'HEAD' });
+                if (response.ok) {
+                    return imageUrl; // ถ้าพบภาพที่ใช้งานได้ ให้ return ทันที
+                }
+            } catch (error) {
+                //console.error(`Error checking image ${imageUrl}:`, error);
+            }
+        }
+
+        return '/Web_Overtime_Record/assets/pages/img/male-user-100.png'; // ถ้าภาพไม่มีเลย ใช้ภาพ default
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_rmr = [];
+
+    function load_data_table_rmr() {
+
+        var p_search = ($('#s_rmr').val() || '').trim();
+        var p_role = ($('#select_rm').val() || '').trim();
+
+        var data = {
+            p_search: p_search,
+            p_role: p_role
+        };
+
+        $('#rmr_list_table').DataTable().destroy();
+        var table = $('#rmr_list_table').DataTable({
+            paging: true,
+            searching: false,  
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+        });
+
+        if ($('#select_rm').val().trim() != '') {
+                    load_rmr = [
+                        {
+                            "Emp_No": "4324234",
+                            "Emp_Sur_Name_TH": "asdsad",
+                            "Emp_Last_Name_TH": "asdasd"
+                        },
+                        {
+                            "Emp_No": "4567456",
+                            "Emp_Sur_Name_TH": "cvvcv",
+                            "Emp_Last_Name_TH": "xcvxcv"
+                        },
+                        {
+                            "Emp_No": "675775",
+                            "Emp_Sur_Name_TH": "dfsgshf",
+                            "Emp_Last_Name_TH": "mkjl"
+                        },
+                        {
+                            "Emp_No": "234324324",
+                            "Emp_Sur_Name_TH": "lgjoi",
+                            "Emp_Last_Name_TH": "tyutiyj"
+                        }
+                    ];
+                } else {
+                    load_rmr = [];
+                }
+
+                table.clear().draw();
+
+                load_rmr.forEach(function (item, index) {
+
+                    //var emp_image = findImageRole(item.Emp_No);
+                    var emp_image = '/Web_Overtime_Record/employee_image/' + item.Emp_No + '.jpg' || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                    table.row.add([
+                        '<div onclick="remove_roleEmp(\'' + item.Emp_No + '\')" style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                        '<div onclick="remove_roleEmp(\'' + item.Emp_No + '\')" style=" height: 100px; cursor: pointer;" > (' + item.Emp_No + ') ' + item.Emp_Sur_Name_TH + '  ' + item.Emp_Last_Name_TH + '</div>',
+                    ]).draw();
+                });
+    }
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

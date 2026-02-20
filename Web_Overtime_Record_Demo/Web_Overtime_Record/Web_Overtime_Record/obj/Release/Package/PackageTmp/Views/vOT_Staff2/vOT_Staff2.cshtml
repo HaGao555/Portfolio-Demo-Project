@@ -1,0 +1,1872 @@
+﻿
+@{
+    ViewBag.Title = "vOT_Staff2";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<style>
+
+
+    #btn_SaveRequest {
+        display: block;
+        margin-left: 10px;
+        color: #009b00;
+        border: 1px solid #009b00;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_SaveRequest:hover {
+            background: #009b00; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+
+    .radio-inputsS {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        border-radius: 0.5rem !important;
+        background-color: #EEE;
+        box-sizing: border-box;
+        box-shadow: 0 0 0px 1px rgba(0, 0, 0, 0.06);
+        padding: 0.25rem;
+        font-size: 14px;
+    }
+
+        .radio-inputsS .radioS {
+            flex: 1 1 auto;
+            text-align: center;
+            margin-bottom: 0px;
+        }
+
+            .radio-inputsS .radioS #Sgroup, #Sperson {
+                display: none;
+            }
+
+            .radio-inputsS .radioS .nameS {
+                display: flex;
+                cursor: pointer;
+                align-items: center;
+                justify-content: center;
+                border-radius: 0.5rem !important;
+                border: none;
+                padding: .5rem 0;
+                color: #000382;
+                transition: all .15s ease-in-out;
+            }
+
+            .radio-inputsS .radioS input:checked + .nameS {
+                background-color: #fff;
+                font-weight: 600;
+            }
+
+    #btn_CF_Cancel {
+        display: block;
+        margin-left: 10px;
+        color: #ff6e02;
+        border: 1px solid #ff6e02;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_CF_Cancel:hover {
+            background: #ff6e02; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+    #btn_Cancel_Cancel {
+        display: block;
+        margin-left: 10px;
+        color: #696969;
+        border: 1px solid #696969;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_Cancel_Cancel:hover {
+            background: #696969; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+    #btn_Cancel_Booking, #btn_sendcancel {
+        display: block;
+        margin-left: 10px;
+        color: #ae1100;
+        border: 1px solid #ae1100;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_Cancel_Booking:hover, #btn_sendcancel:hover {
+            background: #ae1100; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+</style>
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">ขอ OT / จองรถ</span>
+        </li>
+    </ul>
+</div>
+
+<div style="border: none !important;display: flex;justify-content: center;" class="portlet light bordered">
+    <div style="max-width: 850px;width: 100%;border-radius: 10px !important;" class="portlet light bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i style=" color: #000382 !important; " class="fa fa-envelope-o font-green"></i>
+                <span style=" color: #000382 !important; " class="caption-subject bold font-green uppercase">แบบฟอร์ม ขอทำงานล่วงเวลา / จองรถ</span>
+            </div>
+
+            <div class="caption" id="btn_status_backward" style='margin-left: 10px; display:none; cursor: pointer; margin-right: 10px; border: solid 1px #0051ff; padding: 10px; background-color: #0051ff; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;'>
+                <label style="cursor: pointer;color: #fff900;margin: 0;"> <strong>ย้อนหลัง</strong> </label>
+            </div>
+        </div>
+
+        <div class="portlet-body" style="height: auto;">
+            <form id="form_Requset_OT" class="form-horizontal" role="form" action="#">
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;justify-content: flex-end;">
+
+                    <div class="col-sm-4">
+                        <label style="color: #000382;font-size: 16px;font-weight: 600;" for="select2-single-input-sm" class="control-label">รหัสพนักงาน : </label>
+                        <label id="lb_emp_no" style="color: #000382;font-size: 16px;font-weight: 600;" for="select2-single-input-sm" class="control-label">...</label>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label style="color: #000382;font-size: 16px;font-weight: 600;" for="select2-single-input-sm" class="control-label">ชื่อ : </label>
+                        <label id="lb_emp_name" style="color: #000382;font-size: 16px;font-weight: 600;" for="select2-single-input-sm" class="control-label">...</label>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">วันที่</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <input type="date" id="repuest_date" class="form-control">
+                    </div>
+
+                </div>
+
+
+
+                <div style="border-top: 1px solid #ccc;margin: 30px 0 0px 0;position: relative;display: flex;justify-content: space-between;">
+                    <span style="margin-left: 20px;font-size:18px;position: relative;top: -0.6em;background: #fff;padding: 0 10px;"><strong> ทำงานล่วงเวลา </strong></span>
+                    <span id="statusAcknowText" style="color: #adadad; font-size:18px; position: relative; top: -0.6em; background: #fff; padding: 0 10px;"><strong> ( บันทึกการขอทำงานล่วงเวลา ) </strong></span>
+
+                    <div style="display: flex;align-items: center;position: absolute;left: 160px;top: -30px;background-color: #ffffff;padding: 10px;">
+                        <div class="switch-wrap">
+                            <input class="switch-input"
+                                   aria-label="switch"
+                                   name="switch_YOT"
+                                   id="switch_YOT"
+                                   type="checkbox"
+                                   hidden="" />
+                            <label class="switch-label" for="switch_YOT"></label>
+                            <span class="switch-marbles"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="div_main_RequestOT" style="display:none;">
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: flex-end;">
+
+                        <div class="col-sm-6" style="display: flex;justify-content: center;flex-direction: column;align-items: center;">
+
+                            <div class="row" style="margin-top: 5px; display: flex; width: 100%; justify-content: space-around; align-items: center; ">
+
+                                <div style=" width: 100% !important; " class="col-sm-3">
+                                    <label for="select2-single-input-sm" class="control-label">ระยะเวลาทำ OT</label>
+                                    <label for="select2-single-input-sm" class="control-label" style="font-size: 18px; color: red; ">*</label>
+                                    <select id="emp_timeOT" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+
+                                <div style=" width: 100% !important; " class="col-sm-3">
+                                    <label for="select2-single-input-sm" class="control-label">จำนวนชั่วโมง</label>
+                                    <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                                    <input disabled type="text" id="emp_hrs" class="form-control">
+                                </div>
+
+                            </div>
+
+                            <div class="row" style="margin-top: 5px; display: flex; width: 100%; justify-content: space-around; align-items: center; ">
+
+                                <div style=" width: 100% !important; " class="col-sm-3">
+                                    <label for="select2-single-input-sm" class="control-label">Supervisor</label>
+                                    <label id="dogjanssv" for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                                    <select id="emp_SSV" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                                <div style=" width: 100% !important; " class="col-sm-3">
+                                    <label for="select2-single-input-sm" class="control-label">Manager</label>
+                                    <label for="select2-single-input-sm" class="control-label" style="font-size: 18px; color: red; ">*</label>
+                                    <select id="emp_MGR" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div style=" display: flex; " class="col-sm-6">
+
+                            <div style="width: 100%;display: flex;flex-direction: column;align-items: center;" class="col-sm-3">
+                                <div style=" display: flex; flex-direction: column; align-items: center; border: 1px solid #000382; padding: 10px; border-radius: 10px !important; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px; ">
+                                    <label for="select2-single-input-sm" class="control-label">ชั่วโมง OT / สัปดาห์</label>
+                                    <label style=" font-size: 26px; font-weight: bold; " id="emp_weekHRS" for="select2-single-input-sm" class="control-label">0</label>
+                                </div>
+                            </div>
+
+                            <div style="width: 100%;display: flex;flex-direction: column;align-items: center;" class="col-sm-3">
+                                <div style=" display: flex; flex-direction: column; align-items: center; border: 1px solid #000382; padding: 10px; border-radius: 10px !important; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px; ">
+                                    <label for="select2-single-input-sm" class="control-label">ชั่วโมง OT / เดือน</label>
+                                    <label style=" font-size: 26px; font-weight: bold; " id="emp_monthHRS" for="select2-single-input-sm" class="control-label">0</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-bottom: 10px;display: flex;align-items: flex-start;justify-content: flex-end;">
+
+                        <div class="col-sm-6">
+                            <label for="select2-single-input-sm" class="control-label">เหตุผล</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="emp_reason" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="select2-single-input-sm" class="control-label">รายละเอียด</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <textarea type="text" id="emp_remark" class="form-control" placeholder="กรอกรายละเอียด..." style="height: 50px;resize: vertical;"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="display: flex;align-items: flex-end;">
+
+                        <div id="div_AN_RF" style="width: 100%;display: none;">
+
+                            <div class="row" style="display: flex;justify-content: center;">
+
+                                <div id="divbtn_send_cancel" class="col-sm-3">
+                                    <button id="btn_sendcancel" onclick="EmpCancelCase()" style="margin: 0; width: 100%; " type="button" class="btn dark btn-outline"><strong>ยกเลิกคำขอ</strong></button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="display: flex;align-items: flex-end;">
+
+                        <div id="div_EmpCancel" style="width: 100%;display: none;">
+
+                            <div class="row" style="margin-bottom: 20px;">
+
+                                <div class="col-sm-12">
+                                    <label for="select2-single-input-sm" class="control-label">เหตุผล</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <textarea type="text" id="emp_EmpRemarkCancel" class="form-control" placeholder="กรอกเหตุผล..." style="height: 50px;resize: vertical;"></textarea>
+                                </div>
+
+                            </div>
+
+                            <div id="div_CF_cancel" class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: center;">
+
+                                <div class="col-sm-3">
+                                    <button id="btn_CF_Cancel" onclick="EmpCF_Cancel()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>ยืนยันการยกเลิก</strong></button>
+                                </div>
+
+                                <div class="col-sm-3">
+                                    <button id="btn_Cancel_Cancel" onclick="EmpCancel_Cancel()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>ย้อนกลับ</strong></button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+
+
+
+                <div style="border-top: 1px solid #ccc;margin: 30px 0 0px 0;position: relative;display: flex;justify-content: space-between;">
+                    <span style="margin-left: 20px;font-size:18px;position: relative;top: -0.6em;background: #fff;padding: 0 10px;"><strong> จองรถ / อาหาร </strong></span>
+
+                    <div style="display: flex;align-items: center;position: absolute;left: 160px;top: -30px;background-color: #ffffff;padding: 10px;">
+                        <div class="switch-wrap">
+                            <input class="switch-input"
+                                   aria-label="switch"
+                                   name="switch_YOT2"
+                                   id="switch_YOT2"
+                                   type="checkbox"
+                                   hidden="" />
+                            <label class="switch-label" for="switch_YOT2"></label>
+                            <span class="switch-marbles"></span>
+                        </div>
+                    </div>
+
+                    <span id="statusBookingText" style="color: #adadad; font-size:18px; position: relative; top: -0.6em; background: #fff; padding: 0 10px;"><strong> ( บันทึกการจองรถ / อาหาร ) </strong></span>
+
+
+                </div>
+
+                <div id="div_main_RequestBUS">
+
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: flex-end;">
+
+                        <div class="col-sm-3">
+                            <div style="display: flex;align-items: center;">
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_usecar"
+                                           id="switch_usecar"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_usecar"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                                <label style="padding-top: 0px; margin-left: 20px; " for="select2-single-input-sm" class="control-label">ใช้รถ</label>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <label for="select2-single-input-sm" class="control-label">เวลา</label>
+                            <label for="select2-single-input-sm" class="control-label" style="font-size: 18px; color: red; ">*</label>
+                            <select disabled id="emp_selectTimeCar" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <label for="select2-single-input-sm" class="control-label">สายรถ</label>
+                            <label for="select2-single-input-sm" class="control-label" style="font-size: 18px; color: red; ">*</label>
+                            <select disabled id="emp_selectCar" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: flex-start;">
+
+                        <div style=" display: flex; justify-content: flex-start; " class="col-sm-3">
+                            <div style="display: flex;align-items: center;">
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_rice"
+                                           id="switch_rice"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_rice"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                                <label style="padding-top: 0px; margin-left: 20px; " for="select2-single-input-sm" class="control-label">ข้าว</label>
+                            </div>
+                        </div>
+
+                        <div style=" display: flex; justify-content: flex-start; " class="col-sm-3">
+                            <div style="display: flex;align-items: center;">
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_mb"
+                                           id="switch_mb"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_mb"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                                <label style="padding-top: 0px; margin-left: 20px; " for="select2-single-input-sm" class="control-label">ลูกชิ้น</label>
+                            </div>
+                        </div>
+
+                        <div style=" display: flex; justify-content: flex-start; " class="col-sm-2">
+                            <div style="display: flex;align-items: center;">
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_other"
+                                           id="switch_other"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_other"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                                <label style="padding-top: 0px; margin-left: 20px; " for="select2-single-input-sm" class="control-label">อื่นๆ</label>
+                            </div>
+                        </div>
+
+                        <div id="div_RemarkFood" style="display:none;" class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">อื่นๆ</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <textarea type="text" id="emp_otherFood" class="form-control" placeholder="ระบุรายการอาหาร..." style="height: 50px;resize: vertical;"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: center;">
+
+                        <div class="col-sm-3">
+                            <button id="btn_Cancel_Booking" onclick="EmpCancel_Booking()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>ยกเลิกการจอง</strong></button>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                    <div style="text-align: left; border-top: 1px solid #ccc; margin: 30px 0 30px 0; position: relative;"></div>
+
+                    <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: center;">
+
+                        <div id="divbtn_send_request" class="col-sm-3">
+                            <button id="btn_SaveRequest" onclick="EmpSendRequest()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>บันทึก</strong></button>
+                        </div>
+
+                    </div>
+
+
+            </form>
+    </div>
+
+
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    var SrequestDate = '@Html.Raw(ViewBag.requestDate)';
+    var SempNo = '@Html.Raw(ViewBag.empNo)';
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            if (SrequestDate != '') {
+
+                var Dataformat = SrequestDate.split('/');
+                Dataformat = Dataformat[2] + '-' + Dataformat[1] + '-' + Dataformat[0];
+
+                setTimeout(function () {
+                    $('#repuest_date').val(Dataformat).trigger('change');
+                }, 200)
+            } else {
+                $('#repuest_date').val(SetCurrentDate());
+            }
+
+            $('#switch_YOT2').prop('checked', true).trigger('change');
+
+            GetDataUser();
+
+            setTimeout(function () {
+                GetDDL();
+            }, 200)
+            setTimeout(function () {
+                SetValueOnInput();
+            }, 300)
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+
+            $('#HmyLoader').hide();
+
+        }
+    }
+
+    function SetCurrentDate() {
+        var NewDate = new Date().toISOString().split('T')[0];
+        return NewDate;
+    }
+
+    function CheckStatusRequestDate() {
+
+        var regDate = new Date($('#repuest_date').val());
+        var Datenow = new Date();
+
+        regDate.setHours(0, 0, 0, 0);
+        Datenow.setHours(0, 0, 0, 0);
+
+        $(`#emp_timeOT`).empty();
+        $(`#emp_timeOT`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        if (regDate < Datenow) {
+
+            $.each(DDL_time, function (index, e) {
+                $('#emp_timeOT').append($('<option></option>')
+                    .attr('value', e.time_id)
+                    .attr('type', e.day_type)
+                    .text(e.time_description));
+            });
+
+            $('#emp_hrs').val('0');
+
+        } else {
+
+            const filteredDDL = DDL_time.filter(item => item.retrospect != 'Y');
+
+            $.each(filteredDDL, function (index, e) {
+                $('#emp_timeOT').append($('<option></option>')
+                    .attr('value', e.time_id)
+                    .attr('type', e.day_type)
+                    .text(e.time_description));
+            });
+
+            $('#emp_hrs').val('0');
+
+        }
+
+    }
+
+    // ---------- GetDataUser ---------- //
+
+    var Obj_DataUser = [];
+    var DetailOTUserData = [];
+    var DataBooking = [];
+    var DataInfo = [];
+    var DataCalenda = [];
+
+    function GetDataUser() {
+
+        var emp_no = getCookie('Employee_No'); 
+        var position = getCookie('PositionID'); 
+        var section = getCookie('Section_Id'); 
+        var department = getCookie('DepartmentID'); 
+        var request_date = $('#repuest_date').val();
+
+        if (!emp_no.trim()) {
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login();
+                }
+            });
+        } else {
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GetDataUser", "cOT_Staff2")",
+                data: { emp_no: emp_no, request_date: request_date, department: department, section: section, position: position },
+                dataType: "json",
+                success: function (model) {
+
+                    Obj_DataUser = [];
+                    DetailOTUserData = [];
+                    DataBooking = [];
+                    DataInfo = [];
+                    DataCalenda = [];
+
+                    Obj_DataUser = model.DataUser;
+                    DetailOTUserData = model.DetailOTUserData;
+                    DataBooking = model.DataBooking;
+                    DataInfo = model.DataInfo;
+                    DataCalenda = model.DataCalenda;
+
+                    if (DataInfo.length > 0) {
+                        if (DataInfo[0].request_bus_status == 'Y') {
+                            setTimeout(function () {
+                                $('#switch_usecar').prop('checked', true).trigger('change');
+                            }, 500);
+                        }
+                    }
+
+
+
+                }
+            });
+        }
+    }
+
+    $('#switch_usecar').on('change', function (e) {
+
+        if ($('#switch_usecar').prop('checked') == true) {
+
+            $('#emp_selectTimeCar').prop('disabled', false);
+            $('#emp_selectCar').prop('disabled', false);
+
+            if (DataInfo.length > 0) {
+                if (DataCalenda.length > 0) {
+                    if (DataCalenda[0].DAY_STATUS == 'Y') {
+                        if (DataInfo[0].bus_route_holi_day) {
+                            $('#emp_selectCar').val(DataInfo[0].bus_route_holi_day).trigger('change');
+                        }
+                    } else {
+                        if (DataInfo[0].bus_route_working_day) {
+                            $('#emp_selectCar').val(DataInfo[0].bus_route_working_day).trigger('change');
+                        }
+                    }
+                } else {
+                    if (DataInfo[0].bus_route_working_day) {
+                        $('#emp_selectCar').val(DataInfo[0].bus_route_working_day).trigger('change');
+                    }
+                }
+            }
+
+            //GetBusForYou();
+
+        } else {
+
+            $('#emp_selectCar').prop('disabled', true);
+            $('#emp_selectTimeCar').prop('disabled', true);
+
+            $('#emp_selectCar').val(' ').trigger('change');
+            $('#emp_selectTimeCar').val(' ').trigger('change');
+
+        }
+
+    });
+
+    // ---------- GetDDL ---------- //
+
+        var DDL_dept = [];
+        var DDL_sec = [];
+        var DDL_post = [];
+        var DDL_reason = [];
+        var DDL_time = [];
+        var DDL_route = [];
+        var DDL_bustime = [];
+        var SSV_Detail = [];
+        var MGR_Detail = [];
+
+        function GetDDL() {
+
+            sec = getCookie('Section_Id');
+            dept = getCookie('DepartmentID'); 
+
+            if (!sec || !dept) {
+                Swal.fire({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                    icon: 'warning',
+                    confirmButtonText: 'ตกลง'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        go_Login();
+                    }
+                });
+            } else {
+
+                 $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GetDDL", "cOT_Staff2")",
+                    data: { dept: dept, sec: sec },
+                    dataType: "json",
+                    success: function (model) {
+
+                        DDL_dept = [];
+                        DDL_dept = model.DDL_dept;
+                        DDL_sec = [];
+                        DDL_sec = model.DDL_sec;
+                        DDL_post = [];
+                        DDL_post = model.DDL_post;
+                        DDL_reason = [];
+                        DDL_reason = model.DDL_reason;
+                        DDL_time = [];
+                        DDL_time = model.DDL_time;
+                        DDL_route = [];
+                        DDL_route = model.DDL_route;
+                        DDL_bustime = [];
+                        DDL_bustime = model.DDL_bustime;
+                        MGR_Detail = [];
+                        MGR_Detail = model.MGR_Detail;
+                        SSV_Detail = [];
+                        SSV_Detail = model.SSV_Detail;
+
+                        $(`#emp_MGR,#emp_SSV,#emp_reason,#emp_timeOT,#emp_selectCar,#emp_selectTimeCar`).empty();
+                        $(`#emp_MGR,#emp_SSV,#emp_reason,#emp_timeOT,#emp_selectCar,#emp_selectTimeCar`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(MGR_Detail, function (index, e) {
+                            $('#emp_MGR').append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                        });
+                        $.each(SSV_Detail, function (index, e) {
+                            $('#emp_SSV').append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                        });
+  
+                        $.each(DDL_reason, function (index, e) {
+                            $('#emp_reason').append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+                        }); 
+                        $.each(DDL_route, function (index, e) {
+                            $('#emp_selectCar').append($('<option></option>').attr('value', e.code).text(e.destination));
+                        });
+                        $.each(DDL_bustime, function (index, e) {
+                            $('#emp_selectTimeCar').append($('<option></option>').attr('value', e.bus_time_id).text(e.bus_time_description));
+                        });
+
+                        CheckStatusRequestDate();
+
+                        //var post_user = getCookie('PositionID');
+                        //var emono_user = getCookie('Employee_No');
+                        //if (post_user == 'P03' || post_user == 'P04') {
+                        //    $('#emp_SSV').val(emono_user).trigger('change');
+                        //}
+
+                    }
+                });
+
+            } 
+
+        }
+
+    // ---------- cal function ---------- //
+
+
+    function calculateHours(startTime, endTime, dayType) {
+        const [startHour, startMinute] = startTime.split(":").map(Number);
+        const [endHour, endMinute] = endTime.split(":").map(Number);
+
+        const now = new Date();
+        const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), startHour, startMinute);
+        let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), endHour, endMinute);
+
+        if (endDate < startDate) {
+            endDate.setDate(endDate.getDate() + 1);
+        }
+
+        var diffInMs = endDate - startDate;
+        var diffInHours;
+        if (diffInMs == 0) {
+            diffInHours = 0
+        } else {
+            diffInHours = Math.floor(diffInMs / (1000 * 60 * 60)); // ปัดเศษลงเป็นชั่วโมง
+        }
+
+        if (dayType == 'H' && (startHour < 12 && endHour > 12)) {
+            diffInHours -= 1;
+        }
+
+        const breakStart = new Date(startDate);
+        breakStart.setHours(0, 0, 0, 0); // 00:00
+
+        const breakEnd = new Date(startDate);
+        breakEnd.setHours(1, 0, 0, 0); // 01:00
+        if (breakEnd < startDate) breakEnd.setDate(breakEnd.getDate() + 1);
+        if (breakStart < startDate) breakStart.setDate(breakStart.getDate() + 1);
+
+        if (dayType === 'H' && startDate < breakEnd && endDate > breakStart) {
+            diffInHours -= 1;
+        }
+
+        return diffInHours;
+    }
+
+    // ---------- EmpSendRequest ---------- // 
+
+    function CountingTheDAy(dayRequest, STday, ETday, Pday) {
+
+        var DateReturn;
+
+        if (Pday == 'S') {
+
+            DateReturn = dayRequest + ' ' + STday;
+
+        } else if (Pday == 'E') {
+
+            STday = STday.split(':')[0];
+            STday = parseInt(STday, 10).toString();
+
+            var PETday = ETday.split(':')[0];
+            var PETday = parseInt(ETday, 10).toString();
+
+            var resulteD1
+            var resulteD2;
+
+            resulteD1 = parseInt(PETday) - parseInt(PETday);
+            if (resulteD1 < 0) {
+                resulteD1 = parseInt(resulteD1) * -1;
+            }
+            console.log('resulteD1 ' + resulteD1);
+            resulteD2 = parseInt(PETday) + parseInt(resulteD1);
+            console.log('resulteD2 ' + resulteD2);
+
+            if (PETday == 0 || (resulteD1 != 0 && resulteD2 >= 24)) {
+
+                console.log('+1');
+                var newDate = new Date(dayRequest);
+                newDate.setDate(newDate.getDate() + 1);
+                DateReturn = newDate.toISOString().split('T')[0] + ' ' + ETday;
+
+            } else {
+
+                console.log('+0');
+                DateReturn = dayRequest + ' ' + ETday;
+
+            }
+        }
+        return DateReturn
+    }
+
+    function EmpCancelCase() {
+
+        $('#div_EmpCancel').show();
+        $('#emp_EmpRemarkCancel').val('');
+        $('#emp_EmpRemarkCancel').prop('disabled', false);
+
+        //var status;
+        //if (DetailOTUserData.length > 0) {
+        //    status = DetailOTUserData[0].ot_status;
+        //} else {
+        //    status = '';
+        //}
+
+        //if (status != 'CP') {
+
+        //    EmpCF_Cancel();
+
+        //} else {
+        //    $('#div_EmpCancel').show();
+        //    $('#emp_EmpRemarkCancel').val('');
+        //    $('#emp_EmpRemarkCancel').prop('disabled', false);
+        //}
+
+
+
+    }
+
+    function EmpCancel_Cancel() {
+
+        $('#div_EmpCancel').hide();
+        $('#emp_EmpRemarkCancel').val('');
+        $('#emp_EmpRemarkCancel').prop('disabled', true);
+
+    }
+
+    function EmpCF_Cancel() {
+
+        if (DetailOTUserData.length > 0) {
+
+            var status;
+            if (DetailOTUserData.length > 0) {
+                status = DetailOTUserData[0].ot_status;
+            }
+
+            var p_remark_cancel = ($('#emp_EmpRemarkCancel').val() || '').trim();
+            var p_emp_no = (getCookie('Employee_No') || '').trim();
+            var p_request_date = ($('#repuest_date').val() || '').trim();
+
+                var data = {
+                    p_remark_cancel: p_remark_cancel,
+                    p_emp_no: p_emp_no,
+                    p_request_date: p_request_date,
+                    p_update_by: getCookie('Employee_No'),
+                    p_ot_status: status
+                };
+
+            if (!p_remark_cancel) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "เกิดข้อผิดพลาด",
+                        text: "กรุณาระบุเหตุผลในการขอยกเลิก!",
+                        confirmButtonText: 'ตกลง',
+                        backdrop: false,
+                        customClass: {
+                            popup: 'swal-inside-modal'
+                        }
+                    });
+            } else {
+
+                Swal.fire({
+                    title: 'ยกเลิก OT',
+                    text: 'ยืนยันการยกเลิก OT',
+                    icon: 'warning',
+                    confirmButtonText: 'ตกลง',
+                    cancelButtonText: "ยกเลิก",
+                    backdrop: false,
+                    showCancelButton: true,
+                    customClass: {
+                        popup: 'swal-inside-modal'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        $.ajax({
+                            type: "POST",
+                            url: '@Url.Action("EmpCF_Cancel", "cOT_Staff2")',
+                            data: data,
+                            dataType: "json",
+                            contentType: "application/x-www-form-urlencoded",
+                            success: function (model) {
+                                Swal.fire({
+                                    icon: "success",
+                                    title: "สำเร็จ",
+                                    text: "ส่งความประสงค์แล้ว!",
+                                    confirmButtonText: 'ตกลง',
+                                    backdrop: false,
+                                    customClass: {
+                                        popup: 'swal-inside-modal'
+                                    }
+                                });
+      
+                                load_page();
+
+                                var current_date = new Date();
+                                current_date.setHours(0, 0, 0, 0);
+
+                                var my_date_str = $('#repuest_date').val();
+                                var my_date = new Date(my_date_str);
+                                my_date.setHours(0, 0, 0, 0);
+
+                                if (my_date < current_date) {
+                                    $('#btn_status_backward').show();
+                                } else {
+                                    $('#btn_status_backward').hide();
+                                }
+
+                            },
+                            error: function (xhr, status, error) {
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "ล้มเหลว",
+                                    text: "การบันทึกข้อมูลล้มเหลว!",
+                                    confirmButtonText: 'ตกลง'
+                                });
+                            }
+                        });
+
+                        }
+                    });
+   
+                }
+
+            } else {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "ไม่พบข้อมูล!",
+                    confirmButtonText: 'ตกลง',
+                    backdrop: false,
+                    customClass: {
+                        popup: 'swal-inside-modal'
+                    }
+                });
+
+            }
+
+        }
+
+    // ---------- SetValueOnInput ---------- //
+
+    function SetValueOnInput() {
+
+        if (Obj_DataUser.length > 0) {
+
+            $('#lb_emp_no').text(Obj_DataUser[0].Emp_No);
+            $('#lb_emp_name').text(Obj_DataUser[0].Emp_Sur_Name_TH + ' ' + Obj_DataUser[0].Emp_Last_Name_TH);
+
+            var OTW = (Obj_DataUser[0].total_ot_hrs_in_week || '0');
+            var IntOTW = parseInt(OTW);
+            var colorOTW;
+
+            if (IntOTW < 10) {
+                colorOTW = { color: '#00c3aa' };
+            } else if (IntOTW >= 10 && IntOTW < 31) {
+                colorOTW = { color: '#14cb00' };
+            } else if (IntOTW >= 31 && IntOTW < 35) {
+                colorOTW = { color: '#d7d200' };
+            } else if (IntOTW >= 35 && IntOTW < 36) {
+                colorOTW = { color: '#ffa700' };
+            } else if (IntOTW >= 36) {
+                colorOTW = { color: '#ff0000' };
+            }
+
+            $('#emp_weekHRS').text(OTW).css(colorOTW);
+            $('#emp_monthHRS').text((Obj_DataUser[0].total_ot_hrs_in_month || '0'));
+
+            setTimeout(function () {
+
+                $(`#emp_timeOT`).val('4').trigger('change');
+
+            }, 500);  
+
+            // --------------------------------------------- //
+
+            if (DetailOTUserData.length > 0) {
+
+
+                if ((DetailOTUserData[0].ot_status == 'WS' || DetailOTUserData[0].ot_status == 'WM') && DetailOTUserData[0].personal_status != 'COT') {
+
+                    $('#statusAcknowText').text('( ส่งคำขอแล้ว )').css('color', '#009b00');
+                    $('#div_AN_RF').show();
+                    $('#divbtn_send_cancel').show();
+                    $('#div_EmpCancel').hide();
+                    $('#switch_YOT').prop('checked', true).trigger('change');
+
+                } else if (DetailOTUserData[0].personal_status == 'COT') {
+
+                    $('#div_EmpCancel').show();
+                    $('#emp_EmpRemarkCancel').val(DetailOTUserData[0].emp_cancel_remark);
+                    $('#emp_EmpRemarkCancel').prop('disabled', false);
+                    $('#statusAcknowText').text('( ยกเลิกแล้ว )').css('color', '#ae1100');
+
+                    $('#div_CF_cancel').hide();
+                    $('#divbtn_send_cancel').hide();
+
+                    $('#switch_YOT').prop('checked', false).trigger('change');
+
+
+                } else if (DetailOTUserData[0].ot_status == 'CP' && DetailOTUserData[0].personal_status != 'COT') {
+
+                    if (DetailOTUserData[0].personal_status == 'SRCOT' || DetailOTUserData[0].personal_status == 'MRCOT') {
+                        $('#div_AN_RF').show();
+                        $('#statusAcknowText').text('( กำลังพิจารณายกเลิกใบคำขอ OT )').css('color', '#ae1100');
+                        $('#switch_YOT').prop('checked', true).trigger('change');
+                        $('#divbtn_send_cancel').hide();
+                    } else {
+                        $('#div_AN_RF').show();
+                        $('#statusAcknowText').text('( อนุมัติแล้ว )').css('color', '#009b00');
+                        $('#switch_YOT').prop('checked', true).trigger('change');
+                        $('#divbtn_send_cancel').show();
+                    }
+  
+
+                } else if (DetailOTUserData[0].ot_status == 'RC') {
+
+                    $('#statusAcknowText').text('( ยังไม่ส่งอนุมัติ )').css('color', '#b2e0fb');
+                    $('#switch_YOT').prop('checked', true).trigger('change');
+
+                } else if (DetailOTUserData[0].ot_status == 'RJ') {
+
+                    $('#statusAcknowText').text('( ไม่อนุมัติ )').css('color', '#ae1100');
+                    $('#switch_YOT').prop('checked', false).trigger('change');
+                }
+
+                setTimeout(function () {
+
+                    $(`#emp_reason`).val(DetailOTUserData[0].reason).trigger('change');
+                    $(`#emp_timeOT`).val(DetailOTUserData[0].time_period).trigger('change');
+                    $('#emp_SSV').val(DetailOTUserData[0].ssv_send_to ? DetailOTUserData[0].ssv_send_to : ' ').trigger('change');
+
+                    var postUser = getCookie('PositionID');
+                    var CpostUser = ['P05', 'P06', 'P03', 'P04', 'P13'];
+                    if (CpostUser.includes(postUser) || $('#emp_SSV option').length <= 1) {
+                        $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#eef1f5');
+                        $('#emp_SSV').attr('disabled', true);
+                        //$('#dogjanssv').css('opacity', '0');
+                    } else {
+                        $('#emp_SSV').attr('disabled', false);
+                        //$('#dogjanssv').css('opacity', '');
+                    }
+
+                    $(`#emp_MGR`).val(DetailOTUserData[0].mgr_send_to).trigger('change');
+
+                }, 500);
+
+                $('#emp_remark').val(DetailOTUserData[0].remark);
+
+
+
+            } else {
+
+                $('#statusAcknowText').text('( บันทึกการขอทำงานล่วงเวลา )').css('color', '#adadad');
+                $('#emp_remark').val('').css('background-color', '#ffeaea');;
+
+                $(`#emp_reason`).val(' ').trigger('change');
+                $(`#emp_timeOT`).val(' ').trigger('change');
+                $(`#emp_SSV`).val(' ').trigger('change');
+                $(`#emp_MGR`).val(' ').trigger('change');
+                $('#div_EmpCancel').hide();
+                $('#div_AN_RF').hide();
+                $('#divbtn_send_cancel').hide();
+
+            }
+
+            if (DataBooking.length > 0) {
+
+                $('#btn_Cancel_Booking').show();
+
+                $('#statusBookingText').text('( จองแล้ว )').css('color', '#009b00');
+
+                if (DataBooking[0].bus_status == 'Y') {
+                    $('#switch_usecar').prop('checked', true);
+                    $('#emp_selectCar').prop('disabled', false);
+                    $('#emp_selectTimeCar').prop('disabled', false);
+                    setTimeout(function () {
+                        $('#emp_selectCar').val(DataBooking[0].bus_route).trigger('change');
+                        $('#emp_selectTimeCar').val(DataBooking[0].booking_time).trigger('change');
+                    }, 500);
+
+                } else {
+                    $('#switch_usecar').prop('checked', false);
+                    $('#emp_selectCar').prop('disabled', true);
+                    $('#emp_selectTimeCar').prop('disabled', true);
+                }
+
+                if (DataBooking[0].rice_status == 'Y') {
+                    $('#switch_rice').prop('checked', true);
+                } else {
+                    $('#switch_rice').prop('checked', false);
+                }
+
+                if (DataBooking[0].meatball_status == 'Y') {
+                    $('#switch_mb').prop('checked', true);
+                } else {
+                    $('#switch_mb').prop('checked', false);
+                }
+
+                if (DataBooking[0].other_food_status == 'Y') {
+                    $('#switch_other').prop('checked', true);
+                    $('#div_RemarkFood').show();
+                    $('#emp_otherFood').val(DataBooking[0].other_food_comment);
+                } else {
+                    $('#switch_other').prop('checked', false);
+                    $('#div_RemarkFood').hide();
+                    $('#emp_otherFood').val('');
+                }
+
+            } else {
+
+                $('#btn_Cancel_Booking').hide();
+                $('#statusBookingText').text('( บันทึกการจองรถ / อาหาร )').css('color', '#adadad');
+                $('#div_RemarkFood').hide();
+
+                $('#switch_other').prop('checked', false);
+                $('#switch_mb').prop('checked', false);
+                $('#switch_rice').prop('checked', false);
+                $('#emp_selectTimeCar').val('7').trigger('change');
+            }
+
+
+        }
+
+    }
+
+    $('#emp_timeOT').on('change', function (e) {
+
+        if (($('#emp_timeOT').val() || '').trim() != '') {
+
+            const textval = ($(`#emp_timeOT option:selected`).text() || '');
+            var selectedOption = $(`#emp_timeOT option:selected`);
+            var selectedType = selectedOption.attr('type');
+
+            var STday = textval.split('-')[0].trim();
+            var ETday = textval.split('-')[1].trim();
+
+            if (textval != '') {
+                $('#emp_hrs').val(calculateHours(STday, ETday, selectedType));
+            } else {
+                $('#emp_hrs').val('0');
+            }
+
+        } else {
+            $('#emp_hrs').val('0');
+        }
+
+        if ($('#emp_hrs').val() != '0') {
+            $('#emp_timeOT').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+        } else {
+            $('#emp_timeOT').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+        }
+
+    });
+
+    $('#switch_other').on('change', function (e) {
+
+        if ($('#switch_other').prop('checked') == true) {
+
+            $('#div_RemarkFood').show();
+
+        } else {
+
+            $('#div_RemarkFood').hide();
+            $('#emp_otherFood').val('');
+
+        }
+
+    });
+
+    $('#emp_SSV').on('change', function () {
+
+        var sl_SSV = ($('#emp_SSV').val() || '').trim();
+        if (sl_SSV == '') {
+            $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+        } else {
+            $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+        }
+
+    });
+
+    $('#emp_MGR').on('change', function () {
+
+        var sl_MRG = ($('#emp_MGR').val() || '').trim();
+        if (sl_MRG == '') {
+            $('#emp_MGR').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+        } else {
+            $('#emp_MGR').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+        }
+
+    });
+
+    $('#emp_remark').on('keyup', function () {
+
+        var emp_remark = ($('#emp_remark').val() || '').trim();
+        if (emp_remark == '') {
+            $('#emp_remark').css('background-color', '#ffeaea');
+        } else {
+            $('#emp_remark').css('background-color', '#d5ffda');
+        }
+
+    });
+
+    $('#emp_reason').on('change', function () {
+
+        var sl_reason = ($('#emp_reason').val() || '').trim();
+        if (sl_reason == '') {
+            $('#emp_reason').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+        } else {
+            $('#emp_reason').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+        }
+
+    });
+
+    $('#switch_YOT').on('change', function (e) {
+
+        if ($('#switch_YOT').prop('checked') == true) {
+
+            $('#div_main_RequestOT').show();
+
+            if (DetailOTUserData.length > 0) {
+                $('#emp_timeOT').val(DetailOTUserData[0].time_period).trigger('change');
+                $('#emp_SSV').val(DetailOTUserData[0].ssv_send_to ? DetailOTUserData[0].ssv_send_to : ' ').trigger('change');
+                $('#emp_MGR').val(DetailOTUserData[0].mgr_send_to).trigger('change');
+                $('#emp_reason').val(DetailOTUserData[0].reason).trigger('change');
+                $('#emp_remark').val(DetailOTUserData[0].remark);
+            }
+
+            if ($('#emp_hrs').val() == '0') {
+                $('#emp_timeOT').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+            } else {
+                $('#emp_timeOT').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+            }
+
+            var sl_SSV = ($('#emp_SSV').val() || '').trim();
+            if (sl_SSV == '') {
+                $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+            } else {
+                $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+            }
+
+            var sl_MRG = ($('#emp_MGR').val() || '').trim();
+            if (sl_MRG == '') {
+                $('#emp_MGR').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+            } else {
+                $('#emp_MGR').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+            }
+
+            var sl_reason = ($('#emp_reason').val() || '').trim();
+            if (sl_reason == '') {
+                $('#emp_reason').next('.select2-container').find('.select2-selection').css('background-color', '#ffeaea');
+            } else {
+                $('#emp_reason').next('.select2-container').find('.select2-selection').css('background-color', '#d5ffda');
+            }
+
+            var emp_remark = ($('#emp_remark').val() || '').trim();
+            if (emp_remark == '') {
+                $('#emp_remark').css('background-color', '#ffeaea');
+            } else {
+                $('#emp_remark').css('background-color', '#d5ffda');
+            }
+
+            //var post_user = getCookie('PositionID');
+            //var emono_user = getCookie('Employee_No');
+            //if (post_user == 'P03' || post_user == 'P04') {
+            //    $('#emp_SSV').val(emono_user).trigger('change');
+            //}
+
+            var postUser = getCookie('PositionID');
+            var CpostUser = ['P05', 'P06', 'P03', 'P04'];
+            if (CpostUser.includes(postUser) || $('#emp_SSV option').length <= 1) {
+                $('#emp_SSV').next('.select2-container').find('.select2-selection').css('background-color', '#eef1f5');
+                $('#emp_SSV').attr('disabled', true);
+                //$('#dogjanssv').css('opacity', '0');
+            } else {
+                $('#emp_SSV').attr('disabled', false);
+                //$('#dogjanssv').css('opacity', '');
+            }
+
+
+        } else {
+
+            $('#div_main_RequestOT').hide();
+            $('#emp_timeOT').val('4').trigger('change');
+            $('#emp_SSV').val(' ').trigger('change');
+            $('#emp_MGR').val(' ').trigger('change');
+            $('#emp_reason').val(' ').trigger('change');
+            $('#emp_remark').val(' ').trigger('change');
+        }
+
+    });
+
+    $('#switch_YOT2').on('change', function (e) {
+
+        if ($('#switch_YOT2').prop('checked') == true) {
+
+            $('#div_main_RequestBUS').show();
+
+        } else {
+
+            $('#div_main_RequestBUS').hide();
+ 
+        }
+
+    });
+
+    // ---------- Save ----------- //
+
+    function EmpSendRequest() {
+
+        // --------- OT --------- //
+
+        var hSelectTimeText = $('#emp_timeOT option:selected').text();;
+        var STday = hSelectTimeText.split('-')[0].trim();
+        var ETday = hSelectTimeText.split('-')[1].trim();
+        var dayRequest = ($('#repuest_date').val() || '').trim();
+        var startDateTime = CountingTheDAy(dayRequest, STday, ETday, 'S');
+        var endDateTime = CountingTheDAy(dayRequest, STday, ETday, 'E');
+
+        var ck_status;
+        if (DetailOTUserData.length > 0) {
+            if (DetailOTUserData[0].ot_status == 'CP' && (DetailOTUserData[0].personal_status == 'MAP'
+                || DetailOTUserData[0].personal_status == 'SRCOT'
+                || DetailOTUserData[0].personal_status == 'MRCOT')) {
+                ck_status = 'N'
+            }
+        }
+
+        var p_emp_no = (getCookie('Employee_No') || '').trim();
+        var p_emp_name = ($('#lb_emp_name').text() || '').trim();
+        var p_dept = (getCookie('DepartmentID') || '').trim();
+        var p_sec = (getCookie('Section_Id') || '').trim();
+        var p_request_date = ($('#repuest_date').val() || '').trim();
+        var p_time_period = ($('#emp_timeOT').val() || '').trim();
+        var p_strat_time = startDateTime;
+        var p_end_time = endDateTime;
+        var p_hrs = ($('#emp_hrs').val() || '').trim();
+
+        var p_ssv = ($('#emp_SSV').val() || '').trim();
+        var p_mgr = ($('#emp_MGR').val() || '').trim();
+
+        var p_ot_status;
+        if (p_hrs == '0') {
+            p_ot_status = 'N';
+        } else {
+            p_ot_status = 'W';
+        }
+
+        var p_reason = ($('#emp_reason').val() || '').trim();
+        var p_reason_text = ($('#emp_reason option:selected').text() || '').trim();
+        var p_remark = ($('#emp_remark').val() || '').trim();
+
+        var p_hrs_week = $('#emp_weekHRS').text();
+        var p_hrs_month = $('#emp_monthHRS').text();
+
+        var p_backward_status;
+
+        var current_date = new Date();
+        current_date.setHours(0, 0, 0, 0);
+
+        var select_date = $('#repuest_date').val();
+        select_date = new Date(select_date);
+        select_date.setHours(0, 0, 0, 0);
+
+        if (current_date > select_date) {
+            p_backward_status = 'Y';
+        } else {
+            p_backward_status = 'N';
+        }
+
+
+        // --------- Booking -------- //
+
+        var p_bus_time = ($('#emp_selectTimeCar').val() || '').trim();
+        var p_bus_time_text = ($('#emp_selectTimeCar option:selected').text() || '').trim();
+        var p_route_code = ($('#emp_selectCar').val() || '').trim();
+        var p_other_remark = ($('#emp_otherFood').val() || '').trim();
+        var p_time = ($('#emp_selectTimeCar').val() || '').trim();
+
+        var p_caes_id = '0';
+        var p_case_status;
+
+        if (DataBooking.length > 0) {
+            p_case_status = 'UPDATE';
+        } else {
+            p_case_status = 'NEW';
+        }
+
+        var p_book_car;
+        if ($('#switch_usecar').prop('checked') == true) {
+            p_book_car = 'Y';
+        } else {
+            p_book_car = 'N';
+        }
+
+        var p_rice_status;
+        if ($('#switch_rice').prop('checked') == true) {
+            p_rice_status = 'Y';
+        } else {
+            p_rice_status = 'N';
+        }
+
+        var p_meatball_status;
+        if ($('#switch_mb').prop('checked') == true) {
+            p_meatball_status = 'Y';
+        } else {
+            p_meatball_status = 'N';
+        }
+
+        var p_other_status;
+        if ($('#switch_other').prop('checked') == true) {
+            p_other_status = 'Y';
+        } else {
+            p_other_status = 'N';
+        }
+
+        if ($('#switch_YOT').prop('checked') == true) {
+            ck_status = 'Y';
+        } else {
+            ck_status = 'N';
+        }
+
+
+        var data = {
+            p_emp_no: p_emp_no,
+            p_emp_name: p_emp_name,
+            p_dept: p_dept,
+            p_sec: p_sec,
+            p_request_date: p_request_date,
+            p_time_period: p_time_period,
+            p_strat_time: p_strat_time,
+            p_end_time: p_end_time,
+            p_hrs: p_hrs,
+            p_ssv: p_ssv,
+            p_mgr: p_mgr,
+            p_ot_status: p_ot_status,
+            p_reason: p_reason,
+            p_remark: p_remark,
+            p_reason_text: p_reason_text,
+            p_hrs_week: p_hrs_week,
+            p_hrs_month: p_hrs_month,
+            p_backward_status: p_backward_status,
+
+            p_bus_time: p_bus_time,
+            p_route_code: p_route_code,
+            p_other_remark: p_other_remark,
+            p_time: p_time,
+            p_caes_id: p_caes_id,
+            p_case_status: p_case_status,
+            p_book_car: p_book_car,
+            p_rice_status: p_rice_status,
+            p_meatball_status: p_meatball_status,
+            p_other_status: p_other_status,
+
+            p_bus_time_text: p_bus_time_text,
+            hSelectTimeText: hSelectTimeText,
+            ck_status: ck_status
+        };
+
+        var hasError = false;
+
+        if (!dayRequest) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก วันที่!",
+                confirmButtonText: 'ตกลง'
+            });
+
+            hasError = true;
+
+        }
+
+        //var postUser = getCookie('PositionID');
+        //var CpostUser = ['P05', 'P06', 'P03', 'P04'];
+        //if (!CpostUser.includes(postUser) && $('#emp_SSV option').length > 1) {
+        //    if (!p_ssv) {
+
+        //        Swal.fire({
+        //            icon: "warning",
+        //            title: "เกิดข้อผิดพลาด",
+        //            text: "กรุณาเลือก Supervisor ผู้อนุมัติ!",
+        //            confirmButtonText: 'ตกลง'
+        //        });
+
+        //        hasError = true;
+
+        //    }
+        //} else {
+        //    if ($('#emp_SSV option').length <= 1) {
+        //        if (!p_ssv) {
+
+        //            Swal.fire({
+        //                icon: "warning",
+        //                title: "เกิดข้อผิดพลาด",
+        //                text: "กรุณาเลือก Supervisor ผู้อนุมัติ!",
+        //                confirmButtonText: 'ตกลง'
+        //            });
+
+        //            hasError = true;
+
+        //        }
+        //    }
+        //}
+
+        var YOT_switch;
+        if ($('#switch_YOT').prop('checked') == true) {
+            YOT_switch = 'Y';
+        } else {
+            YOT_switch = 'N';
+        }
+
+        if (YOT_switch == 'Y') {
+
+            if (!p_reason) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือก เหตุผล!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+                hasError = true;
+
+            } else if (!p_remark) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณากรอก หมายเหตุ!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+                hasError = true;
+
+            }
+            //else if (!p_ssv) {
+
+            //    Swal.fire({
+            //        icon: "warning",
+            //        title: "เกิดข้อผิดพลาด",
+            //        text: "กรุณาเลือก Supervisor ผู้อนุมัติ!",
+            //        confirmButtonText: 'ตกลง'
+            //    });
+
+            //    hasError = true;
+
+            //}
+            else if (!p_mgr) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือก Manager ผู้อนุมัติ!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+                hasError = true;
+
+            } else if (p_hrs == '0') {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือกเวลาทำ OT ให้ถูกต้อง!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+                hasError = true;
+
+            }
+
+        }
+
+        if (p_book_car == 'Y') {
+
+            if (!p_route_code) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือกสายรถ!",
+                    confirmButtonText: 'ตกลง',
+                    backdrop: false,
+                    customClass: {
+                        popup: 'swal-inside-modal'
+                    }
+                });
+
+                hasError = true;
+
+            } else if (!p_time) {
+
+                console.log('a');
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือกเวลา!",
+                    confirmButtonText: 'ตกลง',
+                    backdrop: false,
+                    customClass: {
+                        popup: 'swal-inside-modal'
+                    }
+                });
+
+                hasError = true;
+
+            } else if (p_other_status == 'Y' && !p_other_remark) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาระบุอาหารที่ต้องการ!",
+                    confirmButtonText: 'ตกลง',
+                    backdrop: false,
+                    customClass: {
+                        popup: 'swal-inside-modal'
+                    }
+                });
+
+                hasError = true;
+
+            }
+
+        } 
+
+
+        if (hasError == false) {
+
+            var textOTR;
+            if (YOT_switch == 'Y') {
+                textOTR = `OT เวลา ${hSelectTimeText}`;
+            } else {
+                textOTR = '';
+            }
+
+            var textCBR;
+            if (p_book_car == 'Y') {
+                textCBR = `จองรถ เวลา ${p_bus_time_text}`;
+            } else {
+                textCBR = '';
+            }
+
+            var textAND;
+            if (p_book_car == 'Y' && YOT_switch == 'Y') {
+                textAND = ` และ `;
+            } else {
+                textAND = '';
+            }
+
+            Swal.fire({
+                title: 'ยืนยัน',
+                text: `ยืนยันการบันทึก ${textOTR} ${textAND} ${textCBR}`,
+                icon: 'warning',
+                confirmButtonText: 'ตกลง',
+                cancelButtonText: "ยกเลิก",
+                backdrop: false,
+                showCancelButton: true,
+                customClass: {
+                    popup: 'swal-inside-modal'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    $.ajax({
+                        url: '@Url.Action("EmpSendRequest", "cOT_Staff2")',
+                        type: 'POST',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (response) {
+                            if (response.success) {
+
+                                Swal.fire({
+                                    icon: "success",
+                                    title: "สำเร็จ",
+                                    text: response.message,
+                                    confirmButtonText: 'ตกลง',
+                                    backdrop: false,
+                                    customClass: {
+                                        popup: 'swal-inside-modal'
+                                    }
+                                });
+
+                                load_page();
+                                var current_date = new Date();
+                                current_date.setHours(0, 0, 0, 0);
+
+                                var my_date_str = $('#repuest_date').val();
+                                var my_date = new Date(my_date_str);
+                                my_date.setHours(0, 0, 0, 0);
+
+                                if (my_date < current_date) {
+                                    $('#btn_status_backward').show();
+                                } else {
+                                    $('#btn_status_backward').hide();
+                                }
+                                //SetValueOnInput();
+
+                            } else {
+
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "ล้มเหลว",
+                                    text: response.errorDetails || "การบันทึกข้อมูลล้มเหลว!",
+                                    confirmButtonText: 'ตกลง'
+                                });
+                            }
+                        }
+                    });
+
+                }
+            });
+
+        }
+
+    }
+
+    // ---------- EmpCancel_Booking ---------- //
+
+        function EmpCancel_Booking() {
+            var p_create_by = (getCookie('Employee_No') || '').trim();
+            var p_request_date = ($('#repuest_date').val() || '').trim();
+
+            var data = {
+                p_request_date: p_request_date,
+                p_create_by: p_create_by
+            };
+
+            Swal.fire({
+                title: 'ยืนยัน',
+                text: 'ยืนยันที่จะยกเลิกการจอง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง',
+                cancelButtonText: 'ยกเลิก',
+                backdrop: false,
+                showCancelButton: true,
+                customClass: {
+                    popup: 'swal-inside-modal'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("EmpCancel_Booking", "cOT_Staff2")',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+                            Swal.fire({
+                                icon: "success",
+                                title: "สำเร็จ",
+                                text: "ส่งความประสงค์แล้ว!",
+                                confirmButtonText: 'ตกลง',
+                                backdrop: false,
+                                customClass: {
+                                    popup: 'swal-inside-modal'
+                                }
+                            });
+
+                            load_page();
+
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "การบันทึกข้อมูลล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+    $('#repuest_date').on('change', function () {
+
+        GetDataUser();
+        setTimeout(function () {
+            GetDDL();
+        }, 200)
+        setTimeout(function () {
+            SetValueOnInput();
+        }, 300)
+
+        var current_date = new Date();
+        current_date.setHours(0, 0, 0, 0);
+
+        var my_date_str = $('#repuest_date').val();
+        var my_date = new Date(my_date_str);
+        my_date.setHours(0, 0, 0, 0);
+
+        if (my_date < current_date) {
+            $('#btn_status_backward').show();
+        } else {
+            $('#btn_status_backward').hide();
+        }
+
+
+        CheckStatusRequestDate();
+
+    });
+
+
+
+</script>
+
+
+
+
+
+

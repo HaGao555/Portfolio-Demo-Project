@@ -1,0 +1,2375 @@
+﻿
+@{
+    ViewBag.Title = "vListOrder";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | List Order</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.css" />
+
+    <style>
+
+        .dropzone {
+            background: white;
+            border-radius: 5px;
+            border: 2px dashed rgb(0, 135, 247);
+            border-image: none;
+            /*max-width: 500px;*/
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+
+        .custom-select-wrapperE {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+        }
+
+        .custom-selectE {
+            position: relative;
+            display: flex;
+            cursor: pointer;
+            user-select: none;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .custom-select-triggerE {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .custom-optionsE {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 10;
+        }
+
+        .custom-optionE {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+            .custom-optionE:hover {
+                background-color: #f0f0f0;
+            }
+
+
+
+
+        .custom-select-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+        }
+
+        .custom-select {
+            position: relative;
+            display: flex;
+            cursor: pointer;
+            user-select: none;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .custom-options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 10;
+        }
+
+        .custom-option {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+            .custom-option:hover {
+                background-color: #f0f0f0;
+            }
+
+
+
+
+        .swal-overlay {
+            z-index: 99999999 !important;
+        }
+
+        .project-row td {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+
+        .process-row td {
+            background-color: lightblue;
+            font-style: italic;
+        }
+
+
+
+
+        /* สีพื้นหลังของแถวโปรเจกต์ */
+        .project-row {
+            background-color: #f5f5f5;
+        }
+
+        /* สีพื้นหลังของแถวโปรเซส */
+        .process-row {
+            background-color: #ebebeb;
+        }
+
+        /* ปุ่มแก้ไขและลบ */
+        .table .btn {
+            margin-right: 5px;
+        }
+
+        .icheckbox_minimal-grey input.icheck {
+            display: block;
+        }
+
+
+        .custom-select-trigger.disabled {
+            pointer-events: none;
+            background-color: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .custom-select-triggerE.disabled {
+            pointer-events: none;
+            background-color: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+
+
+
+
+
+
+        .switch {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            margin: -30px 0 0 -75px;
+            background: #a5d3dd;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+        }
+
+            .switch span {
+                position: absolute;
+                width: 20px;
+                height: 4px;
+                top: 50%;
+                left: 50%;
+                margin: -2px 0px 0px -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch label {
+            cursor: pointer;
+            color: rgba(0,0,0,0.2);
+            width: 60px;
+            line-height: 50px;
+            transition: all 0.2s ease;
+        }
+
+        label[for=Ocheck_SC_point_Y] {
+            position: absolute;
+            left: 0px;
+            height: 20px;
+        }
+
+        label[for=Ocheck_SC_point_N] {
+            position: absolute;
+            right: 0px;
+        }
+
+        #Ocheck_SC_point_N:checked ~ .switch {
+            background: #ff866a;
+        }
+
+            #Ocheck_SC_point_N:checked ~ .switch span {
+                background: #fff;
+                margin-left: -8px;
+            }
+
+                #Ocheck_SC_point_N:checked ~ .switch span:after {
+                    background: #fff;
+                    height: 20px;
+                    margin-top: -8px;
+                    margin-left: 8px;
+                }
+
+        #Ocheck_SC_point_Y:checked ~ .switch label[for=Ocheck_SC_point_Y] {
+            color: #fff;
+        }
+
+        #Ocheck_SC_point_N:checked ~ .switch label[for=Ocheck_SC_point_N] {
+            color: #fff;
+        }
+
+
+
+
+    </style>
+    <style>
+
+        .switch2 {
+            /*position: absolute;*/
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            /*margin: -30px 0 0 -75px;*/
+            background: #a5d3dd;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+        }
+
+            .switch2 span {
+                position: relative;
+                width: 20px;
+                height: 4px;
+                top: 50%;
+                left: 50%;
+                margin: -58px 0 0 -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch2 span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch2 label {
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.2);
+            width: 60px;
+            line-height: 50px;
+            transition: all 0.2s ease;
+        }
+
+        /* Styling for when 'No' is selected */
+        #LOedit_check_SC_point_N:checked ~ .switch2 {
+            background: #ff866a;
+        }
+
+            #LOedit_check_SC_point_N:checked ~ .switch2 span {
+                background: #fff;
+                margin-left: -10px;
+            }
+
+                #LOedit_check_SC_point_N:checked ~ .switch2 span:after {
+                    background: #fff;
+                    height: 20px;
+                    margin-top: -8px;
+                    margin-left: 8px;
+                }
+
+            #LOedit_check_SC_point_N:checked ~ .switch2 label[for=LOedit_check_SC_point_N] {
+                color: #fff;
+            }
+
+        /* Styling for when 'SC' is selected (default) */
+        #LOedit_check_SC_point_Y:checked ~ .switch2 label[for=LOedit_check_SC_point_Y] {
+            color: #fff;
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Check List (เพิ่มรายการ)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <select id="select_add_listO_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควมคุม)</label>
+                                                <select id="select_add_listO_conno" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Sheet Name (ชื่อเอกสาร)</label>
+                                                <input type="text" id="input_listO_sheet" class="form-control" disabled>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                                <input type="text" id="input_listO_equipment" class="form-control" disabled>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">List Order Name (ชื่อรายการ)</label>
+                                                <textarea type="text" id="input_listO_listO" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                            </div>
+
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                <select id="select_add_listO_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+
+                                            <div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4" style="margin-top: 50px;">
+ 
+                                                    <div class="toggle-radio">
+                                                        <input type="radio" name="Ocheck_SC_point" id="Ocheck_SC_point_Y" value="Y">
+                                                        <input type="radio" name="Ocheck_SC_point" id="Ocheck_SC_point_N" value="N" checked>
+                                                        <div class="switch">
+                                                            <label for="Ocheck_SC_point_Y">SC</label>
+                                                            <label for="Ocheck_SC_point_N">No</label>
+                                                            <span></span>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+                                                <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label"> เลือก SC Point</label>
+                                                    <div class="custom-select">
+                                                        <div class="custom-select-trigger disabled">เลือก SC point</div>
+                                                        <div class="custom-options">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">Remark (หมายเหตุ)</label>
+                                                    <textarea type="text" id="input_listO_remark" class="form-control" placeholder="Enter remark..." style="resize: vertical;" disabled></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-12">
+
+                                                    <div id="dropzone">
+                                                        <div class="dropzone needsclick" id="demo-upload" enctype="multipart/form-data" action=" ~/upload/image" method="post">
+                                                            <div class="dz-message needsclick">
+                                                                Drop files here or click to upload.<br>
+                                                                <span class="note needsclick">(This is just a demo dropzone. Selected files are <strong>not</strong> actually uploaded.)</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div id="preview-template" style="display: none;">
+                                                        <div class="dz-preview dz-file-preview">
+                                                            <div class="dz-image"><img data-dz-thumbnail /></div>
+                                                            <div class="dz-details">
+                                                                <div class="dz-size"><span data-dz-size></span></div>
+                                                                <div class="dz-filename"><span data-dz-name></span></div>
+                                                            </div>
+                                                            <div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress></span></div>
+                                                            <div class="dz-error-message"><span data-dz-errormessage></span></div>
+                                                            <div class="dz-success-mark">
+                                                                <svg width="54px" height="54px">
+                                                                    <g fill="none" fill-rule="evenodd">
+                                                                        <path d="M23.5,31.8431458 L18.2,26.5431458 C17.8131458,26.1562917 17.1868542,26.1562917 16.8,26.5431458 C16.4131458,26.9300008 16.4131458,27.5562917 16.8,27.9431458 L22.7431458,33.8862917 C23.1292917,34.2731458 23.7562917,34.2731458 24.1431458,33.8862917 L38.8,19.2291458 C39.1868542,18.8422917 39.1868542,18.2150008 38.8,17.8281458 C38.4131458,17.4412917 37.7868542,17.4412917 37.4,17.8281458 L23.5,31.8431458 Z" fill="#FFFFFF"></path>
+                                                                    </g>
+                                                                </svg>
+                                                            </div>
+                                                            <div class="dz-error-mark">
+                                                                <svg width="54px" height="54px">
+                                                                    <g fill="none" fill-rule="evenodd">
+                                                                        <g fill="#FFFFFF">
+                                                                            <path d="M32.1,29.8431458 L27.7,25.4431458 L23.3,29.8431458 C22.9131458,30.2300008 22.2868542,30.2300008 21.9,29.8431458 C21.5131458,29.4562917 21.5131458,28.8300008 21.9,28.4431458 L26.3,24.0431458 L21.9,19.6431458 C21.5131458,19.2562917 21.5131458,18.6300008 21.9,18.2431458 C22.2868542,17.8562917 22.9131458,17.8562917 23.3,18.2431458 L27.7,22.6431458 L32.1,18.2431458 C32.4868542,17.8562917 33.1131458,17.8562917 33.5,18.2431458 C33.8868542,18.6300008 33.8868542,19.2562917 33.5,19.6431458 L29.1,24.0431458 L33.5,28.4431458 C33.8868542,28.8300008 33.8868542,29.4562917 33.5,29.8431458 C33.1131458,30.2300008 32.4868542,30.2300008 32.1,29.8431458 Z"></path>
+                                                                        </g>
+                                                                    </g>
+                                                                </svg>
+                                                            </div>
+                                                            <a class="dz-remove" href="javascript:undefined;" data-dz-remove>Remove file</a>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+
+
+                                            </div>
+
+
+
+                                            <div class="row" style=" margin-bottom: 20px;">
+                                                <button id="btn_add_listO" onclick="save_ListO_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Order List
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="listO_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> SC Point </th>
+                        <th> Project Name </th>
+                        <th> Control No </th>
+                        <th> Order Name </th>
+                        @*<th> Stock No </th>*@
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Photos </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="listO_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_listO" class="modal fade modal-scroll" tabindex="-1" data-replace="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Order List</h4>
+                </div>
+                <div class="modal-body">
+
+                    <p>
+                        <label class="control-label">Order List ID</label>
+                        <input type="text" id="input_listO_id_edit" class="form-control" disabled>
+                    </p>
+                    <p>
+                        <label class="control-label">Project Name</label>
+                        <input type="text" id="input_listO_projectN_edit" class="form-control" disabled>
+                    </p>
+                    <p>
+                        <label class="control-label">Control No</label>
+                        <input type="text" id="input_listO_conno_edit" class="form-control" disabled>
+                    </p>
+
+                    <p>
+                        <label class="control-label">Order List Name</label>
+                        <input type="text" id="input_listO_name_edit" class="form-control">
+                    </p>
+                    <p>
+                        <label for="select2-single-input-sm" class="control-label">Status</label>
+                        <select id="select_add_listO_status_edit" class=" form-control input-sm select2-multiple">
+                            <option value="Y">Active</option>
+                            <option value="N">Inactive</option>
+                        </select>
+                    </p>
+
+                    @*<p>
+                        <label for="select2-single-input-sm" class="control-label">Type Status (ประเภทรายการ)</label>
+                        <select id="select_add_listO_Tstatus_edit" class=" form-control input-sm select2-multiple">
+                            <option value="N">Normal</option>
+                            <option value="M">Model</option>
+                        </select>
+                    </p>*@
+
+                    @*<p>
+                        <label class="control-label">Stock No (หมายเลขสต๊อก)</label>
+                        <input type="text" id="input_listO_stock_no_edit" class="form-control" disabled>
+                    </p>*@
+
+                    <p>
+
+                        <div class="toggle-radio">
+                            <input type="radio" name="LOedit_check_SC_point" id="LOedit_check_SC_point_Y" value="Y" checked>
+                            <input type="radio" name="LOedit_check_SC_point" id="LOedit_check_SC_point_N" value="N">
+                            <div class="switch2">
+                                <label for="LOedit_check_SC_point_Y">SC</label>
+                                <label for="LOedit_check_SC_point_N">No</label>
+                                <span></span>
+                            </div>
+                        </div>
+
+
+                    </p>
+
+                    <p>
+                        <div class="custom-selectE">
+                            <div class="custom-select-triggerE disabled">เลือก SC point</div>
+                            <div class="custom-optionsE">
+                                <!-- Options will be appended here by JavaScript -->
+                            </div>
+                        </div>
+                    </p>
+                    <p>
+                        <label class="control-label">Remark (หมายเหตุ)</label>
+                        <textarea type="text" id="input_listO_remark_edit" class="form-control" placeholder="Enter remark..." style="resize: vertical;" disabled></textarea>
+                    </p>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_ListO()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="photo_listO" class="modal fade modal-scroll" tabindex="-1" data-replace="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title" id="listo_title"></h4>
+
+
+
+                </div>
+                <div id="div_listo_photo" class="modal-body" style=" display: flex; align-content: center; justify-content: center; ">
+
+                    <img id="listo_photo" src="" alt="ไม่มีรูปภาพ" />
+
+                </div>
+                <div class="modal-footer">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+</body>
+
+</html>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
+<script>
+
+    var projects_ddl_o;
+    var conno_listO;
+    var sc_listO;
+    var $optio;
+    var $optios;
+    var ListO_Name;
+    var load_ListO;
+    var CLOName;
+    var ListO_ID;
+    var shape_ides;
+
+
+    var selectedValueE;
+    var selectedSVGE;
+    var selectedColorE;
+    var selectedTextE;
+    var selectedRemarkE;
+
+    var selectedValue;
+    var selectedSVG
+    var selectedColor;
+    var selectedText;
+    var selectedRemark;
+
+    var TRLOproject_id = '@Html.Raw(ViewBag.project_id)';
+    var TRLOsheet_id = '@Html.Raw(ViewBag.sheet_id)';
+
+    var TRLO_p_ID = '';
+    var TRLO_s_ID = '';
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            getddlProjectO();
+            //load_data_table_ListO();
+
+        });
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+async function getddlProjectO() {
+
+    if (TRLOproject_id == '') {
+
+        $('#myLoader').show();
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("dropdown_project_ListO", "cListOrder")",
+        dataType: "json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            projects_ddl_o = model.Master_Select_Project_ListO;
+            console.log("projects_ddl_o", projects_ddl_o);
+
+            $('#select_add_listO_project').empty();
+            $('#select_add_listO_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+            //$('#select_add_project_status_edit_Equip').empty();
+            //$('#select_add_project_status_edit_Equip').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+
+            $.each(model.Master_Select_Project_ListO, function (index, e) {
+                $('#select_add_listO_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                //$('#select_add_project_status_edit_Equip').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+            });
+
+            load_data_table_ListO();
+            $('#myLoader').hide();
+        }
+
+    });
+
+    } else {
+
+        $('#myLoader').show();
+        const projectResponse = await $.ajax({
+            type: "GET",
+            url: "@Url.Action("dropdown_project_ListO", "cListOrder")",
+            dataType: "json"
+        });
+
+        console.log("succcc", projectResponse);
+
+        projects_ddl_o = projectResponse.Master_Select_Project_ListO;
+        console.log("projects_ddl_o", projects_ddl_o);
+
+        $('#select_add_listO_project').empty();
+        $('#select_add_listO_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        $.each(projectResponse.Master_Select_Project_ListO, function (index, e) {
+            $('#select_add_listO_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+        });
+
+        $('#select_add_listO_project').val(TRLOproject_id).trigger('change');
+
+    }
+
+ 
+
+}
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+//---------------------------------------------- relate ddl product to process start --------------------------------------------------//
+
+        $('#select_add_listO_project').change(function ()
+        {
+
+            if (TRLOsheet_id == '') {
+
+                $('#input_listO_sheet').val('');
+            $('#input_listO_equipment').val('');
+
+            $('#input_listO_remark').val('');
+            selectedValue = '';
+            selectedSVG = '';
+            selectedColor = '';
+            selectedText = '';
+            selectedRemark = '';
+            $('.custom-select-trigger').empty();
+            $('.custom-select-trigger').html('เลือก SC point');
+            $('.custom-options').empty();
+            console.log("project id changed.");
+
+            $('#select_add_listO_conno').empty();
+
+            var Project_ListO = $('#select_add_listO_project').val();
+            console.log("Project_ListO", Project_ListO)
+
+            $('#myLoader').show()
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_conno_listO", "cListOrder")",
+                    data: { Project_ListO: Project_ListO },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        conno_listO = model.Master_Select_Conno_ListO;
+                        sc_listO = model.Master_Select_SC_ListO;
+                        console.log("conno_listO", conno_listO);
+                        console.log("sc_listO", sc_listO);
+
+
+                        $('#select_add_listO_conno').empty();
+                        $('#select_add_listO_conno').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        $('#select_add_listO_sc_point').empty();
+                        $('#select_add_listO_sc_point').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        // Loop through each process in the model and append an option for it
+                        $.each(model.Master_Select_Conno_ListO, function (index, e) {
+                            $('#select_add_listO_conno').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+                        });
+
+
+                        $.each(model.Master_Select_SC_ListO, function (index, e) {
+                            var svgShapeDDL;
+
+                            if (e.shape === 'circle') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <circle cx="30" cy="30" r="28" stroke="${e.color}" fill="none" stroke-width="2"></circle>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'square') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <rect x="1" y="1" width="58" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'rectangle') {
+                                svgShapeDDL = `
+                <svg width="90" height="60">
+                    <rect x="1" y="1" width="88" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'triangle') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 2,58 58,58" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'pentagon') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 58,20 49,58 11,58 2,20" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'hexagon') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 53,15 53,45 30,58 7,45 7,15" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            }
+
+                             $option = $('<div></div>')
+                                .addClass('custom-option')
+                                 .attr({
+                                     'data-value': e.shape_id,
+                                     'color': e.color,
+                                     'text': e.texts,
+                                     'remark': e.remark
+                                 })
+                                .html(svgShapeDDL);
+
+                            $('.custom-options').append($option);
+
+                            $(document).on('click', function (e) {
+                                if (!$(e.target).closest('.custom-select').length) {
+                                    $('.custom-options').hide();
+                                }
+                            });
+
+                            $('.custom-option').on('click', function () {
+                                selectedValue = $(this).data('value');
+                                selectedSVG = $(this).html();
+                                selectedColor = $(this).attr('color');
+                                selectedText = $(this).attr('text');
+                                selectedRemark = $(this).attr('remark');
+
+                                console.log($(this).attr('color'));
+
+                                $('#input_listO_remark').val(selectedRemark);
+                                $('.custom-select-trigger').html(selectedSVG);
+                                $('.custom-options').hide();
+                                console.log('Selected shape ID:', selectedValue);
+                            });
+
+
+                        });
+
+                        if ($('#select_add_listO_project').val().trim() == null || $('#select_add_listO_project').val().trim() == '') {
+                            console.log('jjjjjjjjjjjjjjjjjjj');
+                            TRLO_p_ID = '';
+                        } else {
+                            console.log('ooooooooooooooooooo');
+                            TRLO_p_ID = $('#select_add_listO_project').val().trim();
+                            console.log(TRLO_p_ID);
+                        }
+
+
+                        if ($('#select_add_listO_conno').val().trim() == null || $('#select_add_listO_conno').val().trim() == '') {
+                            TRLO_s_ID = '';
+                        } else {
+                            TRLO_s_ID = $('#select_add_listO_conno').val().trim();
+                        }
+
+                        load_data_table_ListO();
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+            } else {
+
+                $('#input_listO_sheet').val('');
+            $('#input_listO_equipment').val('');
+
+            $('#input_listO_remark').val('');
+            selectedValue = '';
+            selectedSVG = '';
+            selectedColor = '';
+            selectedText = '';
+            selectedRemark = '';
+            $('.custom-select-trigger').empty();
+            $('.custom-select-trigger').html('เลือก SC point');
+            $('.custom-options').empty();
+            console.log("project id changed.");
+
+            $('#select_add_listO_conno').empty();
+
+            var Project_ListO = $('#select_add_listO_project').val();
+            console.log("Project_ListO", Project_ListO)
+
+            $('#myLoader').show()
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_conno_listO", "cListOrder")",
+                    data: { Project_ListO: Project_ListO },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        conno_listO = model.Master_Select_Conno_ListO;
+                        sc_listO = model.Master_Select_SC_ListO;
+                        console.log("conno_listO", conno_listO);
+                        console.log("sc_listO", sc_listO);
+
+
+                        $('#select_add_listO_conno').empty();
+                        $('#select_add_listO_conno').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        $('#select_add_listO_sc_point').empty();
+                        $('#select_add_listO_sc_point').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        // Loop through each process in the model and append an option for it
+                        $.each(model.Master_Select_Conno_ListO, function (index, e) {
+                            $('#select_add_listO_conno').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+                        });
+
+                        $.each(model.Master_Select_SC_ListO, function (index, e) {
+                            var svgShapeDDL;
+
+                            if (e.shape === 'circle') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <circle cx="30" cy="30" r="28" stroke="${e.color}" fill="none" stroke-width="2"></circle>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'square') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <rect x="1" y="1" width="58" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'rectangle') {
+                                svgShapeDDL = `
+                <svg width="90" height="60">
+                    <rect x="1" y="1" width="88" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'triangle') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 2,58 58,58" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'pentagon') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 58,20 49,58 11,58 2,20" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            } else if (e.shape === 'hexagon') {
+                                svgShapeDDL = `
+                <svg width="60" height="60">
+                    <polygon points="30,2 53,15 53,45 30,58 7,45 7,15" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                </svg>`;
+                            }
+
+                             $option = $('<div></div>')
+                                .addClass('custom-option')
+                                 .attr({
+                                     'data-value': e.shape_id,
+                                     'color': e.color,
+                                     'text': e.texts,
+                                     'remark': e.remark
+                                 })
+                                .html(svgShapeDDL);
+
+                            $('.custom-options').append($option);
+
+                            $(document).on('click', function (e) {
+                                if (!$(e.target).closest('.custom-select').length) {
+                                    $('.custom-options').hide();
+                                }
+                            });
+
+                            $('.custom-option').on('click', function () {
+                                selectedValue = $(this).data('value');
+                                selectedSVG = $(this).html();
+                                selectedColor = $(this).attr('color');
+                                selectedText = $(this).attr('text');
+                                selectedRemark = $(this).attr('remark');
+
+                                console.log($(this).attr('color'));
+
+                                $('#input_listO_remark').val(selectedRemark);
+                                $('.custom-select-trigger').html(selectedSVG);
+                                $('.custom-options').hide();
+                                console.log('Selected shape ID:', selectedValue);
+                            });
+
+
+                        });
+
+                        if ($('#select_add_listO_project').val().trim() == null || $('#select_add_listO_project').val().trim() == '') {
+                            TRLO_p_ID = '';
+                        } else {
+                            TRLO_p_ID = $('#select_add_listO_project').val().trim();
+                        }
+
+
+                        if ($('#select_add_listO_conno').val().trim() == null || $('#select_add_listO_conno').val().trim() == '') {
+                            TRLO_s_ID = '';
+                        } else {
+                            TRLO_s_ID = $('#select_add_listO_conno').val().trim();
+                        }
+                        load_data_table_ListO();
+                        $('#select_add_listO_conno').val(TRLOsheet_id).trigger('change');
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+            }
+
+
+
+            
+
+            });
+
+//---------------------------------------------- relate ddl product to process end  --------------------------------------------------//
+//-------------  even  -------------//
+
+        //$('#select_add_listO_Tstatus').change(function () {
+
+        //    if ($('#select_add_listO_Tstatus').val() == 'M') {
+        //        $('#input_listO_stock_no').prop('disabled',false);
+        //    } else {
+        //        $('#input_listO_stock_no').val('');
+        //        $('#input_listO_stock_no').prop('disabled',true);
+        //    }
+
+        //});
+
+        //$('#select_add_listO_Tstatus_edit').change(function () {
+
+        //    if ($('#select_add_listO_Tstatus_edit').val() == 'M') {
+        //        $('#input_listO_stock_no_edit').prop('disabled', false);
+        //    } else {
+        //        $('#input_listO_stock_no_edit').val('');
+        //        $('#input_listO_stock_no_edit').prop('disabled', true);
+        //    }
+
+        //});
+
+
+
+
+        $('.custom-select-trigger').on('click', function () {
+            $('.custom-options').toggle();
+        });
+
+        $('.custom-select-triggerE').on('click', function () {
+            $('.custom-optionsE').toggle();
+        });
+
+        $('#select_add_listO_conno').on('change', function () {
+
+            if ($('#select_add_listO_project').val().trim() == null || $('#select_add_listO_project').val().trim() == '') {
+                TRLO_p_ID = '';
+            } else {
+                TRLO_p_ID = $('#select_add_listO_project').val().trim();
+            }
+
+
+            if ($('#select_add_listO_conno').val().trim() == null || $('#select_add_listO_conno').val().trim() == '') {
+                TRLO_s_ID = '';
+            } else {
+                TRLO_s_ID = $('#select_add_listO_conno').val().trim();
+            }
+            load_data_table_ListO();
+
+
+            for (let i = 0; i < conno_listO.length; i++) {
+
+                if (conno_listO[i].sheet_id == $('#select_add_listO_conno').val()) {
+
+                    $('#input_listO_sheet').val(conno_listO[i].sheet_name);
+                    $('#input_listO_equipment').val(conno_listO[i].equipment_name);
+
+                }
+            }
+        });
+
+
+        $('input[name="Ocheck_SC_point"]').on('change', function () {
+
+            console.log($('input[name="Ocheck_SC_point"]:checked').val());
+
+            if ($('input[name="Ocheck_SC_point"]:checked').val() == 'Y') {
+                $('.custom-select-trigger').removeClass('disabled');
+            } else {
+                $('.custom-options').hide();
+                $('.custom-select-trigger').addClass('disabled');
+                $('#input_listO_remark').val('');
+                selectedValue = '';
+                selectedSVG = '';
+                selectedColor = '';
+                selectedText = '';
+                selectedRemark = '';
+                $('.custom-select-trigger').empty();
+                $('.custom-select-trigger').html('เลือก SC point');
+            }
+        });
+
+
+        $('input[name="LOedit_check_SC_point"]').on('change', function () {
+
+            console.log($('input[name="LOedit_check_SC_point"]:checked').val());
+
+            if ($('input[name="LOedit_check_SC_point"]:checked').val() == 'Y') {
+                $('.custom-select-triggerE').removeClass('disabled');
+            } else {
+                $('.custom-optionsE').hide();
+                $('.custom-select-triggerE').addClass('disabled');
+                $('#input_listO_remark_edit').val('');
+                selectedValueE = '';
+                selectedSVGE = '';
+                selectedColorE = '';
+                selectedTextE = '';
+                selectedRemarkE = '';
+                $('.custom-select-triggerE').empty();
+                $('.custom-select-triggerE').html('เลือก SC point');
+                shape_ides = '';
+            }
+        });
+
+//-------------  even  -------------//
+
+
+//---------------------------------------------- save ListO master start --------------------------------------------------//
+
+var file_listO;
+var or_id;
+
+function save_ListO_new() {
+
+    var name_ListO = $('#input_listO_listO').val().trim();
+    var sheet_id_ListO = $('#select_add_listO_conno').val();
+    var SC_status_ListO;
+    var shape_id_ListO = selectedValue;
+    var status_ListO = $('#select_add_listO_status').val();
+    var create_by_ListO = Emp_No;
+
+    //var stock_no_ListO = $('#input_listO_stock_no').val();
+    //var type_status_ListO = $('#select_add_listO_Tstatus').val();
+
+    if ($('input[name="Ocheck_SC_point"]:checked').val() == undefined) {
+
+        SC_status_ListO = 'N';
+
+    } else {
+
+        SC_status_ListO = $('input[name="Ocheck_SC_point"]:checked').val();
+
+    }
+
+    var data = {
+        name_ListO: name_ListO,
+        sheet_id_ListO: sheet_id_ListO,
+        SC_status_ListO: SC_status_ListO,
+        shape_id_ListO: shape_id_ListO,
+        status_ListO: status_ListO,
+        create_by_ListO: create_by_ListO
+        //,
+        //stock_no_ListO: stock_no_ListO,
+        //type_status_ListO: type_status_ListO
+    };
+    console.log(data, 'data');
+
+    //-- file --//
+
+    if (dropzone.files.length != 0) {
+
+        var file_listO = [];
+
+        for (var i = 0; i < dropzone.files.length; i++) {
+
+            var parts = dropzone.files[i].name.split('.');
+            var lastPart = parts[parts.length - 1];
+
+            var parts2 = dropzone.files[i].name.split('.');
+            var lastPart2 = parts2.pop();
+            var remainingParts = parts2.join('.');
+
+            var pre_file = {
+                file_name: remainingParts,
+                file_type: lastPart,
+                file_size: dropzone.files[i].size
+            }
+
+            file_listO.push(pre_file);
+        }
+        console.log(file_listO, 'file_listO');
+    }
+
+
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_ListO_Name", "cListOrder")",
+        data: { sheet_id_ListO: sheet_id_ListO, name_ListO: name_ListO},
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            ListO_Name = model.ListO_Names;
+            console.log("ListO_Name", ListO_Name);
+
+
+            if ($('#input_listO_equipment').val() === '' || $('#input_listO_sheet').val() === '' || !name_ListO.trim() || $('#select_add_listO_project').val().trim() == '' || $('#select_add_listO_project').val() === null || $('#select_add_listO_conno').val().trim() == '' || $('#select_add_listO_conno').val() === null) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลให้ครบ!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+                $('#input_listO_listO').val('');
+
+            } else if ($('input[name="Ocheck_SC_point"]:checked').val() == 'Y' && selectedValue == '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลให้ครบ!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+                $('#input_listO_listO').val('');
+
+
+            } else if (ListO_Name.length > 0) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'มีรายการนี้แล้ว',
+                    type: 'warning',
+                });
+
+            } else if (!create_by_ListO.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+            }
+            //else if (type_status_ListO == 'M' && (stock_no_ListO == '' || stock_no_ListO == null)) {
+
+            //    swal({
+            //        title: 'เกิดข้อผิดพลาด!',
+            //        text: 'กรุณากรอกข้อมูลให้ครบ',
+            //        type: 'warning',
+            //    });
+
+            //}
+            else if (dropzone.files.length != 0 && dropzone.files.length > 1) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'จำนวนไฟล์ที่แนบเกินกำหนด (1)',
+                    type: 'warning',
+                });
+
+            } else {
+
+                $('#myLoader').show();
+
+                console.log(file_listO, 'file_listO');
+                console.log(data, 'data');
+                console.log(JSON.stringify({ model: data, fileList: file_listO }), 'json');
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_ListO_new", "cListOrder")",
+                    data: JSON.stringify({ model: data, fileList: file_listO }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (Results) {
+
+                        if (Results.sCode == "error") {
+
+                            $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: Results.sMessage,
+                            type: 'error',
+                        });
+
+                        } else {
+
+                            or_id = Results.or_id;
+
+                            if (dropzone && dropzone.files.length > 0) {
+                                dropzone.processQueue();
+                            }
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success',
+                            });
+                            load_data_table_ListO();
+
+                        }
+
+                    },
+                    error: function (xhr, status, error) {
+
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+                $('#input_listO_listO').val('');
+            }
+        }
+    });
+
+}
+//---------------------------------------------- save ListO master end --------------------------------------------------//
+
+
+
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+function load_data_table_ListO() {
+
+    $('#listO_list_table').DataTable().destroy();
+    var table = $('#listO_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+            // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_ListO", "cListOrder")',
+        data: { TRLO_p_ID: TRLO_p_ID, TRLO_s_ID: TRLO_s_ID },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            load_ListO = model.load_listOs;
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            load_ListO.forEach(function (item, index) {
+
+                var svgShapeTB2;
+                if (item.shape === 'circle') {
+                    svgShapeTB2 = `<svg width="40" height="40">
+        <title>${item.remark}</title>
+        <circle cx="20" cy="20" r="18" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else if (item.shape === 'square') {
+                    svgShapeTB2 = `<svg width="40" height="40">
+        <title>${item.remark}</title>
+        <rect x="1" y="1" width="38" height="38" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else if (item.shape === 'rectangle') {
+                    svgShapeTB2 = `<svg width="60" height="40">
+        <title>${item.remark}</title>
+        <rect x="1" y="1" width="58" height="38" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else if (item.shape === 'triangle') {
+                    svgShapeTB2 = `<svg width="40" height="40">
+        <title>${item.remark}</title>
+        <polygon points="20,2 2,38 38,38" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else if (item.shape === 'pentagon') {
+                    svgShapeTB2 = `<svg width="40" height="40">
+        <title>${item.remark}</title>
+        <polygon points="20,2 38,14 32,38 8,38 2,14" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else if (item.shape === 'hexagon') {
+                    svgShapeTB2 = `<svg width="40" height="40">
+        <title>${item.remark}</title>
+        <polygon points="20,2 35,10 35,30 20,38 5,30 5,10" stroke="${item.color}" fill="none" stroke-width="2" />
+        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${item.color}" font-size="12">${item.texts}</text>
+    </svg>`;
+                } else {
+                    svgShapeTB2 = '';
+                }
+
+
+
+                var editButton = '<img src="assets/pages/img/pencil.png" listorder_id="' + item.listorder_id + '" onclick="openModal_edit_ListO(' + item.listorder_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" listorder_id="' + item.listorder_id + '" onclick="deleteListO(' + item.listorder_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var photoButton = '<img src="assets/pages/img/photos.png" listorder_id="' + item.listorder_id + '" onclick="openphotos(' + item.listorder_id + ')" style="cursor: pointer;width: 25px;height: 25px;" />';
+
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    '<div style="text-align: center;">' + svgShapeTB2 + '</div>',
+                    item.project_name,
+                    item.control_no,
+                    '<a href="' + '@Url.Action("Index", "cAddOrderDetail")' + '?project_id=' + item.project_id + '&sheet_id=' + item.sheet_id + '&listorder_id=' + item.listorder_id + '">' + item.listorder_name + '</a>',
+                    //item.stock_no,
+                    item.status_text,
+                    '<div style=" display: flex; justify-content: center; ">' + photoButton + '</div>',
+                    buttons
+                ]).draw();
+
+                var cell = table.cell(index, 5).node();
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+            });
+
+
+        }
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+        //---------------------------------------------- delete ListO master start --------------------------------------------------//
+        function deleteListO(id) {
+
+            console.log("ID to be deleted:", id);
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+                    $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("delete_ListO_new", "cListOrder")",
+                        //url: "/cListOrder/delete_ListO_new",
+                        data: { id: id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+
+                            $.ajax({
+                                type: "POST",
+                                url: "@Url.Action("delete_ListO_new_photos", "cListOrder")",
+                                //url: "/cListOrder/delete_ListO_new",
+                                data: { id: id },
+                                dataType: "json",
+                                contentType: "application/x-www-form-urlencoded",
+                                success: function (Results) {
+
+                                    if (Results.sCode == "error") {
+
+                                        swal({
+                                            title: 'เกิดข้อผิดพลาด!',
+                                            text: Results.sMessage,
+                                            type: 'error',
+                                        });
+
+                                    } else {
+
+                                        load_data_table_ListO();
+                                        console.log(id);
+                                        swal({
+                                            title: 'ลบข้อมูล สำเร็จ!',
+                                            type: 'success',
+                                        });
+
+                                    }
+                    
+
+                                },
+                                error: function (xhr, status, error) {
+                                    swal({
+                                        title: 'เกิดข้อผิดพลาด!',
+                                        text: 'ลบข้อมูล ล้มเหลว',
+                                        type: 'error',
+                                    });
+                                }
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'ลบข้อมูล ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+                } else {
+                    swal("Your imaginary file is safe!");
+                }
+            });
+        }
+//---------------------------------------------- delete ListO master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+function openModal_edit_ListO(id) {
+    // Initialize variables and reset the modal content
+    $('.custom-optionsE').hide();
+    selectedValueE = '';
+    selectedSVGE = '';
+    selectedColorE = '';
+    selectedTextE = '';
+    selectedRemarkE = '';
+    $('.custom-select-triggerE').empty().html('เลือก SC point');
+    $('.custom-optionsE').empty();
+
+    console.log('id', id);
+    var LO_ID = id;
+    $('#edit_listO').modal('show');
+
+    // Fetch the list order names
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_ListO_Name_2", "cListOrder")",
+        data: { LO_ID: LO_ID },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("success", model);
+            CLOName = model.ListO_Names;
+            console.log("CLOName", CLOName);
+            ListO_ID = CLOName[0].sheet_id;
+        }
+    });
+
+    // Iterate through load_ListO to find the matching id and populate the modal
+    for (var i = 0; i < load_ListO.length; i++) {
+        if (load_ListO[i].listorder_id == id) {
+            var projID = load_ListO[i].project_id;
+
+            // Populate the form fields
+            $('#input_listO_id_edit').val(load_ListO[i].listorder_id);
+            $('#input_listO_projectN_edit').val(load_ListO[i].project_name);
+            $('#input_listO_conno_edit').val(load_ListO[i].control_no);
+            $('#input_listO_name_edit').val(load_ListO[i].listorder_name);
+            $('#select_add_listO_status_edit').val(load_ListO[i].status).trigger('change');
+
+            //$('#select_add_listO_Tstatus_edit').val(load_ListO[i].type_status).trigger('change');
+            //$('#input_listO_stock_no_edit').val(load_ListO[i].stock_no);
+
+            if (load_ListO[i].shape_id == '') {
+
+                $('.custom-select-triggerE').html('เลือก SC point');
+
+            } else {
+
+                var svgShapeDDLO;
+                switch (load_ListO[i].shape) {
+                    case 'circle':
+                        svgShapeDDLO = `
+                        <svg width="60" height="60">
+                            <circle cx="30" cy="30" r="28" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></circle>
+                            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                    case 'square':
+                        svgShapeDDLO = `
+                        <svg width="60" height="60">
+                            <rect x="1" y="1" width="58" height="58" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></rect>
+                            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                    case 'rectangle':
+                        svgShapeDDLO = `
+                        <svg width="90" height="60">
+                            <rect x="1" y="1" width="88" height="58" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></rect>
+                            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                    case 'triangle':
+                        svgShapeDDLO = `
+                        <svg width="60" height="60">
+                            <polygon points="30,2 2,58 58,58" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></polygon>
+                            <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                    case 'pentagon':
+                        svgShapeDDLO = `
+                        <svg width="60" height="60">
+                            <polygon points="30,2 58,20 49,58 11,58 2,20" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></polygon>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                    case 'hexagon':
+                        svgShapeDDLO = `
+                        <svg width="60" height="60">
+                            <polygon points="30,2 53,15 53,45 30,58 7,45 7,15" stroke="${load_ListO[i].color}" fill="none" stroke-width="2"></polygon>
+                            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${load_ListO[i].color}" font-size="18">${load_ListO[i].texts}</text>
+                        </svg>`;
+                        break;
+                }
+
+                // Append the SVG to the options and set initial values
+                $options = $('<div></div>')
+                    .addClass('custom-optionE')
+                    .attr({
+                        'data-value': load_ListO[i].shape_id,
+                        'color': load_ListO[i].color,
+                        'text': load_ListO[i].texts,
+                        'remark': load_ListO[i].remark
+                    })
+                    .html(svgShapeDDLO);
+
+                shape_ides = load_ListO[i].shape_id;
+
+                $('.custom-optionsE').append($options);
+                //selectedSVGE = $('.custom-optionE').html();
+                $('.custom-select-triggerE').html($('.custom-optionE').html());
+                $('#input_listO_remark_edit').val(load_ListO[i].remark);
+
+
+            }
+
+
+
+
+            // Set the SC status checkbox
+            if (load_ListO[i].SC_status == 'Y') {
+                $('#LOedit_check_SC_point_Y').iCheck('check');
+                $('.custom-select-triggerE').removeClass('disabled');
+            } else {
+                $('#LOedit_check_SC_point_N').iCheck('check');
+                $('.custom-select-triggerE').addClass('disabled');
+            }
+
+            // Fetch dropdown options for SC ListO
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("dropdown_conno_listO_edit", "cListOrder")",
+                data: { projID: projID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("success", model);
+                    sc_listO = model.Master_Select_SC_ListO;
+                    console.log("sc_listO", sc_listO);
+
+                    $('.custom-optionsE').empty();
+                    // Iterate through the SC ListO and render SVG shapes
+                    $.each(sc_listO, function (index, e) {
+                        var svgShapeDDL;
+                        switch (e.shape) {
+                            case 'circle':
+                                svgShapeDDL = `
+                                    <svg width="60" height="60">
+                                        <circle cx="30" cy="30" r="28" stroke="${e.color}" fill="none" stroke-width="2"></circle>
+                                        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                            case 'square':
+                                svgShapeDDL = `
+                                    <svg width="60" height="60">
+                                        <rect x="1" y="1" width="58" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                                        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                            case 'rectangle':
+                                svgShapeDDL = `
+                                    <svg width="90" height="60">
+                                        <rect x="1" y="1" width="88" height="58" stroke="${e.color}" fill="none" stroke-width="2"></rect>
+                                        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                            case 'triangle':
+                                svgShapeDDL = `
+                                    <svg width="60" height="60">
+                                        <polygon points="30,2 2,58 58,58" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                                        <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                            case 'pentagon':
+                                svgShapeDDL = `
+                                    <svg width="60" height="60">
+                                        <polygon points="30,2 58,20 49,58 11,58 2,20" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                                        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                            case 'hexagon':
+                                svgShapeDDL = `
+                                    <svg width="60" height="60">
+                                        <polygon points="30,2 53,15 53,45 30,58 7,45 7,15" stroke="${e.color}" fill="none" stroke-width="2"></polygon>
+                                        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${e.color}" font-size="18">${e.texts}</text>
+                                    </svg>`;
+                                break;
+                        }
+
+                        $options = $('<div></div>')
+                            .addClass('custom-optionE')
+                            .attr({
+                                'data-value': e.shape_id,
+                                'color': e.color,
+                                'text': e.texts,
+                                'remark': e.remark
+                            })
+                            .html(svgShapeDDL);
+
+
+                        $('.custom-optionsE').append($options);
+
+                        // Handle option click event
+                        $('.custom-optionE').on('click', function () {
+                            selectedValueE = $(this).data('value');
+                            selectedSVGE = $(this).html();
+                            selectedColorE = $(this).attr('color');
+                            selectedTextE = $(this).attr('text');
+                            selectedRemarkE = $(this).attr('remark');
+
+                            shape_ides = selectedValueE.toString();
+                            $('#input_listO_remark_edit').val(selectedRemarkE);
+                            $('.custom-select-triggerE').html(selectedSVGE);
+                            $('.custom-optionsE').hide();
+                            console.log('Selected shape ID:', selectedValueE);
+                        });
+                    });
+
+                    $('#myLoader').hide();
+                }
+            });
+        }
+    }
+}
+
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+        function save_edit_ListO() {
+
+            var e_ListO_id = $('#input_listO_id_edit').val();
+            var e_ListO_OName = $('#input_listO_name_edit').val();
+            var e_ListO_status = $('#select_add_listO_status_edit').val();
+            var e_ListO_SC_status = $('input[name="LOedit_check_SC_point"]:checked').val();
+            var e_ListO_shape_id = shape_ides;
+            var e_ListO_user_update = Emp_No;
+
+            //var e_ListO_Tstatus = $('#select_add_listO_Tstatus_edit').val();
+            //var e_ListO_stock_no = $('#input_listO_stock_no_edit').val();
+
+            var EC_LOoName;
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_ListO_Name", "cListOrder")",
+                data: { name_ListO: e_ListO_OName, sheet_id_ListO: ListO_ID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    EC_LOoName = model.ListO_Names;
+                    console.log("EC_LOoName", EC_LOoName);
+
+                    if (!e_ListO_OName.trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'error',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                        //$('#input_listO_name_edit').val('')
+
+
+                    } else if (e_ListO_SC_status == 'Y' && shape_ides == '') {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'error',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                        //$('#input_listO_name_edit').val('')
+
+                    }
+                    //else if (e_ListO_Tstatus == 'M' && (e_ListO_stock_no == '' || e_ListO_stock_no == null)) {
+
+                    //    swal({
+                    //        title: 'เกิดข้อผิดพลาด!',
+                    //        text: 'กรุณากรอกข้อมูลให้ครบ',
+                    //        type: 'warning',
+                    //    });
+
+                    //}
+                    else if (EC_LOoName.length != 0 && CLOName[0].listorder_name != EC_LOoName[0].listorder_name) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'มีรายการนี้แล้ว',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                    } else if (!e_ListO_user_update.trim()) {
+
+                        swal({
+                            title: 'ขออภัยในความไม่สะดวก',
+                            text: 'กรุณา Login ใหม่อีกครั้ง!',
+                            type: 'error',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        }, function (willlogin) {
+
+                            if (willlogin) {
+                                window.location.href = '@Url.Action("Logout", "cLogin")';
+                            }
+
+                        });
+
+                    } else {
+
+
+                        swal({
+                            title: 'ยืนยันการแก้ไข?',
+                            text: "คุณต้องการแก้ไขรายการ " + e_ListO_OName + " หรือไม่!",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'ยืนยันการแก้ไข!',
+                            cancelButtonText: 'ยกเลิก!',
+                            confirmButtonClass: 'btn btn-success',
+                            cancelButtonClass: 'btn btn-danger',
+                            buttonsStyling: false,
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_process'
+                        }, function (willEdit) {
+                            if (willEdit) {
+
+                                $('#myLoader').show();
+                                $.ajax({
+                                    type: "POST",
+                                    url: "@Url.Action("edit_ListO_detail", "cListOrder")",
+                                    //url: "/cListOrder/edit_ListO_detail",
+                                    data: { e_ListO_id: e_ListO_id, e_ListO_OName: e_ListO_OName, e_ListO_status: e_ListO_status, e_ListO_SC_status: e_ListO_SC_status, e_ListO_shape_id: e_ListO_shape_id, e_ListO_user_update: e_ListO_user_update},
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (model) {
+                                        $('#myLoader').hide()
+                                        $('#edit_listO').modal('hide');
+                                        load_data_table_ListO();
+                                        swal({
+                                            title: 'แก้ไขข้อมูล สำเร็จ!',
+                                            type: 'success',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#myLoader').hide();
+                                        swal({
+                                            title: 'เกิดข้อผิดพลาด!',
+                                            text: 'แก้ไข ล้มเหลว',
+                                            type: 'error',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    }
+                                });
+                            } else {
+                                $('#myLoader').hide();
+                                swal("Your imaginary file is safe!");
+                            }
+                        });
+
+
+                    }
+                }
+            });
+
+
+
+
+
+        }
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+//------------------------ open image -------------------------//
+
+var listo_photos;
+
+    function openphotos(id) {
+        $('#myLoader').show();
+        
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("get_Photos", "cListOrder")',
+            data: { id: id },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+                $('#myLoader').hide();
+                listo_photos = model.Get_photoss;
+ 
+                if (listo_photos && listo_photos.length > 0) {
+                    var photoUrl = 'upload/image/OR_' + id + '_' + listo_photos[0].file_name + '.' + listo_photos[0].file_type;
+                    console.log("Photo URL: ", photoUrl);
+
+                    $('#div_listo_photo').html('<img id="listo_photo_1" src="' + photoUrl + '" alt="ไม่มีรูปภาพ" style="max-width: 100%;" />');
+                    $('#listo_title').text(listo_photos[0].file_name);
+                    $('#photo_listO').modal('show');
+
+                    var deletephotoButton = '<img src="assets/pages/img/bin.png" listorder_id="' + id + '" onclick="delete_new_photoLO(' + id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);margin-left: 10px;" />';
+                    $('#listo_title').append(deletephotoButton);  
+
+
+                } else {
+                    $('#photo_listO').modal('show');
+                    $('#listo_title').text('No photos available.');
+
+                    var savephotoButton = '<img src="assets/pages/img/save.png" listorder_id="' + id + '" onclick="save_new_photoLO(' + id + ')" style="cursor: pointer;width: 20px;height: 20px;filter: invert(54%) sepia(83%) saturate(3583%) hue-rotate(73deg) brightness(98%) contrast(104%);stroke-width: 2;margin-left: 10px;" />';
+                    $('#listo_title').append(savephotoButton);   
+
+                    $('#div_listo_photo').html(`
+                        <div id="dropzone2">
+                            <div class="dropzone needsclick" id="demo-upload2" enctype="multipart/form-data" action="~/upload/image" method="post">
+                                <div class="dz-message needsclick">
+                                    Drop files here or click to upload.<br>
+                                    <span class="note needsclick">(This is just a demo dropzone. Selected files are <strong>not</strong> actually uploaded.)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="preview-template2" style="display: none;">
+                            <div class="dz-preview dz-file-preview">
+                                <div class="dz-image"><img data-dz-thumbnail /></div>
+                                <div class="dz-details">
+                                    <div class="dz-size"><span data-dz-size></span></div>
+                                    <div class="dz-filename"><span data-dz-name></span></div>
+                                </div>
+                                <div class="dz-progress"><span class="dz-upload" data-dz-uploadprogress></span></div>
+                                <div class="dz-error-message"><span data-dz-errormessage></span></div>
+                                <div class="dz-success-mark">
+                                    <svg width="54px" height="54px">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <path d="M23.5,31.8431458 L18.2,26.5431458 C17.8131458,26.1562917 17.1868542,26.1562917 16.8,26.5431458 C16.4131458,26.9300008 16.4131458,27.5562917 16.8,27.9431458 L22.7431458,33.8862917 C23.1292917,34.2731458 23.7562917,34.2731458 24.1431458,33.8862917 L38.8,19.2291458 C39.1868542,18.8422917 39.1868542,18.2150008 38.8,17.8281458 C38.4131458,17.4412917 37.7868542,17.4412917 37.4,17.8281458 L23.5,31.8431458 Z" fill="#FFFFFF"></path>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="dz-error-mark">
+                                    <svg width="54px" height="54px">
+                                        <g fill="none" fill-rule="evenodd">
+                                            <g fill="#FFFFFF">
+                                                <path d="M32.1,29.8431458 L27.7,25.4431458 L23.3,29.8431458 C22.9131458,30.2300008 22.2868542,30.2300008 21.9,29.8431458 C21.5131458,29.4562917 21.5131458,28.8300008 21.9,28.4431458 L26.3,24.0431458 L21.9,19.6431458 C21.5131458,19.2562917 21.5131458,18.6300008 21.9,18.2431458 C22.2868542,17.8562917 22.9131458,17.8562917 23.3,18.2431458 L27.7,22.6431458 L32.1,18.2431458 C32.4868542,17.8562917 33.1131458,17.8562917 33.5,18.2431458 C33.8868542,18.6300008 33.8868542,19.2562917 33.5,19.6431458 L29.1,24.0431458 L33.5,28.4431458 C33.8868542,28.8300008 33.8868542,29.4562917 33.5,29.8431458 C33.1131458,30.2300008 32.4868542,30.2300008 32.1,29.8431458 Z"></path>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <a class="dz-remove" href="javascript:undefined;" data-dz-remove>Remove file</a>
+                            </div>
+                        </div>
+                    `);
+
+                    dropzone2();
+                    
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#myLoader').hide();
+                console.error("Error fetching photos:", error);
+                $('#div_listo_photo').html('<p>Failed to load photos. Please try again later.</p>');
+            }
+        });
+    }
+
+
+//-------------------------------------------------------------//
+//------------------ delete_new_photoLO -------------------------//
+
+        function delete_new_photoLO(id) {
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+                    $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("delete_ListO_new_photos", "cListOrder")",
+                        //url: "/cListOrder/delete_ListO_new",
+                        data: { id: id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+
+                            $('#photo_listO').modal('hide');
+                            swal({
+                                title: 'ลบข้อมูล สำเร็จ!',
+                                type: 'success',
+                                customClass: 'swal-overlay',
+                                appendTo: '#photo_listO'
+                            });
+
+
+                        },
+                        error: function (xhr, status, error) {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'ลบข้อมูล ล้มเหลว',
+                                type: 'error',
+                                customClass: 'swal-overlay',
+                                appendTo: '#photo_listO'
+                            });
+                        }
+                    });
+                } else {
+                    swal("Your imaginary file is safe!");
+                }
+            });
+
+        }
+
+//--------------------------------------------------------------//
+
+//--------------- dropzone2 -------------//
+
+        var globalDropzone2;
+        function dropzone2() {
+
+            console.log('dropzone2 on');    
+
+            Dropzone.autoDiscover = false;
+
+                    var dropzone2 = new Dropzone('#demo-upload2', {
+    url: '@Url.Action("Upload2", "Upload")',  // Ensure this URL is correct
+    dataType: 'json',
+    contentType: 'application/x-www-form-urlencoded',
+    previewTemplate: document.querySelector('#preview-template2').innerHTML,
+    maxFilesize: 10, // MB
+    parallelUploads: 5,
+    thumbnailHeight: 120,
+    thumbnailWidth: 120,
+    autoProcessQueue: false, // Prevent automatic upload
+    acceptedFiles: 'image/png, image/jpeg, image/jpg',
+    init: function () {
+        var myDropzone2 = this;
+
+        // Add or_id to form data
+        myDropzone2.on("sending", function (file, xhr, formData) {
+            console.log('or_id_2 upload', or_id_2);
+            formData.append("or_id_2", or_id_2);
+        });
+
+        myDropzone2.on("success", function (file, response) {
+            console.log("File uploaded successfully:", response.message);
+            myDropzone2.removeAllFiles(true);
+        });
+
+        myDropzone2.on("error", function (file, response) {
+            // Check file type
+            if (!file.type.match(/^image\/(png|jpeg|jpg)$/)) {
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'แนบไฟล์รูปภาพได้เฉพาะ PNG, JPEG, หรือ JPG เท่านั้น',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#photo_listO'
+                });
+
+                myDropzone2.removeAllFiles(true);
+                console.error("File upload error: Invalid file type. Only PNG, JPEG, or JPG files are allowed.");
+                return;
+            }
+
+            // Different browsers return different types of error responses
+            if (response.message) {
+                console.error("File upload error:", response.message);
+            } else if (typeof response === 'string') {
+                console.error("File upload error:", response); // In case the response is a string
+            } else {
+                console.error("File upload error:", response); // General catch-all
+            }
+        });
+    }
+});
+
+            if (dropzone2.files.length == 0) {
+
+                globalDropzone2 = dropzone2;
+
+            }
+
+        }
+
+
+
+//-------------------------------------------//
+
+
+//------------------------ save_new_photoLO ---------------------//
+
+        var or_id_2;
+        function save_new_photoLO(id) {
+
+            //-- file --//
+            if (globalDropzone2.files.length != 0) {
+
+                var file_listO = [];
+
+                for (var i = 0; i < globalDropzone2.files.length; i++) {
+
+                    var parts = globalDropzone2.files[i].name.split('.');
+                    var lastPart = parts[parts.length - 1];
+
+                    var parts2 = globalDropzone2.files[i].name.split('.');
+                    var lastPart2 = parts2.pop();
+                    var remainingParts = parts2.join('.');
+
+                    var pre_file = {
+                        file_name: remainingParts,
+                        file_type: lastPart,
+                        file_size: globalDropzone2.files[i].size,
+                        create_by: Emp_No
+                    }
+
+                    file_listO.push(pre_file);
+                }
+                console.log(file_listO, 'file_listO');
+
+                $('#myLoader').show();
+            $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_ListO_new_photos", "cListOrder")",
+                    data: JSON.stringify({ fileList: file_listO, id: id }),
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (Results) {
+
+                        if (Results.sCode == "error") {
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error',
+                            });
+
+                        } else {
+
+                            or_id_2 = Results.or_id_2;
+                            console.log('or_id_2', or_id_2);
+                            if (globalDropzone2 && globalDropzone2.files.length > 0) {
+                                globalDropzone2.processQueue();
+                            }
+
+                            $('#photo_listO').modal('hide');
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success',
+                            });
+
+                        }
+
+                    },
+                    error: function (xhr, status, error) {
+
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+
+
+            } else {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'กรุณาแนบไฟล์ภาพ',
+                    type: 'error',
+                    customClass: 'swal-overlay',
+                    appendTo: '#photo_listO'
+                });
+
+            }
+
+        }
+
+
+
+//----------------------------------------------------------------//
+    </script>
+
+
+    <script>
+    Dropzone.autoDiscover = false;
+
+    var dropzone = new Dropzone('#demo-upload', {
+        url: '@Url.Action("Upload1", "Upload")',
+        dataType: 'json',
+        contentType: 'application/x-www-form-urlencoded',
+        previewTemplate: document.querySelector('#preview-template').innerHTML,
+        maxFilesize: 10, // MB
+        parallelUploads: 5,
+        thumbnailHeight: 120,
+        thumbnailWidth: 120,
+        autoProcessQueue: false, // Prevent automatic upload
+        acceptedFiles: 'image/png, image/jpeg, image/jpg',
+        init: function () {
+            var myDropzone = this;
+
+            // Add or_id to form data
+            myDropzone.on("sending", function(file, xhr, formData) {
+                formData.append("or_id", or_id);
+            });
+
+            myDropzone.on("success", function (file, response) {
+                console.log("File uploaded successfully:", response.message);
+                myDropzone.removeAllFiles(true);
+            });
+
+            myDropzone.on("error", function (file, response) {
+                // Check file type
+                if (!file.type.match(/^image\/(png|jpeg|jpg)$/)) {
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'แนบไฟล์รูปภาพได้เฉพาะ PNG, JPEG, หรือ JPG เท่านั้น',
+                        type: 'error',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_project'
+                    });
+
+                    myDropzone.removeAllFiles(true);
+                    console.error("File upload error: Invalid file type. Only PNG, JPEG, or JPG files are allowed.");
+                    return;
+                }
+
+                // Different browsers return different types of error responses
+                if (response.message) {
+                    console.error("File upload error:", response.message);
+                } else if (typeof response === 'string') {
+                    console.error("File upload error:", response); // In case the response is a string
+                } else {
+                    console.error("File upload error:", response); // General catch-all
+                }
+            });
+        }
+    });
+
+    </script>
+
+
+}

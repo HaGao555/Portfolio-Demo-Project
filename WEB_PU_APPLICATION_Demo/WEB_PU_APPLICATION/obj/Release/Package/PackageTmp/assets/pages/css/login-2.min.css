@@ -1,0 +1,351 @@
+.login {
+    background-color: #EBECF0
+}
+
+    .login a {
+        color: #7d7d7d;
+        font-weight: bold;
+        text-shadow: 1px 1px 1px #FFF;
+    }
+
+    .login .logo {
+        margin: 100px auto 0;
+        padding: 15px;
+        text-align: center
+    }
+
+    .login .content {
+        width: 400px;
+        margin: 40px auto
+    }
+
+    .login .form-title {
+        margin-bottom: 20px;
+        color: #edf4f8;
+        font-size: 19px;
+        font-weight: 400 !important
+    }
+
+    .login .form-subtitle {
+        color: #7d7d7d;
+        font-weight: bold;
+        text-shadow: 1px 1px 1px #FFF;
+        font-size: 16px;
+    }
+
+    .login .content h4 {
+        color: #555
+    }
+
+    .login .content .hint {
+        color: #b7d1e2;
+        padding: 0;
+        font-size: 14px;
+        margin: 15px 0 7px
+    }
+
+    .login .content .forget-form, .login .content .login-form {
+        padding: 0;
+        margin: 0
+    }
+
+    .login .content .form-control {
+        margin-right: 8px;
+        box-shadow: inset 2px 2px 5px #BABECC, inset -5px -5px 10px #FFF !important;
+        width: 100%;
+        box-sizing: border-box;
+        transition: all 0.2s ease-in-out;
+        appearance: none;
+        -webkit-appearance: none;
+        border-radius: 30px !important;
+        background-color: rgba(255, 255, 255, 20%) !important;
+        border-color: #f0f8ff00 !important;
+        height: 60px;
+        padding: 20px;
+    }
+
+        .login .content .form-control:active, .login .content .form-control:focus {
+            box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFF !important;
+        }
+
+        .login .content .form-control::-moz-placeholder {
+            color: #7d7d7d;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #FFF;
+            opacity: 1
+        }
+
+        .login .content .form-control:-ms-input-placeholder {
+            color: #7d7d7d;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #FFF;
+        }
+
+        .login .content .form-control::-webkit-input-placeholder {
+            color: #7d7d7d;
+            font-weight: bold;
+            text-shadow: 1px 1px 1px #FFF;
+        }
+
+    .login .content select.form-control {
+        padding-left: 9px;
+        padding-right: 9px
+    }
+
+    .login .content .forget-form, .login .content .register-form {
+        display: none
+    }
+
+    .login .content .form-title {
+        margin-bottom: 25px;
+        color: #7d7d7d;
+        font-weight: bold !important;
+        text-shadow: 1px 1px 1px #FFF;
+        text-align: center;
+        font-size: 30px;
+    }
+
+    .login .content .form-actions {
+        clear: both;
+        border: 0;
+        padding: 0 30px 25px;
+        margin-left: -30px;
+        margin-right: -30px
+    }
+
+
+.label-input-login {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #7d7d7d;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #FFF;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    opacity: 0; /* แก้จาก display:none เป็น opacity เพื่อ transition */
+}
+
+/* ซ่อน placeholder ของ input */
+input:focus::placeholder {
+    opacity: 0;
+}
+
+/* เมื่อ input ได้โฟกัส หรือ input มีค่า (ไม่ว่าง) ให้ label เลื่อนขึ้น */
+input:focus + .label-input-login,
+input:not(:placeholder-shown) + .label-input-login {
+    color: #7d7d7d;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #FFF;
+    left: -415px;
+    right: 0px;
+    font-size: 14px;
+    opacity: 1;
+    padding: 0 4px;
+    text-align: right;
+}
+
+.form-actions .forget-password-block {
+    padding-top: 7px
+}
+
+.login-options {
+    margin-top: 30px;
+    padding-top: 20px;
+    padding-bottom: 50px;
+    border-top: 1px solid #69a0c4;
+    border-bottom: 1px solid #69a0c4
+}
+
+    .login-options h4 {
+        margin-top: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        color: #b7d1e2 !important
+    }
+
+.login .forget-password {
+    font-size: 14px
+}
+
+.login-options .social-icons {
+    float: right;
+    padding-top: 3px
+}
+
+    .login-options .social-icons li a {
+        border-radius: 15px !important;
+        -moz-border-radius: 15px !important;
+        -webkit-border-radius: 15px !important
+    }
+
+.login .content .forget-form .form-actions {
+    border: 0;
+    margin-bottom: 0;
+    padding-bottom: 20px
+}
+
+.login .content .register-form .form-actions {
+    border: 0;
+    margin-bottom: 0;
+    padding-bottom: 0
+}
+
+.login .btn, .login .btn-default {
+    color: #61677C !important;
+    font-weight: bold;
+    box-shadow: -5px -5px 20px #FFF, 5px 5px 20px #BABECC !important;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    border-radius: 30px !important;
+    width: auto;
+    height: auto;
+    border: none;
+    background-color: #EBECF0;
+    font-size: 14px;
+    padding: 15px 25px 15px 25px;
+}
+
+.login .content .form-actions .checkbox {
+    margin-top: 8px;
+    display: inline-block
+}
+
+.login .content .form-actions .btn {
+    margin-top: 1px
+}
+
+.login .btn {
+    /*border: 1px solid #72a9cc*/
+}
+
+    .login .btn:hover {
+        box-shadow: -2px -2px 5px #FFF, 2px 2px 5px #BABECC !important;
+    }
+
+    .login .btn:active {
+        box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFF !important;
+    }
+
+
+.login .btn-default {
+    border: 1px solid #72a9cc
+}
+
+    .login .btn-default:hover {
+        border: 1px solid #90bbd7;
+        background-color: #5995bb;
+        color: #8fc4e5
+    }
+
+.login .content .forget-password {
+    color: #7d7d7d;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #FFF;
+}
+
+.login .content .rememberme {
+    margin-top: 8px
+}
+
+.login .content .mt-checkbox {
+    color: #7d7d7d;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px #FFF;
+}
+
+    .login .content .mt-checkbox > span:after {
+        border-color: #BABECC !important;
+    }
+
+.login .content .create-account {
+    text-align: center;
+    margin-top: 20px
+}
+
+    .login .content .create-account p a {
+        /*font-weight: 300;
+        font-size: 16px;
+        color: #fff*/
+    }
+
+    .login .content .create-account a {
+        display: inline-block;
+        margin-top: 5px
+    }
+
+.login .copyright {
+    text-align: center;
+    margin: 10px auto 30px 0;
+    padding: 10px;
+    color: #c9dce9;
+    font-size: 13px
+}
+
+.button-Login {
+    color: #61677C !important;
+    font-weight: bold;
+    box-shadow: -5px -5px 20px #FFF, 5px 5px 20px #BABECC !important;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    border-radius: 30px !important;
+    width: 100%;
+    height: 60px;
+    border: none;
+    background-color: #EBECF0;
+    font-size: 16px;
+}
+
+    .button-Login:hover {
+        box-shadow: -2px -2px 5px #FFF, 2px 2px 5px #BABECC !important;
+    }
+
+    .button-Login:active {
+        box-shadow: inset 1px 1px 2px #BABECC, inset -1px -1px 2px #FFF !important;
+    }
+
+    .button-Login .icon {
+        margin-right: 8px;
+    }
+
+    .button-Login.unit {
+        border-radius: 8px;
+        line-height: 0;
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 8px;
+        font-size: 19.2px;
+    }
+
+        .button-Login.unit .icon {
+            margin-right: 0;
+        }
+
+@media (max-width:1400px) {
+    .login .logo {
+        margin-top: 100px
+    }
+}
+
+@media (max-width:480px) {
+    .login .logo {
+        margin-top: 30px;
+        padding: 0
+    }
+
+    .login .content {
+        width: 245px
+    }
+
+        .login .content h3 {
+            font-size: 22px
+        }
+
+    .login .checkbox {
+        font-size: 13px
+    }
+}

@@ -1,0 +1,1006 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Overtime Record</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Overtime Record" name="description" />
+    <meta content="" name="author" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="~/assets/pages/css/family_font.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN THEME GLOBAL STYLES -->
+    <link href="~/assets/global/css/components.min.css" rel="stylesheet" id="style_components" type="text/css" />
+    <link href="~/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+    <!-- END THEME GLOBAL STYLES -->
+    <!-- BEGIN THEME LAYOUT STYLES -->
+    <link href="~/assets/layouts/layout/css/layout.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/layouts/layout/css/themes/darkblue.min.css" rel="stylesheet" type="text/css" id="style_color" />
+    <link href="~/assets/layouts/layout/css/custom.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/loading.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/global/plugins/datatables/datatables.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/global/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/select2/css/select2-bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/clockface/css/clockface.css" rel="stylesheet" type="text/css" />
+
+    <!-- END THEME LAYOUT STYLES -->
+    <link rel="shortcut icon" href="~/assets/pages/img/favicon.ico" />
+
+
+    <script src="~/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js" type="text/javascript"></script>
+
+    <script src="~/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/vendor/jquery.ui.widget.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/vendor/tmpl.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/vendor/load-image.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/vendor/canvas-to-blob.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/blueimp-gallery/jquery.blueimp-gallery.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.iframe-transport.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-process.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-image.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-audio.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-video.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-validate.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-ui.js" type="text/javascript"></script>
+
+    <!-- END CORE PLUGINS -->
+    <!-- BEGIN THEME GLOBAL SCRIPTS -->
+    <script src="~/assets/global/scripts/app.min.js" type="text/javascript"></script>
+    <!-- END THEME GLOBAL SCRIPTS -->
+    <!-- BEGIN THEME LAYOUT SCRIPTS -->
+    <script src="~/assets/layouts/layout/scripts/layout.min.js" type="text/javascript"></script>
+    <script src="~/assets/layouts/layout/scripts/demo.min.js" type="text/javascript"></script>
+    <script src="~/assets/layouts/global/scripts/quick-sidebar.min.js" type="text/javascript"></script>
+    <script src="~/assets/layouts/global/scripts/quick-nav.min.js" type="text/javascript"></script>
+
+    <script src="~/assets/sweetalert2@11.js" type="text/javascript"></script>
+    <script src="~/assets/cookieHelper.js" type="text/javascript"></script>
+
+    <script src="~/assets/global/scripts/datatable.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/datatables/datatables.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js" type="text/javascript"></script>
+    <script src="~/assets/pages/scripts/table-datatables-buttons.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/pages/scripts/components-date-time-pickers.min.js" type="text/javascript"></script>
+
+    <script src="~/assets/global/plugins/moment.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/clockface/js/clockface.js" type="text/javascript"></script>
+
+    <script src="~/assets/global/plugins/select2/js/select2.full.min.js" type="text/javascript"></script>
+    <script src="~/assets/pages/scripts/components-select2.min.js" type="text/javascript"></script>
+
+
+
+    <script type="module">
+        import ScrollHelper from '/Web_Overtime_Record/Scripts/js/function_center.js'; // SERVER
+        //import ScrollHelper from '/Scripts/js/function_center.js'; // LOCAL
+        window.ScrollHelper = ScrollHelper;
+    </script>
+
+    <style>
+
+        @@keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @@keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px #ffffff);
+            }
+
+            to {
+                filter: drop-shadow(0 0 20px #ffffff);
+            }
+        }
+    </style>
+
+
+</head>
+<!-- END HEAD -->
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+
+    <div id="HmyLoader" style=" display:none; ">
+        <div id="myLoader" style=" position: fixed; z-index: 99999999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <span class="loader"></span>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <!-- BEGIN HEADER -->
+        <div style="box-shadow: 0px 2px 10px 0px rgb(0 0 0);background: linear-gradient(90deg, #000c45, #00206b, #00169d) !important;" class="page-header navbar navbar-fixed-top">
+            <!-- BEGIN HEADER INNER -->
+            <div class="page-header-inner ">
+                <!-- BEGIN LOGO -->
+                <div class="page-logo">
+                    <a>
+                        <img style="animation: spin 3s linear infinite, glow 2s ease-in-out infinite alternate; width: 25px; height: 25px; " src="~/assets/pages/img/logo.png" alt="logo" class="logo-default">
+                    </a>
+                    <div class="menu-toggler sidebar-toggler">
+                        <span style="font-weight:bold;"></span>
+                    </div>
+                </div>
+                <!-- END LOGO -->
+                <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+                <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span></span>
+                </a>
+                <!-- END RESPONSIVE MENU TOGGLER -->
+                <!-- BEGIN TOP NAVIGATION MENU -->
+                <div class="top-menu">
+                    <ul class="nav navbar-nav pull-right">
+                        <!-- BEGIN NOTIFICATION DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after "dropdown-extended" to change the dropdown styte -->
+                        <!-- DOC: Apply "dropdown-hoverable" class after below "dropdown" and remove data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to enable hover dropdown mode -->
+                        <!-- DOC: Remove "dropdown-hoverable" and add data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to the below A element with dropdown-toggle class -->
+                        @*<li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+                            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                                <i class="icon-bell"></i>
+                                <span class="badge badge-default"> 7 </span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="external">
+                                    <h3>
+                                        <span class="bold">12 pending</span> notifications
+                                    </h3>
+                                    <a href="page_user_profile_1.html">view all</a>
+                                </li>
+                                <li>
+                                    <ul class="dropdown-menu-list scroller" style="height: 250px;" data-handle-color="#637283">
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">just now</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-success">
+                                                        <i class="fa fa-plus"></i>
+                                                    </span> New user registered.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">3 mins</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-danger">
+                                                        <i class="fa fa-bolt"></i>
+                                                    </span> Server #12 overloaded.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">10 mins</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-warning">
+                                                        <i class="fa fa-bell-o"></i>
+                                                    </span> Server #2 not responding.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">14 hrs</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-info">
+                                                        <i class="fa fa-bullhorn"></i>
+                                                    </span> Application error.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">2 days</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-danger">
+                                                        <i class="fa fa-bolt"></i>
+                                                    </span> Database overloaded 68%.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">3 days</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-danger">
+                                                        <i class="fa fa-bolt"></i>
+                                                    </span> A user IP blocked.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">4 days</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-warning">
+                                                        <i class="fa fa-bell-o"></i>
+                                                    </span> Storage Server #4 not responding dfdfdfd.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">5 days</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-info">
+                                                        <i class="fa fa-bullhorn"></i>
+                                                    </span> System Error.
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="time">9 days</span>
+                                                <span class="details">
+                                                    <span class="label label-sm label-icon label-danger">
+                                                        <i class="fa fa-bolt"></i>
+                                                    </span> Storage server failed.
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>*@
+                        <!-- END NOTIFICATION DROPDOWN -->
+                        <!-- BEGIN INBOX DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        @*<li class="dropdown dropdown-extended dropdown-inbox" id="header_inbox_bar">
+                            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                                <i class="icon-envelope-open"></i>
+                                <span class="badge badge-default"> 4 </span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="external">
+                                    <h3>
+                                        You have
+                                        <span class="bold">7 New</span> Messages
+                                    </h3>
+                                    <a href="app_inbox.html">view all</a>
+                                </li>
+                                <li>
+                                    <ul class="dropdown-menu-list scroller" style="height: 275px;" data-handle-color="#637283">
+                                        <li>
+                                            <a href="#">
+                                                <span class="photo">
+                                                    <img src="~/assets/layouts/layout3/img/avatar2.jpg" class="img-circle" alt="">
+                                                </span>
+                                                <span class="subject">
+                                                    <span class="from"> Lisa Wong </span>
+                                                    <span class="time">Just Now </span>
+                                                </span>
+                                                <span class="message"> Vivamus sed auctor nibh congue nibh. auctor nibh auctor nibh~. </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <span class="photo">
+                                                    <img src="~/assets/layouts/layout3/img/avatar3.jpg" class="img-circle" alt="">
+                                                </span>
+                                                <span class="subject">
+                                                    <span class="from"> Richard Doe </span>
+                                                    <span class="time">16 mins </span>
+                                                </span>
+                                                <span class="message"> Vivamus sed congue nibh auctor nibh congue nibh. auctor nibh auctor nibh~. </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <span class="photo">
+                                                    <img src="~/assets/layouts/layout3/img/avatar1.jpg" class="img-circle" alt="">
+                                                </span>
+                                                <span class="subject">
+                                                    <span class="from"> Bob Nilson </span>
+                                                    <span class="time">2 hrs </span>
+                                                </span>
+                                                <span class="message"> Vivamus sed nibh auctor nibh congue nibh. auctor nibh auctor nibh~. </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <span class="photo">
+                                                    <img src="~/assets/layouts/layout3/img/avatar2.jpg" class="img-circle" alt="">
+                                                </span>
+                                                <span class="subject">
+                                                    <span class="from"> Lisa Wong </span>
+                                                    <span class="time">40 mins </span>
+                                                </span>
+                                                <span class="message"> Vivamus sed auctor 40% nibh congue nibh~. </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#">
+                                                <span class="photo">
+                                                    <img src="~/assets/layouts/layout3/img/avatar3.jpg" class="img-circle" alt="">
+                                                </span>
+                                                <span class="subject">
+                                                    <span class="from"> Richard Doe </span>
+                                                    <span class="time">46 mins </span>
+                                                </span>
+                                                <span class="message"> Vivamus sed congue nibh auctor nibh congue nibh. auctor nibh auctor nibh~. </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>*@
+                        <!-- END INBOX DROPDOWN -->
+                        <!-- BEGIN TODO DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        @*<li class="dropdown dropdown-extended dropdown-tasks" id="header_task_bar">
+                            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                                <i class="icon-calendar"></i>
+                                <span class="badge badge-default"> 3 </span>
+                            </a>
+                            <ul class="dropdown-menu extended tasks">
+                                <li class="external">
+                                    <h3>
+                                        You have
+                                        <span class="bold">12 pending</span> tasks
+                                    </h3>
+                                    <a href="app_todo.html">view all</a>
+                                </li>
+                                <li>
+                                    <ul class="dropdown-menu-list scroller" style="height: 275px;" data-handle-color="#637283">
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">New release v1.2 </span>
+                                                    <span class="percent">30%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 40%;" class="progress-bar progress-bar-success" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">40% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">Application deployment</span>
+                                                    <span class="percent">65%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 65%;" class="progress-bar progress-bar-danger" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">65% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">Mobile app release</span>
+                                                    <span class="percent">98%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 98%;" class="progress-bar progress-bar-success" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">98% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">Database migration</span>
+                                                    <span class="percent">10%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 10%;" class="progress-bar progress-bar-warning" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">10% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">Web server upgrade</span>
+                                                    <span class="percent">58%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 58%;" class="progress-bar progress-bar-info" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">58% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">Mobile development</span>
+                                                    <span class="percent">85%</span>
+                                                </span>
+                                                <span class="progress">
+                                                    <span style="width: 85%;" class="progress-bar progress-bar-success" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">85% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:;">
+                                                <span class="task">
+                                                    <span class="desc">New UI release</span>
+                                                    <span class="percent">38%</span>
+                                                </span>
+                                                <span class="progress progress-striped">
+                                                    <span style="width: 38%;" class="progress-bar progress-bar-important" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100">
+                                                        <span class="sr-only">38% Complete</span>
+                                                    </span>
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>*@
+                        <!-- END TODO DROPDOWN -->
+                        <!-- BEGIN USER LOGIN DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <li class="dropdown dropdown-user">
+                            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                                <span id="header_user_name" style="font-weight: bold;" class="username username-hide-on-mobile"> Nick </span>
+                                <i class="fa fa-angle-down"></i>
+                            </a>
+                            <ul style=" background-color: #22222275; " class="dropdown-menu dropdown-menu-default">
+                                @*<li>
+                                    <a style=" color: #ffffff; " onclick="go_My_Calenda()">
+                                        <i style=" color: #ffffff; " class="icon-user"></i> ข้อมูลส่วนตัว
+                                    </a>
+                                </li>*@
+                                @*<li>
+                                    <a style=" color: #ffffff; " onclick="go_My_Calenda()">
+                                        <i style=" color: #ffffff; " class="icon-calendar"></i> ปฏิทิน
+                                    </a>
+                                </li>*@
+                                @*<li>
+                                    <a style=" color: #ffffff; " href="app_inbox.html">
+                                        <i style=" color: #ffffff; " class="icon-envelope-open"></i> ข้อความ
+                                    </a>
+                                </li>*@
+
+                                <li>
+                                    <a onclick="go_Login()" style=" color: #ffffff; ">
+                                        <i style=" color: #ffffff; " class="icon-key"></i> ออก
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        <!-- END USER LOGIN DROPDOWN -->
+                        <!-- BEGIN QUICK SIDEBAR TOGGLER -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <li class="dropdown">
+                            <a onclick="go_Login()" class="dropdown-toggle">
+                                <i class="icon-logout"></i>
+                            </a>
+                        </li>
+                        <!-- END QUICK SIDEBAR TOGGLER -->
+                    </ul>
+                </div>
+                <!-- END TOP NAVIGATION MENU -->
+            </div>
+            <!-- END HEADER INNER -->
+        </div>
+        <!-- END HEADER -->
+        <!-- BEGIN HEADER & CONTENT DIVIDER -->
+        <div class="clearfix"> </div>
+        <!-- END HEADER & CONTENT DIVIDER -->
+        <!-- BEGIN CONTAINER -->
+        <div class="page-container">
+            <!-- BEGIN SIDEBAR -->
+            <div class="page-sidebar-wrapper">
+                <!-- BEGIN SIDEBAR -->
+                <!-- DOC: Set data-auto-scroll="false" to disable the sidebar from auto scrolling/focusing -->
+                <!-- DOC: Change data-auto-speed="200" to adjust the sub menu slide up/down speed -->
+                <div class="page-sidebar navbar-collapse collapse">
+
+                    <ul class="page-sidebar-menu  page-header-fixed " data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200" style="padding-top: 20px">
+                        <!-- DOC: To remove the sidebar toggler from the sidebar you just need to completely remove the below "sidebar-toggler-wrapper" LI element -->
+                        <li class="sidebar-toggler-wrapper hide">
+                            <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+                            <div class="sidebar-toggler">
+                                <span></span>
+                            </div>
+                            <!-- END SIDEBAR TOGGLER BUTTON -->
+                        </li>
+
+                        <li id="div_menu_dashboard" class="nav-item">
+                            <a onclick="go_Dashboard()" class="ajaxify nav-link">
+                                <i class="icon-bar-chart"></i>
+                                <span style=" font-weight: bold; " class="title">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="fa fa-desktop"></i>
+                                <span style=" font-weight: bold; " class="title">Transaction</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+                                @*<li class="nav-item">
+                    <a onclick="go_OTStaff()" class="ajaxify nav-link">
+                        <i class="fa fa-clock-o"></i>
+                        <span style=" font-weight: bold; " class="title">ขอ OT / จองรถ</span>
+                    </a>
+                </li>*@
+
+                                <li class="nav-item">
+                                    <a onclick="go_OTStaff2()" class="ajaxify nav-link">
+                                        <i class="fa fa-clock-o"></i>
+                                        <span style=" font-weight: bold; " class="title">ขอ OT / จองรถ</span>
+                                    </a>
+                                </li>
+
+                                <li id="div_menu_otplan" class="nav-item">
+                                    <a onclick="go_OT_Plan()" class="ajaxify nav-link">
+                                        <i class="fa fa-clock-o"></i>
+                                        <span style=" font-weight: bold; " class="title">OT Plan</span>
+                                    </a>
+                                </li>
+
+                                <li id="div_menu_con" class="nav-item">
+                                    <a onclick="go_OT_Consider_Case()" class="ajaxify nav-link">
+                                        <i class="fa fa-legal"></i>
+                                        <span style=" font-weight: bold; " class="title">พิจารณาใบคำขอ &nbsp;<span id="txt_task_total" style=" background-color: #d9e5ff; padding: 3px 8px 3px 8px; font-size: 12px; border-radius: 50% !important; color: #ff0000; "><strong>1</strong></span></span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a onclick="go_OT_ListPlan()" class="ajaxify nav-link">
+                                        <i class="fa fa-tasks"></i>
+                                        <span style=" font-weight: bold; " class="title">ประวัติใบคำขอ</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li id="div_menu_Administrator" class="nav-item">
+                            <a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="fa fa-group"></i>
+                                <span style=" font-weight: bold; " class="title">Administrator</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+                                <li id="div_menu_role_manegement" class="nav-item">
+                                    <a onclick="go_Role_Management()" class="ajaxify nav-link">
+                                        <i class="fa fa-registered"></i>
+                                        <span style=" font-weight: bold; " class="title">Role Management</span>
+                                    </a>
+                                </li>
+
+                                <li id="div_menu_manege_project" class="nav-item">
+                                    <a onclick="go_Manage_Project()" class="ajaxify nav-link">
+                                        <i class="fa fa-street-view"></i>
+                                        <span style=" font-weight: bold; " class="title">Manage Project</span>
+                                    </a>
+                                </li>
+
+                                <li id="div_menu_manege_group" class="nav-item">
+                                    <a onclick="go_Manage_Operator()" class="ajaxify nav-link">
+                                        <i class="fa fa-street-view"></i>
+                                        <span style=" font-weight: bold; " class="title">Manage Group</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li id="div_menu_report" class="nav-item">
+                            <a onclick="go_Report()" class="ajaxify nav-link">
+                                <i class="fa fa-newspaper-o"></i>
+                                <span style=" font-weight: bold; " class="title">Report</span>
+                            </a>
+                        </li>
+
+                        <li id="div_menu_master" class="nav-item">
+                            <a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="fa fa-cogs"></i>
+                                <span style=" font-weight: bold; " class="title">Master</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Employee()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Employee</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Division()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Division</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Department()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Department</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Section()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Section</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Level()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Level</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Position()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Position</span>
+                                    </a>
+                                </li>
+
+                                @*<li class="nav-item">
+                    <a onclick="go_Master_BusRouteType()" class=" nav-link">
+                        <i class="fa fa-sitemap"></i>
+                        <span style=" font-weight: bold; " class="title">Bus Route Type</span>
+                    </a>
+                </li>*@
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Project()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Project</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Group()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Group</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Role()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Role</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Time()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Time Period</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Reason()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Reason</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_BusRoute()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Bus Route</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_BusTime()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Bus Time</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Budget()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Budget</span>
+                                    </a>
+                                </li>
+
+                                <li id="div_menu_info" class="nav-item">
+                                    <a style=" display: flex; align-items: center; " onclick="go_Overtime_Form_Information()" class="ajaxify nav-link">
+                                        <i style=" margin-right: 5px; " class="fa fa-info-circle"></i>
+                                        <span style=" font-weight: bold; " class="title">Overtime Form Information</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li id="div_menu_master2" class="nav-item">
+                            <a href="javascript:;" class="nav-link nav-toggle">
+                                <i class="fa fa-cogs"></i>
+                                <span style=" font-weight: bold; " class="title">Master</span>
+                                <span class="arrow"></span>
+                            </a>
+                            <ul class="sub-menu">
+   
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Project()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Project</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Group()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Group</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a onclick="go_Master_Reason()" class=" nav-link">
+                                        <i class="fa fa-sitemap"></i>
+                                        <span style=" font-weight: bold; " class="title">Reason</span>
+                                    </a>
+                                </li>
+
+                               
+
+                            </ul>
+                        </li>
+
+                    </ul>
+                    <!-- END SIDEBAR MENU -->
+                    <!-- END SIDEBAR MENU -->
+                </div>
+                <!-- END SIDEBAR -->
+            </div>
+            <!-- END SIDEBAR -->
+            <!-- BEGIN CONTENT -->
+            <div class="page-content-wrapper">
+                <!-- BEGIN CONTENT BODY -->
+                <div class="page-content">
+                    <!-- BEGIN PAGE HEADER-->
+                    <!-- BEGIN THEME PANEL -->
+                    @RenderBody()
+                    <!-- END THEME PANEL -->
+                    <!-- BEGIN PAGE BAR -->
+
+                </div>
+                <!-- END CONTENT BODY -->
+            </div>
+            <!-- END CONTENT -->
+            <!-- BEGIN QUICK SIDEBAR -->
+            <a href="javascript:;" class="page-quick-sidebar-toggler">
+                <i class="icon-login"></i>
+            </a>
+
+            <!-- END QUICK SIDEBAR -->
+        </div>
+        <!-- END CONTAINER -->
+        <!-- BEGIN FOOTER -->
+        <div style="box-shadow: 0px -2px 20px 0px rgb(0 0 0);background: linear-gradient(90deg, #000c45, #00206b, #00169d) !important;" class="page-footer">
+            <div class="page-footer-inner">
+                2025 &copy; Overtime Record By NEC Platforms Thai Company Limited
+            </div>
+            <div class="scroll-to-top">
+                <i class="icon-arrow-up"></i>
+            </div>
+        </div>
+        <!-- END FOOTER -->
+    </div>
+
+    
+
+    <!-- END THEME LAYOUT SCRIPTS -->
+    <script>
+
+        $(window).on('pageshow', function (event) {
+
+            $('#HmyLoader').hide();
+
+        });
+
+        $(document).ready(function () {
+
+            var User_Name = '';
+
+            if (getCookie('User_Name_Short') != '') {
+
+                User_Name = getCookie('User_Name_Short');
+                $('#header_user_name').text(User_Name);
+
+            } else {
+
+                $('#header_user_name').text('...');
+
+            }
+
+            
+            $('#div_menu_master2').hide();
+
+
+        })
+
+        function go_Overtime_Form_Information() {    
+            window.location.href = '@Url.Action("Index", "cOvertime_Form_Information")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_BusTime() {    
+            window.location.href = '@Url.Action("Index", "cMaster_Bustime")';
+            $('#HmyLoader').show();
+        }
+
+        function go_OTStaff() {    
+            window.location.href = '@Url.Action("Index", "cOT_Staff")';
+            $('#HmyLoader').show();
+        }
+
+        function go_OT_Consider_Case() {    
+            window.location.href = '@Url.Action("Index", "cConsider_Case")';
+            $('#HmyLoader').show();
+        }
+
+        function go_OT_ListPlan() {    
+            window.location.href = '@Url.Action("Index", "cList_OT_Plan")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Login() {    
+            window.location.href = '@Url.Action("Index", "cLogin")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Reason() {
+            window.location.href = '@Url.Action("Index", "cMaster_Reason")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Time() {
+            window.location.href = '@Url.Action("Index", "cMaster_Time")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Report() {
+            window.location.href = '@Url.Action("Index", "cReport")';
+            $('#HmyLoader').show();
+        }
+
+        function go_OT_Plan() {
+            window.location.href = '@Url.Action("Index", "cOT_Plan")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Manage_Operator() {
+            window.location.href = '@Url.Action("Index", "cManage_Operator")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Role_Management() {
+            window.location.href = '@Url.Action("Index", "cRole_Management")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Role() {
+            window.location.href = '@Url.Action("Index", "cMaster_Role")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Add_Employee() {
+            window.location.href = '@Url.Action("Index", "cAdd_New_Employee")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Employee() {
+            window.location.href = '@Url.Action("Index", "cEmployee")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Level() {
+            window.location.href = '@Url.Action("Index", "cMaster_Level")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Position() {
+            window.location.href = '@Url.Action("Index", "cMaster_Position")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Section() {
+            window.location.href = '@Url.Action("Index", "cMaster_Section")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Division() {
+            window.location.href = '@Url.Action("Index", "cMaster_Division")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Department() {
+            window.location.href = '@Url.Action("Index", "cMaster_Department")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Dashboard() {
+            window.location.href = '@Url.Action("Index", "cDashboard")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Group() {
+            window.location.href = '@Url.Action("Index", "cMaster_Group")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_BusRouteType() {
+            window.location.href = '@Url.Action("Index", "cMaster_BusRouteType")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_BusRoute() {
+            window.location.href = '@Url.Action("Index", "cMaster_BusRoute")';
+            $('#HmyLoader').show();
+        }
+
+        function go_My_Calenda() {
+            window.location.href = '@Url.Action("Index", "cMy_Calenda")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Budget() {
+            window.location.href = '@Url.Action("Index", "cMaster_Budget_Dept")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Master_Project() {
+            window.location.href = '@Url.Action("Index", "cMaster_Project")';
+            $('#HmyLoader').show();
+        }
+
+        function go_Manage_Project() {
+            window.location.href = '@Url.Action("Index", "cManage_Project")';
+            $('#HmyLoader').show();
+        }
+
+        function go_OTStaff2() {
+            window.location.href = '@Url.Action("Index", "cOT_Staff2")';
+            $('#HmyLoader').show();
+        }
+
+    </script>
+</body>
+
+</html>

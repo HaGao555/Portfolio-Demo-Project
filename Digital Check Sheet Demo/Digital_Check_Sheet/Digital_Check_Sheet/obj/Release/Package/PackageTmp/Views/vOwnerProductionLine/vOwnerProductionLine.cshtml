@@ -1,0 +1,773 @@
+﻿
+@{
+    ViewBag.Title = "vOwnerProductionLine";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Equipment</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/pages/add_user.css" rel="stylesheet" type="text/css" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Owner Production Line (ผู้รับผิดชอบรายผลิต)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Owner Production Line (ผู้รับผิดชอบรายผลิต)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_OPL_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Leader Name (รายชื่อหัวหน้ารายผลิต)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_OPL_leader" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_OPL_Pord_line" class=" form-control input-sm select2-multiple" multiple="multiple"></select>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_OPL" onclick="save_OPL_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Owner Line List (รายการผู้รับผิดชอบรายผลิต)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="Owner_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Leader Name </th>
+                        <th> Leader No </th>
+                        <th> Project Name </th>
+                        <th> Tools </th>
+                    </tr>
+                </thead>
+                <tbody id="Owner_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div id="edit_GDO" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Owner Line (แก้ไขผู้รับผิดชอบรายผลิต)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="select_add_project_GDO_E" class="form-control" disabled>
+                                </p>
+
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_Pord_line_GDO_E" class=" form-control input-sm select2-multiple" multiple="multiple"></select>
+                                </p>
+
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Leader Name (ชื่อผู้รับผิดชอบรายผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_LD_name_GDO_E" class="form-control" disabled>
+                                </p>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_POL()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+<script>
+
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            DDL_PJ_OPL();
+            Get_Data_Owner();
+        });
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+        var DDL_PJ_OPLs = [];
+
+function DDL_PJ_OPL() {
+
+
+        $('#myLoader').show()
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("DDL_PJ_OPL", "cOwnerProductionLine")",
+        dataType: "json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            DDL_PJ_OPLs = model.DDL_PJ_OPLs;
+            console.log("DDL_PJ_OPLs", DDL_PJ_OPLs);
+
+            $('#select_add_OPL_project').empty();
+            $('#select_add_OPL_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       
+            $.each(DDL_PJ_OPLs, function (index, e) {
+                $('#select_add_OPL_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+              
+            });
+
+            if (localStorage.permission_validate != '') {
+
+                $('#select_add_OPL_project').val(localStorage.permission_validate).trigger('change');
+
+            }
+
+        //Get_Data_Owner();
+        $('#myLoader').hide()
+        }
+
+    });
+}
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+//------------------ relet LD ----------------//
+
+        var DDL_LD_OPLs = [];
+        var LD_OPL = '';
+        $('#select_add_OPL_project').change(function ()
+        {
+            $('#select_add_OPL_leader').empty()
+
+        LD_OPL = $('#select_add_OPL_project').val();
+            console.log("LD_OPL", LD_OPL)
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("DDL_LD_OPL", "cOwnerProductionLine")",
+                    data: { LD_OPL: LD_OPL },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_LD_OPLs = model.DDL_LD_OPLs;
+                        console.log("DDL_LD_OPLs", DDL_LD_OPLs);
+
+                        $('#select_add_OPL_leader').empty();
+                        $('#select_add_OPL_leader').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(DDL_LD_OPLs, function (index, e) {
+                            $('#select_add_OPL_leader').append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                        });
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+//------------------ relet PL ----------------//
+
+        var DDL_PL_OPLs = [];
+
+        $('#select_add_OPL_leader').change(function ()
+        {
+            $('#select_add_OPL_Pord_line').empty()
+
+        var PJ_OPL = $('#select_add_OPL_leader').val();
+            console.log("PJ_OPL", PJ_OPL)
+
+            var emp_id = $('#select_add_OPL_leader').val();
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("DDL_PL_OPL", "cOwnerProductionLine")",
+                    data: { PJ_OPL: PJ_OPL, LD_OPL: LD_OPL, emp_id: emp_id },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_PL_OPLs = model.DDL_PL_OPLs;
+                        console.log("DDL_PL_OPLs", DDL_PL_OPLs);
+
+                        $('#select_add_OPL_Pord_line').empty();
+                        $('#select_add_OPL_Pord_line').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(DDL_PL_OPLs, function (index, e) {
+                            $('#select_add_OPL_Pord_line').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+
+//---------------------------------- save_OPL_new ------------------------------------//
+
+        function save_OPL_new() {
+
+            var project_id = $('#select_add_OPL_project').val();
+            var Emp_No_PL = $('#select_add_OPL_leader').val();
+            var create_by = Emp_No;
+
+            var selectedValues = $('#select_add_OPL_Pord_line').val(); // รับค่าที่เลือกทั้งหมด
+            var selectedTexts = $('#select_add_OPL_Pord_line option:selected').map(function () {
+                return $(this).text(); // รับข้อความ (text) ของค่าที่เลือก
+            }).get();
+
+            var selectedItems = selectedValues.map(function (val, index) {
+                return { prod_line_id: val, prod_line_name: selectedTexts[index], project_id: project_id, Emp_No: Emp_No_PL, create_by: create_by };
+            });
+
+
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("save_OPL_new", "cOwnerProductionLine")",
+                data: JSON.stringify({ prodL_Lists: selectedItems }),
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (Results) {
+
+                    $('#myLoader').hide();
+
+                    if (Results.sCode == "error") {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: Results.sMessage,
+                            type: 'error',
+                        });
+
+                    } else {
+
+                        $('#myLoader').hide();
+                        Get_Data_Owner();
+                        swal({
+                            title: 'บันทึก สำเร็จ!',
+                            type: 'success',
+                        });
+
+                        $('#select_add_OPL_leader').val($('#select_add_OPL_leader').val()).trigger('change');
+
+
+
+                    }
+                },
+                error: function (xhr, status, error) {
+
+                    $('#myLoader').hide();
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'บันทึก ล้มเหลว',
+                        type: 'error',
+                    });
+                }
+            });
+
+
+
+
+
+
+
+
+
+
+
+        }
+
+//-------------------------------------------------------------------------------------//
+//-- event --//
+
+        var OW_ID;
+
+        $('#select_add_OPL_project').change(function () {
+
+            OW_ID = $('#select_add_OPL_project').val();
+            Get_Data_Owner();
+
+        });
+
+
+        var OW_Emp_ID;
+
+        $('#select_add_OPL_leader').change(function () {
+
+            OW_Emp_ID = $('#select_add_OPL_leader').val();
+            Get_Data_Owner();
+
+        });
+
+
+//------------//
+//------------------------------------- Get_Data_Owner --------------------------------------//
+
+var GET_DATA_OWNERs = [];
+
+function formatProdDetails(empNo) {
+    var pls = GET_DATA_OWNERs.filter(pl => pl.Emp_No === empNo);
+
+    var details = '<table class="table table-bordered">';
+    details += '<thead><tr><th style="background-color: #a6dd99;">Production Line</th></thead>';
+    details += '<tbody>';
+
+    pls.forEach(pl => {
+        details += `<tr>`;
+        details += `<td style="background-color: #e0dcff;">${pl.prod_line_name}</td>`;
+        details += `</tr>`;
+    });
+
+    details += '</tbody></table>';
+    return details;
+}
+
+function Get_Data_Owner() {
+    $('#Owner_list_table').DataTable().destroy();
+    var table = $('#Owner_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("Get_Data_Owner", "cOwnerProductionLine")',
+        data: { OW_ID: OW_ID, OW_Emp_ID: OW_Emp_ID },  // Ensure OW_ID is defined
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            GET_DATA_OWNERs = model.GET_DATA_OWNERs;
+
+            table.clear().draw();
+
+            // Sort LoadProdLine by Emp_No
+            GET_DATA_OWNERs.sort((a, b) => a.Emp_No.localeCompare(b.Emp_No));
+
+            var groupedData = {};
+            
+            GET_DATA_OWNERs.forEach(function (item) {
+                if (!groupedData[item.Emp_No]) {
+                    groupedData[item.Emp_No] = {
+                        fullname: item.fullname,
+                        details: []
+                    };
+                }
+                groupedData[item.Emp_No].details.push(item);
+            });
+
+            var index = 0;
+            for (var empNo in groupedData) {
+                if (groupedData.hasOwnProperty(empNo)) {
+                    var item = groupedData[empNo];
+                    var plButton = '<span style="color: forestgreen;" class="fa fa-plus" onclick="toggleProdDetails(' + index + ', \'' + empNo + '\')"></span>';
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_GDO(\'' + empNo + '\', \'' + item.details[0].project_id + '\')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deleteGDO(\'' + empNo + '\')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                    var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                    table.row.add([
+                        '<div style="display: flex; justify-content: space-between; align-items: center;">' + plButton + (index + 1) + '</div>',
+                        item.fullname,
+                        empNo,
+                        item.details[0].project_name,
+                        buttons,
+                    ]).draw();
+                    index++;
+                }
+            }
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+    });
+}
+
+function toggleProdDetails(rowIndex, empNo) {
+    var table = $('#Owner_list_table').DataTable();
+    var row = table.row(rowIndex);
+    if (row.child.isShown()) {
+        row.child.hide();
+    } else {
+        row.child(formatProdDetails(empNo)).show();
+    }
+}
+
+
+
+
+
+
+//--------------------------------------------------------------------------------------------//
+//---------------------------------------------- delete product master start --------------------------------------------------//
+        function deleteGDO(empNo) {
+
+            var id = empNo;
+            console.log('id', id);
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+
+
+            $.ajax({
+            type: "POST",
+            url: "@Url.Action("deleteGDO", "cOwnerProductionLine")",
+                data: { id: id },
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    Get_Data_Owner();
+
+                    swal({
+                        title: 'ลบข้อมูล สำเร็จ!',
+                        type: 'success',
+                    });
+                },
+                error: function (xhr, status, error) {
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'ลบข้อมูล ล้มเหลว',
+                        type: 'error',
+                    });
+                }
+                        });
+                    } else {
+                        swal("Your imaginary file is safe!");
+                    }
+                });
+
+
+        }
+//---------------------------------------------- delete product master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+
+        var Set_Data_Edit_Owners = [];
+        var DDL_PL_OPLsE = [];
+
+        var list_line = [];
+
+        function openModal_edit_GDO(empNo, project_id) {
+
+            $('#edit_GDO').modal('show');
+            Set_Data_Edit_Owners = [];
+            list_line = [];
+
+            $('#select_Pord_line_GDO_E').empty();
+            $('#select_Pord_line_GDO_E').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("openModal_edit_GDO", "cOwnerProductionLine")",
+            data: { empNo: empNo, project_id: project_id },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                Set_Data_Edit_Owners = model.Set_Data_Edit_Owners;
+                console.log("Set_Data_Edit_Owners", Set_Data_Edit_Owners);
+
+
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("DDL_PL_OPL2", "cOwnerProductionLine")",
+                    data: { PJ_OPL: Set_Data_Edit_Owners[0].Emp_No, LD_OPL: Set_Data_Edit_Owners[0].project_id },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_PL_OPLsE = model.DDL_PL_OPLs;
+                        console.log("DDL_PL_OPLsE", DDL_PL_OPLsE);
+
+                        $('#select_Pord_line_GDO_E').empty();
+                        $('#select_Pord_line_GDO_E').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(DDL_PL_OPLsE, function (index, e) {
+                            $('#select_Pord_line_GDO_E').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+
+                        if (Set_Data_Edit_Owners.length > 0) {
+                            for (let i = 0; i < Set_Data_Edit_Owners.length; i++) {
+                                list_line.push(Set_Data_Edit_Owners[i].prod_line_id);
+                            }
+                            console.log('list_line', list_line);
+                            $('#select_Pord_line_GDO_E').val(list_line).trigger('change');
+
+                            $('#select_add_project_GDO_E').val(Set_Data_Edit_Owners[0].project_name);
+                            $('#input_LD_name_GDO_E').val(Set_Data_Edit_Owners[0].fullname);
+                        }
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+            }
+        });
+
+
+                
+
+    }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//------------------------------------ save_edit_POL --------------------------------------//
+
+        function save_edit_POL() {
+
+            var project_id = Set_Data_Edit_Owners[0].project_id;
+            var Emp_No_PLE = Set_Data_Edit_Owners[0].Emp_No;
+            //var prod_line_id = $('#select_Pord_line_GDO_E').val();
+
+            var create_by = Emp_No;
+
+            var selectedValues = $('#select_Pord_line_GDO_E').val(); // รับค่าที่เลือกทั้งหมด
+            var selectedTexts = $('#select_Pord_line_GDO_E option:selected').map(function () {
+                return $(this).text(); // รับข้อความ (text) ของค่าที่เลือก
+            }).get();
+
+            var selectedItems = selectedValues.map(function (val, index) {
+                return { prod_line_id: val, prod_line_name: selectedTexts[index], project_id: project_id, Emp_No: Emp_No_PLE, create_by: create_by };
+            });
+
+            $('#myLoader').show();
+
+            swal({
+                title: 'ยืนยันการแก้ไข?',
+                text: "คุณต้องการแก้ไขรายผลิต หรือไม่!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการแก้ไข!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                customClass: 'swal-overlay',
+                appendTo: '#edit_project',
+                closeOnConfirm: false
+            }, function (willEdit) {
+                if (willEdit) {
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("save_edit_POL", "cOwnerProductionLine")',
+                        data: JSON.stringify({ prodL_Lists: selectedItems }),
+                        dataType: "json",
+                        contentType: "application/json; charset=utf-8",
+                        success: function (Results) {
+
+                            $('#myLoader').hide();
+
+                            if (Results.sCode == "error") {
+
+                                swal({
+                                    title: 'เกิดข้อผิดพลาด!',
+                                    text: Results.sMessage,
+                                    type: 'error',
+                                });
+
+                            } else {
+
+                                $('#myLoader').hide();
+                                Get_Data_Owner();
+                                swal({
+                                    title: 'บันทึก สำเร็จ!',
+                                    type: 'success',
+                                });
+                            }
+
+                        },
+                        error: function (xhr, status, error) {
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'แก้ไข ล้มเหลว',
+                                type: 'error',
+                                customClass: 'swal-overlay',
+                                appendTo: '#edit_project'
+                            });
+                        }
+                    });
+
+
+
+
+
+
+                } else {
+
+                    $('#myLoader').hide()
+                    swal({
+                        title: 'ข้อมูลไม่ได้ถูกแก้ไข!',
+                        type: 'error',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_project'
+                    });
+                }
+
+                });
+
+
+
+
+
+
+
+
+        }
+
+
+
+
+
+
+
+//------------------------------------------------------------------------------------------//
+
+    </script>
+}

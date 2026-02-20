@@ -1,0 +1,438 @@
+﻿
+@{
+    ViewBag.Title = "vEmployee";
+}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Employee</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Employee</p>
+    <button id="add_new_emp" onclick="go_Add_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Employee </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1;">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px; min-width: 100px; " class="control-label">More Master :</label>
+
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+        @*<button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Bus Route </button>
+        <button id="hb_go_brt" onclick="go_Master_BusRouteType()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Bus Route Type </button>*@
+
+    </div>
+</div>
+
+<div id="div_search_ep" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Employee
+        </div>
+        <div class="tools">
+            <a id="oh_serach_ep" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_ep" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Employee No.</label>
+                            <select id="s_dll_ep_empno" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Employee Name</label>
+                            <input type="text" id="s_input_ep_name" class=" form-control">
+                        </div>
+
+                        <div class="row" style="margin-bottom: 20px;">
+
+                            <div class="col-sm-4">
+                                <label for="select2-single-input-sm" class="control-label">Status</label>
+                                <select id="s_ddl_ep_status" class=" form-control input-sm select2-multiple">
+                                    <option value=" ">กรุณาเลือก</option>
+                                    <option value="Y">Active</option>
+                                    <option value="N">Inactive</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <select id="s_dll_ep_dept" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section</label>
+                            <select id="s_dll_ep_sec" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Position</label>
+                            <select id="s_dll_ep_post" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="s_btn_ep_clear" onclick="clear_ep_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="s_btn_ep_search" onclick="search_ep()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_ep" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Employee List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="ep_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" style="width: 50px;"> Employee No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="min-width: 200px;"> Employee Name TH </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="min-width: 200px;"> Employee Name EN </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="3" aria-label=" Browser : activate to sort column ascending" style="min-width: 160px;"> Department </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Browser : activate to sort column ascending" style="width: 150px;"> Section </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="5" aria-label=" Browser : activate to sort column ascending" style="min-width: 160px;"> Position </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="6" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="7" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="ep_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(window).on('pageshow', function (event) {
+
+        $('#HmyLoader').hide();
+
+    });
+
+    $(document).ready(function () {
+
+        getDDLep();
+        load_data_table_ep();
+
+    });
+
+    // ---------- delete emp ---------- //
+
+    function deleteep(id) {
+
+        Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $('#HmyLoader').show();
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("deleteep", "cEmployee")',
+                    data: { id: id },
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        load_data_table_ep();
+
+                        Swal.fire({
+                            title: "ลบข้อมูล!",
+                            text: "การลบข้อมูลเสร็จสิ้น",
+                            icon: "success",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การลบข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+                $('#HmyLoader').hide();
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Swal.fire({
+                    title: "ยกเลิก",
+                    text: "ข้อมูลยังไม่ถูกลบ",
+                    icon: "error",
+                    confirmButtonText: 'ตกลง'
+                });
+            }
+        });
+
+    }
+
+    // ---------- go Add Employee ---------- //
+
+    function go_edit_ep(id, act) {
+
+        window.location.href = '@Url.Action("Index_Edit", "cAdd_New_Employee")'
+            + '?id=' + id
+            + '&act=' + act;
+
+        $('#HmyLoader').show();
+
+    }
+
+    // ---------- clear value ---------- //
+
+    function clear_ep_value() {
+
+        $('#s_input_ep_name').val(' ');
+        $('#s_dll_ep_empno').val(' ').trigger('change');
+        $('#s_ddl_ep_status').val(' ').trigger('change');
+        $('#s_dll_ep_dept').val(' ').trigger('change');
+        $('#s_dll_ep_sec').val(' ').trigger('change');
+        $('#s_dll_ep_post').val(' ').trigger('change');
+
+        load_data_table_ep();
+
+    }
+
+    // ---------- search ---------- //
+
+    function search_ep() {
+
+        load_data_table_ep();
+        ScrollHelper.toElement('div_list_ep');
+
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_ep = [];
+
+    function load_data_table_ep() {
+
+        var p_ep_empno = ($('#s_dll_ep_empno').val() || '').trim();
+        var p_ep_name = ($('#s_input_ep_name').val() || '').trim();
+        var p_status = ($('#s_ddl_ep_status').val() || '').trim();
+        var p_ep_dept = ($('#s_dll_ep_dept').val() || '').trim();
+        var p_ep_sec = ($('#s_dll_ep_sec').val() || '').trim();
+        var p_ep_post = ($('#s_dll_ep_post').val() || '').trim();
+
+
+        var data = {
+            p_ep_empno: p_ep_empno,
+            p_ep_name: p_ep_name,
+            p_ep_dept: p_ep_dept,
+            p_ep_sec: p_ep_sec,
+            p_ep_post: p_ep_post,
+            p_status: p_status
+        };
+
+        $('#ep_list_table').DataTable().destroy();
+        var table = $('#ep_list_table').DataTable({
+            paging: true,
+
+        });
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_ep", "cEmployee")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                load_ep = model.load_ep;
+
+                table.clear().draw();
+
+                load_ep.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.Emp_No + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.Emp_No + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var emp_no_p = item.Emp_No;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="go_edit_ep(\'' + emp_no_p + '\',\'EDIT\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deleteep(\'' + emp_no_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + item.Emp_No + '</div>',
+                        item.full_name_th,
+                        item.full_name_eng,
+                        item.Dept_Full_Name,
+                        item.Section_Full_Name,
+                        item.Position_Name,
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 6).node(); // 4 คือ index ของคอลัมน์ Status
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+                });
+
+                
+            },
+            error: function (xhr, status, error) {
+                $('#HmyLoader').hide();
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+
+        $('#HmyLoader').hide();
+
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_empno = [];
+    var ddl_list_dept = [];
+    var ddl_list_sec = [];
+    var ddl_list_post = [];
+
+    function getDDLep() {
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLep", "cEmployee")",
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_empno = [];
+                ddl_list_empno = model.ddl_ep_empno
+
+                ddl_list_dept = [];
+                ddl_list_dept = model.ddl_ep_dept
+
+                ddl_list_sec = [];
+                ddl_list_sec = model.ddl_ep_sec
+                
+                ddl_list_post =[];
+                ddl_list_post = model.ddl_ep_post
+
+                $(`#s_dll_ep_empno, #s_dll_ep_dept, #s_dll_ep_sec, #s_dll_ep_post`).empty();
+                $(`#s_dll_ep_empno, #s_dll_ep_dept, #s_dll_ep_sec, #s_dll_ep_post`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_list_empno, function (index, e) {
+                    $(`#s_dll_ep_empno`).append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_No));
+                });
+
+                $.each(ddl_list_dept, function (index, e) {
+                    $(`#s_dll_ep_dept`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#s_dll_ep_sec`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+                $.each(ddl_list_post, function (index, e) {
+                    $(`#s_dll_ep_post`).append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+                });
+
+                $('#HmyLoader').hide();
+            }
+        });
+
+    }
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

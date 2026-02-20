@@ -1,0 +1,1843 @@
+﻿
+@{
+    ViewBag.Title = "vMachine";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Machine</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .project-row td {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+
+        .process-row td {
+            background-color: lightblue;
+            font-style: italic;
+        }
+
+
+        /* สีพื้นหลังของแถวโปรเจกต์ */
+        .project-row {
+            background-color: #f5f5f5;
+        }
+
+        /* สีพื้นหลังของแถวโปรเซส */
+        .process-row {
+            background-color: #ebebeb;
+        }
+
+        /* ปุ่มแก้ไขและลบ */
+        .table .btn {
+            margin-right: 5px;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Machine (เครื่องจักร)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Machine (เพิ่มเครื่องจักร)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_ProdLine" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_equipment" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            @*<div class="col-sm-4">
+                                                    <label class="control-label">Machine No (หมายเลขเครื่องจักร)</label>
+                                                    <input type="text" id="input_Mac_name" class="form-control">
+                                                </div>*@
+
+
+
+                                        </div>
+
+
+                                        <div class="row" style="margin-bottom: 20px;">
+                                            <div class="col-sm-12">
+                                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                    <label for="select2-single-input-sm" class="control-label"> Machine (เครื่องจักร) <span style="color: red;">*</span> </label>
+
+                                                    <button id="btn_add_Mac" onclick="addr_Mac()" type="button" class="btn green pull-right fa fa-plus"></button>
+                                                </div>
+                                                <div id="Mac_box" class="custom-select" style="padding: 5px;border: solid 1px #c2cad8; max-width: 100%; height: auto; display: flex; flex-direction: column;">
+
+
+                                                    <div id="div_add_Mac" class="row" style="width: 100%; display: flex; margin-bottom: 10px; margin-top: 10px;">
+
+
+                                                        <div class="col-sm-2" style="min-width: 15%;">
+                                                            <input type="text" id="input_Mac_No_new" class="form-control" placeholder="หมายเลขเครื่อง">
+                                                        </div>
+
+                                                        <div class="col-sm-3" style="min-width: 30%;">
+                                                            <input type="text" id="input_Mac_Serial_new" class="form-control" placeholder="หมายเลขผลิตภัณฑ์">
+                                                        </div>
+
+                                                        <div class="col-sm-2" style="min-width: 25%;">
+                                                            <input type="text" id="input_Mac_Maker_new" class="form-control" placeholder="ผู้ผลิต">
+                                                        </div>
+
+                                                        <div class="col-sm-3" style="min-width: 20%;">
+                                                            <select id="select_Mac_Status_new" class=" form-control input-sm select2-multiple">
+                                                                <option value="Y">Active</option>
+                                                                <option value="N">Inactive</option>
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                                                            <span id="input_confirm_Mac_new" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px;"></span>
+                                                            <span id="input_cancel_Mac_new" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px;"></span>
+                                                            <span id="input_edit_Mac_new" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: none;"></span>
+                                                        </div>
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                    <select id="select_add_Mac_status" class=" form-control input-sm select2-multiple">
+                                                        <option value="Y">Active</option>
+                                                        <option value="N">Inactive</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>*@
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_Mac" onclick="save_Mac_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Machine List (รายการเครื่องจักร)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="Mac_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project Name </th>
+                        @*<th> Production Line </th>*@
+                        <th> Equipment Name </th>
+                    </tr>
+                </thead>
+                <tbody id="Mac_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    @*<div id="edit_Mac" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                        <h4 class="modal-title">Edit Machine (แก้ไขเครื่องจักร)</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p>
+                                        <label class="control-label">Machine No ID (รหัสเครื่องจักร)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_id_edit" class="form-control" disabled>
+                                    </p>
+                                    <p>
+                                        <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_Project_edit" class="form-control" disabled>
+                                    </p>
+                                    <p>
+                                        <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <select id="select_add_Mac_status_edit" class=" form-control input-sm select2-multiple">
+                                            <option value="Y">Active</option>
+                                            <option value="N">Inactive</option>
+                                        </select>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>
+                                        <label class="control-label">Machine No (หมายเลขเครื่องจักร)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_name_edit" class="form-control">
+                                    </p>
+                                    <p>
+                                        <label class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_Equipment_edit" class="form-control" disabled>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                        <button onclick="save_edit_Mac()" type="button" class="btn green">บันทึก</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+    <div id="edit_mac" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Machine (แก้ไขเครื่องจักร)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Machine No (หมายเลขเครื่อง) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_no_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Serial No (ชื่หมายเลขผลิตภัณฑ์) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_serial_no_edit" class="form-control">
+                                </p>
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Maker (ผู้ผลิต) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_maker_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span> </label>
+                                    <select id="select_mac_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต) <span style="color: red;">*</span> </label>
+                                    <select id="select_add_Mac_ProdLine_edit" class=" form-control input-sm select2-multiple"></select>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_mac()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var projects_ddl_Mac;
+    var DDL_ProdL_M;
+    var DDL_Equip_M;
+    var CMACName;
+    var MAC_ID;
+
+    var TRMCproject_id = '@Html.Raw(ViewBag.project_id)';
+    var TRMCprod_line_id = '@Html.Raw(ViewBag.prod_line_id)';
+    var TRMCequipment_id = '@Html.Raw(ViewBag.equipment_id)';
+
+    var TRMC_ID = '';
+
+</script>
+
+@section scripts {
+
+<script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            getDDL_Project();
+            //load_data_table_Mac();
+
+        });
+
+//----------------------------- get list drop down project -------------------------//
+
+        function getDDL_Project() {
+
+            if (TRMCproject_id == '') {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("dropdown_project_Mac", "cMachine")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       projects_ddl_Mac = model.Master_Select_Project_Mac;
+                       console.log("projects_ddl_listO", projects_ddl_Mac);
+
+                       $('#select_add_Mac_project').empty();
+                       $('#select_add_Mac_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.Master_Select_Project_Mac, function (index, projects_ddl_Mac) {
+                           $('#select_add_Mac_project').append($('<option></option>').attr('value', projects_ddl_Mac.project_id).text(projects_ddl_Mac.project_name));
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_Mac_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       load_data_table_Mac();
+                       $('#myLoader').hide();
+                   }
+            });
+
+            } else {
+
+                populateProjects();
+
+            }
+        }
+
+//----------------------------- get list drop down project -------------------------//
+//----------- load chine data ddl -----------//
+
+//-- PJ --//
+async function populateProjects() {
+    try {
+        $('#myLoader').show();
+        const projectResponse = await $.ajax({
+            type: "GET",
+            url: "@Url.Action("dropdown_project_Mac", "cMachine")",
+            dataType: "json"
+        });
+
+        console.log("succcc", projectResponse);
+
+        projects_ddl_Mac = projectResponse.Master_Select_Project_Mac;
+        console.log("projects_ddl_listO", projects_ddl_Mac);
+
+        $('#select_add_Mac_project').empty();
+        $('#select_add_Mac_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        $.each(projectResponse.Master_Select_Project_Mac, function (index, projects_ddl_Mac) {
+            $('#select_add_Mac_project').append($('<option></option>').attr('value', projects_ddl_Mac.project_id).text(projects_ddl_Mac.project_name));
+        });
+
+        if (TRMCproject_id) {
+            $('#select_add_Mac_project').val(TRMCproject_id).trigger('change');
+        }
+
+    } finally {
+        $('#myLoader').hide();
+    }
+}
+
+
+//------------------------------------------------//
+
+//-- event --//
+
+    $('#select_add_Mac_project').change(function () {
+
+        TRMC_ID = $('#select_add_Mac_project').val();
+        load_data_table_Mac();
+
+    });
+
+
+
+//------------//
+
+//---------------------------------------------- relate ddl product to process start --------------------------------------------------//
+
+    $('#select_add_Mac_project').change(async function ()
+        {
+            console.log("project id changed.");
+
+            $('#select_add_Mac_ProdLine').empty();
+            $('#select_add_Mac_equipment').empty();
+
+            var Project_Mac = $('#select_add_Mac_project').val();
+            console.log("Project_Mac", Project_Mac)
+
+            if (TRMCprod_line_id == '') {
+
+                $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_prodL_Mac", "cMachine")",
+                    data: { Project_Mac: Project_Mac },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_ProdL_M = model.DDLProdLine_Macs;
+                        console.log("DDL_ProdL_M", DDL_ProdL_M);
+
+                        $('#select_add_Mac_ProdLine').empty();
+                        $('#select_add_Mac_ProdLine').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        //$('#select_add_Mac_ProdLine_edit').empty();
+                        //$('#select_add_Mac_ProdLine_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(model.DDLProdLine_Macs, function (index, e) {
+                            //$('#select_add_Mac_ProdLine_edit').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                            $('#select_add_Mac_ProdLine').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+            } else {
+
+                $('#select_add_Mac_ProdLine').empty();
+                $('#select_add_Mac_equipment').empty();
+
+                var Project_Mac = $('#select_add_Mac_project').val();
+                console.log("Project_Mac", Project_Mac);
+
+                const prodLineResponse = await $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_prodL_Mac", "cMachine")",
+                    data: { Project_Mac: Project_Mac },
+                    dataType: "json",
+                    contentType: "application/json"
+                });
+
+                console.log("succcc", prodLineResponse);
+
+                DDL_ProdL_M = prodLineResponse.DDLProdLine_Macs;
+                console.log("DDL_ProdL_M", DDL_ProdL_M);
+
+                $('#select_add_Mac_ProdLine').empty();
+                $('#select_add_Mac_ProdLine').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+
+                $.each(prodLineResponse.DDLProdLine_Macs, function (index, e) {
+                    $('#select_add_Mac_ProdLine').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                });
+
+                $('#select_add_Mac_ProdLine').val(TRMCprod_line_id).trigger('change');
+
+            }
+
+
+
+            });
+
+//---------------------------------------------- relate ddl product to process end  --------------------------------------------------//
+//---------------------------------------------- relate ddl product to process start --------------------------------------------------//
+
+    $('#select_add_Mac_project').change(async function ()
+        {
+            console.log("project id changed.");
+
+        if (TRMCequipment_id == '') {
+
+                $('#select_add_Mac_equipment').empty();
+
+            var Pj_Mac = $('#select_add_Mac_project').val();
+            console.log("Pj_Mac", Pj_Mac)
+
+            $('#myLoader').show()
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_Equip_Mac", "cMachine")",
+                    data: { Pj_Mac: Pj_Mac },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        DDL_Equip_M = model.DDLEquip_Macs;
+                        console.log("DDL_Equip_M", DDL_Equip_M);
+
+                        $('#select_add_Mac_equipment').empty();
+                        $('#select_add_Mac_equipment').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(model.DDLEquip_Macs, function (index, e) {
+                            $('#select_add_Mac_equipment').append($('<option></option>').attr('value', e.equipment_id).text(e.equipment_name));
+                        });
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+            } else {
+
+                $('#select_add_Mac_equipment').empty();
+
+            var Pj_Mac = $('#select_add_Mac_project').val();
+            console.log("Pj_Mac", Pj_Mac);
+
+                const equipmentResponse = await $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_Equip_Mac", "cMachine")",
+                    data: { Pj_Mac: Pj_Mac },
+                    dataType: "json",
+                    contentType: "application/json"
+                });
+
+                console.log("succcc", equipmentResponse);
+
+                DDL_Equip_M = equipmentResponse.DDLEquip_Macs;
+                console.log("DDL_Equip_M", DDL_Equip_M);
+
+                $('#select_add_Mac_equipment').empty();
+                $('#select_add_Mac_equipment').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(equipmentResponse.DDLEquip_Macs, function (index, e) {
+                    $('#select_add_Mac_equipment').append($('<option></option>').attr('value', e.equipment_id).text(e.equipment_name));
+                });
+
+            $('#select_add_Mac_equipment').val(TRMCequipment_id).trigger('change');
+
+            }
+
+            });
+
+//---------------------------------------------- relate ddl product to process end  --------------------------------------------------//
+//-------------------- add new row option --------------------//
+
+    var count_mac = 0;
+
+    function addr_Mac() {
+
+        if (count_mac == 0) {
+
+            $('#div_add_Mac').show();
+            count_mac = 1;
+
+        } else {
+
+            $('#div_add_Mac').hide();
+            $('#input_Mac_Serial_new').val('');
+            $('#input_Mac_Maker_new').val('');
+            count_mac = 0;
+
+        }
+
+    }
+//----------------------------------------------------------------//
+//------------------------------------------ add new option --------------------------------------------//
+
+    var Mac_List = [];
+    var Mac;
+        var Check_Serials;
+        var Check_Mac;
+    function addnew_Mac() {
+
+
+        var mac_noC = Mac_List.filter(e => e.machine_no === $('#input_Mac_No_new').val().trim());
+        var serial_noC = Mac_List.filter(e => e.serial_no === $('#input_Mac_Serial_new').val().trim());
+
+
+        $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_Mac_Name", "cMachine")",
+            data: {  equipment_Mac: $('#select_add_Mac_equipment').val() },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+
+                Check_Mac = model.CMAC_names;
+                console.log("MACName", MACName);
+
+                Check_Serials = model.CMAC_Serials;
+                console.log("Check_Serials", Check_Serials);
+
+
+                var CK_Serial = Check_Serials.filter(e => e.serial_no === $('#input_Mac_Serial_new').val().trim());
+                var CK_Mac = Check_Mac.filter(e => e.machine_no === $('#input_Mac_No_new').val().trim());
+
+
+                if (mac_noC.length > 0) {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'หมายเลขเครื่องซ้ำ!',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else if ($('#input_Mac_Serial_new').val() == '' || $('#input_Mac_No_new').val() == '' || $('#input_Mac_Maker_new').val() == '') {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'กรุณากรอกข้อมูลให้ครบ!',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else if (CK_Mac.length > 0) {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'หมายเลขเครื่องจักรซ้ำ!',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else if (CK_Serial.length > 0) {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'หมายเลขผลิตภัณฑ์ซ้ำ!',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else if (serial_noC.length > 0) {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'หมายเลขผลิตภัณฑ์ซ้ำ!',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else {
+
+                    Mac = {
+                        machine_no: $('#input_Mac_No_new').val().trim(),
+                        serial_no: $('#input_Mac_Serial_new').val().trim(),
+                        maker: $('#input_Mac_Maker_new').val().trim(),
+                        status: $('#select_Mac_Status_new').val()
+                    };
+
+                    if (Mac) {
+                        console.log('go');
+
+                        Mac_List.push(Mac);
+
+                        $('#input_Mac_Serial_new').val('');
+                        $('#input_Mac_Maker_new').val('');
+                        $('#input_Mac_No_new').val('');
+
+                        $("[id^='new_div_add_Mac_']").remove();
+
+                        for (var i = 0; i < Mac_List.length; i++) {
+                            $('#Mac_box').append(`
+                <div id="new_div_add_Mac_${i}" class="row" style="width: 100%; display: flex; margin-top: 10px;">
+
+                        <div class="col-sm-2" style="min-width: 15%;">
+                        <input type="text" id="new_input_Mac_No_${i}" class="form-control" value="${Mac_List[i].machine_no}" placeholder="หมายเลขเครื่อง" disabled >
+                        </div>
+
+                        <div class="col-sm-3" style="min-width: 30%;">
+                            <input type="text" id="new_input_Mac_Serial_${i}" class="form-control" value="${Mac_List[i].serial_no}" placeholder="หมายเลขผลิตภัณฑ์" disabled>
+                        </div>
+
+                            <div class="col-sm-2" style="min-width: 25%;">
+                                <input type="text" id="new_input_Mac_Maker_${i}" class="form-control" value="${Mac_List[i].maker}" placeholder="ผู้ผลิต" disabled>
+                            </div>
+
+                                <div class="col-sm-3" style="min-width: 20%;">
+                                    <select id="new_select_Mac_Status_${i}" class=" form-control input-sm select2-multiple" disabled>
+                                        <option value="Y" ${Mac_List[i].status === 'Y' ? 'selected' : ''} >Active</option>
+                                        <option value="N" ${Mac_List[i].status === 'N' ? 'selected' : ''} >Inactive</option>
+                                    </select>
+                                </div>
+
+                    <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                        <span id="new_input_confirm_Mac_${i}" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_cancel_Mac_${i}" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_edit_Mac_${i}" onclick="edit_add_Mac(${i})" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: block; margin-right: 10px;"></span>
+                        <span id="new_input_delete_Mac_${i}" onclick="delete_add_Mac(${i})" class="fa fa-trash-o" style="font-size: 24px; color: red; display: block;"></span>
+                    </div>
+
+
+                </div>
+            `);
+
+                            $(`#new_select_Mac_Status_${i}`).select2();
+                        }
+
+                    }
+
+                }
+
+
+
+
+            }
+        });
+    }
+
+//--------------------------------------------------------------------------------------------------------//
+//------------------------------------  delete_add_option_listD  -----------------------------------//
+
+    function delete_add_Mac(id) {
+
+        swal({
+            title: 'ยืนยันการลบข้อมูล?',
+            text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'ยืนยันการลบ!',
+            cancelButtonText: 'ยกเลิก!',
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: false
+        }, function (willDelete) {
+            if (willDelete) {
+
+                console.log('delete option');
+                Mac_List.splice(id, 1);
+
+                $("[id^='new_div_add_Mac_']").remove();
+                for (var i = 0; i < Mac_List.length; i++) {
+                    $('#Mac_box').append(`
+                <div id="new_div_add_Mac_${i}" class="row" style="width: 100%; display: flex; margin-top: 10px;">
+
+                        <div class="col-sm-2" style="min-width: 15%;">
+                        <input type="text" id="new_input_Mac_No_${i}" class="form-control" value="${Mac_List[i].machine_no}" placeholder="หมายเลขเครื่อง" disabled >
+                        </div>
+
+                        <div class="col-sm-3" style="min-width: 30%;">
+                            <input type="text" id="new_input_Mac_Serial_${i}" class="form-control" value="${Mac_List[i].serial_no}" placeholder="หมายเลขผลิตภัณฑ์" disabled>
+                        </div>
+
+                            <div class="col-sm-2" style="min-width: 25%;">
+                                <input type="text" id="new_input_Mac_Maker_${i}" class="form-control" value="${Mac_List[i].maker}" placeholder="ผู้ผลิต" disabled>
+                            </div>
+
+                                <div class="col-sm-3" style="min-width: 20%;">
+                                    <select id="new_select_Mac_Status_${i}" class=" form-control input-sm select2-multiple" disabled>
+                                        <option value="Y" ${Mac_List[i].status === 'Y' ? 'selected' : ''} >Active</option>
+                                        <option value="N" ${Mac_List[i].status === 'N' ? 'selected' : ''} >Inactive</option>
+                                    </select>
+                                </div>
+
+                    <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                        <span id="new_input_confirm_Mac_${i}" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_cancel_Mac_${i}" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_edit_Mac_${i}" onclick="edit_add_Mac(${i})" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: block; margin-right: 10px;"></span>
+                        <span id="new_input_delete_Mac_${i}" onclick="delete_add_Mac(${i})" class="fa fa-trash-o" style="font-size: 24px; color: red; display: block;"></span>
+                    </div>
+
+
+                </div>
+            `);
+
+                    $(`#new_select_Mac_Status_${i}`).select2();
+                }
+
+            } else {
+                swal("Your imaginary file is safe!");
+            }
+        });
+
+    }
+
+//--------------------------------------------------------------------------------------------------//
+//------------------------------------------ edit_add_option_listD --------------------------------------------//
+
+    function edit_add_Mac(id) {
+        $("[id^='new_div_add_Mac_']").remove();
+
+        for (var i = 0; i < Mac_List.length; i++) {
+            $('#Mac_box').append(`
+            <div id="new_div_add_Mac_${i}" class="row" style="width: 100%; display: flex; margin-top: 10px;">
+
+                        <div class="col-sm-2" style="min-width: 15%;">
+                        <input type="text" id="new_input_Mac_No_${i}" class="form-control" value="${Mac_List[i].machine_no}" placeholder="หมายเลขเครื่อง" disabled >
+                        </div>
+
+                        <div class="col-sm-3" style="min-width: 30%;">
+                            <input type="text" id="new_input_Mac_Serial_${i}" class="form-control" value="${Mac_List[i].serial_no}" placeholder="หมายเลขผลิตภัณฑ์" disabled>
+                        </div>
+
+                            <div class="col-sm-2" style="min-width: 25%;">
+                                <input type="text" id="new_input_Mac_Maker_${i}" class="form-control" value="${Mac_List[i].maker}" placeholder="ผู้ผลิต" disabled>
+                            </div>
+
+                                <div class="col-sm-3" style="min-width: 20%;">
+                                    <select id="new_select_Mac_Status_${i}" class=" form-control input-sm select2-multiple" disabled>
+                                        <option value="Y" ${Mac_List[i].status === 'Y' ? 'selected' : ''} >Active</option>
+                                        <option value="N" ${Mac_List[i].status === 'N' ? 'selected' : ''} >Inactive</option>
+                                    </select>
+                                </div>
+
+    <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                        <span id="new_input_confirm_Mac_${i}" onclick="confirmE_addnew_Mac(${i})" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px; ${i === id ? 'display: block;' : 'display: none;'}"></span>
+                        <span id="new_input_cancel_Mac_${i}" onclick="cancelE_addr_Mac(${i})" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px; ${i === id ? 'display: block;' : 'display: none;'}"></span>
+                        <span id="new_input_edit_Mac_${i}" onclick="edit_add_Mac(${i})" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; ${i === id ? 'display: none;' : 'display: block;'} margin-right: 10px;"></span>
+                        <span id="new_input_delete_Mac_${i}" onclick="delete_add_Mac(${i})" class="fa fa-trash-o" style="font-size: 24px; color: red; ${i === id ? 'display: none;' : 'display: block;'}"></span>
+                    </div>
+
+
+
+            </div>
+        `);
+
+            $(`#new_select_Mac_Status_${i}`).select2();
+        }
+
+        $(`#new_input_Mac_No_${id}, #new_input_Mac_Serial_${id}, #new_input_Mac_Maker_${id}, #new_select_Mac_Status_${id}`).prop('disabled', false);
+    }
+
+
+
+
+//----------------------------------------------------------------------------------------------------------//
+//------------------------  confirmE_addnew_option_listD  -----------------------//
+
+        var ECheck_Serials;
+        var ECheck_Mac
+    function confirmE_addnew_Mac(id) {
+
+        var mac_noC = Mac_List.filter(e => e.machine_no === $('#new_input_Mac_No_' + id).val().trim());
+        var serial_noC = Mac_List.filter(e => e.serial_no === $('#new_input_Mac_Serial_' + id).val().trim());
+
+
+        $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_Mac_Name", "cMachine")",
+            data: { prodLine_Mac: $('#select_add_Mac_ProdLine').val(), equipment_Mac: $('#select_add_Mac_equipment').val() },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+
+            ECheck_Mac = model.CMAC_names;
+            console.log("ECheck_Mac", ECheck_Mac);
+
+                    ECheck_Serials = model.CMAC_Serials;
+                    console.log("ECheck_Serials", ECheck_Serials);
+
+                    var CK_serial = ECheck_Serials.filter(e => e.serial_no === $('#new_input_Mac_Serial_' + id).val().trim());
+            var CK_mac = ECheck_Mac.filter(e => e.machine_no === $('#new_input_Mac_No_' + id).val().trim());
+
+                    if (mac_noC.length > 0 && Mac_List[id].machine_no != $('#new_input_Mac_No_' + id).val().trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'หมายเลขเครื่องซ้ำ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                    } else if (CK_mac.length > 0) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'หมายเลขเครื่องซ้ำ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                    } else if (CK_serial.length > 0) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'หมายเลขผลิตภัณฑ์ซ้ำ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                    } else if (serial_noC.length > 0 && Mac_List[id].serial_no != $('#new_input_Mac_Serial_' + id).val().trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'หมายเลขผลิตภัณฑ์ซ้ำ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                    } else {
+
+                        Mac_List[id].machine_no = $('#new_input_Mac_No_' + id).val().trim();
+                        Mac_List[id].maker = $('#new_input_Mac_Maker_' + id).val().trim();
+                        Mac_List[id].serial_no = $('#new_input_Mac_Serial_' + id).val().trim();
+                        Mac_List[id].status = $('#new_select_Mac_Status_' + id).val().trim();
+
+                        $("[id^='new_div_add_Mac_']").remove();
+                        for (var i = 0; i < Mac_List.length; i++) {
+                            $('#Mac_box').append(`
+                <div id="new_div_add_Mac_${i}" class="row" style="width: 100%; display: flex; margin-top: 10px;">
+
+                        <div class="col-sm-2" style="min-width: 15%;">
+                        <input type="text" id="new_input_Mac_No_${i}" class="form-control" value="${Mac_List[i].machine_no}" placeholder="หมายเลขเครื่อง" disabled >
+                        </div>
+
+                        <div class="col-sm-3" style="min-width: 30%;">
+                            <input type="text" id="new_input_Mac_Serial_${i}" class="form-control" value="${Mac_List[i].serial_no}" placeholder="หมายเลขผลิตภัณฑ์" disabled>
+                        </div>
+
+                            <div class="col-sm-2" style="min-width: 25%;">
+                                <input type="text" id="new_input_Mac_Maker_${i}" class="form-control" value="${Mac_List[i].maker}" placeholder="ผู้ผลิต" disabled>
+                            </div>
+
+                                <div class="col-sm-3" style="min-width: 20%;">
+                                    <select id="new_select_Mac_Status_${i}" class=" form-control input-sm select2-multiple" disabled>
+                                        <option value="Y" ${Mac_List[i].status === 'Y' ? 'selected' : ''} >Active</option>
+                                        <option value="N" ${Mac_List[i].status === 'N' ? 'selected' : ''} >Inactive</option>
+                                    </select>
+                                </div>
+
+                    <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                        <span id="new_input_confirm_Mac_${i}" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_cancel_Mac_${i}" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_edit_Mac_${i}" onclick="edit_add_Mac(${i})" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: block; margin-right: 10px;"></span>
+                        <span id="new_input_delete_Mac_${i}" onclick="delete_add_Mac(${i})" class="fa fa-trash-o" style="font-size: 24px; color: red; display: block;"></span>
+                    </div>
+
+
+                </div>
+            `);
+
+                            $(`#new_select_Mac_Status_${i}`).select2();
+                        }
+                    }
+
+
+
+
+                }
+            });
+
+    }
+
+//-----------------------------------------------------------------------------------//
+//--------- cancelE_addr_option_listD ----------//
+
+    function cancelE_addr_Mac() {
+
+        $("[id^='new_div_add_Mac_']").remove();
+        for (var i = 0; i < Mac_List.length; i++) {
+            $('#Mac_box').append(`
+                <div id="new_div_add_Mac_${i}" class="row" style="width: 100%; display: flex; margin-top: 10px;">
+
+                        <div class="col-sm-2" style="min-width: 15%;">
+                        <input type="text" id="new_input_Mac_No_${i}" class="form-control" value="${Mac_List[i].machine_no}" placeholder="หมายเลขเครื่อง" disabled >
+                        </div>
+
+                        <div class="col-sm-3" style="min-width: 30%;">
+                            <input type="text" id="new_input_Mac_Serial_${i}" class="form-control" value="${Mac_List[i].serial_no}" placeholder="หมายเลขผลิตภัณฑ์" disabled>
+                        </div>
+
+                            <div class="col-sm-2" style="min-width: 25%;">
+                                <input type="text" id="new_input_Mac_Maker_${i}" class="form-control" value="${Mac_List[i].maker}" placeholder="ผู้ผลิต" disabled>
+                            </div>
+
+                                <div class="col-sm-3" style="min-width: 20%;">
+                                    <select id="new_select_Mac_Status_${i}" class=" form-control input-sm select2-multiple" disabled>
+                                        <option value="Y" ${Mac_List[i].status === 'Y' ? 'selected' : ''} >Active</option>
+                                        <option value="N" ${Mac_List[i].status === 'N' ? 'selected' : ''} >Inactive</option>
+                                    </select>
+                                </div>
+
+                    <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                        <span id="new_input_confirm_Mac_${i}" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_cancel_Mac_${i}" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px; display: none;"></span>
+                        <span id="new_input_edit_Mac_${i}" onclick="edit_add_Mac(${i})" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: block; margin-right: 10px;"></span>
+                        <span id="new_input_delete_Mac_${i}" onclick="delete_add_Mac(${i})" class="fa fa-trash-o" style="font-size: 24px; color: red; display: block;"></span>
+                    </div>
+
+
+                </div>
+            `);
+
+            $(`#new_select_Mac_Status_${i}`).select2();
+        }
+
+    }
+
+//-------------------------------------------//
+
+
+
+//---------------------------------------------- save process master start --------------------------------------------------//
+
+        var MACName;
+        var CMAC_Serials;
+        var Chack_Serial = true;
+
+function save_Mac_new() {
+
+    var project_Mac = $('#select_add_Mac_project').val();
+    var prodLine_Mac = $('#select_add_Mac_ProdLine').val();
+    var equipment_Mac = $('#select_add_Mac_equipment').val();
+    var create_by_Mac = Emp_No;
+
+    var data = {
+        prod_line_id: prodLine_Mac,
+        equipment_id: equipment_Mac,
+        Create_by: create_by_Mac
+    };
+
+    var Mac_List_save = [];
+
+        for (let i = 0; i < Mac_List.length; i++) {
+            var pMac_List_save = {
+                machine_no: Mac_List[i].machine_no,
+                maker: Mac_List[i].maker,
+                serial_no: Mac_List[i].serial_no,
+                status: Mac_List[i].status
+            };
+
+            Mac_List_save.push(pMac_List_save);
+        }
+
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_Mac_Name", "cMachine")",
+        data: { prodLine_Mac: prodLine_Mac,equipment_Mac: equipment_Mac },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            MACName = model.CMAC_names;
+            console.log("MACName", MACName);
+
+            CMAC_Serials = model.CMAC_Serials;
+            console.log("CMAC_Serials", CMAC_Serials);
+
+            Chack_Serial = true;
+            if (CMAC_Serials.length != 0) {
+                for (let i = 0; i < Mac_List_save.length; i++) {
+                    for (let j = 0; j < CMAC_Serials.length; j++) {
+                        if (Mac_List_save[i].serial_no == CMAC_Serials[j].serial_no) {
+                            Chack_Serial = false;
+                        }
+                    }
+                }
+            }
+
+            var machineNoSet = new Set(MACName.map(item => item.machine_no));
+            var duplicateMachineNos = Mac_List_save
+                .map(item => item.machine_no)
+                .filter(machine_no => machineNoSet.has(machine_no));
+
+
+            if ($('#select_add_Mac_ProdLine').val() == null || $('#select_add_Mac_equipment').val() === null || $('#select_add_Mac_project').val() === null) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลให้ครบ!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+                $('#input_Mac_name').val('')
+
+            } else if (Mac_List_save.length == 0 || $('#select_add_Mac_ProdLine').val().trim() == '' || $('#select_add_Mac_equipment').val().trim() === '' || $('#select_add_Mac_project').val().trim() === '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลให้ครบ!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+            } else if (duplicateMachineNos.length > 0) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'มีหมายเลขเครื่องจักรนี้แล้ว',
+                    type: 'warning',
+                });
+
+            } else if (Chack_Serial == false) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'มี Serial No ซ้ำ',
+                    type: 'warning',
+                });
+
+            } else if (!create_by_Mac.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+            } else {
+
+                $('#myLoader').show();
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_Mac_new", "cMachine")",
+                    data: JSON.stringify({ model: data, MacL_Lists: Mac_List_save }),
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (Results) {
+
+                        $('#myLoader').hide();
+
+                        load_data_table_Mac();
+
+                        if (Results.sCode == "error") {
+
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error',
+                            });
+
+                        } else {
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success',
+                            });
+
+                        }
+
+
+
+                    },
+                    error: function (xhr, status, error) {
+
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+            }
+        }
+    });
+
+
+}
+//---------------------------------------------- save process master end --------------------------------------------------//
+
+    //----------------------------- get list drop down project -------------------------//
+
+    var DDLProdLine_Macs = [];
+
+        function getDDL_PL(project_id) {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("getDDL_PL", "cMachine")",
+                    data: { project_id: project_id},
+                    dataType: "json",
+                    contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDLProdLine_Macs = model.DDLProdLine_Macs;
+                       console.log("DDLProdLine_Macs", DDLProdLine_Macs);
+
+                       $('#select_add_Mac_ProdLine_edit').empty();
+                       $('#select_add_Mac_ProdLine_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(DDLProdLine_Macs, function (index, e) {
+                           $('#select_add_Mac_ProdLine_edit').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                       });
+                       //load_data_table_Mac();
+                       $('#myLoader').hide();
+                   }
+            });
+
+
+        }
+
+//----------------------------- get list drop down project -------------------------//
+
+
+
+//----- edit mac -----//
+
+
+
+    var Eequipment_id = '';
+    var Emachine_id = '';
+        var EprodLineId = '';
+    function openModal_edit_Mac(project_id,prod_line_id,equipment_id, machine_id, machine_no, maker, serial_no, status) {
+            console.log(status);
+
+        getDDL_PL(project_id);
+        
+
+        $('#edit_mac').modal('show');
+        
+        Eequipment_id = equipment_id;
+            Emachine_id = machine_id;
+            //EprodLineId = prodLineId;
+        $('#input_mac_no_edit').val(machine_no);
+        $('#input_mac_serial_no_edit').val(serial_no);
+        $('#input_mac_maker_edit').val(maker);
+        $('#select_mac_status_edit').val(status).trigger('change');
+
+        setTimeout(function () {
+            $('#select_add_Mac_ProdLine_edit').val(prod_line_id).trigger('change');
+        }, 500); 
+        
+    }
+
+//--------------------//
+//----- save edit mac -----//
+
+var EECheck_Serials;
+var EECheck_Mac;
+
+function save_edit_mac() {
+    var machine_no = $('#input_mac_no_edit').val().trim();
+    var serial_no = $('#input_mac_serial_no_edit').val().trim();
+    var maker = $('#input_mac_maker_edit').val().trim();
+    var status = $('#select_mac_status_edit').val();
+    var update_by = Emp_No;
+
+    var prodLine_Mac = $('#select_add_Mac_ProdLine_edit').val();
+
+    var data = {
+        machine_no: machine_no,
+        serial_no: serial_no,
+        maker: maker,
+        status: status,
+        update_by: update_by,
+        machine_id: Emachine_id,
+        prod_line_id: prodLine_Mac
+    };
+
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_Mac_Name", "cMachine")",
+        data: { prodLine_Mac: prodLine_Mac, equipment_Mac: Eequipment_id },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            EECheck_Mac = model.CMAC_names;
+            console.log("EECheck_Mac", EECheck_Mac);
+
+            EECheck_Serials = model.CMAC_Serials;
+            console.log("EECheck_Serials", EECheck_Serials);
+
+            var CK_serial = EECheck_Serials.filter(e => e.serial_no === $('#input_mac_serial_no_edit').val().trim());
+            var CK_mac = EECheck_Mac.filter(e => e.machine_no === $('#input_mac_no_edit').val().trim());
+            var CK_idM = CK_mac.filter(e => e.machine_id === Emachine_id);
+            var CK_idS = CK_serial.filter(e => e.machine_id === Emachine_id);
+
+            if ($('#input_mac_serial_no_edit').val() === '' || $('#input_mac_no_edit').val() === '' || $('#input_mac_maker_edit').val() === '') {
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'กรุณากรอกข้อมูลให้ครบ',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_project'
+                });
+            } else if (CK_mac.length > 0 && CK_idM.length == 0) {
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'หมายเลขเครื่องจักรซ้ำ',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_project'
+                });
+            } else if (CK_serial.length > 0 && CK_idS.length == 0) {
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'หมายเลขผลิตภัณฑ์ซ้ำ',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_project'
+                });
+            } else if (!update_by.trim()) {
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+                });
+            } else {
+                $('#myLoader').show();
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_Edit_Mac_new", "cMachine")",
+                    data: JSON.stringify({ model: data }),
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (Results) {
+                        $('#myLoader').hide();
+                        $('#edit_mac').modal('hide');
+                        load_data_table_Mac();
+
+                        if (Results.sCode === "error") {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error'
+                            });
+                        } else {
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success'
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error'
+                        });
+                    }
+                });
+            }
+        },
+        error: function (xhr, status, error) {
+            $('#myLoader').hide();
+            swal({
+                title: 'เกิดข้อผิดพลาด!',
+                text: 'บันทึก ล้มเหลว',
+                type: 'error'
+            });
+        }
+    });
+}
+
+
+//--------------------------//
+//----- delete mac -----//
+
+         function deleteMac(equipment_id, machine_id, machine_no, maker, serial_no, status) {
+
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("delete_mac_new", "cMachine")',
+                        //url: "/cEquipment/delete_equipment_new",
+                        data: { id: machine_id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+                            load_data_table_Mac();
+                            swal({
+                                title: 'ลบข้อมูล สำเร็จ!',
+                                type: 'success',
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'ลบข้อมูล ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+                } else {
+                    swal("Your imaginary file is safe!");
+                }
+            });
+
+
+
+        }
+
+
+//----------------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+
+function formatMacDetails(equipmentId) {
+    console.log(equipmentId);
+    var macs = LoadMacMs.filter(mac => mac.equipment_id === equipmentId);
+    console.log(macs);
+
+    var details = '<table class="table table-bordered">';
+    details += '<thead><tr><th style="background-color: #a6dd99;">Machine No</th><th style="background-color: #a6dd99;">Production Line</th><th style="background-color: #a6dd99;">Serial No</th><th style="background-color: #a6dd99;">Maker</th><th style="background-color: #a6dd99;">Status</th><th style="background-color: #a6dd99;">Setting</th></tr></thead>';
+    details += '<tbody>';
+
+    macs.forEach(mac => {
+        details += '<tr>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.machine_no + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.prod_line_name + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.serial_no + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.maker + '</td>';
+        details += `<td style="background-color: ${mac.status === 'Y' ? '#d4edda' : '#f8d7da'};">${mac.status_text}</td>`;
+
+        var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_Mac(\''
+            + mac.project_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.prod_line_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.equipment_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.maker.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.serial_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.status.replace(/'/g, "\\'")
+            + '\')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+
+        var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deleteMac(\''
+            + mac.equipment_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.maker.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.serial_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.status.replace(/'/g, "\\'")
+            + '\')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+        var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+        details += '<td style=" background-color: #e0dcff; ">' + buttons + '</td>';
+        details += '</tr>';
+    });
+
+    details += '</tbody></table>';
+    return details;
+}
+
+function toggleMacDetails(rowIndex, equipmentId) {
+    var table = $('#Mac_list_table').DataTable();
+    var row = table.row(rowIndex);
+    if (row.child.isShown()) {
+        row.child.hide();
+    } else {
+        row.child(formatMacDetails(equipmentId)).show();
+    }
+}
+
+var load_EquipmentMCMs;
+var LoadMacMs;
+function load_data_table_Mac() {
+    $('#Mac_list_table').DataTable().destroy();
+    var table = $('#Mac_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+    // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_Mac", "cMachine")',
+        data: { TRMC_ID: TRMC_ID.trim() },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+
+            load_EquipmentMCMs = model.load_EquipmentMCs;
+            LoadMacMs = model.LoadMacs;
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            load_EquipmentMCMs.forEach(function (item, index) {
+                var editButton = '<img src="assets/pages/img/pencil.png" equipment_id="' + item.equipment_id + '" onclick="openModal_edit_equipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" equipment_id="' + item.equipment_id + '" onclick="deleteEquipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                var macButton = '<span style=" color: forestgreen; " class="fa fa-plus" onclick="toggleMacDetails(' + index + ', \'' + item.equipment_id + '\')"></span>';
+
+                table.row.add([
+                    '<div style="display: flex; justify-content: space-between; align-items: center;">' + macButton + (index + 1) + '</div>',
+                    item.project_name,
+                    item.equipment_name 
+                    // buttons
+                ]).draw();
+
+            });
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            // กรณีเกิดข้อผิดพลาดในการโหลดข้อมูล
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+    });
+}
+
+
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- delete process master start --------------------------------------------------//
+        @*function deletemac(id) {
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+                    $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("delete_Mac_new", "cMachine")",
+                        url: "/cMachine/delete_Mac_new",
+                        data: { id: id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+                            load_data_table_Mac();
+
+                            swal({
+                                title: 'ลบข้อมูล สำเร็จ!',
+                                type: 'success',
+                            });
+
+
+                        },
+                        error: function (xhr, status, error) {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'ลบข้อมูล ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+                } else {
+                    swal("Your imaginary file is safe!");
+                }
+            });
+        }*@
+//---------------------------------------------- delete process master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        @*function openModal_edit_Mac(id) {
+            console.log('id', id)
+            var EMC_ID = id;
+            $('#edit_Mac').modal('show');
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Mac_Name_2", "cMachine")",
+                data: { EMC_ID: EMC_ID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    CMACName = model.CMAC_Names;
+                    console.log("CMACName", CMACName);
+                    MAC_ID = CMACName[0].equipment_id;
+
+                }
+            });
+
+            for (var i = 0; i < load_Mac.length; i++) {
+                if (load_Mac[i].machine_id == id) {
+                    $('#input_Mac_id_edit').val(load_Mac[i].machine_id);
+                    $('#input_Mac_name_edit').val(load_Mac[i].machine_no);
+                    $('#input_Mac_Project_edit').val(load_Mac[i].project_name);
+                    $('#input_Mac_Equipment_edit').val(load_Mac[i].equipment_name);
+                    $('#select_add_Mac_status_edit').val(load_Mac[i].status).trigger('change');
+                }
+            }
+        }*@
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+        @*function save_edit_Mac() {
+
+            var e_mac_id = $('#input_Mac_id_edit').val();
+            var e_mac_name = $('#input_Mac_name_edit').val();
+            var e_mac_status = $('#select_add_Mac_status_edit').val();
+            var e_mac_project = $('#input_Mac_Project_edit').val();
+            var e_mac_eq = $('#input_Mac_Equipment_edit').val();
+            var e_mac_user_update = Emp_No;
+
+            var EC_MCName;
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Mac_Name", "cMachine")",
+                data: { Mac_name: e_mac_name, equipment_Mac: MAC_ID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    EC_MCName = model.CMAC_Names;
+                    console.log("EC_MCName", EC_MCName);
+
+                    if (!e_mac_name.trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'error',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                        $('#input_listO_name_edit').val('')
+
+
+                    } else if (EC_MCName.length != 0 && CMACName[0].machine_no != EC_MCName[0].machine_no) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'มีเครื่องจักรนี้แล้ว',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                    } else if (!e_mac_user_update.trim()) {
+
+                        swal({
+                            title: 'ขออภัยในความไม่สะดวก',
+                            text: 'กรุณา Login ใหม่อีกครั้ง!',
+                            type: 'error',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        }, function (willlogin) {
+
+                            if (willlogin) {
+                                window.location.href = '@Url.Action("Logout", "cLogin")';
+                            }
+
+                        });
+
+                    } else {
+
+
+                        swal({
+                            title: 'ยืนยันการแก้ไข?',
+                            text: "คุณต้องการแก้ไขเครื่องจัร " + e_mac_name + " หรือไม่!",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'ยืนยันการแก้ไข!',
+                            cancelButtonText: 'ยกเลิก!',
+                            confirmButtonClass: 'btn btn-success',
+                            cancelButtonClass: 'btn btn-danger',
+                            buttonsStyling: false,
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_process'
+                        }, function (willEdit) {
+                            if (willEdit) {
+
+                                $('#myLoader').show()
+                                $.ajax({
+                                    type: "POST",
+                                    url: "@Url.Action("edit_Mac_detail", "cMachine")",
+                                    //url: "/cMachine/edit_Mac_detail",
+                                    data: { e_mac_id: e_mac_id, e_mac_name: e_mac_name, e_mac_status: e_mac_status, e_mac_user_update: e_mac_user_update },
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (model) {
+                                        $('#myLoader').hide()
+                                        $('#edit_Mac').modal('hide');
+                                        load_data_table_Mac();
+                                        swal({
+                                            title: 'แก้ไขข้อมูล สำเร็จ!',
+                                            type: 'success',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#myLoader').hide()
+                                        swal({
+                                            title: 'เกิดข้อผิดพลาด!',
+                                            text: 'แก้ไข ล้มเหลว',
+                                            type: 'error',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    }
+                                });
+                            } else {
+                                $('#myLoader').hide()
+                                swal("Your imaginary file is safe!");
+                            }
+                        });
+
+
+                    }
+                }
+            });
+
+
+
+
+
+        }*@
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+
+</script>
+}

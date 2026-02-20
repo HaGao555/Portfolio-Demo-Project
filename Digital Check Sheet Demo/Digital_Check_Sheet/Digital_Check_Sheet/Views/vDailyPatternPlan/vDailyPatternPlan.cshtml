@@ -1,0 +1,1639 @@
+﻿
+@{
+    ViewBag.Title = "vDailyPatternPlan";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Production Line</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .disabled-option {
+            color: red !important;
+            background-color: lightgray !important;
+        }
+
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .project-row td {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+
+        .process-row td {
+            background-color: lightblue;
+            font-style: italic;
+        }
+
+
+
+
+        /* สีพื้นหลังของแถวโปรเจกต์ */
+        .project-row {
+            background-color: #f5f5f5;
+        }
+
+        /* สีพื้นหลังของแถวโปรเซส */
+        .process-row {
+            background-color: #ebebeb;
+        }
+
+        /* ปุ่มแก้ไขและลบ */
+        .table .btn {
+            margin-right: 5px;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Pattern Plan (วางแผนการเช็ค)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Pattern Plan (รูปแบบแผน)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                                                <select id="select_Plan_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                                <select id="select_Plan_ProdLine" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Pattern (รูปแบบ / คน)</label>
+                                                <input type="number" id="input_Plan_Pattern" class="form-control" value="1">
+                                            </div>
+
+                                        </div>
+
+                                        <div id="position_sheet" class="row" style=" margin-bottom: 20px;">
+                                            @*<div class="row" style="margin-bottom: 20px;display: flex;justify-content: center;">
+
+                                                    <div class="col-sm-2" style=" font-size: medium; display: flex; justify-content: flex-end; align-items: flex-end; ">
+                                                        <label for="select2-single-input-sm" class="control-label">ลำดับที่</label>
+                                                        <label for="select2-single-input-sm" class="control-label">1</label>
+                                                    </div>
+
+                                                    <div class="col-sm-4">
+                                                        <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม)</label>
+                                                        <select id="select_Plan_Conno" class=" form-control input-sm select2-multiple"></select>
+                                                    </div>
+
+                                                    <div class="col-sm-3">
+                                                        <label for="select2-single-input-sm" class="control-label">Position (ตำแหน่งยืน)</label>
+                                                        <select id="select_Plan_Position" class=" form-control input-sm select2-multiple"></select>
+                                                    </div>
+
+                                                </div>*@
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <button id="btn_add_Plan" onclick="save_Plan_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                            <button id="btn_clear_Plan" onclick="clear_Plan_new()" type="button" class="btn pull-right" style="margin-right: 15px;background-color: #fbcdff;color: #898181;"> ล้าง </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Plan Check List (รายการแผนการเช็ค)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="Plan_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project </th>
+
+                    </tr>
+                </thead>
+                <tbody id="Plan_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    @*<div id="edit_ProdLine" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                        <h4 class="modal-title">Edit Production Line (แก้ไขสายการผลิต)</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p>
+                                        <label class="control-label">Production Line ID (รหัสสายการผลิต)</label>
+                                        <input type="text" id="input_ProdLine_id_edit" class="form-control" disabled>
+                                    </p>
+
+                                    <p>
+                                        <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                        <select id="select_add_ProdLine_status_edit" class=" form-control input-sm select2-multiple">
+                                            <option value="Y">Active</option>
+                                            <option value="N">Inactive</option>
+                                        </select>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <p>
+                                        <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                        <input type="text" id="input_ProdLine_Project_edit" class="form-control" disabled>
+                                    </p>
+
+                                    <p>
+                                        <label class="control-label">Production Line (สายการผลิต)</label>
+                                        <input type="text" id="input_ProdLine_name_edit" class="form-control">
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                        <button onclick="save_edit_ProdLinec()" type="button" class="btn green">บันทึก</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+    <div id="edit_plan_m" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Plan (แก้ไขรูปแบบการเช็ค)</h4>
+                </div>
+                <div class="modal-body">
+
+
+                    <div class="row" style=" margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                            <input type="text" id="select_Plan_project_edit" class="form-control" disabled>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                            <input type="text" id="select_Plan_ProdLine_edit" class="form-control" disabled>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Pattern (รูปแบบ / คน)</label>
+                            <input type="number" id="input_Plan_Pattern_edit" class="form-control" disabled>
+                        </div>
+
+                    </div>
+
+                    <div id="position_sheet_edit" class="row" style=" margin-bottom: 20px;">
+                        @*<div class="row" style="margin-bottom: 20px;display: flex;justify-content: center;">
+
+                                <div class="col-sm-2" style=" font-size: medium; display: flex; justify-content: flex-end; align-items: flex-end; ">
+                                    <label for="select2-single-input-sm" class="control-label">ลำดับที่</label>
+                                    <label for="select2-single-input-sm" class="control-label">1</label>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม)</label>
+                                    <select id="select_Plan_Conno" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                                <div class="col-sm-3">
+                                    <label for="select2-single-input-sm" class="control-label">Position (ตำแหน่งยืน)</label>
+                                    <select id="select_Plan_Position" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                            </div>*@
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="Save_edit_check_plan()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+</html>
+
+
+@section scripts {
+
+<script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            getDDLplan();
+            load_data_table_Plan();
+
+        });
+
+//------------------------------ permission -----------------------------//
+
+    function PJ_permission() {
+
+
+
+    }
+
+
+//----------------------------------------------------------------------//
+//------------------ GET DDL PJ -----------------//
+
+        var DDL_PJ_PLAN;
+
+        function getDDLplan() {
+
+            DDL_PJ_PLAN = [
+                {
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:06",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "4",
+                    "project_name": "KINGSTON",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:31",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "6",
+                    "project_name": "ttt",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "12/12/2024 17:20:03",
+                    "update_by": "",
+                    "update_date": ""
+                }
+            ];
+                       console.log("DDL_PJ_PLAN", DDL_PJ_PLAN);
+
+                       $('#select_Plan_project').empty();
+                       $('#select_Plan_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+            $.each(DDL_PJ_PLAN, function (index, e) {
+                           $('#select_Plan_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_Plan_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       //load_data_table_ProductLine();
+                       $('#myLoader').hide();
+
+        }
+
+
+//------------------ GET DDL PJ -----------------//
+//------------------ relet ----------------//
+
+        var DDL_PL_PLAN;
+
+        $('#select_Plan_project').change(function ()
+        {
+            $('#position_sheet').empty();
+
+            console.log("project id changed.");
+
+            $('#select_Plan_ProdLine').empty()
+
+            var Project_PL = $('#select_Plan_project').val();
+            console.log("Project_PL", Project_PL)
+
+        $('#myLoader').show();
+            DDL_PL_PLAN = [
+                {
+                    "prod_line_id": "12",
+                    "prod_line_name": "TEST LINE",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "13",
+                    "prod_line_name": "TEST LINE 2",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "14",
+                    "prod_line_name": "MFP1",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "15",
+                    "prod_line_name": "MFP3",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "16",
+                    "prod_line_name": "MFP4",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "17",
+                    "prod_line_name": "MFP5",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "18",
+                    "prod_line_name": "MFP6",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "19",
+                    "prod_line_name": "MFP7",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "20",
+                    "prod_line_name": "MFP8",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "21",
+                    "prod_line_name": "MFP9",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "22",
+                    "prod_line_name": "Laser Mark",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "23",
+                    "prod_line_name": "PCBA-IO",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "24",
+                    "prod_line_name": "PCBA-SYSTEM",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "25",
+                    "prod_line_name": "PCBA-G2.5",
+                    "project_id": "2",
+                    "status": "Y"
+                }
+            ];
+                        console.log("DDL_PL_PLAN", DDL_PL_PLAN);
+
+                        $('#select_Plan_ProdLine').empty();
+                        $('#select_Plan_ProdLine').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        // Loop through each process in the model and append an option for it
+            $.each(DDL_PL_PLAN, function (index, e) {
+                            $('#select_Plan_ProdLine').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+                        $('#myLoader').hide();
+    });
+
+
+//-----------------------------------------//
+//-- event --//
+
+        var DDL_CN_PLAN = [];
+
+        $('#select_Plan_ProdLine').change(function () {
+
+            var Project_PL = $('#select_Plan_project').val();
+            console.log("Project_PL", Project_PL)
+
+            var Prodline_PL = $('#select_Plan_ProdLine').val();
+            console.log("Prodline_PL", Prodline_PL)
+
+            DDL_CN_PLAN = [
+                {
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "equipment_id": "1",
+                    "equipment_name": "TEST EQUIPMENTS",
+                    "sheet_id": "15",
+                    "sheet_name": "qwe123",
+                    "control_no": "1231312312321qweqwe",
+                    "revision": "0",
+                    "effective_date": "11/11/2024 00:00:00",
+                    "prod_line_id": "12",
+                    "machine_no": "1",
+                    "serial_no": "1",
+                    "maker": "1"
+                },
+                {
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "equipment_id": "1",
+                    "equipment_name": "TEST EQUIPMENTS",
+                    "sheet_id": "15",
+                    "sheet_name": "qwe123",
+                    "control_no": "1231312312321qweqwe",
+                    "revision": "0",
+                    "effective_date": "11/11/2024 00:00:00",
+                    "prod_line_id": "12",
+                    "machine_no": "3",
+                    "serial_no": "qwe123123",
+                    "maker": "qweq"
+                }
+            ];
+                        console.log("DDL_CN_PLAN", DDL_CN_PLAN);
+
+
+                        $('#position_sheet').empty();
+
+                        if (DDL_CN_PLAN.length > 0) {
+
+                            console.log("Go");
+
+                            for (let i = 0; i < DDL_CN_PLAN.length; i++) {
+
+                                console.log(i);
+
+                                $('#position_sheet').append(`<div class="row" style="margin-bottom: 20px;display: flex;justify-content: center;">
+    <div style=" font-size: medium; display: flex; justify-content: flex-end; align-items: flex-end; ">
+                                                <label for="select2-single-input-sm" class="control-label">ลำดับที่</label>
+                                                <label id="Plan_no_${i}" for="select2-single-input-sm" class="control-label">${i + 1}</label>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขเอกสาร)</label>
+                                                <select id="Sselect_Plan_Conno_${i}" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-3">
+                                                <label for="select2-single-input-sm" class="control-label">Position (ตำแหน่งยืน)</label>
+                                                <select id="Sselect_Plan_Position_${i}" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+    </div>`);
+
+                                $(`#Sselect_Plan_Position_${i}`).select2();
+                                $(`#Sselect_Plan_Conno_${i}`).select2();
+
+                            }
+
+                            $('[id^="Sselect_Plan_Conno_"]').empty();
+
+                            $('[id^="Sselect_Plan_Conno_"]').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                            $.each(DDL_CN_PLAN, function (index, e) {
+                                $('[id^="Sselect_Plan_Conno_"]').append($('<option></option>').attr('value', e.sheet_id + '_' + e.machine_no).text(e.control_no + ' ( Mac No. ' + e.machine_no + ' )'));
+                            });
+
+
+                            var pattern_num = parseInt($('#input_Plan_Pattern').val(), 10);
+                            console.log(pattern_num);
+
+                            if (pattern_num > 12) {
+
+                                $('#input_Plan_Pattern').val(12);
+                                pattern_num = 12;
+                            }
+
+                            $('[id^="Sselect_Plan_Position_"]').empty();
+
+                            $('[id^="Sselect_Plan_Position_"]').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                            var options = '';
+                            for (var i = 1; i <= pattern_num; i++) {
+                                options += '<option value="' + i + '">' + i + '</option>';
+                            }
+
+                            $('[id^="Sselect_Plan_Position_"]').append(options);
+
+
+                        } else {
+
+                            $('#position_sheet').append(`<div class="row" style="margin-bottom: 20px;display: flex;justify-content: center;">
+                            <label style=" font-size: 20px; " class="control-label">ไม่พบเอกสาร</label>
+                            </div>`);
+
+                        }
+                        $('#myLoader').hide();
+        });
+
+
+        $('#input_Plan_Pattern').blur(function () {
+
+            var pattern_num = parseInt($('#input_Plan_Pattern').val(), 10);
+            console.log(pattern_num);
+
+            if (pattern_num > 12) {
+
+                $('#input_Plan_Pattern').val(12);
+                pattern_num = 12;
+            }
+
+            $('[id^="Sselect_Plan_Position_"]').empty();
+
+            $('[id^="Sselect_Plan_Position_"]').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+            var options = '';
+            for (var i = 1; i <= pattern_num; i++) {
+                options += '<option value="' + i + '">' + i + '</option>';
+            }
+
+            $('[id^="Sselect_Plan_Position_"]').append(options);
+
+        });
+
+
+        var option_selected = [];
+
+        $(document).on('change', '[id^=Sselect_Plan_Conno_]', function () {
+            console.log('gg');
+
+            option_selected = [];
+
+            $('[id^=Sselect_Plan_Conno_]').each(function () {
+                let val = $(this).val();
+                if (val && val.trim() !== '') {
+                    option_selected.push(val);
+                }
+            });
+
+            $('[id^=Sselect_Plan_Conno_]').each(function () {
+                let $this = $(this);
+                $this.find('option').prop('disabled', false).removeClass('disabled-option');
+                $this.select2();
+            });
+
+            option_selected.forEach(function (selectedValue) {
+                $('[id^=Sselect_Plan_Conno_]').not(':has(option:selected[value="' + selectedValue + '"])').find('option[value="' + selectedValue + '"]').prop('disabled', true).addClass('disabled-option');;
+            });
+
+            $('[id^=Sselect_Plan_Conno_]').trigger('change.select2');
+        });
+
+
+
+
+    var option_selected_e = [];
+
+    $(document).on('change', '[id^=select_Plan_Conno_edit_]', function () {
+        console.log('gg');
+
+        option_selected_e = [];
+
+        $('[id^=select_Plan_Conno_edit_]').each(function () {
+            let val = $(this).val();
+            if (val && val.trim() !== '') {
+                option_selected_e.push(val);
+            }
+        });
+
+        $('[id^=select_Plan_Conno_edit_]').each(function () {
+            let $this = $(this);
+            $this.find('option').prop('disabled', false).removeClass('disabled-option');
+            $this.select2();
+        });
+
+        option_selected_e.forEach(function (selectedValue) {
+            $('[id^=select_Plan_Conno_edit_]').not(':has(option:selected[value="' + selectedValue + '"])').find('option[value="' + selectedValue + '"]').prop('disabled', true).addClass('disabled-option');;
+        });
+
+        $('[id^=select_Plan_Conno_edit_]').trigger('change.select2');
+    });
+
+
+//-----------//
+//----------------------------------- clear_Plan_new -----------------------------------//
+
+        function clear_Plan_new() {
+
+            $('#position_sheet').empty();
+            getDDLplan();
+            $('#select_Plan_project').trigger('change');
+            $('#input_Plan_Pattern').val(1);
+
+        }
+
+//---------------------------------------------------------------------------------------//
+
+        var data_save_plan = [];
+        var C_dup_plan = [];
+
+        function save_Plan_new() {
+
+          
+
+        }
+
+//----------------------------------------------------------------------------//
+
+//------------------------------- load table ---------------------------------//
+
+
+
+var load_Plan;
+
+function load_data_table_Plan() {
+    $('#Plan_list_table').DataTable().destroy();
+    var table = $('#Plan_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+
+    load_Plan = [
+        {
+            "check_sheet_plan_id": "11",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "12",
+            "prod_line_name": "TEST LINE",
+            "sheet_id": "1",
+            "control_no": "TEST",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "99",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "12",
+            "prod_line_name": "TEST LINE",
+            "sheet_id": "15",
+            "control_no": "1231312312321qweqwe",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "qwe123",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "100",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "12",
+            "prod_line_name": "TEST LINE",
+            "sheet_id": "15",
+            "control_no": "1231312312321qweqwe",
+            "sort_sheet_no": "2",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "qwe123",
+            "machine_no": "3"
+        },
+        {
+            "check_sheet_plan_id": "12",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "13",
+            "prod_line_name": "TEST LINE 2",
+            "sheet_id": "2",
+            "control_no": "TEST",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "75",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "76",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "3",
+            "control_no": "WME-1381-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL ASS'Y In-Circuit test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "77",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "3",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "78",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "4",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "79",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "5",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "3"
+        },
+        {
+            "check_sheet_plan_id": "80",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "6",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "81",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "82",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "3",
+            "control_no": "WME-1381-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL ASS'Y In-Circuit test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "83",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "3",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "84",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "4",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "85",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "4",
+            "control_no": "WME-1382-01",
+            "sort_sheet_no": "5",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL ASSY FW write and Function Equipment Check Sheet",
+            "machine_no": "3"
+        },
+        {
+            "check_sheet_plan_id": "86",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "17",
+            "prod_line_name": "MFP5",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "6",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "87",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "88",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "8",
+            "control_no": "WME-1377-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB:MAIN CONTROL:SPDF IN-Circuit test-Circuit test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "89",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "3",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "90",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "4",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "91",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "5",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "3"
+        },
+        {
+            "check_sheet_plan_id": "92",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "6",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "93",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "94",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "8",
+            "control_no": "WME-1377-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "PCB:MAIN CONTROL:SPDF IN-Circuit test-Circuit test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "95",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "3",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "96",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "4",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "97",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "9",
+            "control_no": "WME-1378-01",
+            "sort_sheet_no": "5",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "PCB MAIN CONTROL SPDF FW write and Function Equipment Check Sheet",
+            "machine_no": "3"
+        },
+        {
+            "check_sheet_plan_id": "98",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "18",
+            "prod_line_name": "MFP6",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "6",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "101",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "102",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "11",
+            "control_no": "WME-1385-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4 ( ) ASS'Y In-Circuit  test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "103",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "12",
+            "control_no": "WME-1386-01",
+            "sort_sheet_no": "3",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4( ) ASS'Y FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "104",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "12",
+            "control_no": "WME-1386-01",
+            "sort_sheet_no": "4",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4( ) ASS'Y FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "105",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "5",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "106",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "107",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "11",
+            "control_no": "WME-1385-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4 ( ) ASS'Y In-Circuit  test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "108",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "12",
+            "control_no": "WME-1386-01",
+            "sort_sheet_no": "3",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4( ) ASS'Y FW write and Function Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "109",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "12",
+            "control_no": "WME-1386-01",
+            "sort_sheet_no": "4",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4( ) ASS'Y FW write and Function Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "110",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "19",
+            "prod_line_name": "MFP7",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "5",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "111",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "112",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "11",
+            "control_no": "WME-1385-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4 ( ) ASS'Y In-Circuit  test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "113",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "13",
+            "control_no": "WME-1387-01",
+            "sort_sheet_no": "3",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4( ) ASSY FCT2  Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "114",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "13",
+            "control_no": "WME-1387-01",
+            "sort_sheet_no": "4",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "BICU ME-MF4( ) ASSY FCT2  Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "115",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "5",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "116",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "10",
+            "control_no": "WEN-9935-02",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "Air Ionizer Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "117",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "11",
+            "control_no": "WME-1385-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4 ( ) ASS'Y In-Circuit  test Check Sheet Table",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "118",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "13",
+            "control_no": "WME-1387-01",
+            "sort_sheet_no": "3",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4( ) ASSY FCT2  Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "119",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "13",
+            "control_no": "WME-1387-01",
+            "sort_sheet_no": "4",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "BICU ME-MF4( ) ASSY FCT2  Equipment Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "120",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "20",
+            "prod_line_name": "MFP8",
+            "sheet_id": "14",
+            "control_no": "WPE-0488-01",
+            "sort_sheet_no": "5",
+            "position_line": "2",
+            "pattern_line": "2",
+            "sheet_name": "Label printer daily check sheet for RICOH Project",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "16",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "22",
+            "prod_line_name": "Laser Mark",
+            "sheet_id": "5",
+            "control_no": "WME-1481-01",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Cheetah-G3 Laser Mark Machine Equipment Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "18",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "24",
+            "prod_line_name": "PCBA-SYSTEM",
+            "sheet_id": "6",
+            "control_no": "WME-1478-01",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Cheetah-G3: SYSTEM PWB Dividing Equipment Daily Check Sheet",
+            "machine_no": "1"
+        },
+        {
+            "check_sheet_plan_id": "19",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "24",
+            "prod_line_name": "PCBA-SYSTEM",
+            "sheet_id": "6",
+            "control_no": "WME-1478-01",
+            "sort_sheet_no": "2",
+            "position_line": "1",
+            "pattern_line": "1",
+            "sheet_name": "Cheetah-G3: SYSTEM PWB Dividing Equipment Daily Check Sheet",
+            "machine_no": "2"
+        },
+        {
+            "check_sheet_plan_id": "17",
+            "project_id": "2",
+            "project_name": "MFP",
+            "prod_line_id": "24",
+            "prod_line_name": "PCBA-SYSTEM",
+            "sheet_id": "6",
+            "control_no": "WME-1478-01",
+            "sort_sheet_no": "1",
+            "position_line": "1",
+            "pattern_line": "2",
+            "sheet_name": "Cheetah-G3: SYSTEM PWB Dividing Equipment Daily Check Sheet",
+            "machine_no": "1"
+        }
+    ];
+
+            table.clear().draw();
+
+            var groupedByProject = load_Plan.reduce((acc, item) => {
+                if (!acc[item.project_id]) {
+                    acc[item.project_id] = { project_name: item.project_name, plans: [] };
+                }
+                acc[item.project_id].plans.push(item);
+                return acc;
+            }, {});
+
+            var index = 1;
+            for (var projectId in groupedByProject) {
+                var projectDetails = groupedByProject[projectId];
+                var detailsButton = '<span style=" cursor: pointer;color: forestgreen; " class="fa fa-plus" onclick="togglePlanDetails(\'' + projectId + '\')"></span>';
+
+                table.row.add([
+                    '<div style="display: flex; justify-content: space-between; align-items: center;">' + detailsButton + (index++) + '</div>',
+                    projectDetails.project_name,
+                ]).draw();
+            }
+
+            $('#myLoader').hide();
+}
+
+function togglePlanDetails(projectId) {
+    var table = $('#Plan_list_table').DataTable();
+    var row = table.row(function(idx, data, node) {
+        return data[0].includes(projectId);
+    });
+    if (row.child.isShown()) {
+        row.child.hide();
+    } else {
+        row.child(formatPlanDetails(projectId)).show();
+    }
+}
+
+    function formatPlanDetails(projectId) {
+        var projectPlans = load_Plan.filter(p => p.project_id === projectId);
+        if (!projectPlans.length) return '';
+
+        var groupedByProdLineAndPattern = projectPlans.reduce((acc, plan) => {
+            var key = `${plan.prod_line_id}-${plan.pattern_line}`;
+            if (!acc[key]) {
+                acc[key] = {
+                    prod_line_name: plan.prod_line_name,
+                    pattern_line: plan.pattern_line,
+                    prod_line_id: plan.prod_line_id,
+                    project_id: plan.project_id,
+                    machine_no: plan.machine_no,
+                    details: []
+                };
+            }
+            acc[key].details.push(plan);
+            return acc;
+        }, {});
+
+        var details = '<table class="table table-bordered">';
+        details += '<thead><tr><th style="background-color: #a6dd99;">Production Line</th><th style="background-color: #a6dd99;">Pattern Line</th><th style="background-color: #a6dd99;">Setting</th></tr></thead>';
+        details += '<tbody>';
+
+        for (var key in groupedByProdLineAndPattern) {
+            var prodLinePatternDetails = groupedByProdLineAndPattern[key];
+            console.log('aaaaaaa' , prodLinePatternDetails);
+            var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_PL(' + prodLinePatternDetails.project_id + ',' + prodLinePatternDetails.prod_line_id + ',' + prodLinePatternDetails.pattern_line + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+            var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deleteplan(' + prodLinePatternDetails.prod_line_id + ',' + prodLinePatternDetails.pattern_line + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+            var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+            details += `<tr class="prod-line-pattern-header" onclick="toggleProdLinePatternDetails('${key}')" style="cursor: pointer;">`;
+            details += `<td style="background-color: #e0dcff; width: 40%; padding: 10px;">`;
+            details += `<span class="toggle-chevron fa fa-chevron-down" id="chevron-${key}" style="float: right; margin-top: 3px;"></span> ${prodLinePatternDetails.prod_line_name}`;
+            details += `</td>`;
+            details += `<td style="background-color: #e0dcff; width: 30%; padding: 10px;">${prodLinePatternDetails.pattern_line}</td>`;
+            details += `<td style="background-color: #e0dcff; width: 30%; text-align: center; padding: 10px;">${buttons}</td>`;
+            details += '</tr>';
+            details += `<tr class="prod-line-pattern-details" id="details-${key}" style="display:none;">`;
+            details += `<td colspan="3">`;
+            details += formatPatternDetails(prodLinePatternDetails.details, key);
+            details += '</td></tr>';
+        }
+
+        details += '</tbody></table>';
+        return details;
+    }
+
+    function formatPatternDetails(details, key) {
+        var detailRows = '<table class="table table-bordered" style="margin-bottom: 0;">';
+        detailRows += '<thead><tr><th style="background-color: #a6dd99;">Position Line</th><th style="background-color: #a6dd99;">Control No</th><th style="background-color: #a6dd99;">Sheet Name</th><th style="background-color: #a6dd99;">Machine No</th></tr></thead>';
+        detailRows += '<tbody>';
+
+        details.forEach(detail => {
+            detailRows += '<tr>';
+            detailRows += `<td style="background-color: #ffdcdc;">${detail.position_line}</td>`;
+            detailRows += `<td style="background-color: #ffdcdc;">${detail.control_no}</td>`;
+            detailRows += `<td style="background-color: #ffdcdc;">${detail.sheet_name}</td>`;
+            detailRows += `<td style="background-color: #ffdcdc;">${detail.machine_no}</td>`;
+            detailRows += '</tr>';
+        });
+
+        detailRows += '</tbody></table>';
+        return detailRows;
+    }
+
+    function toggleProdLinePatternDetails(key) {
+        var detailsRow = document.getElementById(`details-${key}`);
+        var chevron = document.getElementById(`chevron-${key}`);
+
+        if (detailsRow.style.display === "none") {
+            detailsRow.style.display = "";
+            chevron.className = "toggle-chevron fa fa-chevron-up";
+        } else {
+            detailsRow.style.display = "none";
+            chevron.className = "toggle-chevron fa fa-chevron-down";
+        }
+    }
+
+
+
+//-----------------------------------------------------------------------------//
+//------------------- deleteplan -----------------------//
+
+    function deleteplan(id,pattern) {
+
+       
+
+
+    }
+
+
+
+
+
+//---------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+
+    var load_edit_plan
+
+    var project_id_E;
+    var project_name_E;
+
+    var prod_line_id_E;
+    var prod_line_name_E;
+
+    var machine_no_E;
+
+    function openModal_edit_PL(project_id,prod_line_id, pattern_line) {
+
+       
+    }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//----------------------------------------------------- edit plan -------------------------------------------------------------//
+
+
+    function Save_edit_check_plan() {
+
+      
+
+
+    }
+
+
+
+//------------------------------------------------------------------------------------------------------------------------------//
+
+
+</script>
+}

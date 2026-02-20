@@ -1,0 +1,1138 @@
+﻿
+@{
+    ViewBag.Title = "vCheckSheetRevision";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Index</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    @*<style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>*@
+
+
+</head>
+
+<body>
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "cCheckSheetED")">Control No</a>
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <a style=" font-size: 18px; " onclick="go_back_revision()">Revision</a>
+                <i class="fa fa-circle"></i>
+            </li>
+        </ul>
+    </div>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข)</label>
+                                                <select id="select_Revision_GCSR" class=" form-control input-sm select2-multiple "></select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <button id="btn_claer_search_ED" onclick="claer_search_ED()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ล้าง </button>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style=" margin-bottom: 20px;">
+        <button id="btn_add_NEW_Rev" onclick="openModal_add_rev()" type="button" class="btn green pull-right" style="margin-right: 15px;"> เพิ่ม Revision </button>
+    </div>
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>
+                <label style=" font-size: 18px; font-family: 'Prompt', sans-serif; " id="HT_Conno">Control No</label>
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="revisionGCSR_list_table">
+                <thead>
+                    <tr>
+                        <th style=" max-width: 30px;"> No. </th>
+                        <th> Sheet Name </th>
+                        <th style=" max-width: 90px;"> Effective Date </th>
+                        <th style=" max-width: 70px;"> Revision </th>
+                        <th style=" max-width: 50px;"> Tools </th>
+                    </tr>
+                </thead>
+                <tbody id="revisionGCSR_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="add_new_Rev" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Add New Revision (เพิ่มการแก้ไขใหม่)</h4>
+                </div>
+                <div class="modal-body">
+                    @*<div class="scroller" style="height:700px" data-always-visible="1" data-rail-visible1="1">*@
+                    <div class="row" style=" margin: 0;">
+
+
+
+                        <div class="form-group">
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-4">
+                                    <label style=" margin-right: 10px; " for="select2-single-input-sm" class="control-label">Control No (หมายเลขเอกสาร)</label>
+                                    <label id="GCSR_Conno" style=" font-size: 20px; font-weight: 700; " for="select2-single-input-sm" class="control-label">**********</label>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label style=" margin-right: 10px; " for="select2-single-input-sm" class="control-label">Equipment (อุปกรณ์)</label>
+                                    <label id="GCSR_Equip" style=" font-size: 20px; font-weight: 700; " for="select2-single-input-sm" class="control-label">**********</label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="select_add_CheckL_revision" class="form-control" value="0">
+                                    <label id="text_revision" style=" font-size: 12px;color: red;" for="select2-single-input-sm" class="control-label">*** Revision 0 คือการเพิ่ม Check Sheet ใหม่</label>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Effective Date (วันที่มีผล)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="date" id="select_add_CheckL_effective" class="form-control">
+                                </div>
+
+                                <div class="col-sm-4" style=" margin-top: 30px; font-size: medium; color: red; ">
+                                    <label id="Eff_alert" for="select2-single-input-sm" class="control-label"></label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-8">
+                                    <label class="control-label">Sheet Name (ชื่อเอกสาร)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <textarea type="text" id="input_CheckL_SheetName" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                    @*</div>*@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_add_rev()" type="button" class="btn green">เพิ่ม</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div id="add_new_Revision" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Copy Reviosion (คัดลอกการแก้ไข)</h4>
+                </div>
+                <div class="modal-body">
+                    @*<div class="scroller" style="height:700px" data-always-visible="1" data-rail-visible1="1">*@
+                    <div class="row" style=" margin: 0;">
+
+                        <div class="form-group">
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-4">
+                                    <label style=" margin-right: 10px; " for="select2-single-input-sm" class="control-label">Control No (หมายเลขเอกสาร)</label>
+                                    <label id="GCSR_Conno_CP" style=" font-size: 20px; font-weight: 700; " for="select2-single-input-sm" class="control-label">**********</label>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label style=" margin-right: 10px; " for="select2-single-input-sm" class="control-label">Equipment (อุปกรณ์)</label>
+                                    <label id="GCSR_Equip_CP" style=" font-size: 20px; font-weight: 700; " for="select2-single-input-sm" class="control-label">**********</label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style=" margin-bottom: 0px;">
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Ref Revision (ต้นแบบ)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input disabled type="text" id="select_add_CheckL_revision_F_CP" class="form-control" value="0">
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="select_add_CheckL_revision_CP" class="form-control" value="0">
+                                </div>
+
+
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Effective Date (วันที่มีผล)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="date" id="select_add_CheckL_effective_CP" class="form-control">
+                                </div>
+
+                                <div class="col-sm-4" style=" margin-top: 30px; font-size: medium; color: red; ">
+                                    <label id="Eff_alert_CP" for="select2-single-input-sm" class="control-label"></label>
+                                </div>
+
+                            </div>
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-8">
+                                    <label class="control-label">Sheet Name (ชื่อเอกสาร)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <textarea type="text" id="input_CheckL_SheetName_CP" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                    @*</div>*@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_add_Copy()" type="button" class="btn green">คัดลอก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+@section scripts {
+
+<script type="text/javascript">
+
+        var sheet_id = '@Html.Raw(ViewBag.sheet_id)';
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            LOAD_REVISION_ED();
+            load_conno_show();
+            load_data_table_ListED();
+        });
+
+//------- open modal add revision -----------//
+
+        var load_sheet_Rev = [];
+        var add_C_Rev = [];
+
+        function openModal_add_rev() {
+
+            $('#add_new_Rev').modal('show');
+
+            var currentDate = new Date().toISOString().split('T')[0];
+            $('#select_add_CheckL_effective').val(currentDate);
+            $('#select_add_CheckL_revision').val('0');
+
+            $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Get_Data_Add_Revision", "cCheckSheetRevision")",
+                    data: { sheet_id: sheet_id },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        load_sheet_Rev = model.Load_data_sheet_GCSRs;
+                        console.log("load_sheet_Rev", load_sheet_Rev);
+
+                        $('#GCSR_Conno').text(load_sheet_Rev[0].control_no);
+                        $('#GCSR_Equip').text(load_sheet_Rev[0].equipment_name);
+                        $('#input_CheckL_SheetName').text(load_sheet_Rev[0].sheet_name);
+
+                        var rev_input = parseInt($('#select_add_CheckL_revision').val());
+
+                        $.ajax({
+                            type: "GET",
+                            url: "@Url.Action("Get_Check_Rev", "cCheckSheetRevision")",
+                            data: { sheet_id: sheet_id },
+                            dataType: "json",
+                            contentType: "application/json",
+                            success: function (model) {
+
+                                $('#myLoader').hide();
+
+                                add_C_Rev = model.C_Revs;
+                                console.log("add_C_Rev", add_C_Rev);
+
+                                if (add_C_Rev.length > 0) {
+
+                                    var C_max_rev = parseInt(add_C_Rev[0].revision);
+
+                                        $('#select_add_CheckL_revision').val(C_max_rev + 1);
+
+                                }
+
+                            }
+                        });
+
+                    }
+
+            });
+
+
+    }
+
+    var conno_sh = [];
+
+    function load_conno_show() {
+
+            $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Get_Data_Add_Revision", "cCheckSheetRevision")",
+                    data: { sheet_id: sheet_id },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        conno_sh = model.Load_data_sheet_GCSRs;
+                        console.log("conno_sh", conno_sh);
+
+                        $('#HT_Conno').text('Control No : ' + conno_sh[0].control_no);
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+
+        }
+
+
+
+//--------------------------------------------//
+
+
+
+
+
+//------- load sheet name form conno -----------//
+
+        var load_revision = [];
+
+    function LOAD_REVISION_ED() {
+
+                $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("LOAD_REVISION_ED", "cCheckSheetRevision")",
+                data: { sheet_id: sheet_id },
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       load_revision = model.LOAD_REVISIONs;
+                       console.log("load_revision", load_revision);
+
+                       $('#select_Revision_GCSR').empty();
+                       $('#select_Revision_GCSR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.LOAD_REVISIONs, function (index, e) {
+                           $('#select_Revision_GCSR').append($('<option></option>').attr('value', e.revision).text(e.revision));
+
+                       });
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }
+
+//--------------------------------------------//
+
+
+
+//------- load sheet name form conno -----------//
+
+        @*var load_sheet_name = [];
+
+    function LOAD_SHEET_NAME_ED() {
+
+                $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("LOAD_SHEET_NAME_ED", "cCheckSheetRevision")",
+                data: { sheet_id: sheet_id },
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       load_sheet_name = model.LOAD_SHEET_NAMEs;
+                       console.log("load_sheet_name", load_sheet_name);
+
+                       $('#select_Sheet_Name_GCSR').empty();
+                       $('#select_Sheet_Name_GCSR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.LOAD_SHEET_NAMEs, function (index, e) {
+                           $('#select_Sheet_Name_GCSR').append($('<option></option>').attr('value', e.sheet_id).text(e.sheet_name));
+
+                       });
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }*@
+
+//--------------------------------------------//
+
+
+
+
+
+
+
+
+
+//-- event --//
+
+    var C_Rev = [];
+
+    $('#select_add_CheckL_revision').blur(function () {
+
+        if ($('#select_add_CheckL_revision').val() == '') {
+
+            $('#select_add_CheckL_revision').val('0');
+
+        } else {
+
+            var rev_input = parseInt($('#select_add_CheckL_revision').val());
+
+
+         $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("Get_Check_Rev", "cCheckSheetRevision")",
+            data: { sheet_id: sheet_id },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                $('#myLoader').hide();
+
+                C_Rev = model.C_Revs;
+                console.log("C_Rev", C_Rev);
+
+                if (C_Rev.length > 0) {
+
+                    var C_max_rev = parseInt(C_Rev[0].revision);
+
+                    if (C_max_rev >= rev_input) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากำหนด revision มากกว่า ' + C_Rev[0].revision,
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                        $('#select_add_CheckL_revision').val(C_max_rev + 1);
+
+                    }
+                }
+
+            }
+        });
+
+
+        }
+
+
+    });
+
+
+
+    var C_Eff = [];
+
+    $('#select_add_CheckL_effective').blur(function () {
+
+        if ($('#select_add_CheckL_effective').val() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากำหนดวันที่มีผล !',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            var eff_input = new Date($('#select_add_CheckL_effective').val());
+            eff_input.setHours(0, 0, 0, 0);
+
+         $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("Get_Check_EFF", "cCheckSheetRevision")",
+            data: { sheet_id: sheet_id },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                $('#myLoader').hide();
+
+                C_Eff = model.C_EFFs;
+                console.log("C_Eff", C_Eff);
+
+                if (C_Eff.length > 0) {
+
+                    var pre_eff_date = C_Eff[0].effective_date.split(' ');
+                    var sh_eff_date = pre_eff_date[0];
+                    pre_eff_date = pre_eff_date[0].split('/');
+                    pre_eff_date = pre_eff_date[2] + '-' + pre_eff_date[1] + '-' + pre_eff_date[0];
+
+                    var C_Effs = new Date(pre_eff_date);
+                    C_Effs.setHours(0, 0, 0, 0);
+
+                    if (C_Effs >= eff_input) {
+
+                        console.log('T');
+                        console.log("C_Effs", C_Effs);
+                        console.log("eff_input", eff_input);
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากำหนดวันที่มีผล มากกว่า ' + sh_eff_date,
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                        var newDate = new Date(C_Effs);
+                        newDate.setDate(newDate.getDate() + 2);
+                        $('#select_add_CheckL_effective').val(newDate.toISOString().split('T')[0]);
+
+                    }
+                }
+
+
+            }
+        });
+
+
+        }
+
+
+    });
+
+
+    var CPC_rev = [];
+
+    $('#select_add_CheckL_revision_CP').blur(function () {
+
+        if ($('#select_add_CheckL_revision_CP').val() == '') {
+
+            $('#select_add_CheckL_revision_CP').val(parseInt(Get_max_revs[0].revision) + 1);
+
+        } else if ($('#select_add_CheckL_revision_CP').val() <= parseInt(Get_max_revs[0].revision) ) {
+
+            $('#select_add_CheckL_revision_CP').val(parseInt(Get_max_revs[0].revision) + 1);
+
+        }
+
+
+    });
+
+
+    $('#select_add_CheckL_effective_CP').blur(function () {
+        // Get the input date and set its time to 00:00:00
+        var eff_input = new Date($('#select_add_CheckL_effective_CP').val());
+        eff_input.setHours(0, 0, 0, 0);
+
+        // Split and format the predefined effective date
+        var pre_eff_date_parts = Get_max_revs[0].effective_date.split(' ')[0].split('/');
+        var pre_eff_date = new Date(pre_eff_date_parts[2], pre_eff_date_parts[1] - 1, pre_eff_date_parts[0]);
+        pre_eff_date.setHours(0, 0, 0, 0);
+
+        // Format the predefined effective date as YYYY-MM-DD
+        var formatted_pre_eff_date = pre_eff_date_parts[2] + '-' + (('0' + (pre_eff_date_parts[1])).slice(-2)) + '-' + (('0' + (pre_eff_date_parts[0])).slice(-2));
+
+        // If the input date is empty or before the predefined effective date, set the input to the predefined date
+        if (!$('#select_add_CheckL_effective_CP').val() || eff_input <= pre_eff_date) {
+            pre_eff_date.setDate(pre_eff_date.getDate() + 2);
+            var next_day = pre_eff_date.toISOString().split('T')[0];
+            $('#select_add_CheckL_effective_CP').val(next_day);
+        }
+    });
+
+
+
+
+
+
+//-----------//
+
+//-------------------------------------------------- save header revision ----------------------------------------------------//
+
+
+        function save_add_rev() {
+
+            var project_id_SR = load_sheet_Rev[0].project_id;
+            var project_name_SR = load_sheet_Rev[0].project_name;
+            var equipment_id_SR = load_sheet_Rev[0].equipment_id;
+            var equipment_name_SR = load_sheet_Rev[0].equipment_name;
+            var sheet_id_SR = load_sheet_Rev[0].sheet_id;
+            var control_no_SR = load_sheet_Rev[0].control_no;
+            var status_SR = load_sheet_Rev[0].status;
+
+            var sheet_name_SR = $('#input_CheckL_SheetName').val();
+            var effective_date_SR = $('#select_add_CheckL_effective').val();
+            var revision_SR = $('#select_add_CheckL_revision').val();
+
+            var create_by_SR = Emp_No;
+
+            //if (revision_SR == '0') {
+
+            //    revision_SR = '1';
+
+            //}
+
+            var data = {
+                project_id_SR: project_id_SR,
+                project_name_SR: project_name_SR,
+                equipment_id_SR: equipment_id_SR,
+                equipment_name_SR: equipment_name_SR,
+                sheet_id_SR: sheet_id_SR,
+                control_no_SR: control_no_SR,
+                status_SR: status_SR,
+                sheet_name_SR: sheet_name_SR,
+                revision_SR: revision_SR,
+                effective_date_SR: effective_date_SR,
+                create_by_SR: create_by_SR
+            };
+
+
+             if ($('#input_CheckL_SheetName').val() == '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกชื่อเอกสาร !',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+             } else if ($('#select_add_CheckL_effective').val() == '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกวันที่มีผล !',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+            } else {
+
+                 $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("save_header_GCSR", "cCheckSheetRevision")",
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function () {
+
+                            $('#myLoader').hide();
+
+                            load_data_table_ListED();
+                            LOAD_REVISION_ED();
+                            $('#add_new_Rev').modal('hide');
+
+
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success',
+                            });
+
+
+
+                        },
+                        error: function (xhr, status, error) {
+
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'บันทึก ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+
+                    });
+
+             }
+
+                }
+
+
+//----------------------------------------------------------------------------------------------------------------------------//
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+    var table_ED = [];
+    var revision = '';
+
+    function load_data_table_ListED() {
+
+    $('#revisionGCSR_list_table').DataTable().destroy();
+    var table = $('#revisionGCSR_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+            // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_data_table_ListED", "cCheckSheetRevision")',
+        data: { sheet_id: sheet_id, revision: revision },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            table_ED = model.load_table_EDs;
+
+            table.clear().draw();
+
+            table_ED.forEach(function (item, index) {
+
+                var dateEFF = item.effective_date_val.split('-');
+                dateEFF = dateEFF[2] + '/' + dateEFF[1] + '/' + dateEFF[0];
+
+                var deleteButton = '<img src="assets/pages/img/bin.png" onclick="delete_sheet_Rev_ED(' + item.sheet_id + ',' + item.revision + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var editButton = '<img src="assets/pages/img/Detail.png" onclick="go_edit_ED(' + item.sheet_id + ',' + item.revision + ')" style="margin-left: 5px;cursor: pointer; width: 20px; height: 20px; filter: invert(27%) sepia(82%) saturate(4596%) hue-rotate(235deg) brightness(85%) contrast(120%);" />';
+                var copyButton = '<img src="assets/pages/img/Copy.png" onclick="openModal_Copy_revision(' + item.revision + ')" style="margin-left: 5px; cursor: pointer; width: 20px; height: 20px; filter: invert(17%) sepia(100%) saturate(5000%) hue-rotate(265deg) brightness(75%) contrast(130%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + copyButton + editButton + deleteButton + '</div>';
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.sheet_name,
+                    dateEFF,
+                    item.revision,
+                    buttons
+                ]).draw();
+
+            });
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+            });
+
+
+        }
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//------ revision change ------//
+
+    $('#select_Revision_GCSR').change(function () {
+
+        revision = $('#select_Revision_GCSR').val().trim();
+        load_data_table_ListED();
+
+    });
+
+
+//-----------------------------//
+//------ -------------------------------- claer search -------------------------------------------//
+
+    function claer_search_ED() {
+
+        revision = '';
+        LOAD_REVISION_ED();
+        load_data_table_ListED();
+
+    }
+
+//------------------------------------------------------------------------------------------------//
+
+//----------- go_edit_ED --------------//
+
+    function go_edit_ED(sheet_id, revision) {
+
+        console.log('go');
+        window.location.href = '@Url.Action("Index", "cSheetDetail")' + '?sheet_id=' + sheet_id + '&revision=' + revision;
+
+
+    }
+
+    function go_back_revision() {
+
+        console.log('go');
+        window.location.href = '@Url.Action("Index", "cCheckSheetRevision")' + '?sheet_id=' + conno_sh[0].sheet_id;
+
+    }
+
+
+    var Get_max_revs = [];
+    var Get_data_copys = [];
+
+    function openModal_Copy_revision(revision) {
+
+        $('#add_new_Revision').modal('show');
+
+        $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("Get_data_Copy_rev", "cCheckSheetRevision")",
+            data: { sheet_id: sheet_id, revision: revision},
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                $('#myLoader').hide();
+
+                Get_max_revs = model.Get_max_revs
+                console.log('Get_max_revs', Get_max_revs);
+                Get_data_copys = model.Get_data_copys
+                console.log('Get_data_copys', Get_data_copys);
+
+                $('#GCSR_Conno_CP').text(Get_data_copys[0].control_no);
+                $('#GCSR_Equip_CP').text(Get_data_copys[0].equipment_name);
+                $('#select_add_CheckL_revision_F_CP').val(Get_data_copys[0].revision);
+                $('#input_CheckL_SheetName_CP').val(Get_data_copys[0].sheet_name);
+
+                $('#select_add_CheckL_revision_CP').val(parseInt(Get_max_revs[0].revision) + 1);
+
+                //var eff_input = new Date($('#select_add_CheckL_effective_CP').val());
+                //eff_input.setHours(0, 0, 0, 0);
+
+                //// Split and format the predefined effective date
+                //var pre_eff_date_parts = Get_max_revs[0].effective_date.split(' ')[0].split('/');
+                //var pre_eff_date = new Date(pre_eff_date_parts[2], pre_eff_date_parts[1] - 1, pre_eff_date_parts[0]);
+                //pre_eff_date.setHours(0, 0, 0, 0);
+
+                //// Format the predefined effective date as YYYY-MM-DD
+                //var formatted_pre_eff_date = pre_eff_date_parts[2] + '-' + (('0' + (pre_eff_date_parts[1])).slice(-2)) + '-' + (('0' + (pre_eff_date_parts[0])).slice(-2));
+
+                //// If the input date is empty or before the predefined effective date, set the input to the predefined date
+                //if (!$('#select_add_CheckL_effective_CP').val() || eff_input <= pre_eff_date) {
+                //    pre_eff_date.setDate(pre_eff_date.getDate() + 2);
+                //    var next_day = pre_eff_date.toISOString().split('T')[0];
+                //    $('#select_add_CheckL_effective_CP').val(next_day);
+                //}
+
+
+            }
+        });
+
+    }
+
+//---------------------------------//
+//-------------------------------------------- save_add_Copy ------------------------------------------------//
+
+    function save_add_Copy() {
+
+        var control_no = $('#GCSR_Conno_CP').text();
+        var equipment_id = Get_data_copys[0].equipment_id;
+        var equipment_name = $('#GCSR_Equip_CP').text();
+        var revision = $('#select_add_CheckL_revision_CP').val();
+        var effective_date = $('#select_add_CheckL_effective_CP').val();
+        var sheet_id = Get_data_copys[0].sheet_id;
+        var sheet_name = $('#input_CheckL_SheetName_CP').val();
+
+        var project_id = Get_data_copys[0].project_id;
+        var project_name = Get_data_copys[0].project_name;
+
+        var create_by = Emp_No;
+
+        var old_rev = $('#select_add_CheckL_revision_F_CP').val();
+
+        var data = {
+            control_no: control_no,
+            equipment_id: equipment_id,
+            equipment_name: equipment_name,
+            revision: revision,
+            effective_date: effective_date,
+            sheet_name: sheet_name,
+            project_id: project_id,
+            project_name: project_name,
+            sheet_id: sheet_id,
+            create_by: create_by,
+            old_rev: old_rev
+        };
+
+        if ($('#select_add_CheckL_effective_CP').val() == '' || $('#input_CheckL_SheetName_CP').val() == '') {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณากรอกข้อมูลให้ครบ!',
+                type: 'warning',
+                customClass: 'swal-overlay',
+                appendTo: '#edit_product'
+            });
+
+        } else {
+
+            $('#myLoader').show();
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("save_add_Copy", "cCheckSheetRevision")",
+            data: data,
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded",
+            success: function (Results) {
+
+                $('#myLoader').hide();
+                $('#add_new_Revision').modal('hide');
+                load_data_table_ListED();
+
+                if (Results.sCode == "error") {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: Results.sMessage,
+                        type: 'error',
+                    });
+
+                } else {
+
+                    $('#myLoader').hide();
+
+                    swal({
+                        title: 'บันทึก สำเร็จ!',
+                        type: 'success',
+                    });
+
+                }
+
+            },
+            error: function (xhr, status, error) {
+
+                $('#myLoader').hide();
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'บันทึก ล้มเหลว',
+                    type: 'error',
+                });
+            }
+        });
+
+        }
+
+
+
+    }
+
+
+//-----------------------------------------------------------------------------------------------------------//
+//------------------------ delete_sheet_Rev_ED ------------------------//
+
+    var CheckListRevs = [];
+
+    function delete_sheet_Rev_ED(sheet_id, revision) {
+
+        $('#myLoader').show();
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("CheckListRev", "cCheckSheetRevision")",
+            data: { sheet_id: sheet_id, revision: revision },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                CheckListRevs = model.CheckListRevs
+                console.log('CheckListRevs', CheckListRevs);
+
+                if (CheckListRevs.length > 0) {
+
+                    $('#myLoader').hide();
+                    swal({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'Revision นี้ยังมีรายการอยู่ ไม่สามารถลบได้',
+                        type: 'warning',
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_product'
+                    });
+
+                } else {
+
+
+                    swal({
+                        title: 'ยืนยันการแก้ไข?',
+                        text: "คุณต้องการลบ Revision " + revision + " หรือไม่!",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'ยืนยันการลบ!',
+                        cancelButtonText: 'ยกเลิก!',
+                        confirmButtonClass: 'btn btn-success',
+                        cancelButtonClass: 'btn btn-danger',
+                        buttonsStyling: false,
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_project',
+                        closeOnConfirm: false
+                    }, function (willDelete) {
+                        if (willDelete) {
+
+                            $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("Delete_Rev", "cCheckSheetRevision")",
+                        data: { sheet_id: sheet_id, revision: revision },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function () {
+
+                            load_data_table_ListED();
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'การลบ สำเร็จ!',
+                                type: 'success',
+                            });
+
+
+                        },
+                        error: function (xhr, status, error) {
+
+                            load_data_table_ListED();
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'การลบ ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+
+
+                        } else {
+
+                            $('#myLoader').hide()
+                            swal({
+                                title: 'ข้อมูลไม่ได้ถูกลบ!',
+                                type: 'error',
+                                customClass: 'swal-overlay',
+                                appendTo: '#edit_project'
+                            });
+                        }
+                    });
+
+
+                }
+
+            }
+        });
+    }
+
+//---------------------------------------------------------------------//
+
+
+</script>
+}

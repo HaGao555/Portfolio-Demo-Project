@@ -1,0 +1,390 @@
+﻿
+@{
+    ViewBag.Title = "vAdd_New_Employee";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a style=" color: #000382;" onclick="go_Master_Employee()">Master Employee</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Add New Employee</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Add New Employee</p>
+</div>
+
+
+<div style="border: none !important;display: flex;justify-content: center;" class="portlet light bordered">
+    <div style="max-width: 700px;width: 70%;border-radius: 10px !important;" class="portlet light bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i style=" color: #000382 !important; " class="icon-user font-green"></i>
+                <span style=" color: #000382 !important; " class="caption-subject bold font-green uppercase">User Profile</span>
+            </div>
+
+            <div style=" display: flex;justify-content: flex-end; ">
+                <label id="text_status" style="margin-right: 20px;display: flex;align-items: center;" for="select2-single-input-sm" class="control-label">ใช้งาน</label>
+                <div class="switch-wrap">
+                    <input class="switch-input"
+                           aria-label="switch"
+                           name="switch_status"
+                           id="switch_status"
+                           type="checkbox"
+                           hidden="" checked />
+                    <label class="switch-label" for="switch_status"></label>
+                    <span class="switch-marbles"></span>
+                </div>
+            </div>
+
+        </div>
+        <div class="portlet-body" style="height: auto;">
+            <form id="form_input_add" class="form-horizontal" role="form" action="#">
+
+                <div style=" display: flex; justify-content: center; " class="form-group">
+                    <label style=" color: #000382; font-size: 16px; font-weight: 600; margin: -10px; " class="control-label">Upload Image </label>
+                </div>
+
+                <div style=" display: flex; align-items: center; justify-content: center; " class="form-group">
+
+                    <div style="cursor: pointer;display: flex;justify-content: flex-end;align-items: flex-end;" class="profile-pic">
+
+                        <img id="profile-image-preview" alt="User Pic" src="~/assets/pages/img/male-user-100.png" height="100">
+                        <input id="profile-image-upload" class="hidden" accept="image/*" type="file" onchange="previewFile()">
+                        <div style="color:#999;">  </div>
+                        <a style="display:none;position: absolute;color: red;padding: 5px;" id="clear_image" onclick="Clear_previewFile()" class="fa fa-close "></a>
+
+                    </div>
+
+                </div>
+
+                <div style=" display: flex; align-items: flex-end; " class="form-group">
+                    <div class="col-lg-8">
+                        <label class="control-label">Employee No. <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_empno" type="text" placeholder="รหัสพนักงาน" class="form-control">
+                    </div>
+                    <div style=" display: flex; " class="col-lg-4">
+                        <div style=" display: flex; ">
+                            <label style=" margin-right: 20px; " for="select2-single-input-sm" class="control-label">Lock User</label>
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_lockuser"
+                                       id="switch_lockuser"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_lockuser"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-4">
+                        <label class="control-label">Prefix (TH) <span style="color: red;">*</span></label>
+                        <select data-required="true" id="add_prefix_th" class=" form-control input-sm select2-multiple">
+                            <option value=" ">กรุณาเลือก</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นาง">นาง</option>
+                            <option value="นางสาว">นางสาว</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Name (TH) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_name_th" type="text" placeholder="ชื่อ ภาษาไทย" class="form-control">
+                        <label id="al_add_name_th" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกชื่อเป็นภาษาไทยเท่านั้น !</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Last Name (TH) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_Lastname_th" type="text" placeholder="นามสกุล ภาษาไทย" class="form-control">
+                        <label id="al_add_Lastname_th" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกนามสกุลเป็นภาษาไทยเท่านั้น !</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-4">
+                        <label class="control-label">Prefix (EN) <span style="color: red;">*</span></label>
+                        <select data-required="true" id="add_prefix_en" class=" form-control input-sm select2-multiple">
+                            <option value=" ">กรุณาเลือก</option>
+                            <option value="Mr.">Mr.</option>
+                            <option value="Mrs.">Mrs.</option>
+                            <option value="Miss">Miss</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Name (EN) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_name_en" type="text" placeholder="ชื่อ ภาษาอังกฤษ" class="form-control">
+                        <label id="al_add_name_en" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกชื่อเป็นภาษาอังกฤษเท่านั้น !</label>
+                    </div>
+                    <div class="col-lg-4">
+                        <label class="control-label">Last Name (EN) <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_Lastname_en" type="text" placeholder="นามสกุล ภาษาอังกฤษ" class="form-control">
+                        <label id="al_add_Lastname_en" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">กรอกนามสกุลเป็นภาษาอังกฤษเท่านั้น !</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">Short Name <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_short_name" type="text" placeholder="ชื่อย่อ" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">E-mail</label>
+                        <input id="add_email" type="text" placeholder="กรอกอีเมลของคุณ" class="form-control">
+                    </div>
+                </div>
+
+                <div id="g_pass" class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">New Password <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_npass" type="password" placeholder="รหัสผ่านใหม่" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">Confirm Password <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_cpass" type="password" placeholder="ยืนยันรหัสผ่าน" class="form-control">
+                        <label id="test_alert_cpass" style="display:none; color: red; font-size: 12px; margin-left: 5px; " class="control-label">รหัสผ่านไม่ตรงกัน</label>
+                    </div>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Department <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_dept" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Section <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_sec" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div style=" padding-left: 15px; padding-right: 15px; " class="form-group">
+                    <label class="control-label">Position <span style="color: red;">*</span></label>
+                    <select data-required="true" id="add_post" class=" form-control input-sm select2-multiple"></select>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-lg-6">
+                        <label class="control-label">Unlock Period <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_up" type="text" placeholder="" value="30" class="form-control">
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">Change Password Period <span style="color: red;">*</span></label>
+                        <input data-required="true" id="add_cp" type="text" placeholder="" value="90" class="form-control">
+                    </div>
+                </div>
+
+                <div class="margin-top-30">
+                    <a id="btn_save_emp" onclick="save_add_emp()" class="btn green">บันทึก</a>
+                    <a id="btn_edit_emp" onclick="edit_add_emp()" style=" display:none; " class="btn green">บันทึก</a>
+                    <a onclick="go_Master_Employee()" style=" border-radius: 10px !important; " class="btn default">ยกเลิก</a>
+                    <a id="btn_changepass_emp" style=" display:none; margin-left:10px;" class="btn green">เปลี่ยรหัสผ่าน</a>
+                    <a id="switch_btn_aep" style="display:none;" class="btn green fa fa-remove"></a>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+       
+
+    });
+
+    // ---------- edit emp ---------- //
+
+    function edit_add_emp() {
+    
+
+    }
+
+    function go_Master_Employee2() {
+       
+    }
+
+    // ---------- setDataEmp ---------- //
+
+    var user_57 = [];
+    var user_4 = [];
+
+    function setDataEmp() {
+
+        i
+    }
+
+    async function findImage(id) {
+
+     
+    }
+
+    // ---------- save add emp ---------- //
+
+    $("input[data-required='true'], select[data-required='true']").on("input change", function () {
+        $(this).css("border", "");
+
+        if ($(this).hasClass("select2-hidden-accessible")) {
+            $(this).next('.select2').find('.select2-selection').css("border", "");
+        }
+    });
+
+    function validateForm() {
+        let form = document.getElementById("form_input_add");
+        let inputs = form.querySelectorAll("input, select");
+        let isValid = true;
+
+        for (let input of inputs) {
+
+            if (input.dataset.required === "true" && input.value.trim() === "") {
+                isValid = false;
+                input.style.border = "1px solid red";  
+
+                if ($(input).hasClass("select2-hidden-accessible")) {
+                    $(input).next('.select2').find('.select2-selection').css("border", "1px solid red");
+                }
+
+            } else {
+                input.style.border = ""; 
+
+                if ($(input).hasClass("select2-hidden-accessible")) {
+                    $(input).next('.select2').find('.select2-selection').css("border", "");
+                }
+
+            }
+        }
+
+        if (isValid) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function save_add_emp() {
+
+    }
+
+    // ---------- file upload ---------- //
+
+    function Clear_previewFile() {
+        $('#profile-image-upload').val('');
+
+        if (id) {
+            findImage(id);
+        } else {
+            previewFile();
+        }    
+    }
+
+    var file;
+
+    function previewFile() {
+
+       
+
+    }
+
+
+    $('#profile-image-preview').on('click', function () {
+        $('#profile-image-upload').click();
+    });
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_dept = [];
+    var ddl_list_sec = [];
+    var ddl_list_post = [];
+
+    function getDDLaddemp() {
+
+       
+    }
+
+    // --------- event button ---------- //
+
+    $('#add_prefix_th').change(async function () {
+
+      
+
+    });
+
+    $('#switch_status').change(async function () {
+
+      
+    });
+
+    $('#add_dept').change(async function () {
+
+
+    });
+
+    $(`#add_cpass,#add_npass`).on('input', function () {
+
+    
+    });
+
+
+    $(`#add_name_th,#add_Lastname_th`).on('input', function () {
+
+       
+
+    });
+
+    var pre_email;
+    var pre_sname;
+
+    $(`#add_name_en,#add_Lastname_en`).on('input', function () {
+
+     
+    });
+
+    $(`#add_short_name`).on('click', function () {
+
+  
+    });
+
+    $(`#add_email`).on('click', function () {
+
+      
+
+    });
+
+    $(`#btn_changepass_emp`).on('click', function () {
+
+    
+
+    });
+
+    $(`#switch_btn_aep`).on('click', function () {
+
+    
+    });
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+

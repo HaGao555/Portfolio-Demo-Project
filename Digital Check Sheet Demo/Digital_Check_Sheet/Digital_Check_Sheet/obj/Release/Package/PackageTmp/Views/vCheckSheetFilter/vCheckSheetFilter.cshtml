@@ -1,0 +1,2528 @@
+﻿
+@{
+    ViewBag.Title = "vCheckSheetFilter";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Sheet</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        /*.swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }*/
+
+
+
+
+
+
+        #cover {
+            /*position: absolute !important;
+            top: 17% !important;
+            left: 0 !important;
+            right: 0 !important;*/
+            width: 650px !important;
+            padding: 20px !important; /* ลด padding */
+            /*margin: -45px auto 0 auto !important;*/ /* ปรับ margin */
+            background-color: #b1b1b1 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 7px 5px 0px #c5c5c5, inset 0 0 0px 5px #ffffff !important; /* ลดเงา  #ffffffeb */
+            transform: scale(0.7) !important;
+        }
+
+            #cover form {
+                height: 56px !important; /* ลดความสูง */
+            }
+
+            #cover .tb {
+                display: table !important;
+                width: 100% !important;
+            }
+
+            #cover .td {
+                display: table-cell !important;
+                vertical-align: middle !important;
+            }
+
+        #input_s {
+            width: 100% !important;
+            height: 56px !important; /* ลดความสูง */
+            font-size: 35px !important; /* ลดขนาด font */
+            line-height: 1 !important;
+            color: #fff !important;
+            /*font-family: Nunito !important;*/
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            background-color: transparent !important;
+        }
+
+            /*#input_s::placeholder {
+                color: #fff;
+            }*/
+
+        #s-cover {
+            width: 1px !important;
+            padding-left: 20px !important; /* ลด padding */
+        }
+
+        #btn_s {
+            position: relative !important;
+            display: block !important;
+            width: 50px !important; /* ลดความกว้าง */
+            height: 56px !important; /* ลดความสูง */
+            cursor: pointer !important;
+            color: #fff !important;
+            /*font-family: Nunito !important;*/
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            background-color: transparent !important;
+        }
+
+        #s-circle {
+            position: relative !important;
+            top: -8px !important;
+            left: 0 !important;
+            width: 45px !important; /* ลดขนาด */
+            height: 45px !important; /* ลดขนาด */
+            margin-top: 0 !important;
+            border-width: 8px !important; /* ลดขนาด */
+            border: 8px solid #fff !important; /* ลดขนาด */
+            background-color: transparent !important;
+            border-radius: 50% !important;
+            transition: 0.5s ease all !important;
+        }
+
+        #btn_s span {
+            position: absolute !important;
+            top: 41px !important; /* ลดตำแหน่ง */
+            left: 27px !important; /* ลดตำแหน่ง */
+            display: block !important;
+            width: 25px !important; /* ลดขนาด */
+            height: 7px !important; /* ลดขนาด */
+            background-color: transparent !important;
+            border-radius: 10px !important;
+            transform: rotateZ(52deg) !important;
+            transition: 0.5s ease all !important;
+        }
+
+            #btn_s span:before,
+            #btn_s span:after {
+                content: "" !important;
+                position: absolute !important;
+                bottom: 0 !important;
+                right: 0 !important;
+                width: 25px !important; /* ลดขนาด */
+                height: 7px !important; /* ลดขนาด */
+                background-color: #fff !important;
+                border-radius: 10px !important;
+                transform: rotateZ(0) !important;
+                transition: 0.5s ease all !important;
+            }
+
+        #s-cover:hover #s-circle {
+            top: -1px !important;
+            width: 40px !important; /* ลดขนาด */
+            height: 10px !important; /* ลดขนาด */
+            border-width: 0 !important;
+            background-color: #fff !important;
+            border-radius: 20px !important;
+        }
+
+        #s-cover:hover #btn_s span {
+            top: 50% !important;
+            left: 35px !important; /* ลดตำแหน่ง */
+            width: 7px !important; /* ลดขนาด */
+            margin-top: -4px !important; /* ปรับตำแหน่ง */
+            transform: rotateZ(0) !important;
+        }
+
+            #s-cover:hover #btn_s span:before {
+                bottom: 7px !important; /* ลดตำแหน่ง */
+                transform: rotateZ(52deg) !important;
+            }
+
+            #s-cover:hover #btn_s span:after {
+                bottom: -7px !important; /* ลดตำแหน่ง */
+                transform: rotateZ(-52deg) !important;
+            }
+
+            #s-cover:hover #btn_s span:before,
+            #s-cover:hover #btn_s span:after {
+                right: -3px !important; /* ลดตำแหน่ง */
+                width: 20px !important; /* ลดขนาด */
+                background-color: #fff !important;
+            }
+
+
+        .sticky-div {
+            position: sticky;
+            top: 50px;
+            z-index: 1000;
+            /*background-color: #ffffff;*/
+            padding: 10px 0;
+        }
+    </style>
+    <style>
+
+        .wrapper {
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 100px;
+            padding: 4px;
+            border-radius: 40px !important;
+        }
+
+        .toggle-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #C0E6F6;
+            border-radius: 40px !important;
+            border: 4px solid #81C0D5;
+            transition: background-color 0.1s cubic-bezier(0.250, 0.460, 0.450, 0.940), border-color 0.1s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+        }
+
+        .toggle-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 40px !important;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            margin-left: 50px;
+            background-color: #F5EB42;
+            border: 4px solid #E4C74D;
+            border-radius: 50% !important;
+            transition: margin-left 0.1s cubic-bezier(0.250, 0.460, 0.450, 0.940), background-color 0.1s cubic-bezier(0.250, 0.460, 0.450, 0.940), border-color 0.1s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+        }
+
+        .toggle-switch-figure,
+        .toggle-switch-figureAlt {
+            position: absolute;
+            transition: transform 0.12s cubic-bezier(0.250, 0.460, 0.450, 0.940);
+        }
+
+        .toggle-switch-figure {
+            bottom: -10px;
+            left: -40px;
+            width: 80px;
+            height: 30px;
+            border: 8px solid #D4D4D2;
+            border-radius: 20px !important;
+            background-color: #fff;
+            transform: scale(0.4);
+        }
+
+            .toggle-switch-figure:before,
+            .toggle-switch-figure:after {
+                content: '';
+                position: absolute;
+                border: 8px solid #D4D4D2;
+                border-radius: 100% !important;
+                background-color: #fff;
+            }
+
+            .toggle-switch-figure:before {
+                top: -30px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                border-right-color: transparent;
+                border-bottom-color: transparent;
+                transform: rotateZ(14deg);
+            }
+
+            .toggle-switch-figure:after {
+                top: -26px;
+                right: 10px;
+                width: 30px;
+                height: 30px;
+                border-right-color: transparent;
+                border-bottom-color: transparent;
+                transform: rotateZ(90deg);
+            }
+
+        .toggle-switch-figureAlt {
+            transform: scale(0);
+            box-shadow: 42px -7px 0 -3px #FCFCFC, 75px -10px 0 -3px #FCFCFC, 54px 4px 0 -4px #FCFCFC, 83px 7px 0 -2px #FCFCFC, 63px 18px 0 -4px #FCFCFC, 44px 28px 0 -2px #FCFCFC, 78px 23px 0 -3px #FCFCFC;
+        }
+
+            .toggle-switch-figureAlt:before,
+            .toggle-switch-figureAlt:after {
+                content: '';
+                position: absolute;
+                border: 4px solid #DEE1C5;
+                background-color: #EFEEDA;
+                border-radius: 100% !important;
+            }
+
+            .toggle-switch-figureAlt:before {
+                top: 3px;
+                left: 3px;
+                width: 7px;
+                height: 7px;
+                box-sizing: content-box;
+            }
+
+            .toggle-switch-figureAlt:after {
+                top: 20px;
+                left: 15px;
+                width: 2px;
+                height: 2px;
+                box-sizing: content-box;
+            }
+
+        .toggle-input:checked ~ .toggle-switch {
+            margin-left: 0;
+            border-color: #DEE1C5;
+            background-color: #FFFDF2;
+        }
+
+        .toggle-input:checked ~ .toggle-bg {
+            background-color: #484848;
+            border-color: #202020;
+        }
+
+        .toggle-input:checked ~ .toggle-switch .toggle-switch-figure {
+            margin-left: 40px;
+            opacity: 0;
+            transform: scale(0.1);
+        }
+
+        .toggle-input:checked ~ .toggle-switch .toggle-switch-figureAlt {
+            transform: scale(1);
+        }
+    </style>
+
+
+    <style>
+
+        #con_top_div {
+            transition: background-color 0.5s cubic-bezier(0.65, 0.05, 0.36, 1);
+        }
+    </style>
+
+
+
+
+
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+            <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+        </div>*@
+
+
+    <div class="row" style="height: 50px;margin-bottom: 0px; padding-bottom: 5px; border-radius: 0px !important; display: flex; align-items: center;">
+        <button onclick="Open_MD_select_PJ()" style="margin-left: 35px; box-shadow: inset 0 4px 4px 1px rgba(0, 0, 0, 0.3) !important; background-color: #b1b1b1; border-color: #b1b1b1;" type="button" class="btn green">เลือกโปรเจค</button>
+        <input type="date" id="current_date_check_sheet" class="form-control" style="margin-left: 15px; max-width: 200px;">
+    </div>
+
+    <div class="row" style="margin-left: 5px;height: 50px;margin-bottom: 0px; padding-bottom: 5px; border-radius: 0px !important; display: flex; align-items: center;">
+        <label id="shop_order_label" style=" margin-left: 15px; font-size: 18px; margin-top: 5px; "><strong>S/O : </strong></label>
+        <input type="text" id="shop_order_check_sheet" class="form-control" style="margin-left: 15px; max-width: 200px;" disabled>
+        <label id="stock_label" style=" margin-left: 15px; font-size: 18px; margin-top: 5px; "><strong>Stock No : </strong></label>
+        <input type="text" id="stock_no_check_sheet" class="form-control" style="margin-left: 15px; max-width: 200px;" disabled>
+        <label id="shift_label" style=" margin-right: 15px; margin-left: 15px; font-size: 18px; margin-top: 5px; "><strong>Shift : </strong></label>
+
+
+        @*<div id="WS_switch_div" class="wrapper">
+                <div id="WS_switch_toggle" class="toggle">
+                    <input id="WS_switch_input" class="toggle-input" type="checkbox" />
+                    <div class="toggle-bg"></div>
+                    <div class="toggle-switch">
+                        <div class="toggle-switch-figure"></div>
+                        <div class="toggle-switch-figureAlt"></div>
+                    </div>
+                </div>
+            </div>*@
+
+        <div class="wrapper">
+            <div class="toggle">
+                <input class="toggle-input" type="checkbox" id="toggle" aria-label="Toggle switch" />
+                <div class="toggle-bg"></div>
+                <div class="toggle-switch">
+                    <div class="toggle-switch-figure"></div>
+                    <div class="toggle-switch-figureAlt"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <label id="shift_label_text" style=" margin-right: 15px; margin-left: 15px; font-size: 18px; margin-top: 5px; "><strong> DAY </strong></label>
+
+
+
+
+
+        @*<select id="select_shift_Csheet" class=" form-control input-sm select2-multiple">
+                <option value="A">กะเช้า</option>
+                <option value="B">กะดึก</option>
+            </select>*@
+
+
+
+    </div>
+
+
+    <div id="history_page" class="row" style="margin: 10px; display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap;">
+
+        @*<div style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 0 15px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #e2d8ff; display: flex; align-items: center;">
+                <div style="flex: 1; text-align: center;">
+                    <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">KINGTONS</h5>
+                </div>
+            </div>
+
+            <div style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 0 15px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #e2d8ff; display: flex; align-items: center;">
+                <div style="flex: 1; text-align: center;">
+                    <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">KINGTONSssssssss</h5>
+                </div>
+            </div>*@
+
+    </div>
+
+
+    <div class="row sticky-div" style="margin-top: -20px;margin-bottom: -10px;display: flex;justify-content: center;align-items: center;">
+
+        <div id="cover">
+            <form method="get">
+                <div class="tb">
+                    <div class="td"><input id="input_s" type="text" placeholder="ค้นหา ช่วงเวลาเช็ค" required></div>
+                    <div class="td" id="s-cover">
+                        <button type="submit" id="btn_s">
+                            <div id="s-circle"></div>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+
+    <div id="div_timeC_list" class="row" style="margin-bottom: 20px;">
+
+        @*<div style="padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                    <span style="background-color: #66b0ff; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">1</span>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">ตรวจสอบ / ปุ่มสัมผัสต่างๆ</h5>
+                </div>
+            </div>*@
+
+
+    </div>
+
+
+
+    <div id="select_PJ_CSD" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">เลือกโปรเจคที่ทำวันนี้</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:150px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                                    <select id="select_pj_csd" class=" form-control input-sm select2-multiple"></select>
+                                </p>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button onclick="con_select_PJ_CSD()" type="button" class="btn green">ตกลง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="MD_stock_no" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    @*<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>*@
+                    <h4 class="modal-title">กรอกหมายเลขสต๊อก</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:250px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Shop Order (หมายเลข shop order) <span style="color: red;">*</span></label>
+                                    <input type="text" id="input_shop_order" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Stock No (เลขสต๊อก) <span style="color: red;">*</span></label>
+                                    <input disabled type="text" id="input_stock_no" class="form-control">
+                                </p>
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p style="margin: 45px 0 !important;">
+                                    <label for="select2-single-input-sm" class="control-label"></label>
+                                    <button style=" background-color: #d8498e; border-color: #d8498e; " onclick="get_stock_by_shop_order()" type="button" class="btn green">เทียบหมายเลข Stock</button>
+                                </p>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @*<button id="btn_get_stock_null" style="display:none; background-color: #67be54; border-color: #67be54; " modal="dimiss" type="button" class="btn green">ไม่มี S/O</button>*@
+                    <button id="btn_get_stock" modal="dimiss" type="button" class="btn green">ตกลง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+
+            setCurrent_Date();
+            load_set_toggle();
+
+            setTimeout(function () {
+            GET_DDL_PJ_CSDFF();
+            }, 300);
+
+
+
+
+        });
+
+
+
+//-----//
+
+
+
+
+        function load_set_toggle() {
+
+            $('.toggle-input').prop('checked', false);
+            localStorage.setItem('toggleState', false);
+
+
+            if (localStorage.toggleState == 'true') {
+
+                $('#con_top_div').css('background-color', 'rgb(69 82 121)');
+                $('#stock_label').css('color', 'white');
+                $('#shift_label').css('color', 'white');
+                $('#shift_label_text').html('<strong>NIGHT</strong>');
+                $('#shift_label_text').css('color', 'white');
+                $('#shop_order_label').css('color', 'white');
+
+                $('[id^=to_page_]').css('color', 'white');
+
+            } else {
+
+                $('#con_top_div').css('background-color', 'rgb(191 236 255)');
+                $('#stock_label').css('color', 'black');
+                $('#shift_label').css('color', 'black');
+                $('#shift_label_text').html('<strong>DAY</strong>');
+                $('#shift_label_text').css('color', 'black');
+                $('#shop_order_label').css('color', 'black');
+
+                $('[id^=to_page_]').css('color', 'black');
+
+            }
+        }
+
+
+
+        const toggle = document.querySelector('.toggle-input');
+        const initialState = localStorage.getItem('toggleState') == 'true';
+        toggle.checked = initialState;
+
+        toggle.addEventListener('change', function () {
+            localStorage.setItem('toggleState', toggle.checked);
+
+            if (localStorage.toggleState == 'true') {
+
+                $('#con_top_div').css('background-color', 'rgb(69 82 121)');
+                $('#stock_label').css('color', 'white');
+                $('#shift_label').css('color', 'white');
+                $('#shift_label_text').html('<strong>NIGHT</strong>');
+                $('#shift_label_text').css('color', 'white');
+                $('#shop_order_label').css('color', 'white');
+
+                $('[id^=to_page_]').css('color', 'white');
+
+            } else {
+
+                $('#con_top_div').css('background-color', 'rgb(191 236 255)');
+                $('#stock_label').css('color', 'black');
+                $('#shift_label').css('color', 'black');
+                $('#shift_label_text').html('<strong>DAY</strong>');
+                $('#shift_label_text').css('color', 'black');
+                $('#shop_order_label').css('color', 'black');
+
+                $('[id^=to_page_]').css('color', 'black');
+            }
+
+        });
+
+//-----//
+//--------------- set date ------------------//
+
+        function setCurrent_Date() {
+
+            // Get the current date
+            var today = new Date();
+
+            // Format the date to YYYY-MM-DD
+            var formattedDate = today.getFullYear() + '-' +
+                ('0' + (today.getMonth() + 1)).slice(-2) + '-' +
+                ('0' + today.getDate()).slice(-2);
+
+            // Set the value of the input field
+            $('#current_date_check_sheet').val(formattedDate);
+
+        }
+
+        $('#current_date_check_sheet').change(function () {
+
+            var selectedDate = new Date($(this).val());
+            console.log(selectedDate);
+            var today = new Date();
+            today.setHours(8, 0, 0, 0);
+
+            if (selectedDate > today) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'ไม่สามารถเลือกวันที่มากกว่าวันปัจจุบันได้',
+                    type: 'warning',
+                });
+
+                var formattedDate = today.getFullYear() + '-' +
+                    ('0' + (today.getMonth() + 1)).slice(-2) + '-' +
+                    ('0' + today.getDate()).slice(-2);
+                $(this).val(formattedDate);
+            }
+        });
+
+//--------------------------------------------//
+//------------------- GET PJ Filter ------------------//
+
+        var DDL_PJ_CSDF = [];
+        var project_page;
+
+        function GET_DDL_PJ_CSDFF() {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GET_DDL_PJ_CSDFF", "cCheckSheetFilter")",
+                data: { Emp_No: Emp_No },
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDL_PJ_CSDF = model.DDL_PJ_CSDsFF;
+                       console.log("DDL_PJ_CSDF", DDL_PJ_CSDF);
+
+                       $('#select_pj_csd').empty();
+                       $('#select_pj_csd').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.DDL_PJ_CSDsFF, function (index, e) {
+                           $('#select_pj_csd').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           project_page = localStorage.permission_validate;
+                           Get_list_frequency();
+
+                       } else {
+
+                           Open_MD_select_PJ();
+
+                       }
+
+                       if (!Emp_No) {
+
+                            swal({
+                                title: 'ขออภัยในความไม่สะดวก',
+                                text: 'กรุณา Login ใหม่อีกครั้ง!',
+                                type: 'warning',
+                                customClass: 'swal-overlay',
+                                appendTo: '#edit_project'
+                             }, function (willlogin) {
+
+                                 if (willlogin) {
+                                     window.location.href = '@Url.Action("Logout", "cLogin")';
+                                 }
+
+                             });
+
+                       }
+
+
+
+
+                       $('#myLoader').hide();
+                   }
+            });
+        }
+
+
+//----------------------------------------------------//
+//------ Open_MD_select_PJ ------//
+
+        function Open_MD_select_PJ() {
+            $('#select_PJ_CSD').modal('show');
+        }
+
+//---------------------------------//
+//----- select pj -----//
+
+        function con_select_PJ_CSD() {
+
+            LOAD_DATA_ProdLs = [];
+
+            if ($('#select_pj_csd').val().trim() == '') {
+
+                $("[id^='his_page_']").remove();
+
+            }
+
+            permission_validate = $('#select_pj_csd').val();
+            project_page = $('#select_pj_csd').val();
+            localStorage.setItem('permission_validate', permission_validate);
+
+            Get_list_frequency();
+           // Get_list_TC();
+
+            //Get_DDl_shift(project_page)
+
+            $('#select_PJ_CSD').modal('hide');
+
+        }
+
+//--------------------//
+
+//--------------------- get ddl project --------------------//
+
+        @*var DDL_shifts = [];
+
+        function Get_DDl_shift(id) {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("Get_DDl_shift", "cCheckSheetFilter")",
+                   data: { id: id },
+                   dataType: "json",
+                   contentType: "application/json",
+                   success: function (model) {
+
+                       DDL_shifts = model.DDL_shifts;
+                       console.log("DDL_shifts", DDL_shifts);
+
+                       $('#select_shift_Csheet').empty();
+                       $('#select_shift_Csheet').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(DDL_shifts, function (index, e) {
+                           $('#select_shift_Csheet').append($('<option></option>').attr('value', e.working_shift_id).text(e.working_shift_name));
+                    });
+
+                    $('#myLoader').hide();
+                }
+
+            });
+
+
+        }*@
+
+
+
+
+//-----------------------------------------------------------//
+
+//--------------------------------- get list frequency in pj ---------------------------------//
+
+        var LOAD_DATA_frequencys = [];
+
+        var pj_hissss;
+
+        function Get_list_frequency() {
+
+            var color_text = '';
+            if (localStorage.toggleState == 'true') {
+
+                color_text = 'color : white;'
+
+            } else {
+
+                color_text = 'color : black;'
+
+            }
+
+
+            if (localStorage.permission_validate == '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'กรุณาเลือกโปรเจค',
+                    type: 'warning',
+                });
+
+            } else {
+
+                if (DDL_PJ_CSDF.length > 0) {
+
+                    pj_his = DDL_PJ_CSDF.filter(p => p.project_id == project_page);
+
+                    if (pj_his.length > 0) {
+
+                        $("[id^='his_page_']").remove();
+                        $("[id^='to_page_']").remove();
+
+                        $('#history_page').append(`
+                <div id="his_page_project" value="${pj_his[0].project_id}" onclick="back_to_project(${pj_his[0].project_id})" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #e2d8ff; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">${pj_his[0].project_name}</h5>
+                    </div>
+                </div> <span id="to_page_project" style="${color_text} display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 5px 5px 7px 5px;" class="fa fa-arrow-right"></span>`);
+
+                    }
+
+                }
+                //-------------------------------------------------------------------------------------------------//
+
+                $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Get_list_frequency", "cCheckSheetFilter")",
+                    data: { project_id: localStorage.permission_validate },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+
+                        $('#myLoader').hide();
+
+                        LOAD_DATA_frequencys = model.LOAD_DATA_frequencys
+                        console.log("LOAD_DATA_frequencys", LOAD_DATA_frequencys);
+
+                        $('#input_s').attr('placeholder', 'ค้นหา ความถี่การเช็ค');
+
+                        if (LOAD_DATA_frequencys.length > 0) {
+
+                            $("[id^='list_TC_']").remove();
+                            $('#to_page_frequency').remove();
+
+
+                            for (var i = 0; i < LOAD_DATA_frequencys.length; i++) {
+                                $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_frequency(${LOAD_DATA_frequencys[i].frequency_id},'${LOAD_DATA_frequencys[i].frequency_name}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #c4b0ff; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i+1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${LOAD_DATA_frequencys[i].frequency_name}</h5>
+                    </div>
+                </div>`);
+                            }
+                        } else {
+                            $("[id^='list_TC_']").remove();
+                            $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                        }
+                    }
+                });
+
+                //--------------------------------------------------------------------------------------------------------//
+
+
+
+            }
+
+        }
+
+
+//---------------------------------------------------------------------------------------------//
+
+
+
+
+
+//--------------------------------- get list time check in pj ---------------------------------//
+
+        @*var LOAD_DATA_TCs = [];
+
+        function Get_list_TC() {
+
+            if (localStorage.permission_validate == '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'กรุณาเลือกโปรเจค',
+                    type: 'warning',
+                });
+
+            } else {
+
+                if (DDL_PJ_CSDF.length > 0) {
+
+                    pj_his = DDL_PJ_CSDF.filter(p => p.project_id == project_page);
+
+                    if (pj_his.length > 0) {
+
+                        $("[id^='his_page_']").remove();
+
+                        $('#history_page').append(`
+                <div id="his_page_project" value="${pj_his[0].project_id}" onclick="back_to_project(${pj_his[0].project_id})" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #e2d8ff; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">${pj_his[0].project_name}</h5>
+                    </div>
+                </div>`);
+
+                    }
+
+                }
+                //-------------------------------------------------------------------------------------------------//
+
+                $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("Get_list_TC", "cCheckSheetFilter")",
+                    data: { project_id: localStorage.permission_validate },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+
+                        $('#myLoader').hide();
+
+                        LOAD_DATA_TCs = model.LOAD_DATA_TCs
+                        console.log("LOAD_DATA_TCs", LOAD_DATA_TCs);
+
+                        $('#input_s').attr('placeholder', 'ค้นหา ช่วงเวลาเช็ค');
+
+                        if (LOAD_DATA_TCs.length > 0) {
+
+                            $("[id^='list_TC_']").remove();
+
+                            for (var i = 0; i < LOAD_DATA_TCs.length; i++) {
+                                $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_time_check(${LOAD_DATA_TCs[i].shift_id},'${LOAD_DATA_TCs[i].shift_name}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #c4b0ff; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i+1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${LOAD_DATA_TCs[i].shift_name}</h5>
+                    </div>
+                </div>`);
+                            }
+                        } else {
+                            $("[id^='list_TC_']").remove();
+                            $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                        }
+                    }
+                });
+
+                //--------------------------------------------------------------------------------------------------------//
+
+
+
+            }
+
+        }*@
+
+
+//---------------------------------------------------------------------------------------------//
+//---- event ----//
+
+        var SH_TC;
+        var SH_PL;
+        var SH_PT;
+        var SH_PS;
+        var SH_S;
+        var SH_F;
+
+        $('#input_s').on('input', function () {
+
+            if (LOAD_DATA_sheets.length > 0) {
+
+                var filter_list = LOAD_DATA_sheets;
+                filter_list.forEach((sheet, index) => {
+                    const status = LOAD_DATA_statuss.find(s => s.machine_no === sheet.machine_no && s.sheet_id === sheet.sheet_id);
+                    if (status) {
+                        sheet.daily_status_text = status.daily_status_text,
+                            sheet.daily_status = status.daily_status;
+
+                        sheet.check_date = status.check_date;
+                        sheet.condition_stock = status.condition_stock;
+                        sheet.equipment_id = status.equipment_id;
+                        sheet.shift_id = status.shift_id;
+                        sheet.shift_work = status.shift_work;
+                        sheet.stock_no = status.stock_no;
+                        sheet.frequency_id = status.frequency_id;
+
+                    }
+                });
+
+                const inputValue = $('#input_s').val().toLowerCase();
+
+                SH_S = filter_list.filter(s =>
+                    (s.control_no && s.control_no.toLowerCase().includes(inputValue)) ||
+                    (s.sheet_name && s.sheet_name.toLowerCase().includes(inputValue)) ||
+                    (s.revision && s.revision.toLowerCase().includes(inputValue)) ||
+                    (s.daily_status_text && s.daily_status_text.toLowerCase().includes(inputValue))
+                );
+
+                if (SH_S.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_S.length; i++) {
+
+
+                       //     if (filter_data_st[0].sheet_id == LOAD_DATA_sheets[i].sheet_id && filter_data_st[0].machine_no == LOAD_DATA_sheets[i].machine_no) {
+
+                                let statusText = "";
+                                let backgroundColor = "";
+
+                        switch (SH_S[i].daily_status) {
+                                    case null:
+                                        statusText = "Empty";
+                                        backgroundColor = "#cbcbcb";
+                                        break;
+                                    case 'E':
+                                        statusText = "Empty";
+                                        backgroundColor = "#cbcbcb";
+                                        break;
+                                    case 'OP':
+                                        statusText = "On Process";
+                                        backgroundColor = "#f8c44f";
+                                        break;
+                                    case 'F':
+                                        statusText = "Finish";
+                                        backgroundColor = "#9df665";
+                                        break;
+                                    case 'NF':
+                                        statusText = "NG Failed";
+                                        backgroundColor = "#ff8484";
+                                        break;
+                                    case 'WL':
+                                        statusText = "Wait Leader Approval";
+                                        backgroundColor = "#8df4f8";
+                                        break;
+                                    case 'WM':
+                                        statusText = "Wait Manager Approval";
+                                        backgroundColor = "#e5b7fa";
+                                        break;
+                                    case 'WE':
+                                        statusText = "Wait Engineer Fix";
+                                        backgroundColor = "#fdb7ff";
+                                        break;
+                                }
+
+                                if (statusText !== "" && backgroundColor !== "") {
+                                    var div_status = `
+            <div style="flex: 1; text-align: right; position: absolute; top: -25px; right: 20px; background-color: ${backgroundColor}; padding: 10px;">
+                <h5 id="status_dc_${i}" style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">
+                    ${statusText}
+                </h5>
+            </div>`;
+                                }
+            //                } else {
+
+            //                    div_status = `
+            //<div style="flex: 1; text-align: right; position: absolute; top: -25px; right: 20px; background-color: #cbcbcb; padding: 10px;">
+            //    <h5 id="status_dc_${i}" style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">
+            //        Empty
+            //    </h5>
+            //</div>`;
+
+            //                }
+
+                        var div_trash_dx = ``
+                        var div_results_dx = ``
+
+                        if (SH_S[i].check_date == '' || SH_S[i].check_date == null) {
+
+                            div_trash_dx = ` <div id="delete_daily_${i}" onclick="handleDelete(${i},'S')" class="nav-item start" style=" display: none;position: absolute; left: -15px; bottom: -12px; " >
+                                    <a class="nav-link">
+                                        <i class="fa fa-trash" style="font-size: 36px; color: red;"></i>
+                                    </a>
+                                </div> `;
+
+                            div_results_dx = ` <div id="go_see_resulte_${i}" onclick="handle_go_results(${i},'S')" style=" display:none; flex: 1; text-align: right; position: absolute; top: 12px; right: -26px; background-color: #a3bdfd; padding: 10px;">
+                                                        <a style="font-weight: 700; color: #333; margin: 0; font-size: 18px;" class="fa fa-line-chart">
+                                                        </a>
+                                                   </div> `;
+
+
+                        } else {
+
+                            div_trash_dx = ` <div id="delete_daily_${i}" onclick="handleDelete(${i},'S')" class="nav-item start" style="display: block; position: absolute; left: -15px; bottom: -12px; " >
+                                    <a class="nav-link">
+                                        <i class="fa fa-trash" style="font-size: 36px; color: red;"></i>
+                                    </a>
+                                </div> `;
+
+                            div_results_dx = ` <div id="go_see_resulte_${i}" onclick="handle_go_results(${i},'S')" style=" display:block; flex: 1; text-align: right; position: absolute; top: 12px; right: -26px; background-color: #a3bdfd; padding: 10px;">
+                                                        <a style="font-weight: 700; color: #333; margin: 0; font-size: 18px;" class="fa fa-line-chart">
+                                                        </a>
+                                                   </div> `;
+
+
+                        }
+
+
+                        $('#div_timeC_list').append(`
+                            <div id="list_TC_${i}" onclick="select_sheet(${SH_S[i].sheet_id},${SH_S[i].revision},'${SH_S[i].machine_no}')" style="cursor: pointer; padding: 20px; margin: 30px 30px 50px 30px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); border-radius: 12px; background-color: #ffffff; display: flex; align-items: center; position: relative; transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;">
+
+                                ${div_trash_dx}
+
+    <div style="display: flex; align-items: center; margin-right: 20px; flex-shrink: 0;">
+        <span style="background-color: #df8447; font-size: 1.2em; padding: 1px 9px; border-radius: 50% !important; color: white;">${i + 1}</span>
+    </div>
+
+    <div style="flex: 1; text-align: left;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">${SH_S[i].control_no}</h5>
+    </div>
+
+    <div style="flex: 1; text-align: left;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 16px;">${SH_S[i].sheet_name}</h5>
+    </div>
+
+    <div style="flex: 0.5; text-align: right;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">Rev. ${SH_S[i].revision}</h5>
+    </div>
+
+    <div style="flex: 0.5; text-align: right;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">Mac No. ${SH_S[i].machine_no}</h5>
+    </div>
+
+    ${div_status}
+    ${div_results_dx}
+
+            `);
+
+
+
+
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+
+
+            } else if (LOAD_DATA_positions.length > 0) {
+
+                SH_PS = LOAD_DATA_positions.filter(a => a.position_line.includes($('#input_s').val()));
+
+                if (SH_PS.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_PS.length; i++) {
+
+                        $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_position(${SH_PS[i].position_line})" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #dfdd47; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">ตำแหน่งที่ ${SH_PS[i].position_line}</h5>
+                    </div>
+                </div>`);
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+
+            } else if (LOAD_DATA_patterns.length > 0) {
+
+                SH_PT = LOAD_DATA_patterns.filter(a => a.pattern_line.includes($('#input_s').val()));
+
+                if (SH_PT.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_PT.length; i++) {
+
+                        $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_patterns(${SH_PT[i].pattern_line})" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #8edb8a; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">รูปแบบการยืน ${SH_PT[i].pattern_line} คน</h5>
+                    </div>
+                </div>`);
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+
+
+
+
+            } else if (LOAD_DATA_ProdLs.length > 0) {
+
+                SH_PL = LOAD_DATA_ProdLs.filter(e => e.prod_line_name.includes($('#input_s').val()));
+
+                if (SH_PL.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_PL.length; i++) {
+
+                        var pl_name = SH_PL[i].prod_line_name.toString();
+
+                        $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_prodline(${SH_PL[i].prod_line_id},'${pl_name}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #85dbff; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${SH_PL[i].prod_line_name}</h5>
+                    </div>
+                </div>`);
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+
+
+
+            }
+            else if (LOAD_DATA_time_Checks.length > 0) {
+
+                SH_TC = LOAD_DATA_time_Checks.filter(p => p.shift_name.includes($('#input_s').val()));
+
+                if (SH_TC.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_TC.length; i++) {
+
+                        var s_name = SH_TC[i].shift_name.toString();
+
+                        $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_time_check(${SH_TC[i].shift_id},'${s_name}',${SH_TC[i].condition_stock})" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #a3bdfd; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${SH_TC[i].shift_name}</h5>
+                    </div>
+                </div>`);
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+            }
+            else {
+
+                SH_F = LOAD_DATA_frequencys.filter(f => f.frequency_name.includes($('#input_s').val()));
+
+                if (SH_F.length > 0) {
+
+                    $("[id^='list_TC_']").remove();
+
+                    for (var i = 0; i < SH_F.length; i++) {
+
+                        var s_name = SH_F[i].frequency_name.toString();
+
+                        $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_frequency(${SH_F[i].frequency_id},'${s_name}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #a3bdfd; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${SH_F[i].frequency_name}</h5>
+                    </div>
+                </div>`);
+                    }
+                } else {
+                    $("[id^='list_TC_']").remove();
+                    $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                }
+            }
+
+        });
+
+        //----------------------------------------------------------//
+//------------//
+//----------------------------- select_frequency -------------------------------//
+
+        var LOAD_DATA_time_Checks = [];
+        var frequency_page = [];
+
+        var frequency_id_st;
+        var frequency_name_st;
+
+        function select_frequency(frequency_id, frequency_name) {
+
+            var color_text = '';
+            if (localStorage.toggleState == 'true') {
+
+                color_text = 'color : white;'
+
+            } else {
+
+                color_text = 'color : black;'
+
+            }
+
+            frequency_id_st = frequency_id;
+            frequency_name_st = frequency_name;
+
+            frequency_page = [];
+            var p_frequency_page = {
+                frequency_id: frequency_id,
+                frequency_name: frequency_name
+            };
+            frequency_page.push(p_frequency_page);
+
+
+            var project_id = localStorage.permission_validate;
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("select_frequency", "cCheckSheetFilter")",
+                data: { project_id: project_id, frequency_id: frequency_id },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+
+                    LOAD_DATA_time_Checks = model.LOAD_DATA_time_Checks
+                    console.log("LOAD_DATA_time_Checks", LOAD_DATA_time_Checks);
+
+                    $('#input_s').attr('placeholder', 'ค้นหา ช่วงเวลาการเช็ค');
+
+                    $('#his_page_frequency').remove();
+                    $('#his_page_timeC').remove();
+                    $('#his_page_prodL').remove();
+                    $('#his_page_pattern_line').remove();
+                    $('#his_page_position_line').remove();
+
+                    if (LOAD_DATA_time_Checks.length > 0) {
+
+                        if (frequency_page.length > 0) {
+
+                                //$("[id^='his_page_']").remove();
+                                $('#to_page_frequency').remove();
+
+                                $('#history_page').append(`
+                <div id="his_page_frequency" value="${frequency_page[0].frequency_id}" onclick="back_to_frequency('${frequency_page[0].frequency_id}','${frequency_page[0].frequency_name}')" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #a3bdfd; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">${frequency_page[0].frequency_name}</h5>
+                    </div>
+                </div>  <span id="to_page_frequency" style="${color_text} display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 5px 5px 7px 5px;" class="fa fa-arrow-right"></span>`);
+                        }
+
+                        $("[id^='list_TC_']").remove();
+
+                        for (var i = 0; i < LOAD_DATA_time_Checks.length; i++) {
+                            $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_time_check(${LOAD_DATA_time_Checks[i].shift_id},'${LOAD_DATA_time_Checks[i].shift_name}','${LOAD_DATA_time_Checks[i].condition_stock}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #a3bdfd; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${LOAD_DATA_time_Checks[i].shift_name}</h5>
+                    </div>
+                </div>`);
+                        }
+                    } else {
+                        $("[id^='list_TC_']").remove();
+                        $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                    }
+
+
+
+
+                }
+            });
+
+
+
+        }
+
+
+
+//--------------------------------------------------------------------------------//
+//-------- save_stock_no -----------//
+
+        function save_stock_no2() {
+
+            $('#MD_stock_no').modal('hide');
+            $('#stock_no_check_sheet').val($('#input_stock_no').val())
+            $('#shop_order_check_sheet').val($('#input_shop_order').val())
+
+            //if ($('#input_shop_order').val() != '' && $('#input_stock_no').val() == '') {
+
+            //    get_stock_by_shop_order()
+            //    $('#stock_no_check_sheet').val($('#input_stock_no').val())
+
+            //}
+
+        }
+
+        function save_stock_no() {
+
+            if ($('#input_stock_no').val() == '') {
+
+                $('#to_page_frequency').remove();
+                $('#to_page_timeC').remove();
+                select_frequency(frequency_id_st, frequency_name_st);
+                $('#stock_no_check_sheet').val('');
+                $('#shop_order_check_sheet').val('');
+            }
+
+            $('#MD_stock_no').modal('hide');
+            $('#stock_no_check_sheet').val($('#input_stock_no').val())
+            $('#shop_order_check_sheet').val($('#input_shop_order').val())
+        }
+
+//--------------------------------------//
+
+        $('#btn_get_stock').on('click', function () {
+            // อนุญาตให้ปิดโมดัล
+            $('#MD_stock_no').data('allowClose', true).modal('hide');
+        });
+
+//----------------------------- select_time_check -------------------------------//
+
+        var LOAD_DATA_ProdLs = ''
+        var shift_page = [];
+
+        function select_time_check(shift_id, shift_name, condition_stock) {
+
+
+            localStorage.setItem('Conn_Stock', condition_stock);
+
+            var color_text = '';
+            if (localStorage.toggleState == 'true') {
+
+                color_text = 'color : white;'
+
+            } else {
+
+                color_text = 'color : black;'
+
+            }
+
+            $('#MD_stock_no').off('shown.bs.modal hidden.bs.modal hide.bs.modal');
+
+            $('#MD_stock_no').modal({
+                backdrop: 'static',
+                keyboard: false
+            }).on('shown.bs.modal', function () {
+                $('#input_shop_order').focus();
+            }).on('hide.bs.modal', function (e) {
+                if (!$(e.target).data('allowClose')) {
+                    e.preventDefault();
+                }
+            }).on('hidden.bs.modal', function () {
+
+                if (condition_stock == 'Y') {
+                    save_stock_no();
+                    console.log("Y");
+                } else {
+                    save_stock_no2();
+                    console.log("N");
+                }
+
+                //if ($('#input_shop_order').val() != '' && $('#input_stock_no').val() == '') {
+
+                //    get_stock_by_shop_order()
+                //    $('#stock_no_check_sheet').val($('#input_stock_no').val())
+
+                //    //swal({
+                //    //    title: 'เกิดข้อผิดพลาด!',
+                //    //    text: 'กรุณาเทียบหมายเลข Stock',
+                //    //    type: 'warning',
+                //    //});
+
+                //    //$('#MD_stock_no').show();
+
+                //} else {
+                //    if (condition_stock == 'Y') {
+                //        save_stock_no();
+                //        console.log("Y");
+                //    } else {
+                //        save_stock_no2();
+                //        console.log("N");
+                //    }
+                //}
+
+
+            });
+
+            $('#btn_get_stock_null').hide();
+
+            $('#input_stock_no').val('');
+            $('#input_shop_order').val('');
+
+            //if (condition_stock == 'Y') {
+
+            //    $('#MD_stock_no').modal({
+            //        backdrop: 'static',
+            //        keyboard: false
+            //    }).on('shown.bs.modal', function () {
+            //        $('#input_shop_order').focus();
+            //    }).on('hide.bs.modal', function (e) {
+            //        if (!$(e.target).data('allowClose')) {
+            //            e.preventDefault();
+            //        }
+            //    }).on('hidden.bs.modal', function () {
+
+            //        if (condition_stock == 'Y') {
+            //            save_stock_no();
+            //        } else {
+            //            save_stock_no2();
+            //        }
+
+            //    });
+
+            //    $('#btn_get_stock_null').hide();
+
+            //    $('#input_stock_no').val('');
+            //    $('#input_shop_order').val('');
+
+            //}
+
+
+            shift_page = [];
+            var p_shift_page = {
+                shift_id: shift_id,
+                shift_name: shift_name,
+                condition_stock: condition_stock
+            };
+            shift_page.push(p_shift_page);
+
+
+            var project_id = localStorage.permission_validate;
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("select_time_check", "cCheckSheetFilter")",
+                data: { project_id: project_id, shift_id: shift_id },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+
+                    LOAD_DATA_ProdLs = model.LOAD_DATA_ProdLs
+                    console.log("LOAD_DATA_ProdLs", LOAD_DATA_ProdLs);
+
+                    $('#input_s').attr('placeholder', 'ค้นหา รายการผลิต');
+
+                    $('#his_page_timeC').remove();
+                    $('#his_page_prodL').remove();
+                    $('#his_page_pattern_line').remove();
+                    $('#his_page_position_line').remove();
+
+                    if (LOAD_DATA_ProdLs.length > 0) {
+
+                        if (shift_page.length > 0) {
+
+                                //$("[id^='his_page_']").remove();
+                                //$('#to_page_frequency').remove();
+
+                                $('#history_page').append(`
+                <div id="his_page_timeC" value="${shift_page[0].shift_id}" onclick="back_to_timeC(${shift_page[0].shift_id},'${shift_page[0].shift_name}','${shift_page[0].condition_stock}')" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #a9e4fd; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">${shift_page[0].shift_name}</h5>
+                    </div>
+                </div> <span id="to_page_timeC" style="${color_text} display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 5px 5px 7px 5px;" class="fa fa-arrow-right"></span>`);
+                        }
+
+                        $("[id^='list_TC_']").remove();
+
+                        for (var i = 0; i < LOAD_DATA_ProdLs.length; i++) {
+                            $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_prodline(${LOAD_DATA_ProdLs[i].prod_line_id},'${LOAD_DATA_ProdLs[i].prod_line_name}')" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #85dbff; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">${LOAD_DATA_ProdLs[i].prod_line_name}</h5>
+                    </div>
+                </div>`);
+                        }
+                    } else {
+                        $("[id^='list_TC_']").remove();
+                        $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                    }
+
+
+
+
+                }
+            });
+
+
+
+        }
+
+
+
+//--------------------------------------------------------------------------------//
+//------------- back_to_????? ---------------//
+
+        function back_to_project(project_id) {
+
+            $('#to_page_project').remove();
+            $('#to_page_frequency').remove();
+            $('#to_page_timeC').remove();
+            $('#to_page_prodL').remove();
+            $('#to_page_pattern_line').remove();
+
+
+            $('#stock_no_check_sheet').val('');
+            $('#shop_order_check_sheet').val('');
+
+            LOAD_DATA_time_Checks = [];
+            LOAD_DATA_ProdLs = [];
+            LOAD_DATA_patterns = [];
+            LOAD_DATA_positions = [];
+            LOAD_DATA_sheets = [];
+            Get_list_frequency();
+        }
+
+
+        function back_to_frequency(frequency_id, frequency_name) {
+
+            $('#to_page_frequency').remove();
+            $('#to_page_timeC').remove();
+            $('#to_page_prodL').remove();
+            $('#to_page_pattern_line').remove();
+
+
+            $('#stock_no_check_sheet').val('');
+            $('#shop_order_check_sheet').val('');
+
+            LOAD_DATA_ProdLs = [];
+            LOAD_DATA_patterns = [];
+            LOAD_DATA_positions = [];
+            LOAD_DATA_sheets = [];
+            select_frequency(frequency_id, frequency_name);
+        }
+
+
+
+        function back_to_timeC(shift_id, shift_name, condition_stock) {
+
+            $('#to_page_timeC').remove();
+            $('#to_page_prodL').remove();
+            $('#to_page_pattern_line').remove();
+
+
+            LOAD_DATA_patterns = [];
+            LOAD_DATA_positions = [];
+            LOAD_DATA_sheets = [];
+            select_time_check(shift_id, shift_name, condition_stock);
+        }
+
+        function back_to_prodL(prod_line_id, prod_line_name) {
+
+            $('#to_page_prodL').remove();
+            $('#to_page_pattern_line').remove();
+
+
+            LOAD_DATA_positions = [];
+            LOAD_DATA_sheets = [];
+            select_prodline(prod_line_id, prod_line_name);
+        }
+
+        function back_to_pattern_line(pattern_line) {
+
+            $('#to_page_pattern_line').remove();
+
+            LOAD_DATA_sheets = [];
+            select_patterns(pattern_line);
+        }
+
+        function back_to_position_line(position_line) {
+
+            LOAD_DATA_sheets = [];
+            select_position(position_line);
+        }
+
+
+//------------------------------------------------------------------------//
+//---------------------------------------- select_prodline -------------------------------------------//
+
+        var LOAD_DATA_patterns = [];
+        var prodline_page = [];
+
+        function select_prodline(prod_line_id, prod_line_name) {
+
+            var color_text = '';
+            if (localStorage.toggleState == 'true') {
+
+                color_text = 'color : white;'
+
+            } else {
+
+                color_text = 'color : black;'
+
+            }
+
+            var project_id = $('#his_page_project').attr('value');
+
+            prodline_page = [];
+            var p_prodline_page = {
+                prod_line_id: prod_line_id,
+                prod_line_name: prod_line_name
+            };
+            prodline_page.push(p_prodline_page);
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("select_prodLine", "cCheckSheetFilter")",
+                data: { project_id: project_id, prod_line_id: prod_line_id },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+
+                    LOAD_DATA_patterns = model.LOAD_DATA_patterns
+                    console.log("LOAD_DATA_patterns", LOAD_DATA_patterns);
+
+                    $('#input_s').attr('placeholder', 'ค้นหา รูปแบบการยืน');
+
+                    $('#his_page_prodL').remove();
+                    $('#his_page_pattern_line').remove();
+                    $('#his_page_position_line').remove();
+
+                    if (LOAD_DATA_patterns.length > 0) {
+
+                        if (prodline_page.length > 0) {
+
+                            //$("[id^='his_page_']").remove();
+
+                            $('#history_page').append(`
+                <div id="his_page_prodL" value="${prodline_page[0].prod_line_id}" onclick="back_to_prodL(${prodline_page[0].prod_line_id},'${prodline_page[0].prod_line_name}')" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #ccffba; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">${prodline_page[0].prod_line_name}</h5>
+                    </div>
+                </div> <span id="to_page_prodL" style="${color_text} display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 5px 5px 7px 5px;" class="fa fa-arrow-right"></span>`);
+                        }
+
+                        $("[id^='list_TC_']").remove();
+
+                        for (var i = 0; i < LOAD_DATA_patterns.length; i++) {
+                            $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_patterns(${LOAD_DATA_patterns[i].pattern_line})" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #8edb8a; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">รูปแบบการยืน ${LOAD_DATA_patterns[i].pattern_line} คน</h5>
+                    </div>
+                </div>`);
+                        }
+                    } else {
+                        $("[id^='list_TC_']").remove();
+                        $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                    }
+                }
+            });
+        }
+
+
+//-------------------------------------------------------------------------------------------------------//
+//------------------------------------- select_patterns ------------------------------------//
+
+        var LOAD_DATA_positions = [];
+        var pattern_line_page = [];
+
+        function select_patterns(pattern_line) {
+
+            var color_text = '';
+            if (localStorage.toggleState == 'true') {
+
+                color_text = 'color : white;'
+
+            } else {
+
+                color_text = 'color : black;'
+
+            }
+
+            pattern_line_page = [];
+            var p_pattern_line_page = {
+                pattern_line: pattern_line
+            };
+            pattern_line_page.push(p_pattern_line_page);
+
+            var project_id = $('#his_page_project').attr('value');
+            var prod_line_id = $('#his_page_prodL').attr('value');
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("select_patterns", "cCheckSheetFilter")",
+                data: { project_id: project_id, prod_line_id: prod_line_id, pattern_line: pattern_line },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+
+                    LOAD_DATA_positions = model.LOAD_DATA_positions
+                    console.log("LOAD_DATA_positions", LOAD_DATA_positions);
+
+                    $('#input_s').attr('placeholder', 'ค้นหา ตำแหน่งการยืน');
+
+                    $('#his_page_pattern_line').remove();
+                    $('#his_page_position_line').remove();
+
+                    if (LOAD_DATA_positions.length > 0) {
+
+                        if (pattern_line_page.length > 0) {
+
+                            //$("[id^='his_page_']").remove();
+
+                            $('#history_page').append(`
+                <div id="his_page_pattern_line" value="${pattern_line_page[0].pattern_line}" onclick="back_to_pattern_line(${pattern_line_page[0].pattern_line})" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fffeba; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">รูปแบบการยืน ${pattern_line_page[0].pattern_line} คน</h5>
+                    </div>
+                </div> <span id="to_page_pattern_line" style="${color_text} display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 5px 5px 7px 5px;" class="fa fa-arrow-right"></span>`);
+                        }
+
+                        $("[id^='list_TC_']").remove();
+
+                        for (var i = 0; i < LOAD_DATA_positions.length; i++) {
+                            $('#div_timeC_list').append(`
+                <div id="list_TC_${i}" onclick="select_position(${LOAD_DATA_positions[i].position_line})" style="cursor: pointer;padding: 20px; margin: 30px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #fdfdfd; display: flex; align-items: center;">
+                    <div style="display: flex; align-items: center; margin-right: 10px; flex-shrink: 0;">
+                        <span style="background-color: #dfdd47; font-size: 1.2em; padding: 1px 9px; border-radius: 100% !important; color: white;">${i + 1}</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0;font-size: 20px;">ตำแหน่งที่ ${LOAD_DATA_positions[i].position_line}</h5>
+                    </div>
+                </div>`);
+                        }
+                    } else {
+                        $("[id^='list_TC_']").remove();
+                        $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                    }
+
+                }
+            });
+
+
+        }
+
+
+//-------------------------------------------------------------------------------------------//
+//----------------------------- select_position -----------------------------//
+
+        var LOAD_DATA_sheets = [];
+        var position_line_page = [];
+        var LOAD_DATA_statuss = [];
+
+        function select_position(position_line) {
+
+            position_line_page = [];
+            var p_position_line_page = {
+                position_line: position_line
+            };
+            position_line_page.push(p_position_line_page);
+
+            var current_check_date = $('#current_date_check_sheet').val();
+
+            var condition_stock = localStorage.Conn_Stock;
+
+            var shift_id = shift_page[0].shift_id;
+            var project_id = $('#his_page_project').attr('value');
+            var prod_line_id = $('#his_page_prodL').attr('value');
+            var pattern_line = $('#his_page_pattern_line').attr('value');
+
+            var check_date = $('#current_date_check_sheet').val();
+            var stock_no = $('#stock_no_check_sheet').val();
+            var frequency_id = $('#his_page_frequency').attr('value');
+            var shift_work;
+            if (toggle.checked == true) {
+
+                shift_work = 'B';
+
+            } else {
+
+                shift_work = 'A';
+
+            }
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("select_position", "cCheckSheetFilter")",
+                data: { condition_stock:condition_stock,current_check_date:current_check_date,check_date:check_date,shift_work:shift_work,frequency_id:frequency_id,stock_no:stock_no,shift_id:shift_id,project_id: project_id, prod_line_id: prod_line_id, pattern_line: pattern_line, position_line: position_line },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+
+                    LOAD_DATA_sheets = model.LOAD_DATA_sheets
+                    console.log("LOAD_DATA_sheets", LOAD_DATA_sheets);
+                    LOAD_DATA_statuss = model.LOAD_DATA_statuss
+                    console.log("LOAD_DATA_statuss", LOAD_DATA_statuss);
+
+                    $('#input_s').attr('placeholder', 'ค้นหา เอกสาร');
+
+                    $('#his_page_position_line').remove();
+
+                    if (LOAD_DATA_sheets.length > 0) {
+
+                        if (position_line_page.length > 0) {
+
+                            //$("[id^='his_page_']").remove();
+
+                            $('#history_page').append(`
+                <div id="his_page_position_line" value="${position_line_page[0].position_line}" onclick="back_to_position_line(${position_line_page[0].position_line})" style="cursor: pointer; max-height: 60px; max-width: auto; padding: 20px; margin: 5px; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3); border-radius: 8px !important; background-color: #ffcda6; display: flex; align-items: center;">
+                    <div style="flex: 1; text-align: center;">
+                        <h5 style="font-weight: 600; color: #333; margin: 0; font-size: 14px;">ตำแหน่งการยืน ${position_line_page[0].position_line}</h5>
+                    </div>
+                </div> `);
+                        }
+
+                        $("[id^='list_TC_']").remove();
+
+                        var div_status = '';
+
+                        for (var i = 0; i < LOAD_DATA_sheets.length; i++) {
+
+                            if (LOAD_DATA_statuss.length > 0) {
+
+
+                                LOAD_DATA_sheets.forEach((sheet, index) => {
+                                    const status = LOAD_DATA_statuss.find(s => s.machine_no === sheet.machine_no && s.sheet_id === sheet.sheet_id);
+                                    if (status) {
+                                        sheet.daily_status_text = status.daily_status_text,
+                                            sheet.daily_status = status.daily_status;
+
+                                        sheet.check_date = status.check_date;
+                                        sheet.condition_stock = status.condition_stock;
+                                        sheet.equipment_id = status.equipment_id;
+                                        sheet.shift_id = status.shift_id;
+                                        sheet.shift_work = status.shift_work;
+                                        sheet.stock_no = status.stock_no;
+                                        sheet.frequency_id = status.frequency_id;
+
+                                    } else {
+                                        sheet.daily_status_text = 'Empty',
+                                            sheet.daily_status = 'E';
+                                    }
+                                });
+
+
+                                        let statusText = "";
+                                        let backgroundColor = "";
+
+                                switch (LOAD_DATA_sheets[i].daily_status) {
+                                            case 'E':
+                                                statusText = "Empty";
+                                                backgroundColor = "#cbcbcb";
+                                                break;
+                                            case 'OP':
+                                                statusText = "On Process";
+                                                backgroundColor = "#f8c44f";
+                                                break;
+                                            case 'F':
+                                                statusText = "Finish";
+                                                backgroundColor = "#9df665";
+                                                break;
+                                            case 'NF':
+                                                statusText = "NG Failed";
+                                                backgroundColor = "#ff8484";
+                                                break;
+                                            case 'WL':
+                                                statusText = "Wait Leader Approval";
+                                                backgroundColor = "#8df4f8";
+                                                break;
+                                            case 'WM':
+                                                statusText = "Wait Manager Approval";
+                                                backgroundColor = "#e5b7fa";
+                                                break;
+                                            case 'WE':
+                                                statusText = "Wait Engineer Fix";
+                                                backgroundColor = "#fdb7ff";
+                                                break;
+                                            case 'RC':
+                                                statusText = "Recheck";
+                                                backgroundColor = "#cdff00";
+                                                break;
+                                            case 'AP':
+                                                statusText = "Approved";
+                                                backgroundColor = "#9accff";
+                                                break;
+                                        }
+
+                                        if (statusText !== "" && backgroundColor !== "") {
+                                            div_status = `
+            <div style="flex: 1; text-align: right; position: absolute; top: -25px; right: 20px; background-color: ${backgroundColor}; padding: 10px;">
+                <h5 id="status_dc_${i}" style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">
+                    ${statusText}
+                </h5>
+            </div>`;
+                                        }
+
+
+
+                            } else {
+
+                                div_status = `
+            <div style="flex: 1; text-align: right; position: absolute; top: -25px; right: 20px; background-color: #cbcbcb; padding: 10px;">
+                <h5 id="status_dc_${i}" style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">
+                    Empty
+                </h5>
+            </div>`;
+
+                            }
+
+
+                            var div_trash_dx = ``
+                            var div_results_dx = ``
+
+                            if (LOAD_DATA_sheets[i].check_date == '' || LOAD_DATA_sheets[i].check_date == null) {
+
+                                div_trash_dx = ` <div id="delete_daily_${i}" onclick="handleDelete(${i} ,'L')" class="nav-item start" style=" display: none;position: absolute; left: -15px; bottom: -12px; " >
+                                    <a class="nav-link">
+                                        <i class="fa fa-trash" style="font-size: 36px; color: red;"></i>
+                                    </a>
+                                </div> `;
+
+                                div_results_dx = ` <div id="go_see_resulte_${i}" onclick="handle_go_results(${i},'L')" style=" display:none; flex: 1; text-align: right; position: absolute; top: 12px; right: -26px; background-color: #a3bdfd; padding: 10px;">
+                                                        <a style="font-weight: 700; color: #333; margin: 0; font-size: 18px;" class="fa fa-line-chart">
+                                                        </a>
+                                                   </div> `;
+
+                            } else {
+
+                                div_trash_dx = ` <div id="delete_daily_${i}" onclick="handleDelete(${i} ,'L')" class="nav-item start" style="display: block; position: absolute; left: -15px; bottom: -12px; " >
+                                    <a class="nav-link">
+                                        <i class="fa fa-trash" style="font-size: 36px; color: red;"></i>
+                                    </a>
+                                </div> `;
+
+                                div_results_dx = ` <div id="go_see_resulte_${i}" onclick="handle_go_results(${i} ,'L')" style=" display:block; flex: 1; text-align: right; position: absolute; top: 12px; right: -26px; background-color: #a3bdfd; padding: 10px;">
+                                                        <a style="font-weight: 700; color: #333; margin: 0; font-size: 18px;" class="fa fa-line-chart">
+                                                        </a>
+                                                   </div> `;
+
+                            }
+
+
+                            $('#div_timeC_list').append(`
+
+                            <div id="list_TC_${i}" onclick="select_sheet(${LOAD_DATA_sheets[i].sheet_id},${LOAD_DATA_sheets[i].revision},'${LOAD_DATA_sheets[i].machine_no}')" style="cursor: pointer; padding: 20px; margin: 30px 30px 50px 30px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); border-radius: 12px; background-color: #ffffff; display: flex; align-items: center; position: relative; transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;">
+
+                                ${div_trash_dx}
+
+
+    <div style="display: flex; align-items: center; margin-right: 20px; flex-shrink: 0;">
+        <span style="background-color: #df8447; font-size: 1.2em; padding: 1px 9px; border-radius: 50% !important; color: white;">${i + 1}</span>
+    </div>
+
+    <div style="flex: 1; text-align: left;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">${LOAD_DATA_sheets[i].control_no}</h5>
+    </div>
+
+    <div style="flex: 1; text-align: left;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 16px;">${LOAD_DATA_sheets[i].sheet_name}</h5>
+    </div>
+
+    <div style="flex: 0.5; text-align: right;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">Rev. ${LOAD_DATA_sheets[i].revision}</h5>
+    </div>
+
+    <div style="flex: 0.5; text-align: right;">
+        <h5 style="font-weight: 700; color: #333; margin: 0; font-size: 18px;">Mac No. ${LOAD_DATA_sheets[i].machine_no}</h5>
+    </div>
+
+    ${div_status}
+    ${div_results_dx}
+
+
+            `);
+                        }
+                    } else {
+                        $("[id^='list_TC_']").remove();
+                        $('#div_timeC_list').append(`<h5 id="list_TC_${i}" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+                    }
+                }
+            });
+        }
+
+//----------------------------------------------------------------------------//
+//--------------//
+
+        function handleDelete(i,state) {
+            event.stopPropagation();
+
+            if (state == 'L') {
+                const sheetData = LOAD_DATA_sheets[i];
+                delete_daily_check(
+                    sheetData.condition_stock,
+                    sheetData.stock_no,
+                    sheetData.frequency_id,
+                    sheetData.shift_id,
+                    sheetData.shift_work,
+                    sheetData.header_check_sheet_id,
+                    sheetData.check_date,
+                    sheetData.equipment_id,
+                    sheetData.machine_no,
+                    sheetData.pattern_line,
+                    sheetData.position_line,
+                    sheetData.prod_line_id,
+                    sheetData.project_id,
+                    sheetData.revision,
+                    sheetData.sheet_id
+                );
+            } else {
+
+                const sheetData = SH_S[i];
+                delete_daily_check(
+                    sheetData.condition_stock,
+                    sheetData.stock_no,
+                    sheetData.frequency_id,
+                    sheetData.shift_id,
+                    sheetData.shift_work,
+                    sheetData.header_check_sheet_id,
+                    sheetData.check_date,
+                    sheetData.equipment_id,
+                    sheetData.machine_no,
+                    sheetData.pattern_line,
+                    sheetData.position_line,
+                    sheetData.prod_line_id,
+                    sheetData.project_id,
+                    sheetData.revision,
+                    sheetData.sheet_id
+                );
+
+            }
+
+
+
+
+        }
+
+        function handle_go_results(i, state) {
+            event.stopPropagation();
+
+            if (state == 'L') {
+
+                const sheetData = LOAD_DATA_sheets[i];
+
+                var check_date2 = LOAD_DATA_sheets[i].check_date.split(' ');
+                var formate_date = check_date2[0].split('/');
+                var years = formate_date[2];
+            
+                //locol
+                //var month = formate_date[1];
+                //server
+                var month = formate_date[0];
+
+                see_Monthly_Results(
+                    sheetData.revision,
+                    sheetData.project_id,
+                    sheetData.shift_work,
+                    sheetData.sheet_id,
+                    sheetData.prod_line_id,
+                    sheetData.machine_no,
+                    years,
+                    month,
+                );
+
+            } else {
+
+                const sheetData = SH_S[i];
+
+                var check_date2 = SH_S[i].check_date.split(' ');
+                var formate_date = check_date2[0].split('/');
+                var years = formate_date[2];
+
+                //locol
+               //var month = formate_date[1];
+                //server
+                var month = formate_date[0];
+
+
+                see_Monthly_Results(
+                    sheetData.revision,
+                    sheetData.project_id,
+                    sheetData.shift_work,
+                    sheetData.sheet_id,
+                    sheetData.prod_line_id,
+                    sheetData.machine_no,
+                    years,
+                    month,
+                );
+
+            }
+
+        }
+
+
+//---------------//
+
+
+        //see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')
+
+
+
+//------------------------------ see_Monthly_Results -------------------------------//
+
+        function see_Monthly_Results(revision,project_id, shift_work, sheet_id, prod_line_id, machine_no, years, month) {
+
+            console.log('go');
+            window.location.href = '@Url.Action("Index", "cResultsSheet")'
+                + '?project_id=' + project_id
+                + '&shift_work=' + shift_work
+                + '&sheet_id=' + sheet_id
+                + '&prod_line_id=' + prod_line_id
+                + '&machine_no=' + machine_no
+                + '&years=' + years
+                + '&month=' + month
+                + '&revision=' + revision;
+
+        }
+
+
+//----------------------------------------------------------------------------------//
+
+
+
+
+
+
+
+
+//------------- delete_daily_check -----------//
+
+        function delete_daily_check(condition_stock, stock_no, frequency_id, shift_id, shift_work, header_check_sheet_id, check_date, equipment_id, machine_no, pattern_line, position_line, prod_line_id, project_id, revision, sheet_id) {
+
+            //var formate_dateN = check_date.split(' ');
+            //formate_dateN = formate_dateN[0].split('/');
+            //formate_dateN = formate_dateN[2] + '-' + formate_dateN[1] + '-' + formate_dateN[0];
+
+            var data = {
+                header_check_sheet_id: header_check_sheet_id,
+                check_date: check_date,
+                equipment_id: equipment_id,
+                machine_no: machine_no,
+                pattern_line: pattern_line,
+                position_line: position_line,
+                prod_line_id: prod_line_id,
+                project_id: project_id,
+                revision: revision,
+                sheet_id: sheet_id,
+                shift_work: shift_work,
+                shift_id: shift_id,
+                frequency_id: frequency_id,
+                condition_stock: condition_stock,
+                stock_no: stock_no,
+            }
+
+
+            swal({
+            title: 'ยืนยันการลบรายการ?',
+            text: "ท่านยืนยันการลบการายเช็คประจำวันนี้ หรือไม่!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'ยืนยัน!',
+            cancelButtonText: 'ยกเลิก!',
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: false,
+            customClass: 'swal-overlay',
+            appendTo: '#edit_product'
+        }, function (willDelete) {
+            if (willDelete) {
+
+                  var apiUrl = '@System.Configuration.ConfigurationManager.AppSettings["url"]';
+
+                $.ajax({
+                    type: "POST",
+                    @*url: "@Url.Action("delete_daily_check", "cCheckSheetFilter")",*@
+                    url: apiUrl + '@Url.Action("delete_daily_check", "cCheckSheetFilter")',
+                    data: JSON.stringify(data),
+                    dataType: "json",
+                    //contentType: "application/x-www-form-urlencoded",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (lReturn_Result) {
+                        //alert(lReturn_Result.sCode)
+                        //alert(lReturn_Result.sMessage)
+
+                if (lReturn_Result.sCode == "error") {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: lReturn_Result.sMessage,
+                        type: 'error',
+                    });
+
+                } else {
+                    //alert('1')
+                    //alert(lReturn_Result.sCode)
+                    //alert(lReturn_Result.sMessage)
+                    swal({
+                        title: 'ลบข้อมูล สำเร็จ!',
+                        type: 'success',
+                    });
+
+                    select_position(position_line);
+
+                }
+
+            },
+            error: function (xhr, status, error) {
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'ลบรายการ ล้มเหลว',
+                    type: 'error',
+                });
+            }
+        });
+
+
+            }  else {
+
+                alert('333333333')
+
+            }
+        });
+
+        }
+
+//------------------------------ select_sheet ------------------------------//
+
+        function select_sheet(sheet_id, revision, machine_no) {
+
+            localStorage.setItem('STOCK_NO', $('#stock_no_check_sheet').val());
+
+            var project_id = $('#his_page_project').attr('value');
+            var prod_line_id = $('#his_page_prodL').attr('value');
+            var pattern_line = $('#his_page_pattern_line').attr('value');
+            var position_line = $('#his_page_position_line').attr('value');
+            var time_check = $('#his_page_timeC').attr('value');
+            var check_date = $('#current_date_check_sheet').val();
+
+            var frequency_id = $('#his_page_frequency').attr('value');
+
+            var condition_stock = shift_page[0].condition_stock;
+            var shift;
+            if (toggle.checked == true) {
+
+                shift = 'B';
+
+            } else {
+
+                shift = 'A';
+
+            }
+
+            var shop_order;
+            if ($('#shop_order_check_sheet').val() == '') {
+
+                shop_order = '-';
+
+            } else {
+
+                shop_order = $('#shop_order_check_sheet').val();
+
+            }
+
+            var stock_no;
+            if ($('#stock_no_check_sheet').val() == '') {
+
+                stock_no = '-';
+
+            } else {
+
+                stock_no = $('#stock_no_check_sheet').val();
+
+            }
+
+            localStorage.setItem('back_state', 'A');
+
+            console.log('go');
+            window.location.href = '@Url.Action("Index", "cDailyCheckForm")'
+                + '?project_id=' + project_id
+                + '&prod_line_id=' + prod_line_id
+                + '&pattern_line=' + pattern_line
+                + '&position_line=' + position_line
+                + '&time_check=' + time_check
+                + '&check_date=' + check_date
+                + '&sheet_id=' + sheet_id
+                + '&revision=' + revision
+                + '&frequency_id=' + frequency_id
+                + '&shift=' + shift
+                + '&stock_no=' + stock_no
+                + '&condition_stock=' + condition_stock
+                + '&machine_no=' + machine_no
+                + '&create_by=' + Emp_No
+                + '&shop_order=' + shop_order;
+        }
+
+
+//---------------------------------------------------------------------------//
+//------------------------ get_stock_by_shop_order ---------------------//
+
+        var SHOP_ORDER_STOCKs = [];
+
+        function get_stock_by_shop_order() {
+
+            var shop_order = $('#input_shop_order').val();
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("get_stock_by_shop_order", "cCheckSheetFilter")",
+                data: { shop_order: shop_order },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    $('#myLoader').hide();
+                    SHOP_ORDER_STOCKs = model.SHOP_ORDER_STOCKs;
+                    console.log("SHOP_ORDER_STOCKs", SHOP_ORDER_STOCKs);
+
+                    if (SHOP_ORDER_STOCKs.length > 0) {
+                        $('#input_stock_no').val(SHOP_ORDER_STOCKs[0].MODEL_NO);
+                    } else {
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'ไม่พบหมายเลข Stock จาก Shop Order นี้',
+                            type: 'warning',
+                        });
+                    }
+
+
+
+
+
+                }
+            });
+
+        }
+
+
+
+
+
+//---------------------------------- event2 --------------------------------//
+
+        $(document).on('change', '#toggle,#current_date_check_sheet', function () {
+
+            if ($('#his_page_position_line').attr('value') != undefined) {
+
+                var position_line = $('#his_page_position_line').attr('value');
+                select_position(position_line);
+
+            }
+
+        });
+
+
+//--------------------------------------------------------------------------//
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || window.performance && window.performance.navigation.type === 2) {
+                if (localStorage.back_state == 'B' && $('#his_page_position_line').attr('value') != undefined) {
+                    console.log('BBBBB');
+                    var position_line = $('#his_page_position_line').attr('value');
+                    select_position(position_line);
+                } else {
+                    // ส่วนนี้จะทำงานถ้าเงื่อนไขไม่ตรงกับที่กำหนดไว้
+                }
+            }
+        });
+
+//--------------------------------------------------------------------------//
+
+
+    </script>
+}

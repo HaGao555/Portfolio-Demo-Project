@@ -1,0 +1,3 @@
+﻿Module ModuleStrConn
+
+End Module

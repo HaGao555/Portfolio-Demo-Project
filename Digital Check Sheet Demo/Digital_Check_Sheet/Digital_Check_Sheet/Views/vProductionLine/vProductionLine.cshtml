@@ -1,0 +1,670 @@
+﻿
+@{
+    ViewBag.Title = "vProductionLine";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Production Line</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .project-row td {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+
+        .process-row td {
+            background-color: lightblue;
+            font-style: italic;
+        }
+
+
+
+
+        /* สีพื้นหลังของแถวโปรเจกต์ */
+        .project-row {
+            background-color: #f5f5f5;
+        }
+
+        /* สีพื้นหลังของแถวโปรเซส */
+        .process-row {
+            background-color: #ebebeb;
+        }
+
+        /* ปุ่มแก้ไขและลบ */
+        .table .btn {
+            margin-right: 5px;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Production Line (รายผลิต)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Production Line (เพิ่มสายการผลิต)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_ProdLine_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Production Line (ชื่อสายการผลิต)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <input type="text" id="input_ProdLine_name" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_ProdLine_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_ProdLine" onclick="save_ProductLine_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Production Line List (รายการสายการผลิต)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="ProdLine_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project Name </th>
+                    </tr>
+                </thead>
+                <tbody id="ProdLine_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_ProdLine" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Production Line (แก้ไขสายการผลิต)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style=" display: none; ">
+                                    <label class="control-label">Production Line ID (รหัสสายการผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_ProdLine_id_edit" class="form-control" disabled>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_ProdLine_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+
+                                <p style=" display: none; ">
+                                    <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_ProdLine_Project_edit" class="form-control" disabled>
+                                </p>
+
+                                <p>
+                                    <label class="control-label">Production Line (สายการผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_ProdLine_name_edit" class="form-control">
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_ProdLinec()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var projects_ddl_ProdLine;
+    var CPLName;
+    var load_ProdLine;
+    var PLL_ID;
+    var TRproject_id = '@Html.Raw(ViewBag.project_id)';
+    var TR_ID = '';
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            getDDLprodL();
+            //load_data_table_ProductLine();
+
+        });
+
+
+        function back_filter_sheet() {
+            window.history.back();
+        }
+
+//------------------ GET DDL PJ -----------------//
+
+
+        function getDDLprodL() {
+
+            if (TRproject_id == '') {
+
+                projects_ddl_ProdLine = [
+                           {
+                               "project_id": "2",
+                               "project_name": "asd",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:06",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "4",
+                               "project_name": "asds",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:31",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "6",
+                               "project_name": "asdasd",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "12/12/2024 17:20:03",
+                               "update_by": "",
+                               "update_date": ""
+                           }
+                       ];
+    
+                       $('#select_add_ProdLine_project').empty();
+                       $('#select_add_ProdLine_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(projects_ddl_ProdLine, function (index, e) {
+                           $('#select_add_ProdLine_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+          
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_ProdLine_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       load_data_table_ProductLine();
+                       $('#myLoader').hide();
+
+
+            } else {
+
+               projects_ddl_ProdLine = [
+                           {
+                               "project_id": "2",
+                               "project_name": "asd",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:06",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "4",
+                               "project_name": "asds",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:31",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "6",
+                               "project_name": "asdasd",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "12/12/2024 17:20:03",
+                               "update_by": "",
+                               "update_date": ""
+                           }
+                       ];
+
+                       $('#select_add_ProdLine_project').empty();
+                       $('#select_add_ProdLine_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(projects_ddl_ProdLine, function (index, e) {
+                           $('#select_add_ProdLine_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+          
+                       });
+
+                       $('#myLoader').hide();
+            }
+
+            
+        }
+
+
+//------------------ GET DDL PJ -----------------//
+//-- event --//
+
+        $('#select_add_ProdLine_project').change(function () {
+
+            TR_ID = $('#select_add_ProdLine_project').val();
+            load_data_table_ProductLine();
+
+        });
+
+
+
+//------------//
+
+
+
+//---------------------------------------------- save ProductLine master start --------------------------------------------------//
+function save_ProductLine_new() {
+
+
+
+}
+//---------------------------------------------- save ProductLine master end --------------------------------------------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+
+
+       function formatProdDetails(projectId) {
+    var pls = LoadProdLine.filter(pl => pl.project_id === projectId);
+
+    var details = '<table class="table table-bordered">';
+           details += '<thead><tr><th style="background-color: #a6dd99;">Production Line</th><th style="background-color: #a6dd99;">Status</th><th style="background-color: #a6dd99;">Setting</th></thead>';
+    details += '<tbody>';
+
+           pls.forEach(pl => {
+
+               var editButton = '<img src="assets/pages/img/pencil.png" prod_id="' + pl.prod_line_id + '" onclick="openModal_edit_ProdLine(' + pl.prod_line_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+               var deleteButton = '<img src="assets/pages/img/bin.png" prod_id="' + pl.prod_line_id + '" onclick="deleteProductLine(' + pl.prod_line_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+               var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+        const url = `@Url.Action("Index", "cMachine")?project_id=${pl.project_id}&prod_line_id=${pl.prod_line_id}`;
+        details += `<tr>`;
+        details += `<td style="background-color: #e0dcff;">${pl.prod_line_name}</td>`;
+               details += `<td style="background-color: ${pl.status === 'Y' ? '#d4edda' : '#f8d7da'};">${pl.status_text}</td>`;
+               details += `<td>${buttons}</td>`;
+        details += `</tr>`;
+    });
+
+    details += '</tbody></table>';
+    return details;
+}
+
+function load_data_table_ProductLine() {
+    $('#ProdLine_list_table').DataTable().destroy();
+    var table = $('#ProdLine_list_table').DataTable({
+        paging: true
+    });
+
+   LoadProdLine = [
+                {
+                    "prod_line_id": "22",
+                    "prod_line_name": "Laser Mark",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "23/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "14",
+                    "prod_line_name": "MFP1",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "15",
+                    "prod_line_name": "MFP3",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "16",
+                    "prod_line_name": "MFP4",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "17",
+                    "prod_line_name": "MFP5",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "18",
+                    "prod_line_name": "MFP6",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "19",
+                    "prod_line_name": "MFP7",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "20",
+                    "prod_line_name": "MFP8",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "21",
+                    "prod_line_name": "MFP9",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "18/09/2024",
+                    "create_by": "2207006",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "25",
+                    "prod_line_name": "PCBA-G2.5",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "24/09/2024",
+                    "create_by": "1810003",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "23",
+                    "prod_line_name": "PCBA-IO",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "24/09/2024",
+                    "create_by": "1810003",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "24",
+                    "prod_line_name": "PCBA-SYSTEM",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "24/09/2024",
+                    "create_by": "1810003",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "12",
+                    "prod_line_name": "TEST LINE",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "13",
+                    "prod_line_name": "TEST LINE 2",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "11/09/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                },
+                {
+                    "prod_line_id": "27",
+                    "prod_line_name": "t1",
+                    "project_id": "6",
+                    "project_name": "ttt",
+                    "status": "Y",
+                    "status_text": "Active",
+                    "create_date": "12/12/2024",
+                    "create_by": "2404002",
+                    "update_date": "",
+                    "update_by": ""
+                }
+            ];
+
+            table.clear().draw();
+
+            // Sort LoadProdLine by project_id
+            LoadProdLine.sort((a, b) => a.project_id.localeCompare(b.project_id));
+
+            var groupedData = {};
+            
+            LoadProdLine.forEach(function (item) {
+                if (!groupedData[item.project_id]) {
+                    groupedData[item.project_id] = {
+                        project_name: item.project_name,
+                        details: []
+                    };
+                }
+                groupedData[item.project_id].details.push(item);
+            });
+
+            var index = 0;
+            for (var projectId in groupedData) {
+                if (groupedData.hasOwnProperty(projectId)) {
+                    var item = groupedData[projectId];
+                    var plButton = '<span style="color: forestgreen;" class="fa fa-plus" onclick="toggleProdDetails(' + index + ', \'' + projectId + '\')"></span>';
+
+                    table.row.add([
+                        '<div style="display: flex; justify-content: space-between; align-items: center;">' + plButton + (index + 1) + '</div>',
+                        '<a href="' + '@Url.Action("Index", "cEquipment")' + '?project_id=' + projectId + '">' + item.project_name + '</a>',
+                    ]).draw();
+                    index++;
+                }
+            }
+
+            $('#myLoader').hide();
+}
+
+function toggleProdDetails(rowIndex, projectId) {
+    var table = $('#ProdLine_list_table').DataTable();
+    var row = table.row(rowIndex);
+    if (row.child.isShown()) {
+        row.child.hide();
+    } else {
+        row.child(formatProdDetails(projectId)).show();
+    }
+}
+
+
+
+
+
+
+
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+
+//---------------------------------------------- delete process master start --------------------------------------------------//
+        function deleteProductLine(id) {
+
+        }
+//---------------------------------------------- delete process master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        function openModal_edit_ProdLine(id) {
+         
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+
+//---------------------------------------------- save edit start --------------------------------------------------//
+        function save_edit_ProdLinec() {
+
+          
+
+        }
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+    </script>
+}

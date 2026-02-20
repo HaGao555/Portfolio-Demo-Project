@@ -1,0 +1,828 @@
+﻿
+@{
+    ViewBag.Title = "vOPmanagement";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/pages/add_user.css" rel="stylesheet" type="text/css" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Operator Management (จัดการพนักงาน)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Employee Project (เพิ่มพนักงาน)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                                                <select id="select_add_user_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+                                                <button id="btn_add_user_project" onclick="save_project_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                            </div>*@
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!------------------------------------------------------------------------------------------------------------------------------------>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Employee On Project (พนักงานในโปรเจค)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Employee No (รหัสพนักงาน)</label>
+                                                <input type="text" id="input_emp_no_NP" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Position (ตำแหน่ง)</label>
+                                                <select id="select_position_NP" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_serach_emp_NP" onclick="search_on_emp()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ค้นหา </button>
+                                        </div>
+
+
+
+                                        <div id="div_no_emp" class="containerUP">
+
+
+                                            @*<div class="single_advisor_profile">
+                                                    <div class="advisor_thumb">
+                                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                                                    </div>
+                                                    <div class="single_advisor_details_info">
+                                                        <h6>Samantha Sarah</h6>
+                                                        <p class="designation">Founder &amp; CEO</p>
+                                                    </div>
+                                                </div>*@
+
+
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!------------------------------------------------------------------------------------------------------------------------------------>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Employee (พนักงาน)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Employee No (รหัสพนักงาน)</label>
+                                                <input type="text" id="input_emp_no" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Position (ตำแหน่ง)</label>
+                                                <select id="select_position" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_serach_emp" onclick="search_free_emp()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ค้นหา </button>
+                                        </div>
+
+
+
+                                        <div id="div_free_emp" class="containerUP">
+
+
+                                            @*<div class="single_advisor_profile">
+                                                    <div class="advisor_thumb">
+                                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                                                    </div>
+                                                    <div class="single_advisor_details_info">
+                                                        <h6>Samantha Sarah</h6>
+                                                        <p class="designation">Founder &amp; CEO</p>
+                                                    </div>
+                                                </div>*@
+
+
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            GET_DDL_PJ_UP();
+            GET_DDL_PS_UP();
+
+        });
+
+
+//-------------------------------------------- DDL Project ---------------------------------------------//
+
+        var DDL_PJ_UP;
+
+        function GET_DDL_PJ_UP() {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GET_DDL_PJ_UP", "cOPmanagement")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDL_PJ_UP = model.DDL_PJ_UPs;
+                       console.log("DDL_PJ_UP", DDL_PJ_UP);
+
+                       $('#select_add_user_project').empty();
+                       $('#select_add_user_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.DDL_PJ_UPs, function (index, e) {
+                           $('#select_add_user_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+          
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_user_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }
+
+
+//------------------------------------------------------------------------------------------------------//
+
+//-------------------------------------------- DDL Position ---------------------------------------------//
+
+        var DDL_PS_UP;
+
+        function GET_DDL_PS_UP() {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GET_DDL_PS_UP", "cOPmanagement")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDL_PS_UP = model.DDL_PS_UPs;
+                       console.log("DDL_PS_UP", DDL_PS_UP);
+
+                       $('#select_position_NP').empty();
+                       $('#select_position_NP').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $('#select_position').empty();
+                       $('#select_position').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.DDL_PS_UPs, function (index, e) {
+                           $('#select_position_NP').append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+                           $('#select_position').append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+          
+                       });
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }
+
+
+//------------------------------------------------------------------------------------------------------//
+
+//-------------------------------------- LOAD emp ---------------------------------------//
+
+        var free_emp = [];
+        var no_emp = [];
+
+        $('#select_add_user_project').change(function () {
+
+            load_FREE_EMPLOY();
+
+        });
+
+        function load_FREE_EMPLOY() {
+
+            free_emp = [];
+            no_emp = [];
+
+            var PJ_UP = $('#select_add_user_project').val();
+
+            $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("load_free_emp", "cOPmanagement")",
+                    data: { PJ_UP: PJ_UP },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        $('#myLoader').hide();
+
+                        free_emp = model.load_free_emps;
+                        console.log("free_emp", free_emp);
+
+                        no_emp = model.load_emp_on_PJs;
+                        console.log("no_emp", no_emp);
+
+                        if (PJ_UP.trim() == '') {
+
+                            $('#div_free_emp').empty();
+                            $('#div_no_emp').empty();
+
+                            $('#div_free_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+                            $('#div_no_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                        } else {
+
+                            $('#div_free_emp').empty();
+
+                            if (free_emp.length > 0) {
+
+                                for (let i = 0; i < free_emp.length; i++) {
+                                    let Emp_No = free_emp[i].Emp_No;
+                                    let Emp_Sur_Name_TH = free_emp[i].Emp_Sur_Name_TH;
+                                    let Emp_Last_Name_TH = free_emp[i].Emp_Last_Name_TH;
+                                    let Position_Name = free_emp[i].Position_Name;
+
+                                    $('#div_free_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="free_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                                }
+
+
+                            } else {
+
+                                $('#div_free_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                            }
+
+                            //-------------------------//
+
+                            $('#div_no_emp').empty();
+
+                            if (no_emp.length > 0) {
+
+                                for (let i = 0; i < no_emp.length; i++) {
+                                    let Emp_No = no_emp[i].Emp_No;
+                                    let Emp_Sur_Name_TH = no_emp[i].Emp_Sur_Name_TH;
+                                    let Emp_Last_Name_TH = no_emp[i].Emp_Last_Name_TH;
+                                    let Position_Name = no_emp[i].Position_Name;
+
+                                    $('#div_no_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="no_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                                }
+
+
+                            } else {
+
+                                $('#div_no_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                            }
+
+                        }
+
+                },
+                error: function (xhr, status, error) {
+                    $('#myLoader').hide();
+                    console.error("Error occurred: ", status, error);
+                }
+                });
+
+
+
+
+        }
+
+//----------------------------------------------------------------------------------------//
+
+//----------------------------------- click add emp to project ------------------------------------//
+
+        let lastClickTime = 0;
+        const doubleClickThreshold = 300; // Time in milliseconds
+
+        $(document).on('click', '[id^=free_emp_]', function () {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime < doubleClickThreshold) {
+                console.log($(this).data('value'));
+                lastClickTime = 0;
+
+                var emp_no = $(this).data('value');
+                var project_id = $('#select_add_user_project').val();
+                var create_by = Emp_No;
+
+                var data = {
+                    emp_no: emp_no,
+                    project_id: project_id,
+                    create_by: create_by
+                };
+
+
+                $.ajax({
+            type: "POST",
+            url: "@Url.Action("add_emp_pj", "cOPmanagement")",
+            data: data,
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded", // เปลี่ยน contentType ที่นี่
+            success: function (model) {
+
+                load_FREE_EMPLOY();
+                swal({
+                    title: 'เพิ่มพนักงานสำเร็จ',
+                    type: 'success',
+                });
+
+            },
+            error: function (xhr, status, error) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'บันทึก ล้มเหลว',
+                    type: 'error',
+                });
+            }
+        });
+
+
+
+            } else {
+                lastClickTime = currentTime;
+            }
+        });
+
+        //----------------------------------------------//
+
+        $(document).on('click', '[id^=no_emp_]', function () {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime < doubleClickThreshold) {
+                console.log($(this).data('value'));
+                lastClickTime = 0;
+
+                var emp_no = $(this).data('value');
+                var project_id = $('#select_add_user_project').val();
+                var create_by = Emp_No;
+
+                var data = {
+                    emp_no: emp_no,
+                    project_id: project_id,
+                    create_by: create_by
+                };
+
+
+                $.ajax({
+            type: "POST",
+            url: "@Url.Action("delete_emp_on_pj", "cOPmanagement")",
+            data: data,
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded", // เปลี่ยน contentType ที่นี่
+            success: function (model) {
+
+                load_FREE_EMPLOY();
+                swal({
+                    title: 'ลบพนักงานออกจากโปรเจคแล้ว',
+                    type: 'success',
+                });
+
+            },
+            error: function (xhr, status, error) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'บันทึก ล้มเหลว',
+                    type: 'error',
+                });
+            }
+        });
+
+
+
+            } else {
+                lastClickTime = currentTime;
+            }
+        });
+
+
+//-------------------------------------------------------------------------------------------------//
+
+//------------------------------- search emp ------------------------------//
+
+
+        function search_on_emp() {
+
+            if ( no_emp.length != 0 && $('#input_emp_no_NP').val().trim() != '') {
+
+                var SH_no_emp = [];
+                SH_no_emp = no_emp.filter(p => p.Emp_No === $('#input_emp_no_NP').val().trim());
+
+                $('#div_no_emp').empty();
+
+                if (SH_no_emp.length > 0) {
+
+                    for (let i = 0; i < SH_no_emp.length; i++) {
+                        let Emp_No = SH_no_emp[i].Emp_No;
+                        let Emp_Sur_Name_TH = SH_no_emp[i].Emp_Sur_Name_TH;
+                        let Emp_Last_Name_TH = SH_no_emp[i].Emp_Last_Name_TH;
+                        let Position_Name = SH_no_emp[i].Position_Name;
+
+                        $('#div_no_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="no_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                    }
+                } else {
+
+                    $('#div_no_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                }
+
+
+                } else if (no_emp.length != 0 && $('#select_position_NP').val().trim() != '' && $('#input_emp_no_NP').val().trim() == '') {
+
+                    var SH_no_emp = [];
+                SH_no_emp = no_emp.filter(p => p.Position_Id === $('#select_position_NP').val().trim());
+
+                    $('#div_no_emp').empty();
+
+                    if (SH_no_emp.length > 0) {
+
+                        for (let i = 0; i < SH_no_emp.length; i++) {
+                            let Emp_No = SH_no_emp[i].Emp_No;
+                            let Emp_Sur_Name_TH = SH_no_emp[i].Emp_Sur_Name_TH;
+                            let Emp_Last_Name_TH = SH_no_emp[i].Emp_Last_Name_TH;
+                            let Position_Name = SH_no_emp[i].Position_Name;
+
+                            $('#div_no_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="no_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                        }
+
+
+                    } else {
+
+                        $('#div_no_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                    }
+
+
+          
+
+            } else {
+
+
+
+                $('#div_no_emp').empty();
+
+                if (no_emp.length > 0) {
+
+                    for (let i = 0; i < no_emp.length; i++) {
+                        let Emp_No = no_emp[i].Emp_No;
+                        let Emp_Sur_Name_TH = no_emp[i].Emp_Sur_Name_TH;
+                        let Emp_Last_Name_TH = no_emp[i].Emp_Last_Name_TH;
+                        let Position_Name = no_emp[i].Position_Name;
+
+                        $('#div_no_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="no_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                    }
+
+
+                } else {
+
+                    $('#div_no_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                }
+
+
+
+            }
+
+        }
+
+        //----------------------------------//
+
+        function search_free_emp() {
+
+            if (free_emp.length != 0 && $('#input_emp_no').val().trim() != '') {
+
+                var SH_no_emp = [];
+                SH_no_emp = free_emp.filter(p => p.Emp_No === $('#input_emp_no').val().trim());
+
+                $('#div_free_emp').empty();
+
+                if (SH_no_emp.length > 0) {
+
+                    for (let i = 0; i < SH_no_emp.length; i++) {
+                        let Emp_No = SH_no_emp[i].Emp_No;
+                        let Emp_Sur_Name_TH = SH_no_emp[i].Emp_Sur_Name_TH;
+                        let Emp_Last_Name_TH = SH_no_emp[i].Emp_Last_Name_TH;
+                        let Position_Name = SH_no_emp[i].Position_Name;
+
+                        $('#div_free_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="free_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                    }
+                } else {
+
+                    $('#div_free_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                }
+
+
+            } else if (free_emp.length != 0 && $('#select_position').val().trim() != '' && $('#input_emp_no').val().trim() == '') {
+
+                var SH_no_emp = [];
+                SH_no_emp = free_emp.filter(p => p.Position_Id === $('#select_position').val().trim());
+
+                $('#div_free_emp').empty();
+
+                if (SH_no_emp.length > 0) {
+
+                    for (let i = 0; i < SH_no_emp.length; i++) {
+                        let Emp_No = SH_no_emp[i].Emp_No;
+                        let Emp_Sur_Name_TH = SH_no_emp[i].Emp_Sur_Name_TH;
+                        let Emp_Last_Name_TH = SH_no_emp[i].Emp_Last_Name_TH;
+                        let Position_Name = SH_no_emp[i].Position_Name;
+
+                        $('#div_free_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="free_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                    }
+
+
+                } else {
+
+                    $('#div_free_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                }
+
+
+
+
+            } else {
+
+
+
+                $('#div_free_emp').empty();
+
+                if (free_emp.length > 0) {
+
+                    for (let i = 0; i < free_emp.length; i++) {
+                        let Emp_No = free_emp[i].Emp_No;
+                        let Emp_Sur_Name_TH = free_emp[i].Emp_Sur_Name_TH;
+                        let Emp_Last_Name_TH = free_emp[i].Emp_Last_Name_TH;
+                        let Position_Name = free_emp[i].Position_Name;
+
+                        $('#div_free_emp').append(`
+                        <div style=" cursor: pointer; " class="single_advisor_profile" id="free_emp_${i}" data-value="${Emp_No}">
+                            <div class="advisor_thumb">
+                                <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="">
+                            </div>
+                            <div class="single_advisor_details_info">
+                                <h6 style=" font-size: 16px; ">${Emp_No}</h6>
+                                <h6 style=" font-size: 20px; ">${Emp_Sur_Name_TH} ${Emp_Last_Name_TH}</h6>
+                                <p style=" font-size: 16px; " class="designation">${Position_Name}</p>
+                            </div>
+                        </div>
+                    `);
+                    }
+
+
+                } else {
+
+                    $('#div_free_emp').append('<label style="font-size: 25px;display: block;width: 100%;text-align: center;">ไม่พบข้อมูลพนักงาน</label>');
+
+                }
+
+
+
+            }
+
+        }
+
+//----------------------------------------------------------------------------//
+
+    </script>
+}

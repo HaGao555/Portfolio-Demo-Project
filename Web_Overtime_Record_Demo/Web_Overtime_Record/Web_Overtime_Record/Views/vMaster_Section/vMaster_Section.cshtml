@@ -1,0 +1,1348 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Section";
+}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Section</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Section</p>
+    <button id="add_new_st" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Section </button>
+</div>
+
+
+<div class="row" style=" margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1; ">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px;min-width: 100px; " class="control-label">More Master :</label>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+    </div>
+</div>
+
+<div id="div_search_st" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Section
+        </div>
+        <div class="tools">
+            <a id="oh_search_st" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_st" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <select id="s_input_st_dmid" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section ID</label>
+                            <select id="s_input_st_id" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section Short Name</label>
+                            <input type="text" id="s_input_st_Sname" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section Full Name</label>
+                            <input type="text" id="s_input_st_Fname" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_status_st" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="btn_clear_st" onclick="clear_st_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="btn_search_st" onclick="search_st()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_add_st" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Section
+        </div>
+        <div class="tools">
+            <a id="oh_add_st" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_st" class="portlet-body form" style="display:none;">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; opacity:0% ">*</label>
+                            <select id="ddl_st_dmid" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Section ID</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input disabled type="text" id="input_st_id" class=" form-control">
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Section Short Name</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input type="text" id="input_st_Sname" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Section Full Name</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input type="text" id="input_st_Fname" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_status_st" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="switch_btn_st" onclick="switch_button_st()" type="button" class="fa fa-remove stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"></button>
+                            <button id="btn_add_st" onclick="save_st_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                            <button id="btn_edit_st" onclick="edit_st_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> บันทึก </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_st" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Section List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="st_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="min-width: 150px;"> Department </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 50px;"> Section ID </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 100px;"> Section Short Name </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="width: 350px;"> Section Full Name </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="6" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="st_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        getDDLst();
+        load_data_table_st();
+        getIDsec();
+        $('#ddl_status_st').val('Y').trigger('change');
+
+    });
+
+    // ---------- add new ---------- //
+
+    function add_new() {
+
+        $('#oh_add_st').addClass('collapse');
+        $('#box_add_st').css('display', 'block');
+        ScrollHelper.toElement('div_add_st');
+
+    }
+
+    // ---------- search ---------- //
+
+    function search_st() {
+
+        load_data_table_st();
+        ScrollHelper.toElement('div_list_st');
+
+    }
+
+    // ---------- clear value ---------- //
+
+    function clear_st_value() {
+
+        $('#s_input_st_Fname').val('');
+        $('#s_input_st_Sname').val('');
+        $('#s_input_st_id').val(' ').trigger('change');
+        $('#s_input_st_dmid').val(' ').trigger('change');
+        $('#s_ddl_status_st').val(' ').trigger('change');
+
+        load_data_table_st();
+
+    }
+
+    // ---------- clear input ---------- //
+
+    function clear_input_st() {
+
+        $('#input_st_id').val('');
+        $('#input_st_Sname').val('');
+        $('#input_st_Fname').val('');
+        $('#ddl_status_st').val('Y').trigger('change');
+        $('#ddl_st_dmid').val(' ').trigger('change');
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_dm = [];
+    var ddl_list_dmst = [];
+    var ddl_list_st = [];
+
+    function getDDLst() {
+
+        $('#HmyLoader').show();
+
+        ddl_list_dm = [
+            {
+                "Dept_Id": "D01",
+                "Dept_Short_Name": "SI",
+                "Dept_Full_Name": "System Integration",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D02",
+                "Dept_Short_Name": "FA",
+                "Dept_Full_Name": "Finance & Accounting",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D03",
+                "Dept_Short_Name": "PU",
+                "Dept_Full_Name": "Purchasing",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D05",
+                "Dept_Short_Name": "BP",
+                "Dept_Full_Name": "Business Planning",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D06",
+                "Dept_Short_Name": "GA",
+                "Dept_Full_Name": "General Affairs",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D07",
+                "Dept_Short_Name": "HR",
+                "Dept_Full_Name": "Human Resources",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D08",
+                "Dept_Short_Name": "IA",
+                "Dept_Full_Name": "Internal Audit",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D09",
+                "Dept_Short_Name": "ME",
+                "Dept_Full_Name": "ME",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D10",
+                "Dept_Short_Name": "MO",
+                "Dept_Full_Name": "Module",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D11",
+                "Dept_Short_Name": "PP",
+                "Dept_Full_Name": "Production Planning",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D12",
+                "Dept_Short_Name": "PR",
+                "Dept_Full_Name": "Production",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D13",
+                "Dept_Short_Name": "QC",
+                "Dept_Full_Name": "Quality Control",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D15",
+                "Dept_Short_Name": "TPM",
+                "Dept_Full_Name": "Total Productive Management",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D16",
+                "Dept_Short_Name": "JP",
+                "Dept_Full_Name": "JP",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D17",
+                "Dept_Short_Name": "MD",
+                "Dept_Full_Name": "Managing Director",
+                "Division_Id": null,
+                "status": "Y"
+            },
+            {
+                "Dept_Id": "D18",
+                "Dept_Short_Name": "AD",
+                "Dept_Full_Name": "Administration Division",
+                "Division_Id": null,
+                "status": "Y"
+            }
+        ];
+
+        ddl_list_dmst = [
+            {
+                "Dept_Id": "D01",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "System Integration"
+            },
+            {
+                "Dept_Id": "D02",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Finance & Accounting"
+            },
+            {
+                "Dept_Id": "D03",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Purchasing"
+            },
+            {
+                "Dept_Id": "D04",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "BOI"
+            },
+            {
+                "Dept_Id": "D05",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Business Planning"
+            },
+            {
+                "Dept_Id": "D06",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "General Affairs"
+            },
+            {
+                "Dept_Id": "D07",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Human Resources"
+            },
+            {
+                "Dept_Id": "D08",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Internal Audit"
+            },
+            {
+                "Dept_Id": "D09",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "ME"
+            },
+            {
+                "Dept_Id": "D10",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Module"
+            },
+            {
+                "Dept_Id": "D11",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Production Planning"
+            },
+            {
+                "Dept_Id": "D12",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Production"
+            },
+            {
+                "Dept_Id": "D13",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Quality Control"
+            },
+            {
+                "Dept_Id": "D14",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Safety&Environtment"
+            },
+            {
+                "Dept_Id": "D15",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Total Productive Management"
+            },
+            {
+                "Dept_Id": "D16",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "JP"
+            },
+            {
+                "Dept_Id": "D17",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Managing Director"
+            },
+            {
+                "Dept_Id": "D18",
+                "Dept_Short_Name": null,
+                "Dept_Full_Name": "Administration Division"
+            }
+        ];
+
+        ddl_list_st = [
+            {
+                "Section_Id": "S01",
+                "Section_Short_Name": "SI",
+                "Section_Full_Name": "System Integration_Improvement&Network",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S02",
+                "Section_Short_Name": "FA",
+                "Section_Full_Name": "Finance & Accounting",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S03",
+                "Section_Short_Name": "PU",
+                "Section_Full_Name": "Purchasing (Gen)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S05",
+                "Section_Short_Name": "BP",
+                "Section_Full_Name": "Business Planning",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S06",
+                "Section_Short_Name": "GA",
+                "Section_Full_Name": "General Affairs",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S07",
+                "Section_Short_Name": "HR",
+                "Section_Full_Name": "Human Resources",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S08",
+                "Section_Short_Name": "IA",
+                "Section_Full_Name": "Internal Audit&Compliance(IA)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S09",
+                "Section_Short_Name": "ME",
+                "Section_Full_Name": "Manufacturing Engineering",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S10",
+                "Section_Short_Name": "MO",
+                "Section_Full_Name": "Module SMT",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S11",
+                "Section_Short_Name": "PP",
+                "Section_Full_Name": "Production Planning_Supply&Planning",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S12",
+                "Section_Short_Name": "PR 1st",
+                "Section_Full_Name": "1st Production",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S13",
+                "Section_Short_Name": "QC",
+                "Section_Full_Name": "Quality Control",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S15",
+                "Section_Short_Name": "TPM",
+                "Section_Full_Name": "Total Productive Management",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S16",
+                "Section_Short_Name": "JP",
+                "Section_Full_Name": "Japan",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S17",
+                "Section_Short_Name": "SI ERP",
+                "Section_Full_Name": "System Integration_ERP System",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S18",
+                "Section_Short_Name": "PU DOM",
+                "Section_Full_Name": "Purchasing (Domestic P.)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S19",
+                "Section_Short_Name": "PU OVS",
+                "Section_Full_Name": "Purchasing (Oversea P.)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S20",
+                "Section_Short_Name": "PU BOI",
+                "Section_Full_Name": "Purchasing(BOI)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S21",
+                "Section_Short_Name": "FM",
+                "Section_Full_Name": "Facility Management",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S22",
+                "Section_Short_Name": "ME 1st",
+                "Section_Full_Name": "ME 1st Manufacturing Engineering_KTS",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S23",
+                "Section_Short_Name": "ME 2nd",
+                "Section_Full_Name": "ME 2nd Manufacturing Engineering_PJ",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S24",
+                "Section_Short_Name": "ME 3 rd",
+                "Section_Full_Name": "ME 3rd Manufacturing Engineering_AM",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S25",
+                "Section_Short_Name": "ME NPI",
+                "Section_Full_Name": "ME New Product Introduction",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S26",
+                "Section_Short_Name": "MO IPM",
+                "Section_Full_Name": "Module IPM",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S27",
+                "Section_Short_Name": "MO MESMT",
+                "Section_Full_Name": "Module SMT Engineering_SMT",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S28",
+                "Section_Short_Name": "IL",
+                "Section_Full_Name": "Production Planning_In-House Logistic",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S29",
+                "Section_Short_Name": "PR 2nd",
+                "Section_Full_Name": "2nd Production",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S30",
+                "Section_Short_Name": "PR 3rd",
+                "Section_Full_Name": "3rd Production",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S31",
+                "Section_Short_Name": "QE",
+                "Section_Full_Name": "Quality Control (QE)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S32",
+                "Section_Short_Name": "CQA",
+                "Section_Full_Name": "Quality Control_(CQA)",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S33",
+                "Section_Short_Name": "MD",
+                "Section_Full_Name": "Managing Director",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S34",
+                "Section_Short_Name": "AD",
+                "Section_Full_Name": "Administration Division",
+                "Dept_Id": null,
+                "status": null
+            },
+            {
+                "Section_Id": "S35",
+                "Section_Short_Name": "PD",
+                "Section_Full_Name": "Production Division (JP)",
+                "Dept_Id": null,
+                "status": null
+            }
+        ];
+
+                $(`#ddl_st_dmid, #s_input_st_dmid, #s_input_st_id`).empty();
+                $(`#ddl_st_dmid, #s_input_st_dmid, #s_input_st_id`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_list_dm, function (index, e) {
+                    $(`#ddl_st_dmid`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $.each(ddl_list_dmst, function (index, e) {
+                    $(`#s_input_st_dmid`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $.each(ddl_list_st, function (index, e) {
+                    $(`#s_input_st_id`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Id));
+                });
+
+                $('#HmyLoader').hide();
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_st = [];
+
+    function load_data_table_st() {
+
+        var p_st_dmid = ($('#s_input_st_dmid').val() || '').trim();
+        var p_st_id = ($('#s_input_st_id').val() || '').trim();
+        var p_st_Sname = ($('#s_input_st_Sname').val() || '').trim();
+        var p_st_Fname = ($('#s_input_st_Fname').val() || '').trim();
+        var p_status = ($('#s_ddl_status_st').val() || '').trim();
+
+        var data = {
+            p_st_dmid: p_st_dmid,
+            p_st_id: p_st_id,
+            p_st_Sname: p_st_Sname,
+            p_st_Fname: p_st_Fname,
+            p_status: p_status
+        };
+
+        $('#st_list_table').DataTable().destroy();
+        var table = $('#st_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        load_st = [
+            {
+                "Section_Id": "S35",
+                "Section_Short_Name": "PD",
+                "Section_Full_Name": "Production Division (JP)",
+                "Dept_Id": "D18",
+                "Dept_Full_Name": "Administration Division",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S34",
+                "Section_Short_Name": "AD",
+                "Section_Full_Name": "Administration Division",
+                "Dept_Id": "D18",
+                "Dept_Full_Name": "Administration Division",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S33",
+                "Section_Short_Name": "MD",
+                "Section_Full_Name": "Managing Director",
+                "Dept_Id": "D17",
+                "Dept_Full_Name": "Managing Director",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S32",
+                "Section_Short_Name": "CQA",
+                "Section_Full_Name": "Quality Control_(CQA)",
+                "Dept_Id": "D13",
+                "Dept_Full_Name": "Quality Control",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S31",
+                "Section_Short_Name": "QE",
+                "Section_Full_Name": "Quality Control (QE)",
+                "Dept_Id": "D13",
+                "Dept_Full_Name": "Quality Control",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S30",
+                "Section_Short_Name": "PR 3rd",
+                "Section_Full_Name": "3rd Production",
+                "Dept_Id": "D12",
+                "Dept_Full_Name": "Production",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S29",
+                "Section_Short_Name": "PR 2nd",
+                "Section_Full_Name": "2nd Production",
+                "Dept_Id": "D12",
+                "Dept_Full_Name": "Production",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S28",
+                "Section_Short_Name": "IL",
+                "Section_Full_Name": "Production Planning_In-House Logistic",
+                "Dept_Id": "D11",
+                "Dept_Full_Name": "Production Planning",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S27",
+                "Section_Short_Name": "MO MESMT",
+                "Section_Full_Name": "Module SMT Engineering_SMT",
+                "Dept_Id": "D10",
+                "Dept_Full_Name": "Module",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S26",
+                "Section_Short_Name": "MO IPM",
+                "Section_Full_Name": "Module IPM",
+                "Dept_Id": "D10",
+                "Dept_Full_Name": "Module",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S25",
+                "Section_Short_Name": "ME NPI",
+                "Section_Full_Name": "ME New Product Introduction",
+                "Dept_Id": "D09",
+                "Dept_Full_Name": "ME",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S24",
+                "Section_Short_Name": "ME 3 rd",
+                "Section_Full_Name": "ME 3rd Manufacturing Engineering_AM",
+                "Dept_Id": "D09",
+                "Dept_Full_Name": "ME",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S23",
+                "Section_Short_Name": "ME 2nd",
+                "Section_Full_Name": "ME 2nd Manufacturing Engineering_PJ",
+                "Dept_Id": "D09",
+                "Dept_Full_Name": "ME",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S22",
+                "Section_Short_Name": "ME 1st",
+                "Section_Full_Name": "ME 1st Manufacturing Engineering_KTS",
+                "Dept_Id": "D09",
+                "Dept_Full_Name": "ME",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S21",
+                "Section_Short_Name": "FM",
+                "Section_Full_Name": "Facility Management",
+                "Dept_Id": "D06",
+                "Dept_Full_Name": "General Affairs",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S20",
+                "Section_Short_Name": "PU BOI",
+                "Section_Full_Name": "Purchasing(BOI)",
+                "Dept_Id": "D03",
+                "Dept_Full_Name": "Purchasing",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S19",
+                "Section_Short_Name": "PU OVS",
+                "Section_Full_Name": "Purchasing (Oversea P.)",
+                "Dept_Id": "D03",
+                "Dept_Full_Name": "Purchasing",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S18",
+                "Section_Short_Name": "PU DOM",
+                "Section_Full_Name": "Purchasing (Domestic P.)",
+                "Dept_Id": "D03",
+                "Dept_Full_Name": "Purchasing",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S17",
+                "Section_Short_Name": "SI ERP",
+                "Section_Full_Name": "System Integration_ERP System",
+                "Dept_Id": "D01",
+                "Dept_Full_Name": "System Integration",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S16",
+                "Section_Short_Name": "JP",
+                "Section_Full_Name": "Japan",
+                "Dept_Id": "D16",
+                "Dept_Full_Name": "JP",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S15",
+                "Section_Short_Name": "TPM",
+                "Section_Full_Name": "Total Productive Management",
+                "Dept_Id": "D15",
+                "Dept_Full_Name": "Total Productive Management",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S14",
+                "Section_Short_Name": "SEM",
+                "Section_Full_Name": "SEM",
+                "Dept_Id": "D14",
+                "Dept_Full_Name": "Safety&Environtment",
+                "status": "N",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Inactive"
+            },
+            {
+                "Section_Id": "S13",
+                "Section_Short_Name": "QC",
+                "Section_Full_Name": "Quality Control",
+                "Dept_Id": "D13",
+                "Dept_Full_Name": "Quality Control",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S12",
+                "Section_Short_Name": "PR 1st",
+                "Section_Full_Name": "1st Production",
+                "Dept_Id": "D12",
+                "Dept_Full_Name": "Production",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S11",
+                "Section_Short_Name": "PP",
+                "Section_Full_Name": "Production Planning_Supply&Planning",
+                "Dept_Id": "D11",
+                "Dept_Full_Name": "Production Planning",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S10",
+                "Section_Short_Name": "MO",
+                "Section_Full_Name": "Module SMT",
+                "Dept_Id": "D10",
+                "Dept_Full_Name": "Module",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S09",
+                "Section_Short_Name": "ME",
+                "Section_Full_Name": "Manufacturing Engineering",
+                "Dept_Id": "D09",
+                "Dept_Full_Name": "ME",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S08",
+                "Section_Short_Name": "IA",
+                "Section_Full_Name": "Internal Audit&Compliance(IA)",
+                "Dept_Id": "D08",
+                "Dept_Full_Name": "Internal Audit",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S07",
+                "Section_Short_Name": "HR",
+                "Section_Full_Name": "Human Resources",
+                "Dept_Id": "D07",
+                "Dept_Full_Name": "Human Resources",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S06",
+                "Section_Short_Name": "GA",
+                "Section_Full_Name": "General Affairs",
+                "Dept_Id": "D06",
+                "Dept_Full_Name": "General Affairs",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S05",
+                "Section_Short_Name": "BP",
+                "Section_Full_Name": "Business Planning",
+                "Dept_Id": "D05",
+                "Dept_Full_Name": "Business Planning",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S04",
+                "Section_Short_Name": "BOI",
+                "Section_Full_Name": "BOI",
+                "Dept_Id": "D04",
+                "Dept_Full_Name": "BOI",
+                "status": "N",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Inactive"
+            },
+            {
+                "Section_Id": "S03",
+                "Section_Short_Name": "PU",
+                "Section_Full_Name": "Purchasing (Gen)",
+                "Dept_Id": "D03",
+                "Dept_Full_Name": "Purchasing",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S02",
+                "Section_Short_Name": "FA",
+                "Section_Full_Name": "Finance & Accounting",
+                "Dept_Id": "D02",
+                "Dept_Full_Name": "Finance & Accounting",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            },
+            {
+                "Section_Id": "S01",
+                "Section_Short_Name": "SI",
+                "Section_Full_Name": "System Integration_Improvement&Network",
+                "Dept_Id": "D01",
+                "Dept_Full_Name": "System Integration",
+                "status": "Y",
+                "create_by": "system",
+                "create_date": "2025/03/21 08:55:10",
+                "update_by": "",
+                "update_date": "",
+                "status_text": "Active"
+            }
+        ];
+
+                table.clear().draw();
+
+                load_st.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.Section_Id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.Section_Id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var section_Id_p = item.Section_Id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_st(\'' + section_Id_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deletest(\'' + section_Id_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.Dept_Full_Name,
+                        item.Section_Id,
+                        item.Section_Short_Name,
+                        item.Section_Full_Name,
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 5).node(); 
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+
+                });
+
+                $('#HmyLoader').hide();
+    }
+
+    // ---------- save new data ---------- //
+    function save_st_new() {
+
+       
+    }
+
+    // ---------- delete data ---------- //
+    function deletest(id) {
+
+    
+    }
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+
+    function set_edit_st(id) {
+
+        load_st.forEach(function (item, index) {
+
+            if (id == item.Section_Id) {
+                $('#input_st_id').val(item.Section_Id);
+                $('#ddl_st_dmid').val(item.Dept_Id || ' ').trigger('change');
+                $('#input_st_Sname').val(item.Section_Short_Name);
+                $('#input_st_Fname').val(item.Section_Full_Name);
+                $('#ddl_status_st').val(item.status).trigger('change');
+
+                edit_no = item.Section_Id;
+                //edit_name = item.destination;
+
+                $('#switch_btn_st').show();
+                $('#btn_add_st').hide();
+                $('#btn_edit_st').show();
+            }
+        });
+        $('#oh_add_st').addClass('collapse');
+        $('#box_add_st').css('display', 'block');
+        ScrollHelper.toElement('div_add_st');
+    }
+
+    function switch_button_st() {
+
+        $('#switch_btn_st').hide();
+        $('#btn_add_st').show();
+        $('#btn_edit_st').hide();
+
+        edit_no = '';
+
+        clear_input_st();
+        getIDsec();
+
+        ScrollHelper.toElement('div_list_st');
+
+    }
+
+    // ---------- edit data ---------- //
+
+    function edit_st_new() {
+
+        
+    }
+
+    // ---------- get ID ---------- //
+
+    function getIDsec() {
+
+      
+    }
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+

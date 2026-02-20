@@ -1,0 +1,4491 @@
+﻿
+@{
+    ViewBag.Title = "vOvertime_Form_Information";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Overtime Form Information</span>
+        </li>
+    </ul>
+</div>
+
+<div style="border: none !important;display: flex;justify-content: center;" class="portlet light bordered">
+    <div style="max-width: 850px;width: 100%;border-radius: 10px !important;" class="portlet light bordered">
+        <div class="portlet-title">
+            <div class="caption">
+                <i style=" color: #000382 !important; " class="fa fa-info-circle"></i>
+                <span style=" color: #000382 !important; " class="caption-subject bold font-green uppercase">Overtime Form Information</span>
+            </div>
+
+        </div>
+        <div class="portlet-body" style="height: auto;">
+            <form id="form_OT_info" class="form-horizontal" role="form" action="#">
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;justify-content: flex-end;">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">รหัสพนักงาน</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="emp_no_select" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">ชื่อ - สกุล</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <input disabled type="text" id="emp_name" class="form-control">
+                    </div>
+
+
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">แผนก</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">ฝ่าย</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="select2-single-input-sm" class="control-label">ตำแหน่ง</label>
+                        <label for="select2-single-input-sm" class="control-label" style="opacity:0; font-size: 18px; color: red; ">*</label>
+                        <select disabled id="emp_post" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 0px 0;position: relative;">
+                    <span style="font-size:18px;position: relative;top: -0.8em;background: #fff;padding: 0 10px;margin-left: 20px;"><strong> Bus Route </strong></span>
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">สายรถวันทำงาน</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="route_workingday" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">สายรถวันหยุด</label>
+                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                        <select id="route_holiday" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 0px 0;position: relative;">
+                    <span style="font-size:18px;position: relative;top: -0.8em;background: #fff;padding: 0 10px;margin-left: 20px;"><strong> Status </strong></span>
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div style=" display: flex; justify-content: flex-end; " class="col-sm-3">
+                        <div style="display: flex;align-items: flex-start;">
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_RB"
+                                       id="switch_RB"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_RB"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div style="display: flex;justify-content: flex-start;" class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label"><strong>Request Bus</strong></label>
+                    </div>
+
+                </div>
+
+                <div class="row" style="margin-bottom: 10px;display: flex;align-items: center;">
+
+                    <div style=" display: flex; justify-content: flex-end; " class="col-sm-3">
+                        <div style="display: flex;align-items: flex-start;">
+                            <div class="switch-wrap">
+                                <input class="switch-input"
+                                       aria-label="switch"
+                                       name="switch_SIOF"
+                                       id="switch_SIOF"
+                                       type="checkbox"
+                                       hidden="" />
+                                <label class="switch-label" for="switch_SIOF"></label>
+                                <span class="switch-marbles"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex;justify-content: flex-start;" class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label"><strong>Show In Overtime Form</strong></label>
+                    </div>
+
+                </div>
+
+                <div style="border-top: 1px solid #ccc;margin: 40px 0 40px 0;position: relative;">
+                </div>
+
+                <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;justify-content: center;">
+
+                    <div class="col-sm-3">
+                        <button id="btn_SaveInfo" onclick="SaveInfo()" style="margin: 0; width: 100%; " type="button" class="btn green"><strong>บันทึก</strong></button>
+                    </div>
+
+                    <div class="col-sm-3">
+                        <button disabled id="btn_DeleteInfo" onclick="DeleteInfo()" style=" margin: 0; width: 100%; " type="button" class="btn green"><strong>ลบ</strong></button>
+                    </div>
+
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            clearInput();
+            GetDDL();
+
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+
+            $('#HmyLoader').hide();
+
+        }
+
+    }
+
+    // ---------- GetDDL ---------- //
+
+        var DDL_dept = [];
+        var DDL_sec = [];
+        var DDL_post = [];
+        var DDL_route = [];
+        var DDL_emp_no = [];
+
+        function GetDDL() {
+
+            DDL_dept = [
+                        {
+                            "Dept_Id": "D01",
+                            "Dept_Full_Name": "System Integration"
+                        },
+                        {
+                            "Dept_Id": "D02",
+                            "Dept_Full_Name": "Finance & Accounting"
+                        },
+                        {
+                            "Dept_Id": "D03",
+                            "Dept_Full_Name": "Purchasing"
+                        },
+                        {
+                            "Dept_Id": "D05",
+                            "Dept_Full_Name": "Business Planning"
+                        },
+                        {
+                            "Dept_Id": "D06",
+                            "Dept_Full_Name": "General Affairs"
+                        },
+                        {
+                            "Dept_Id": "D07",
+                            "Dept_Full_Name": "Human Resources"
+                        },
+                        {
+                            "Dept_Id": "D08",
+                            "Dept_Full_Name": "Internal Audit"
+                        },
+                        {
+                            "Dept_Id": "D09",
+                            "Dept_Full_Name": "ME"
+                        },
+                        {
+                            "Dept_Id": "D10",
+                            "Dept_Full_Name": "Module"
+                        },
+                        {
+                            "Dept_Id": "D11",
+                            "Dept_Full_Name": "Production Planning"
+                        },
+                        {
+                            "Dept_Id": "D12",
+                            "Dept_Full_Name": "Production"
+                        },
+                        {
+                            "Dept_Id": "D13",
+                            "Dept_Full_Name": "Quality Control"
+                        },
+                        {
+                            "Dept_Id": "D15",
+                            "Dept_Full_Name": "Total Productive Management"
+                        },
+                        {
+                            "Dept_Id": "D16",
+                            "Dept_Full_Name": "JP"
+                        },
+                        {
+                            "Dept_Id": "D17",
+                            "Dept_Full_Name": "Managing Director"
+                        },
+                        {
+                            "Dept_Id": "D18",
+                            "Dept_Full_Name": "Administration Division"
+                        }
+                    ];
+
+                    DDL_sec = [
+                        {
+                            "Section_Id": "S01",
+                            "Section_Full_Name": "System Integration_Improvement&Network"
+                        },
+                        {
+                            "Section_Id": "S02",
+                            "Section_Full_Name": "Finance & Accounting"
+                        },
+                        {
+                            "Section_Id": "S03",
+                            "Section_Full_Name": "Purchasing (Gen)"
+                        },
+                        {
+                            "Section_Id": "S05",
+                            "Section_Full_Name": "Business Planning"
+                        },
+                        {
+                            "Section_Id": "S06",
+                            "Section_Full_Name": "General Affairs"
+                        },
+                        {
+                            "Section_Id": "S07",
+                            "Section_Full_Name": "Human Resources"
+                        },
+                        {
+                            "Section_Id": "S08",
+                            "Section_Full_Name": "Internal Audit&Compliance(IA)"
+                        },
+                        {
+                            "Section_Id": "S09",
+                            "Section_Full_Name": "Manufacturing Engineering"
+                        },
+                        {
+                            "Section_Id": "S10",
+                            "Section_Full_Name": "Module SMT"
+                        },
+                        {
+                            "Section_Id": "S11",
+                            "Section_Full_Name": "Production Planning_Supply&Planning"
+                        },
+                        {
+                            "Section_Id": "S12",
+                            "Section_Full_Name": "1st Production"
+                        },
+                        {
+                            "Section_Id": "S13",
+                            "Section_Full_Name": "Quality Control"
+                        },
+                        {
+                            "Section_Id": "S15",
+                            "Section_Full_Name": "Total Productive Management"
+                        },
+                        {
+                            "Section_Id": "S16",
+                            "Section_Full_Name": "Japan"
+                        },
+                        {
+                            "Section_Id": "S17",
+                            "Section_Full_Name": "System Integration_ERP System"
+                        },
+                        {
+                            "Section_Id": "S18",
+                            "Section_Full_Name": "Purchasing (Domestic P.)"
+                        },
+                        {
+                            "Section_Id": "S19",
+                            "Section_Full_Name": "Purchasing (Oversea P.)"
+                        },
+                        {
+                            "Section_Id": "S20",
+                            "Section_Full_Name": "Purchasing(BOI)"
+                        },
+                        {
+                            "Section_Id": "S21",
+                            "Section_Full_Name": "Facility Management"
+                        },
+                        {
+                            "Section_Id": "S22",
+                            "Section_Full_Name": "ME 1st Manufacturing Engineering_KTS"
+                        },
+                        {
+                            "Section_Id": "S23",
+                            "Section_Full_Name": "ME 2nd Manufacturing Engineering_PJ"
+                        },
+                        {
+                            "Section_Id": "S24",
+                            "Section_Full_Name": "ME 3rd Manufacturing Engineering_AM"
+                        },
+                        {
+                            "Section_Id": "S25",
+                            "Section_Full_Name": "ME New Product Introduction"
+                        },
+                        {
+                            "Section_Id": "S26",
+                            "Section_Full_Name": "Module IPM"
+                        },
+                        {
+                            "Section_Id": "S27",
+                            "Section_Full_Name": "Module SMT Engineering_SMT"
+                        },
+                        {
+                            "Section_Id": "S28",
+                            "Section_Full_Name": "Production Planning_In-House Logistic"
+                        },
+                        {
+                            "Section_Id": "S29",
+                            "Section_Full_Name": "2nd Production"
+                        },
+                        {
+                            "Section_Id": "S30",
+                            "Section_Full_Name": "3rd Production"
+                        },
+                        {
+                            "Section_Id": "S31",
+                            "Section_Full_Name": "Quality Control (QE)"
+                        },
+                        {
+                            "Section_Id": "S32",
+                            "Section_Full_Name": "Quality Control_(CQA)"
+                        },
+                        {
+                            "Section_Id": "S33",
+                            "Section_Full_Name": "Managing Director"
+                        },
+                        {
+                            "Section_Id": "S34",
+                            "Section_Full_Name": "Administration Division"
+                        },
+                        {
+                            "Section_Id": "S35",
+                            "Section_Full_Name": "Production Division (JP)"
+                        }
+                    ];
+
+                    DDL_post = [
+                        {
+                            "Position_Id": "P01",
+                            "Position_Name": "Programmer"
+                        },
+                        {
+                            "Position_Id": "P02",
+                            "Position_Name": "Engineer"
+                        },
+                        {
+                            "Position_Id": "P03",
+                            "Position_Name": "Supervisor"
+                        },
+                        {
+                            "Position_Id": "P04",
+                            "Position_Name": "Senior Supervisor"
+                        },
+                        {
+                            "Position_Id": "P05",
+                            "Position_Name": "Manager"
+                        },
+                        {
+                            "Position_Id": "P06",
+                            "Position_Name": "Senior Manager"
+                        },
+                        {
+                            "Position_Id": "P07",
+                            "Position_Name": "Assistant Engineer 1"
+                        },
+                        {
+                            "Position_Id": "P08",
+                            "Position_Name": "Assistant Engineer 2"
+                        },
+                        {
+                            "Position_Id": "P09",
+                            "Position_Name": "Budget Control Analyst"
+                        },
+                        {
+                            "Position_Id": "P10",
+                            "Position_Name": "Chief Technician"
+                        },
+                        {
+                            "Position_Id": "P11",
+                            "Position_Name": "Clerk"
+                        },
+                        {
+                            "Position_Id": "P12",
+                            "Position_Name": "Cost Control Analyst 3"
+                        },
+                        {
+                            "Position_Id": "P13",
+                            "Position_Name": "Deputy General Manager"
+                        },
+                        {
+                            "Position_Id": "P14",
+                            "Position_Name": "Executive Advisor"
+                        },
+                        {
+                            "Position_Id": "P15",
+                            "Position_Name": "General Manager"
+                        },
+                        {
+                            "Position_Id": "P16",
+                            "Position_Name": "Group Leader"
+                        },
+                        {
+                            "Position_Id": "P17",
+                            "Position_Name": "IT Support 1"
+                        },
+                        {
+                            "Position_Id": "P18",
+                            "Position_Name": "Leader"
+                        },
+                        {
+                            "Position_Id": "P19",
+                            "Position_Name": "Officer"
+                        },
+                        {
+                            "Position_Id": "P20",
+                            "Position_Name": "Operator"
+                        },
+                        {
+                            "Position_Id": "P21",
+                            "Position_Name": "Secretary"
+                        },
+                        {
+                            "Position_Id": "P22",
+                            "Position_Name": "Senior Engineer"
+                        },
+                        {
+                            "Position_Id": "P23",
+                            "Position_Name": "Senior Expert"
+                        },
+                        {
+                            "Position_Id": "P24",
+                            "Position_Name": "Senior Officer"
+                        },
+                        {
+                            "Position_Id": "P25",
+                            "Position_Name": "Senior Operator"
+                        },
+                        {
+                            "Position_Id": "P26",
+                            "Position_Name": "Senior Programmer"
+                        },
+                        {
+                            "Position_Id": "P27",
+                            "Position_Name": "Senior Safety Officer"
+                        },
+                        {
+                            "Position_Id": "P28",
+                            "Position_Name": "SI Technician 2"
+                        },
+                        {
+                            "Position_Id": "P29",
+                            "Position_Name": "Specialist 6"
+                        },
+                        {
+                            "Position_Id": "P30",
+                            "Position_Name": "Specialist 7"
+                        },
+                        {
+                            "Position_Id": "P31",
+                            "Position_Name": "Technical Specialist"
+                        },
+                        {
+                            "Position_Id": "P32",
+                            "Position_Name": "Technician 1"
+                        },
+                        {
+                            "Position_Id": "P33",
+                            "Position_Name": "Technician 2"
+                        },
+                        {
+                            "Position_Id": "P34",
+                            "Position_Name": "Managing Director"
+                        },
+                        {
+                            "Position_Id": "P35",
+                            "Position_Name": "SI Technician 1"
+                        },
+                        {
+                            "Position_Id": "P36",
+                            "Position_Name": "IT Support 2"
+                        },
+                        {
+                            "Position_Id": "P37",
+                            "Position_Name": "Director"
+                        },
+                        {
+                            "Position_Id": "P38",
+                            "Position_Name": "Expert"
+                        },
+                        {
+                            "Position_Id": "P39",
+                            "Position_Name": "Senior Advise"
+                        },
+                        {
+                            "Position_Id": "P40",
+                            "Position_Name": "Specialist 8"
+                        },
+                        {
+                            "Position_Id": "P41",
+                            "Position_Name": "Assistant General Manager"
+                        },
+                        {
+                            "Position_Id": "P42",
+                            "Position_Name": "Executive Expert"
+                        },
+                        {
+                            "Position_Id": "P43",
+                            "Position_Name": "Maid"
+                        },
+                        {
+                            "Position_Id": "P44",
+                            "Position_Name": "Driver"
+                        },
+                        {
+                            "Position_Id": "P45",
+                            "Position_Name": "Guard Man"
+                        },
+                        {
+                            "Position_Id": "P46",
+                            "Position_Name": "Internal Auditor"
+                        },
+                        {
+                            "Position_Id": "P47",
+                            "Position_Name": "Specialist 5"
+                        }
+                    ];
+
+                    DDL_route = [
+                        {
+                            "code": "W001",
+                            "destination": "อนุสาวรีย์"
+                        },
+                        {
+                            "code": "W002",
+                            "destination": "หลักสี่"
+                        },
+                        {
+                            "code": "W003",
+                            "destination": "เสนานิคม"
+                        },
+                        {
+                            "code": "W004",
+                            "destination": "สะพานใหม่"
+                        },
+                        {
+                            "code": "W005",
+                            "destination": "บางกะปิ"
+                        },
+                        {
+                            "code": "W006",
+                            "destination": "มีนบุรี"
+                        },
+                        {
+                            "code": "W007",
+                            "destination": "บางพลัด"
+                        },
+                        {
+                            "code": "W008",
+                            "destination": "ปากเกร็ด"
+                        },
+                        {
+                            "code": "W009",
+                            "destination": "รังสิต"
+                        },
+                        {
+                            "code": "W010",
+                            "destination": "ฟิวเจอร์"
+                        },
+                        {
+                            "code": "W011",
+                            "destination": "ลาดหลุมแก้ว"
+                        },
+                        {
+                            "code": "W012",
+                            "destination": "สามโคก"
+                        },
+                        {
+                            "code": "W013",
+                            "destination": "ปทุมธานี"
+                        },
+                        {
+                            "code": "W014",
+                            "destination": "ลำลูกกา"
+                        },
+                        {
+                            "code": "W015",
+                            "destination": "โฮย่า"
+                        },
+                        {
+                            "code": "W016",
+                            "destination": "คูราโบ้"
+                        },
+                        {
+                            "code": "W017",
+                            "destination": "พัฒนาเจริญรุ่ง"
+                        },
+                        {
+                            "code": "W018",
+                            "destination": "บุญคุ้ม"
+                        },
+                        {
+                            "code": "W019",
+                            "destination": "ประทานพร"
+                        },
+                        {
+                            "code": "W020",
+                            "destination": "ไวท์เฮ้าท์"
+                        },
+                        {
+                            "code": "W021",
+                            "destination": "หงสกุล"
+                        },
+                        {
+                            "code": "W022",
+                            "destination": "ม.กรุงเทพ"
+                        },
+                        {
+                            "code": "W023",
+                            "destination": "ไพน์เฮิร์สท"
+                        },
+                        {
+                            "code": "W024",
+                            "destination": "ปั๊มใหญ่"
+                        },
+                        {
+                            "code": "W025",
+                            "destination": "รัตนะ"
+                        },
+                        {
+                            "code": "W026",
+                            "destination": "กังเจียมทู้"
+                        },
+                        {
+                            "code": "W027",
+                            "destination": "ศิริภาพ"
+                        },
+                        {
+                            "code": "W028",
+                            "destination": "บางขัน"
+                        },
+                        {
+                            "code": "W029",
+                            "destination": "ร.พ.ธรรมศาสตร์"
+                        },
+                        {
+                            "code": "W030",
+                            "destination": "ร.ร.ธรรมศาสตร์"
+                        },
+                        {
+                            "code": "W031",
+                            "destination": "วันครู"
+                        },
+                        {
+                            "code": "W032",
+                            "destination": "อุดมกิจ"
+                        },
+                        {
+                            "code": "W033",
+                            "destination": "ธัญบุรี"
+                        },
+                        {
+                            "code": "W034",
+                            "destination": "คลองหลวงสายใน"
+                        },
+                        {
+                            "code": "W035",
+                            "destination": "คลองหลวงสายนอก"
+                        },
+                        {
+                            "code": "W036",
+                            "destination": "ม. บัวแก้ว"
+                        },
+                        {
+                            "code": "W037",
+                            "destination": "เชียงรากน้อย"
+                        },
+                        {
+                            "code": "W038",
+                            "destination": "อยุธยา"
+                        },
+                        {
+                            "code": "W039",
+                            "destination": "โรจนะ"
+                        },
+                        {
+                            "code": "W040",
+                            "destination": "วังน้อย"
+                        },
+                        {
+                            "code": "W041",
+                            "destination": "บางปะอิน"
+                        },
+                        {
+                            "code": "W042",
+                            "destination": "ม.รณชัย"
+                        },
+                        {
+                            "code": "W043",
+                            "destination": "พระอินทร์"
+                        },
+                        {
+                            "code": "W044",
+                            "destination": "วัดคุณหญิง"
+                        },
+                        {
+                            "code": "W045",
+                            "destination": "หน้าเมือง"
+                        },
+                        {
+                            "code": "W046",
+                            "destination": "แฟลตชินวัตร"
+                        },
+                        {
+                            "code": "W047",
+                            "destination": "แฟลตนวนคร"
+                        },
+                        {
+                            "code": "W048",
+                            "destination": "ไทยธานี"
+                        },
+                        {
+                            "code": "W049",
+                            "destination": "ทางรถไฟ"
+                        },
+                        {
+                            "code": "W050",
+                            "destination": "คลองโพ"
+                        },
+                        {
+                            "code": "W051",
+                            "destination": "ด่านเก็บเงิน"
+                        },
+                        {
+                            "code": "W052",
+                            "destination": "ม.พงษ์ทอง"
+                        },
+                        {
+                            "code": "W053",
+                            "destination": "ม.ดวงแก้ว"
+                        },
+                        {
+                            "code": "W054",
+                            "destination": "เอ็นอีซี โรงงาน2"
+                        },
+                        {
+                            "code": "W055",
+                            "destination": "สี่แยกสุทธิสาร"
+                        },
+                        {
+                            "code": "W056",
+                            "destination": "สะพานลอยสุทธิสาร"
+                        },
+                        {
+                            "code": "W057",
+                            "destination": "BOI"
+                        },
+                        {
+                            "code": "W058",
+                            "destination": "เคหะทุ่งสองห้อง"
+                        },
+                        {
+                            "code": "W059",
+                            "destination": "วัดหลักสี่"
+                        },
+                        {
+                            "code": "W060",
+                            "destination": "ตลาดใหม่ดอนเมือง"
+                        },
+                        {
+                            "code": "W061",
+                            "destination": "ป้ายรถเมล์ต่างจังหวัด"
+                        },
+                        {
+                            "code": "W062",
+                            "destination": "ม.ธนินทร"
+                        },
+                        {
+                            "code": "W063",
+                            "destination": "สะพานลอยเมอรี่คิงส์"
+                        },
+                        {
+                            "code": "W064",
+                            "destination": "องค์การเภสัช"
+                        },
+                        {
+                            "code": "W065",
+                            "destination": "ซ.เสนา"
+                        },
+                        {
+                            "code": "W066",
+                            "destination": "กรมป่าไม้"
+                        },
+                        {
+                            "code": "W067",
+                            "destination": "วัดพระศรี"
+                        },
+                        {
+                            "code": "W068",
+                            "destination": "ซ.สายหยุด"
+                        },
+                        {
+                            "code": "W069",
+                            "destination": "ตลาดยิ่งเจริญ"
+                        },
+                        {
+                            "code": "W070",
+                            "destination": "ซ.สายไหม"
+                        },
+                        {
+                            "code": "W071",
+                            "destination": "ช่องทางกรมอากาศ"
+                        },
+                        {
+                            "code": "W072",
+                            "destination": "ม.เจษฏา 1"
+                        },
+                        {
+                            "code": "W073",
+                            "destination": "ซ.แอนเนก"
+                        },
+                        {
+                            "code": "W074",
+                            "destination": "ซ.39"
+                        },
+                        {
+                            "code": "W075",
+                            "destination": "แยกลำลูกกา"
+                        },
+                        {
+                            "code": "W076",
+                            "destination": "ตลาดบางกะปิ"
+                        },
+                        {
+                            "code": "W077",
+                            "destination": "หน้าน้อมจิต"
+                        },
+                        {
+                            "code": "W078",
+                            "destination": "ลาดพร้าว 101"
+                        },
+                        {
+                            "code": "W079",
+                            "destination": "โชคชัย 4"
+                        },
+                        {
+                            "code": "W080",
+                            "destination": "ตรงข้ามซอยเสือใหญ่"
+                        },
+                        {
+                            "code": "W081",
+                            "destination": "วัดเสมียนนารี"
+                        },
+                        {
+                            "code": "W083",
+                            "destination": "รามอินทรา ก.ม. 8"
+                        },
+                        {
+                            "code": "W084",
+                            "destination": "รามอินทรา ก.ม. 4"
+                        },
+                        {
+                            "code": "W085",
+                            "destination": "รามอินทรา ก.ม. 2"
+                        },
+                        {
+                            "code": "W087",
+                            "destination": "กระทรวงสาธารณสุข"
+                        },
+                        {
+                            "code": "W088",
+                            "destination": "ซ.เรวดี"
+                        },
+                        {
+                            "code": "W089",
+                            "destination": "แยกสนามบินน้ำ"
+                        },
+                        {
+                            "code": "W091",
+                            "destination": "บ.สแปรชั่น"
+                        },
+                        {
+                            "code": "W092",
+                            "destination": "ธ.กสิกรไทยสาขาแจ้งวัฒนะ"
+                        },
+                        {
+                            "code": "W093",
+                            "destination": "เมืองทองธานี"
+                        },
+                        {
+                            "code": "W094",
+                            "destination": "Big C แจ้งวัฒนะ"
+                        },
+                        {
+                            "code": "W095",
+                            "destination": "ปตอ.แจ้งวัฒนะ"
+                        },
+                        {
+                            "code": "W096",
+                            "destination": "ตลาดปทุมธานี"
+                        },
+                        {
+                            "code": "W097",
+                            "destination": "ร.ร.อนุบาลปทุมธานี"
+                        },
+                        {
+                            "code": "W098",
+                            "destination": "ศูนย์โตโยต้าปทุมธานี"
+                        },
+                        {
+                            "code": "W099",
+                            "destination": "แยกเทคนิคปทุมธานี"
+                        },
+                        {
+                            "code": "W100",
+                            "destination": "ตลาดพูนทรัพย์"
+                        },
+                        {
+                            "code": "W101",
+                            "destination": "รพช.บางพูน"
+                        },
+                        {
+                            "code": "W102",
+                            "destination": "ม.สินธร"
+                        },
+                        {
+                            "code": "W103",
+                            "destination": "ซ.สุขี 2"
+                        },
+                        {
+                            "code": "W104",
+                            "destination": "วัดเปรม"
+                        },
+                        {
+                            "code": "W105",
+                            "destination": "อ.ลำลูกกา"
+                        },
+                        {
+                            "code": "W106",
+                            "destination": "ม.ปิยภิรมณ์"
+                        },
+                        {
+                            "code": "W107",
+                            "destination": "ตลาดวงศกร"
+                        },
+                        {
+                            "code": "W108",
+                            "destination": "ร้านวีดีโอมาสเตอร์"
+                        },
+                        {
+                            "code": "W109",
+                            "destination": "ธนาคารนครหลวงไทย"
+                        },
+                        {
+                            "code": "W110",
+                            "destination": "ร้านถ่ายรูปฟูจิ"
+                        },
+                        {
+                            "code": "W111",
+                            "destination": "สน.คูคต"
+                        },
+                        {
+                            "code": "W112",
+                            "destination": "ตลาดชัชวาล"
+                        },
+                        {
+                            "code": "W113",
+                            "destination": "วัดลาดสนุ่น"
+                        },
+                        {
+                            "code": "W114",
+                            "destination": "ม.เรือนสุข"
+                        },
+                        {
+                            "code": "W115",
+                            "destination": "ม.ธัญพร"
+                        },
+                        {
+                            "code": "W116",
+                            "destination": "ม.พรพิสาร 6"
+                        },
+                        {
+                            "code": "W117",
+                            "destination": "ศาลาคลอง 6"
+                        },
+                        {
+                            "code": "W118",
+                            "destination": "ม.พรพิมาน"
+                        },
+                        {
+                            "code": "W119",
+                            "destination": "ม.ฟ้ารังสิต"
+                        },
+                        {
+                            "code": "W120",
+                            "destination": "สะพานคลอง 4"
+                        },
+                        {
+                            "code": "W121",
+                            "destination": "วัดเขียนเขต"
+                        },
+                        {
+                            "code": "W122",
+                            "destination": "การไฟฟ้า"
+                        },
+                        {
+                            "code": "W123",
+                            "destination": "ม.วรุณพร"
+                        },
+                        {
+                            "code": "W124",
+                            "destination": "ม.อยู่เจริญ"
+                        },
+                        {
+                            "code": "W125",
+                            "destination": "ม.สีวลี"
+                        },
+                        {
+                            "code": "W126",
+                            "destination": "ซ.สะอาด"
+                        },
+                        {
+                            "code": "W127",
+                            "destination": "สะพานคลอง2"
+                        },
+                        {
+                            "code": "W128",
+                            "destination": "ม.ฟ้าลากูน"
+                        },
+                        {
+                            "code": "W129",
+                            "destination": "ร.ร.แก้วสว่าง"
+                        },
+                        {
+                            "code": "W130",
+                            "destination": "ปั๊มน้ำมันบางจาก"
+                        },
+                        {
+                            "code": "W131",
+                            "destination": "สะพานคลอง 1"
+                        },
+                        {
+                            "code": "W132",
+                            "destination": "สะพานวัดหัตถสารเกษตร"
+                        },
+                        {
+                            "code": "W133",
+                            "destination": "คอกสุนัขมารวย"
+                        },
+                        {
+                            "code": "W134",
+                            "destination": "สะพานคลอง 4 คลองหลวง"
+                        },
+                        {
+                            "code": "W135",
+                            "destination": "ม.พฤกษา 11-9-12-13"
+                        },
+                        {
+                            "code": "W136",
+                            "destination": "ม.ราชพฤก"
+                        },
+                        {
+                            "code": "W137",
+                            "destination": "เทศบาลคลอง 3"
+                        },
+                        {
+                            "code": "W138",
+                            "destination": "เทศบาลคลอง 2"
+                        },
+                        {
+                            "code": "W139",
+                            "destination": "ม.ฟ้าคลองหลวง"
+                        },
+                        {
+                            "code": "W140",
+                            "destination": "ซ.เหมือนฝัน"
+                        },
+                        {
+                            "code": "W141",
+                            "destination": "วัดบางเตย"
+                        },
+                        {
+                            "code": "W142",
+                            "destination": "คลองเกาะใหม่"
+                        },
+                        {
+                            "code": "W143",
+                            "destination": "ม.กฤษณา"
+                        },
+                        {
+                            "code": "W144",
+                            "destination": "ปั๊มน้ำมัน ESSO เจริญสุข"
+                        },
+                        {
+                            "code": "W145",
+                            "destination": "ม.ฉัตรไพลิน"
+                        },
+                        {
+                            "code": "W146",
+                            "destination": "ม.เฟื่องฟ้า"
+                        },
+                        {
+                            "code": "W147",
+                            "destination": "ปากทางวัดเจดีย์หอย"
+                        },
+                        {
+                            "code": "W148",
+                            "destination": "ปั๊มบางจาก"
+                        },
+                        {
+                            "code": "W149",
+                            "destination": "หน้าขนส่ง"
+                        },
+                        {
+                            "code": "W150",
+                            "destination": "ป้ายบึงใหญ่"
+                        },
+                        {
+                            "code": "W151",
+                            "destination": "ร.พ.ปทุมเวช"
+                        },
+                        {
+                            "code": "W157",
+                            "destination": "ไวท์เฮ้าส์"
+                        },
+                        {
+                            "code": "W170",
+                            "destination": "อยุธยาซ้าย"
+                        },
+                        {
+                            "code": "W171",
+                            "destination": "วัดไชยวัฒนาราม"
+                        },
+                        {
+                            "code": "W172",
+                            "destination": "วัดกษัตรา"
+                        },
+                        {
+                            "code": "W174",
+                            "destination": "อยุธยาขวา"
+                        },
+                        {
+                            "code": "W175",
+                            "destination": "สะพานหัวรอ"
+                        },
+                        {
+                            "code": "W176",
+                            "destination": "หน้าตลาดเจ้าพรหม"
+                        },
+                        {
+                            "code": "W177",
+                            "destination": "ร้านข้าวต้มกำลังภายใน"
+                        },
+                        {
+                            "code": "W178",
+                            "destination": "แขวงการทาง"
+                        },
+                        {
+                            "code": "W179",
+                            "destination": "เจดีย์สามปลื้ม"
+                        },
+                        {
+                            "code": "W180",
+                            "destination": "การเคหะ"
+                        },
+                        {
+                            "code": "W181",
+                            "destination": "ซ.บุญชอบ"
+                        },
+                        {
+                            "code": "W182",
+                            "destination": "แยกวัดพระญาติ"
+                        },
+                        {
+                            "code": "W183",
+                            "destination": "ตรงข้าม รพ.ราชธานี"
+                        },
+                        {
+                            "code": "W186",
+                            "destination": "วัดบ้านหว้า"
+                        },
+                        {
+                            "code": "W188",
+                            "destination": "ม.วารุณี"
+                        },
+                        {
+                            "code": "W189",
+                            "destination": "ด่านเก็บเงินบางปะอิน"
+                        },
+                        {
+                            "code": "W190",
+                            "destination": "ศาลาสุเหร่า"
+                        },
+                        {
+                            "code": "W191",
+                            "destination": "คลังสินค้า"
+                        },
+                        {
+                            "code": "W192",
+                            "destination": "โรงงานกระดาษ"
+                        },
+                        {
+                            "code": "W193",
+                            "destination": "สะพานวัดเปรม"
+                        },
+                        {
+                            "code": "W194",
+                            "destination": "ธนาคาไทยพาณิชย์"
+                        },
+                        {
+                            "code": "W195",
+                            "destination": "วัดเซ"
+                        },
+                        {
+                            "code": "W196",
+                            "destination": "นิคมบางปะอิน"
+                        },
+                        {
+                            "code": "W197",
+                            "destination": "ม.บางปะอินโฮมทาวน์"
+                        },
+                        {
+                            "code": "W198",
+                            "destination": "ปั๊มเซลล์"
+                        },
+                        {
+                            "code": "W199",
+                            "destination": "คลองพุทธา"
+                        },
+                        {
+                            "code": "W200",
+                            "destination": "อินโดไทย"
+                        },
+                        {
+                            "code": "W201",
+                            "destination": "แยกบางปะอิน"
+                        },
+                        {
+                            "code": "W202",
+                            "destination": "แยกวังน้อย"
+                        },
+                        {
+                            "code": "W203",
+                            "destination": "ม.เจษฎา 8"
+                        },
+                        {
+                            "code": "W204",
+                            "destination": "ม.เจษฎา 7"
+                        },
+                        {
+                            "code": "W205",
+                            "destination": "ม.เจษฎา 6"
+                        },
+                        {
+                            "code": "W206",
+                            "destination": "ม.เจษฎา 5"
+                        },
+                        {
+                            "code": "W208",
+                            "destination": "ธ.กสิกรไทยพระอินทร์"
+                        },
+                        {
+                            "code": "W209",
+                            "destination": "ร.ร.เสริมมิตร"
+                        },
+                        {
+                            "code": "W210",
+                            "destination": "เคหะคลองหลวง"
+                        },
+                        {
+                            "code": "W212",
+                            "destination": "คอนโดพรอนันต์"
+                        },
+                        {
+                            "code": "W213",
+                            "destination": "หน้าสวนเกษตร"
+                        },
+                        {
+                            "code": "W214",
+                            "destination": "ม.นครชัย 2"
+                        },
+                        {
+                            "code": "W215",
+                            "destination": "ร.ร.ยิ่งยศ"
+                        },
+                        {
+                            "code": "W216",
+                            "destination": "วิลล่า"
+                        },
+                        {
+                            "code": "W217",
+                            "destination": "เอพลัสซุปเปอร์มาเก็ด"
+                        },
+                        {
+                            "code": "W221",
+                            "destination": "ม.บดถ."
+                        },
+                        {
+                            "code": "W222",
+                            "destination": "บ้านวัง"
+                        },
+                        {
+                            "code": "W223",
+                            "destination": "วัดพลับ"
+                        },
+                        {
+                            "code": "W224",
+                            "destination": "ร.ร.ศาลาพัน"
+                        },
+                        {
+                            "code": "W225",
+                            "destination": "แฟลตตำรวจ"
+                        },
+                        {
+                            "code": "W226",
+                            "destination": "ศาลาคลองเปรม 1"
+                        },
+                        {
+                            "code": "W227",
+                            "destination": "รามอินทรา กม.5"
+                        },
+                        {
+                            "code": "W228",
+                            "destination": "เมืองเอก"
+                        },
+                        {
+                            "code": "W229",
+                            "destination": "ตลาดมีนบุรี"
+                        },
+                        {
+                            "code": "W230",
+                            "destination": "รามอินทรา"
+                        },
+                        {
+                            "code": "W231",
+                            "destination": "ม.ดวงแก้ว"
+                        },
+                        {
+                            "code": "W232",
+                            "destination": "ม.มณีพิมาน"
+                        },
+                        {
+                            "code": "W233",
+                            "destination": "ม.วรุณี"
+                        },
+                        {
+                            "code": "W234",
+                            "destination": "ม.วารุณี"
+                        },
+                        {
+                            "code": "W235",
+                            "destination": "วัดจันทร์กระพ้อ"
+                        },
+                        {
+                            "code": "W236",
+                            "destination": "โลตัส คลอง7"
+                        },
+                        {
+                            "code": "W237",
+                            "destination": "ศาลาคลอง 7"
+                        },
+                        {
+                            "code": "W238",
+                            "destination": "บ้านเอื้ออาทร ซ.มิตซูบิชิ"
+                        },
+                        {
+                            "code": "W239",
+                            "destination": "คลองหลวง คลอง7"
+                        },
+                        {
+                            "code": "W240",
+                            "destination": "ตลาดกรมชลประทาน"
+                        },
+                        {
+                            "code": "W241",
+                            "destination": "ศาลาพัน"
+                        },
+                        {
+                            "code": "W242",
+                            "destination": "ซ.เปียร์นนท์ คลอง3"
+                        },
+                        {
+                            "code": "W243",
+                            "destination": "ม.ประภาวรรณ"
+                        },
+                        {
+                            "code": "W244",
+                            "destination": "สุวินทวงศ์"
+                        },
+                        {
+                            "code": "W245",
+                            "destination": "สะพานบ้านโพธิ์"
+                        },
+                        {
+                            "code": "W246",
+                            "destination": "โรงงานเค"
+                        },
+                        {
+                            "code": "W247",
+                            "destination": "ม.แพรมาพร"
+                        },
+                        {
+                            "code": "W248",
+                            "destination": "ธัญญบุรี คลอง1"
+                        },
+                        {
+                            "code": "W249",
+                            "destination": "ธัญญบุรี คลอง2"
+                        },
+                        {
+                            "code": "W250",
+                            "destination": "ธัญญบุรี คลอง3"
+                        },
+                        {
+                            "code": "W251",
+                            "destination": "ธัญญบุรี คลอง4"
+                        },
+                        {
+                            "code": "W252",
+                            "destination": "ธัญญบุรี คลอง5"
+                        },
+                        {
+                            "code": "W253",
+                            "destination": "ธัญญบุรี คลอง6"
+                        },
+                        {
+                            "code": "W254",
+                            "destination": "ธัญญบุรี คลอง7"
+                        },
+                        {
+                            "code": "W255",
+                            "destination": "ธัญญบุรี คลอง8"
+                        },
+                        {
+                            "code": "W256",
+                            "destination": "ม.สไมล์แลนด์แอนด์เฮ้าส์"
+                        },
+                        {
+                            "code": "W257",
+                            "destination": "โรงพักคลอง 5"
+                        },
+                        {
+                            "code": "W258",
+                            "destination": "โรจนะประตู A"
+                        },
+                        {
+                            "code": "W259",
+                            "destination": "ธนาคารธนชาติ ตรงข้าม Big c คลอง4"
+                        },
+                        {
+                            "code": "W261",
+                            "destination": "ม.สรานคร"
+                        },
+                        {
+                            "code": "W263",
+                            "destination": "สน.ดอนเมือง"
+                        },
+                        {
+                            "code": "W264",
+                            "destination": "ไทยธานีซ.20"
+                        },
+                        {
+                            "code": "W265",
+                            "destination": "ตลาดนครทอง"
+                        },
+                        {
+                            "code": "W266",
+                            "destination": "ร.พ.กรุงไทย"
+                        },
+                        {
+                            "code": "W267",
+                            "destination": "ไทยธานี ซ.17"
+                        },
+                        {
+                            "code": "W268",
+                            "destination": "เล็กไซด์"
+                        },
+                        {
+                            "code": "W269",
+                            "destination": "มจร"
+                        },
+                        {
+                            "code": "W270",
+                            "destination": "ไทยธานี ซ.11"
+                        },
+                        {
+                            "code": "W271",
+                            "destination": "ซ.บรม 37 (บางพลัด)"
+                        },
+                        {
+                            "code": "W272",
+                            "destination": "อำเภอลำลูกกา"
+                        },
+                        {
+                            "code": "W273",
+                            "destination": "ไทยธานี ซ.9"
+                        },
+                        {
+                            "code": "W274",
+                            "destination": "ม.สมัคร"
+                        },
+                        {
+                            "code": "W275",
+                            "destination": "ไทยธานี ซ.21"
+                        },
+                        {
+                            "code": "W276",
+                            "destination": "ไทยธานี ซ.18"
+                        },
+                        {
+                            "code": "W277",
+                            "destination": "ไทยธานี ซ.15"
+                        },
+                        {
+                            "code": "W278",
+                            "destination": "หน้าบริษัทโคปาล ซ.41"
+                        },
+                        {
+                            "code": "W279",
+                            "destination": "ไทยธานี ซ.39"
+                        },
+                        {
+                            "code": "W280",
+                            "destination": "ไทยธานี ซ.10"
+                        },
+                        {
+                            "code": "W281",
+                            "destination": "ตรงข้าม ร.พ.ราชธานี"
+                        },
+                        {
+                            "code": "W282",
+                            "destination": "ม.ชนะธานี"
+                        },
+                        {
+                            "code": "W283",
+                            "destination": "ไทยธานี ซ.30"
+                        },
+                        {
+                            "code": "W284",
+                            "destination": "แยกอุทัย"
+                        },
+                        {
+                            "code": "W285",
+                            "destination": "ไทยธานี ซ31"
+                        },
+                        {
+                            "code": "W286",
+                            "destination": "วัดขนอน"
+                        },
+                        {
+                            "code": "W287",
+                            "destination": "ไทยธานี ซ.27"
+                        },
+                        {
+                            "code": "W288",
+                            "destination": "ซ.วัดดาวเรือง"
+                        },
+                        {
+                            "code": "W289",
+                            "destination": "ปากซอยราษฏร์พัฒนา (ซ.มีสทีน)"
+                        },
+                        {
+                            "code": "W290",
+                            "destination": "ม.ฟ้าปิยรมย์"
+                        },
+                        {
+                            "code": "W291",
+                            "destination": "วัดสายไหม"
+                        },
+                        {
+                            "code": "W292",
+                            "destination": "ม.พฤกษา B"
+                        },
+                        {
+                            "code": "W293",
+                            "destination": "ม.พฤกษา D"
+                        },
+                        {
+                            "code": "W294",
+                            "destination": "ม.ฐานมั่นคง"
+                        },
+                        {
+                            "code": "W295",
+                            "destination": "แพกรุงเก่า"
+                        },
+                        {
+                            "code": "W296",
+                            "destination": "ร.พ.สามโคก"
+                        },
+                        {
+                            "code": "W298",
+                            "destination": "ไทยธานี ซ.19"
+                        },
+                        {
+                            "code": "W299",
+                            "destination": "แยกมีนบุรี"
+                        },
+                        {
+                            "code": "W300",
+                            "destination": "ลำลูกกา คลอง 6"
+                        },
+                        {
+                            "code": "W302",
+                            "destination": "หน้าวัดโพธิ์นิ่ม"
+                        },
+                        {
+                            "code": "W303",
+                            "destination": "ตลาดไท"
+                        },
+                        {
+                            "code": "W304",
+                            "destination": "เดอะมอลล์บางกะปิ"
+                        },
+                        {
+                            "code": "W305",
+                            "destination": "ห้าแยกลาดพร้าว"
+                        },
+                        {
+                            "code": "W306",
+                            "destination": "รร.สวนกุหลาบ ปากเกร็ด"
+                        },
+                        {
+                            "code": "W307",
+                            "destination": "วัดดาวเรือง"
+                        },
+                        {
+                            "code": "W308",
+                            "destination": "ม.ถาวรวิลล่า"
+                        },
+                        {
+                            "code": "W309",
+                            "destination": "สะพานลอยชมฟ้า"
+                        },
+                        {
+                            "code": "W310",
+                            "destination": "ม.พงษ์ศิริ"
+                        },
+                        {
+                            "code": "W311",
+                            "destination": "สน.คลอง 5"
+                        },
+                        {
+                            "code": "W312",
+                            "destination": "ม.พฤกษาวิลล์"
+                        },
+                        {
+                            "code": "W313",
+                            "destination": "ม.ภัสสร1"
+                        },
+                        {
+                            "code": "W314",
+                            "destination": "ม.ภัสสร3"
+                        },
+                        {
+                            "code": "W315",
+                            "destination": "วัดสามัคคี"
+                        },
+                        {
+                            "code": "W316",
+                            "destination": "ปั๊มน้ำมัน ESSO"
+                        },
+                        {
+                            "code": "W317",
+                            "destination": "วัดบ่อทอง"
+                        },
+                        {
+                            "code": "W318",
+                            "destination": "ม.ทรัพย์มื่นแสน"
+                        },
+                        {
+                            "code": "W319",
+                            "destination": "วัดโพธิ์นิ่ม"
+                        },
+                        {
+                            "code": "W320",
+                            "destination": "ตรงข้าม Big Cอยุธยา"
+                        },
+                        {
+                            "code": "W321",
+                            "destination": "สะพานหัวเข้"
+                        },
+                        {
+                            "code": "W322",
+                            "destination": "หน้า ร.พ.พระนครศรีอยุธยา"
+                        },
+                        {
+                            "code": "W323",
+                            "destination": "ร.พ.ราชธานี"
+                        },
+                        {
+                            "code": "W324",
+                            "destination": "ศาลาตรงข้ามโลตัสอยุธยา"
+                        },
+                        {
+                            "code": "W325",
+                            "destination": "ร.พ.การุณเวช-อยุธยา"
+                        },
+                        {
+                            "code": "W326",
+                            "destination": "ม.พระปิ่นเกล้า"
+                        },
+                        {
+                            "code": "W327",
+                            "destination": "ม.คันทรีโฮม"
+                        },
+                        {
+                            "code": "W328",
+                            "destination": "ม.สินธิวาธานี2"
+                        },
+                        {
+                            "code": "W329",
+                            "destination": "ตลาดเอก"
+                        },
+                        {
+                            "code": "W330",
+                            "destination": "ไทยธานี ซ.36"
+                        },
+                        {
+                            "code": "W331",
+                            "destination": "ไทยธานี ซ.30"
+                        },
+                        {
+                            "code": "W332",
+                            "destination": "ไทยธานี ซ.20"
+                        },
+                        {
+                            "code": "W333",
+                            "destination": "ไทยธานี ซ.12"
+                        },
+                        {
+                            "code": "W334",
+                            "destination": "สระบุรี"
+                        },
+                        {
+                            "code": "W335",
+                            "destination": "NEC1"
+                        },
+                        {
+                            "code": "W336",
+                            "destination": "ไทยธานี ซ.13"
+                        },
+                        {
+                            "code": "W337",
+                            "destination": "แยกหนองแค"
+                        },
+                        {
+                            "code": "W338",
+                            "destination": "หน้า TOT หน้าเมือง"
+                        },
+                        {
+                            "code": "W339",
+                            "destination": "วัดประยูร"
+                        },
+                        {
+                            "code": "W340",
+                            "destination": "ไทยธานี ซ.25"
+                        },
+                        {
+                            "code": "W341",
+                            "destination": "สะพานลอยแกรนด์"
+                        },
+                        {
+                            "code": "W342",
+                            "destination": "โบ๊เบ๊รังสิต"
+                        },
+                        {
+                            "code": "W343",
+                            "destination": "ม.ลาวิลล่า"
+                        },
+                        {
+                            "code": "W344",
+                            "destination": "ธัญบุรีคลอง3 สะพานลอยโรงเรียนโชคชัย"
+                        },
+                        {
+                            "code": "W345",
+                            "destination": "คลองหลวง คลอง1"
+                        },
+                        {
+                            "code": "W356",
+                            "destination": "ถนนสีขาว (ทางเข้าเทศบาลท่าโขลง)"
+                        },
+                        {
+                            "code": "W357",
+                            "destination": "รพ.ภัทร-ธนบุรี"
+                        },
+                        {
+                            "code": "W358",
+                            "destination": "ซ.คุณพระ"
+                        },
+                        {
+                            "code": "W359",
+                            "destination": "สะพานลอยแมนฮัตตั้น"
+                        }
+                    ];
+
+                    DDL_emp_no = [
+                        {
+                            "Emp_No": "0001002"
+                        },
+                        {
+                            "Emp_No": "0001003"
+                        },
+                        {
+                            "Emp_No": "0001006"
+                        },
+                        {
+                            "Emp_No": "0003003"
+                        },
+                        {
+                            "Emp_No": "0003005"
+                        },
+                        {
+                            "Emp_No": "0003009"
+                        },
+                        {
+                            "Emp_No": "0003015"
+                        },
+                        {
+                            "Emp_No": "0003028"
+                        },
+                        {
+                            "Emp_No": "0003029"
+                        },
+                        {
+                            "Emp_No": "0003033"
+                        },
+                        {
+                            "Emp_No": "0003035"
+                        },
+                        {
+                            "Emp_No": "0003038"
+                        },
+                        {
+                            "Emp_No": "0004002"
+                        },
+                        {
+                            "Emp_No": "0005002"
+                        },
+                        {
+                            "Emp_No": "0005004"
+                        },
+                        {
+                            "Emp_No": "0006072"
+                        },
+                        {
+                            "Emp_No": "0007008"
+                        },
+                        {
+                            "Emp_No": "0008004"
+                        },
+                        {
+                            "Emp_No": "0009001"
+                        },
+                        {
+                            "Emp_No": "0010003"
+                        },
+                        {
+                            "Emp_No": "0206001"
+                        },
+                        {
+                            "Emp_No": "0210003"
+                        },
+                        {
+                            "Emp_No": "0212002"
+                        },
+                        {
+                            "Emp_No": "0212003"
+                        },
+                        {
+                            "Emp_No": "0301012"
+                        },
+                        {
+                            "Emp_No": "0302002"
+                        },
+                        {
+                            "Emp_No": "0403002"
+                        },
+                        {
+                            "Emp_No": "0403003"
+                        },
+                        {
+                            "Emp_No": "0403008"
+                        },
+                        {
+                            "Emp_No": "0404002"
+                        },
+                        {
+                            "Emp_No": "0407001"
+                        },
+                        {
+                            "Emp_No": "0407010"
+                        },
+                        {
+                            "Emp_No": "0411001"
+                        },
+                        {
+                            "Emp_No": "0411002"
+                        },
+                        {
+                            "Emp_No": "0501001"
+                        },
+                        {
+                            "Emp_No": "0503014"
+                        },
+                        {
+                            "Emp_No": "0503020"
+                        },
+                        {
+                            "Emp_No": "0503024"
+                        },
+                        {
+                            "Emp_No": "0506004"
+                        },
+                        {
+                            "Emp_No": "0507002"
+                        },
+                        {
+                            "Emp_No": "0508002"
+                        },
+                        {
+                            "Emp_No": "0510010"
+                        },
+                        {
+                            "Emp_No": "0510011"
+                        },
+                        {
+                            "Emp_No": "0510020"
+                        },
+                        {
+                            "Emp_No": "0510021"
+                        },
+                        {
+                            "Emp_No": "0510028"
+                        },
+                        {
+                            "Emp_No": "0601002"
+                        },
+                        {
+                            "Emp_No": "0601006"
+                        },
+                        {
+                            "Emp_No": "0601009"
+                        },
+                        {
+                            "Emp_No": "0601010"
+                        },
+                        {
+                            "Emp_No": "0601011"
+                        },
+                        {
+                            "Emp_No": "0601016"
+                        },
+                        {
+                            "Emp_No": "0601017"
+                        },
+                        {
+                            "Emp_No": "0601026"
+                        },
+                        {
+                            "Emp_No": "0601031"
+                        },
+                        {
+                            "Emp_No": "0601032"
+                        },
+                        {
+                            "Emp_No": "0601034"
+                        },
+                        {
+                            "Emp_No": "0603002"
+                        },
+                        {
+                            "Emp_No": "0603008"
+                        },
+                        {
+                            "Emp_No": "0603009"
+                        },
+                        {
+                            "Emp_No": "0603011"
+                        },
+                        {
+                            "Emp_No": "0603022"
+                        },
+                        {
+                            "Emp_No": "0604003"
+                        },
+                        {
+                            "Emp_No": "0605001"
+                        },
+                        {
+                            "Emp_No": "0606001"
+                        },
+                        {
+                            "Emp_No": "0609008"
+                        },
+                        {
+                            "Emp_No": "0612002"
+                        },
+                        {
+                            "Emp_No": "0702004"
+                        },
+                        {
+                            "Emp_No": "0704005"
+                        },
+                        {
+                            "Emp_No": "0704009"
+                        },
+                        {
+                            "Emp_No": "0706003"
+                        },
+                        {
+                            "Emp_No": "0707002"
+                        },
+                        {
+                            "Emp_No": "0801003"
+                        },
+                        {
+                            "Emp_No": "0801009"
+                        },
+                        {
+                            "Emp_No": "0801012"
+                        },
+                        {
+                            "Emp_No": "0801017"
+                        },
+                        {
+                            "Emp_No": "0801020"
+                        },
+                        {
+                            "Emp_No": "0801022"
+                        },
+                        {
+                            "Emp_No": "0801023"
+                        },
+                        {
+                            "Emp_No": "0801024"
+                        },
+                        {
+                            "Emp_No": "0809007"
+                        },
+                        {
+                            "Emp_No": "0809008"
+                        },
+                        {
+                            "Emp_No": "0809010"
+                        },
+                        {
+                            "Emp_No": "0912001"
+                        },
+                        {
+                            "Emp_No": "1002002"
+                        },
+                        {
+                            "Emp_No": "1003002"
+                        },
+                        {
+                            "Emp_No": "1004001"
+                        },
+                        {
+                            "Emp_No": "1004009"
+                        },
+                        {
+                            "Emp_No": "1004015"
+                        },
+                        {
+                            "Emp_No": "1004017"
+                        },
+                        {
+                            "Emp_No": "1004027"
+                        },
+                        {
+                            "Emp_No": "1004028"
+                        },
+                        {
+                            "Emp_No": "1004033"
+                        },
+                        {
+                            "Emp_No": "1008002"
+                        },
+                        {
+                            "Emp_No": "1012004"
+                        },
+                        {
+                            "Emp_No": "1012005"
+                        },
+                        {
+                            "Emp_No": "1012010"
+                        },
+                        {
+                            "Emp_No": "1102001"
+                        },
+                        {
+                            "Emp_No": "1102005"
+                        },
+                        {
+                            "Emp_No": "1103001"
+                        },
+                        {
+                            "Emp_No": "1103003"
+                        },
+                        {
+                            "Emp_No": "1103005"
+                        },
+                        {
+                            "Emp_No": "1104003"
+                        },
+                        {
+                            "Emp_No": "1105002"
+                        },
+                        {
+                            "Emp_No": "1107015"
+                        },
+                        {
+                            "Emp_No": "1107016"
+                        },
+                        {
+                            "Emp_No": "1107018"
+                        },
+                        {
+                            "Emp_No": "1107019"
+                        },
+                        {
+                            "Emp_No": "1107028"
+                        },
+                        {
+                            "Emp_No": "1107029"
+                        },
+                        {
+                            "Emp_No": "1107030"
+                        },
+                        {
+                            "Emp_No": "1107033"
+                        },
+                        {
+                            "Emp_No": "1107043"
+                        },
+                        {
+                            "Emp_No": "1107049"
+                        },
+                        {
+                            "Emp_No": "1107051"
+                        },
+                        {
+                            "Emp_No": "1108004"
+                        },
+                        {
+                            "Emp_No": "1108006"
+                        },
+                        {
+                            "Emp_No": "1108007"
+                        },
+                        {
+                            "Emp_No": "1108038"
+                        },
+                        {
+                            "Emp_No": "1108047"
+                        },
+                        {
+                            "Emp_No": "1108052"
+                        },
+                        {
+                            "Emp_No": "1108058"
+                        },
+                        {
+                            "Emp_No": "1108061"
+                        },
+                        {
+                            "Emp_No": "1108065"
+                        },
+                        {
+                            "Emp_No": "1110017"
+                        },
+                        {
+                            "Emp_No": "1110021"
+                        },
+                        {
+                            "Emp_No": "1110031"
+                        },
+                        {
+                            "Emp_No": "1110034"
+                        },
+                        {
+                            "Emp_No": "1110036"
+                        },
+                        {
+                            "Emp_No": "1110039"
+                        },
+                        {
+                            "Emp_No": "1110048"
+                        },
+                        {
+                            "Emp_No": "1204001"
+                        },
+                        {
+                            "Emp_No": "1204002"
+                        },
+                        {
+                            "Emp_No": "1204003"
+                        },
+                        {
+                            "Emp_No": "1204014"
+                        },
+                        {
+                            "Emp_No": "1204020"
+                        },
+                        {
+                            "Emp_No": "1204024"
+                        },
+                        {
+                            "Emp_No": "1204032"
+                        },
+                        {
+                            "Emp_No": "1204034"
+                        },
+                        {
+                            "Emp_No": "1204035"
+                        },
+                        {
+                            "Emp_No": "1204042"
+                        },
+                        {
+                            "Emp_No": "1205010"
+                        },
+                        {
+                            "Emp_No": "1206003"
+                        },
+                        {
+                            "Emp_No": "1206008"
+                        },
+                        {
+                            "Emp_No": "1206010"
+                        },
+                        {
+                            "Emp_No": "1207001"
+                        },
+                        {
+                            "Emp_No": "1207003"
+                        },
+                        {
+                            "Emp_No": "1207006"
+                        },
+                        {
+                            "Emp_No": "1207013"
+                        },
+                        {
+                            "Emp_No": "1207016"
+                        },
+                        {
+                            "Emp_No": "1208004"
+                        },
+                        {
+                            "Emp_No": "1209002"
+                        },
+                        {
+                            "Emp_No": "1211001"
+                        },
+                        {
+                            "Emp_No": "1211015"
+                        },
+                        {
+                            "Emp_No": "1212001"
+                        },
+                        {
+                            "Emp_No": "1212007"
+                        },
+                        {
+                            "Emp_No": "1212011"
+                        },
+                        {
+                            "Emp_No": "1212016"
+                        },
+                        {
+                            "Emp_No": "1212022"
+                        },
+                        {
+                            "Emp_No": "1302001"
+                        },
+                        {
+                            "Emp_No": "1302002"
+                        },
+                        {
+                            "Emp_No": "1302003"
+                        },
+                        {
+                            "Emp_No": "1302006"
+                        },
+                        {
+                            "Emp_No": "1303001"
+                        },
+                        {
+                            "Emp_No": "1304003"
+                        },
+                        {
+                            "Emp_No": "1304007"
+                        },
+                        {
+                            "Emp_No": "1304008"
+                        },
+                        {
+                            "Emp_No": "1304015"
+                        },
+                        {
+                            "Emp_No": "1304024"
+                        },
+                        {
+                            "Emp_No": "1305002"
+                        },
+                        {
+                            "Emp_No": "1308001"
+                        },
+                        {
+                            "Emp_No": "1308005"
+                        },
+                        {
+                            "Emp_No": "1310004"
+                        },
+                        {
+                            "Emp_No": "1310015"
+                        },
+                        {
+                            "Emp_No": "1311003"
+                        },
+                        {
+                            "Emp_No": "1311019"
+                        },
+                        {
+                            "Emp_No": "1401002"
+                        },
+                        {
+                            "Emp_No": "1401009"
+                        },
+                        {
+                            "Emp_No": "1401029"
+                        },
+                        {
+                            "Emp_No": "1402003"
+                        },
+                        {
+                            "Emp_No": "1402004"
+                        },
+                        {
+                            "Emp_No": "1402006"
+                        },
+                        {
+                            "Emp_No": "1402010"
+                        },
+                        {
+                            "Emp_No": "1402012"
+                        },
+                        {
+                            "Emp_No": "1402013"
+                        },
+                        {
+                            "Emp_No": "1402018"
+                        },
+                        {
+                            "Emp_No": "1402020"
+                        },
+                        {
+                            "Emp_No": "1402021"
+                        },
+                        {
+                            "Emp_No": "1402029"
+                        },
+                        {
+                            "Emp_No": "1402030"
+                        },
+                        {
+                            "Emp_No": "1403001"
+                        },
+                        {
+                            "Emp_No": "1404001"
+                        },
+                        {
+                            "Emp_No": "1405001"
+                        },
+                        {
+                            "Emp_No": "1405003"
+                        },
+                        {
+                            "Emp_No": "1405006"
+                        },
+                        {
+                            "Emp_No": "1405011"
+                        },
+                        {
+                            "Emp_No": "1405012"
+                        },
+                        {
+                            "Emp_No": "1405014"
+                        },
+                        {
+                            "Emp_No": "1407009"
+                        },
+                        {
+                            "Emp_No": "1407014"
+                        },
+                        {
+                            "Emp_No": "1407021"
+                        },
+                        {
+                            "Emp_No": "1407025"
+                        },
+                        {
+                            "Emp_No": "1407026"
+                        },
+                        {
+                            "Emp_No": "1407034"
+                        },
+                        {
+                            "Emp_No": "1407038"
+                        },
+                        {
+                            "Emp_No": "1407042"
+                        },
+                        {
+                            "Emp_No": "1407044"
+                        },
+                        {
+                            "Emp_No": "1407045"
+                        },
+                        {
+                            "Emp_No": "1407050"
+                        },
+                        {
+                            "Emp_No": "1408002"
+                        },
+                        {
+                            "Emp_No": "1408003"
+                        },
+                        {
+                            "Emp_No": "1409002"
+                        },
+                        {
+                            "Emp_No": "1409003"
+                        },
+                        {
+                            "Emp_No": "1409005"
+                        },
+                        {
+                            "Emp_No": "1409007"
+                        },
+                        {
+                            "Emp_No": "1409009"
+                        },
+                        {
+                            "Emp_No": "1409020"
+                        },
+                        {
+                            "Emp_No": "1409022"
+                        },
+                        {
+                            "Emp_No": "1409040"
+                        },
+                        {
+                            "Emp_No": "1409049"
+                        },
+                        {
+                            "Emp_No": "1409061"
+                        },
+                        {
+                            "Emp_No": "1409063"
+                        },
+                        {
+                            "Emp_No": "1410012"
+                        },
+                        {
+                            "Emp_No": "1410017"
+                        },
+                        {
+                            "Emp_No": "1411005"
+                        },
+                        {
+                            "Emp_No": "1411017"
+                        },
+                        {
+                            "Emp_No": "1411024"
+                        },
+                        {
+                            "Emp_No": "1411028"
+                        },
+                        {
+                            "Emp_No": "1411030"
+                        },
+                        {
+                            "Emp_No": "1411032"
+                        },
+                        {
+                            "Emp_No": "1411033"
+                        },
+                        {
+                            "Emp_No": "1412001"
+                        },
+                        {
+                            "Emp_No": "1502003"
+                        },
+                        {
+                            "Emp_No": "1502004"
+                        },
+                        {
+                            "Emp_No": "1502013"
+                        },
+                        {
+                            "Emp_No": "1502015"
+                        },
+                        {
+                            "Emp_No": "1502021"
+                        },
+                        {
+                            "Emp_No": "1502025"
+                        },
+                        {
+                            "Emp_No": "1502027"
+                        },
+                        {
+                            "Emp_No": "1502032"
+                        },
+                        {
+                            "Emp_No": "1502041"
+                        },
+                        {
+                            "Emp_No": "1502042"
+                        },
+                        {
+                            "Emp_No": "1504005"
+                        },
+                        {
+                            "Emp_No": "1505010"
+                        },
+                        {
+                            "Emp_No": "1505012"
+                        },
+                        {
+                            "Emp_No": "1505013"
+                        },
+                        {
+                            "Emp_No": "1506001"
+                        },
+                        {
+                            "Emp_No": "1506004"
+                        },
+                        {
+                            "Emp_No": "1506011"
+                        },
+                        {
+                            "Emp_No": "1506014"
+                        },
+                        {
+                            "Emp_No": "1506016"
+                        },
+                        {
+                            "Emp_No": "1507009"
+                        },
+                        {
+                            "Emp_No": "1507021"
+                        },
+                        {
+                            "Emp_No": "1508002"
+                        },
+                        {
+                            "Emp_No": "1508006"
+                        },
+                        {
+                            "Emp_No": "1510003"
+                        },
+                        {
+                            "Emp_No": "1510009"
+                        },
+                        {
+                            "Emp_No": "1602003"
+                        },
+                        {
+                            "Emp_No": "1602005"
+                        },
+                        {
+                            "Emp_No": "1602011"
+                        },
+                        {
+                            "Emp_No": "1603001"
+                        },
+                        {
+                            "Emp_No": "1604013"
+                        },
+                        {
+                            "Emp_No": "1604019"
+                        },
+                        {
+                            "Emp_No": "1605006"
+                        },
+                        {
+                            "Emp_No": "1605011"
+                        },
+                        {
+                            "Emp_No": "1607009"
+                        },
+                        {
+                            "Emp_No": "1607017"
+                        },
+                        {
+                            "Emp_No": "1608003"
+                        },
+                        {
+                            "Emp_No": "1608005"
+                        },
+                        {
+                            "Emp_No": "1610001"
+                        },
+                        {
+                            "Emp_No": "1610006"
+                        },
+                        {
+                            "Emp_No": "1610007"
+                        },
+                        {
+                            "Emp_No": "1612001"
+                        },
+                        {
+                            "Emp_No": "1612002"
+                        },
+                        {
+                            "Emp_No": "1702007"
+                        },
+                        {
+                            "Emp_No": "1704002"
+                        },
+                        {
+                            "Emp_No": "1704003"
+                        },
+                        {
+                            "Emp_No": "1704004"
+                        },
+                        {
+                            "Emp_No": "1705010"
+                        },
+                        {
+                            "Emp_No": "1705017"
+                        },
+                        {
+                            "Emp_No": "1705025"
+                        },
+                        {
+                            "Emp_No": "1706001"
+                        },
+                        {
+                            "Emp_No": "1706002"
+                        },
+                        {
+                            "Emp_No": "1708006"
+                        },
+                        {
+                            "Emp_No": "1708008"
+                        },
+                        {
+                            "Emp_No": "1708015"
+                        },
+                        {
+                            "Emp_No": "1708018"
+                        },
+                        {
+                            "Emp_No": "1708019"
+                        },
+                        {
+                            "Emp_No": "1709005"
+                        },
+                        {
+                            "Emp_No": "1709015"
+                        },
+                        {
+                            "Emp_No": "1709017"
+                        },
+                        {
+                            "Emp_No": "1709026"
+                        },
+                        {
+                            "Emp_No": "1709029"
+                        },
+                        {
+                            "Emp_No": "1709032"
+                        },
+                        {
+                            "Emp_No": "1709038"
+                        },
+                        {
+                            "Emp_No": "1710002"
+                        },
+                        {
+                            "Emp_No": "1712002"
+                        },
+                        {
+                            "Emp_No": "1801001"
+                        },
+                        {
+                            "Emp_No": "1801002"
+                        },
+                        {
+                            "Emp_No": "1801018"
+                        },
+                        {
+                            "Emp_No": "1801019"
+                        },
+                        {
+                            "Emp_No": "1801036"
+                        },
+                        {
+                            "Emp_No": "1801051"
+                        },
+                        {
+                            "Emp_No": "1802008"
+                        },
+                        {
+                            "Emp_No": "1802016"
+                        },
+                        {
+                            "Emp_No": "1802017"
+                        },
+                        {
+                            "Emp_No": "1802032"
+                        },
+                        {
+                            "Emp_No": "1802036"
+                        },
+                        {
+                            "Emp_No": "1803002"
+                        },
+                        {
+                            "Emp_No": "1804004"
+                        },
+                        {
+                            "Emp_No": "1804005"
+                        },
+                        {
+                            "Emp_No": "1804007"
+                        },
+                        {
+                            "Emp_No": "1804008"
+                        },
+                        {
+                            "Emp_No": "1804010"
+                        },
+                        {
+                            "Emp_No": "1804016"
+                        },
+                        {
+                            "Emp_No": "1805006"
+                        },
+                        {
+                            "Emp_No": "1805007"
+                        },
+                        {
+                            "Emp_No": "1805008"
+                        },
+                        {
+                            "Emp_No": "1805009"
+                        },
+                        {
+                            "Emp_No": "1805014"
+                        },
+                        {
+                            "Emp_No": "1805016"
+                        },
+                        {
+                            "Emp_No": "1807003"
+                        },
+                        {
+                            "Emp_No": "1807005"
+                        },
+                        {
+                            "Emp_No": "1808002"
+                        },
+                        {
+                            "Emp_No": "1808008"
+                        },
+                        {
+                            "Emp_No": "1808015"
+                        },
+                        {
+                            "Emp_No": "1808017"
+                        },
+                        {
+                            "Emp_No": "1810003"
+                        },
+                        {
+                            "Emp_No": "1810004"
+                        },
+                        {
+                            "Emp_No": "1810005"
+                        },
+                        {
+                            "Emp_No": "1810006"
+                        },
+                        {
+                            "Emp_No": "1810007"
+                        },
+                        {
+                            "Emp_No": "1811002"
+                        },
+                        {
+                            "Emp_No": "1901008"
+                        },
+                        {
+                            "Emp_No": "1901009"
+                        },
+                        {
+                            "Emp_No": "1901011"
+                        },
+                        {
+                            "Emp_No": "1901021"
+                        },
+                        {
+                            "Emp_No": "1902002"
+                        },
+                        {
+                            "Emp_No": "1902003"
+                        },
+                        {
+                            "Emp_No": "1904006"
+                        },
+                        {
+                            "Emp_No": "1906001"
+                        },
+                        {
+                            "Emp_No": "1907001"
+                        },
+                        {
+                            "Emp_No": "1908001"
+                        },
+                        {
+                            "Emp_No": "1908002"
+                        },
+                        {
+                            "Emp_No": "1908007"
+                        },
+                        {
+                            "Emp_No": "1909002"
+                        },
+                        {
+                            "Emp_No": "1909003"
+                        },
+                        {
+                            "Emp_No": "1910001"
+                        },
+                        {
+                            "Emp_No": "1912002"
+                        },
+                        {
+                            "Emp_No": "1912005"
+                        },
+                        {
+                            "Emp_No": "2003001"
+                        },
+                        {
+                            "Emp_No": "2003002"
+                        },
+                        {
+                            "Emp_No": "2005001"
+                        },
+                        {
+                            "Emp_No": "2101001"
+                        },
+                        {
+                            "Emp_No": "2110001"
+                        },
+                        {
+                            "Emp_No": "2112001"
+                        },
+                        {
+                            "Emp_No": "2112002"
+                        },
+                        {
+                            "Emp_No": "2112003"
+                        },
+                        {
+                            "Emp_No": "2112007"
+                        },
+                        {
+                            "Emp_No": "2112008"
+                        },
+                        {
+                            "Emp_No": "2112011"
+                        },
+                        {
+                            "Emp_No": "2112015"
+                        },
+                        {
+                            "Emp_No": "2112016"
+                        },
+                        {
+                            "Emp_No": "2201001"
+                        },
+                        {
+                            "Emp_No": "2204001"
+                        },
+                        {
+                            "Emp_No": "2204003"
+                        },
+                        {
+                            "Emp_No": "2204006"
+                        },
+                        {
+                            "Emp_No": "2205001"
+                        },
+                        {
+                            "Emp_No": "2206003"
+                        },
+                        {
+                            "Emp_No": "2206005"
+                        },
+                        {
+                            "Emp_No": "2206006"
+                        },
+                        {
+                            "Emp_No": "2206007"
+                        },
+                        {
+                            "Emp_No": "2206008"
+                        },
+                        {
+                            "Emp_No": "2206010"
+                        },
+                        {
+                            "Emp_No": "2206011"
+                        },
+                        {
+                            "Emp_No": "2206012"
+                        },
+                        {
+                            "Emp_No": "2206014"
+                        },
+                        {
+                            "Emp_No": "2207001"
+                        },
+                        {
+                            "Emp_No": "2207002"
+                        },
+                        {
+                            "Emp_No": "2207003"
+                        },
+                        {
+                            "Emp_No": "2207004"
+                        },
+                        {
+                            "Emp_No": "2207005"
+                        },
+                        {
+                            "Emp_No": "2207006"
+                        },
+                        {
+                            "Emp_No": "2207008"
+                        },
+                        {
+                            "Emp_No": "2207009"
+                        },
+                        {
+                            "Emp_No": "2207010"
+                        },
+                        {
+                            "Emp_No": "2209001"
+                        },
+                        {
+                            "Emp_No": "2209002"
+                        },
+                        {
+                            "Emp_No": "2209008"
+                        },
+                        {
+                            "Emp_No": "2209009"
+                        },
+                        {
+                            "Emp_No": "2209011"
+                        },
+                        {
+                            "Emp_No": "2209012"
+                        },
+                        {
+                            "Emp_No": "2209013"
+                        },
+                        {
+                            "Emp_No": "2209014"
+                        },
+                        {
+                            "Emp_No": "2209017"
+                        },
+                        {
+                            "Emp_No": "2209019"
+                        },
+                        {
+                            "Emp_No": "2210001"
+                        },
+                        {
+                            "Emp_No": "2210002"
+                        },
+                        {
+                            "Emp_No": "2210003"
+                        },
+                        {
+                            "Emp_No": "2210004"
+                        },
+                        {
+                            "Emp_No": "2210005"
+                        },
+                        {
+                            "Emp_No": "2211001"
+                        },
+                        {
+                            "Emp_No": "2211002"
+                        },
+                        {
+                            "Emp_No": "2211003"
+                        },
+                        {
+                            "Emp_No": "2211006"
+                        },
+                        {
+                            "Emp_No": "2211007"
+                        },
+                        {
+                            "Emp_No": "2211011"
+                        },
+                        {
+                            "Emp_No": "2211012"
+                        },
+                        {
+                            "Emp_No": "2211013"
+                        },
+                        {
+                            "Emp_No": "2211016"
+                        },
+                        {
+                            "Emp_No": "2211018"
+                        },
+                        {
+                            "Emp_No": "2211019"
+                        },
+                        {
+                            "Emp_No": "2211020"
+                        },
+                        {
+                            "Emp_No": "2211021"
+                        },
+                        {
+                            "Emp_No": "2212001"
+                        },
+                        {
+                            "Emp_No": "2301001"
+                        },
+                        {
+                            "Emp_No": "2302003"
+                        },
+                        {
+                            "Emp_No": "2302004"
+                        },
+                        {
+                            "Emp_No": "2302005"
+                        },
+                        {
+                            "Emp_No": "2302006"
+                        },
+                        {
+                            "Emp_No": "2302007"
+                        },
+                        {
+                            "Emp_No": "2302008"
+                        },
+                        {
+                            "Emp_No": "2302011"
+                        },
+                        {
+                            "Emp_No": "2302013"
+                        },
+                        {
+                            "Emp_No": "2302014"
+                        },
+                        {
+                            "Emp_No": "2302016"
+                        },
+                        {
+                            "Emp_No": "2302017"
+                        },
+                        {
+                            "Emp_No": "2302019"
+                        },
+                        {
+                            "Emp_No": "2302020"
+                        },
+                        {
+                            "Emp_No": "2302021"
+                        },
+                        {
+                            "Emp_No": "2302022"
+                        },
+                        {
+                            "Emp_No": "2302025"
+                        },
+                        {
+                            "Emp_No": "2302026"
+                        },
+                        {
+                            "Emp_No": "2302027"
+                        },
+                        {
+                            "Emp_No": "2302028"
+                        },
+                        {
+                            "Emp_No": "2302030"
+                        },
+                        {
+                            "Emp_No": "2302031"
+                        },
+                        {
+                            "Emp_No": "2303002"
+                        },
+                        {
+                            "Emp_No": "2304001"
+                        },
+                        {
+                            "Emp_No": "2304002"
+                        },
+                        {
+                            "Emp_No": "2304005"
+                        },
+                        {
+                            "Emp_No": "2304007"
+                        },
+                        {
+                            "Emp_No": "2304010"
+                        },
+                        {
+                            "Emp_No": "2304012"
+                        },
+                        {
+                            "Emp_No": "2304013"
+                        },
+                        {
+                            "Emp_No": "2304014"
+                        },
+                        {
+                            "Emp_No": "2305001"
+                        },
+                        {
+                            "Emp_No": "2305002"
+                        },
+                        {
+                            "Emp_No": "2305003"
+                        },
+                        {
+                            "Emp_No": "2305004"
+                        },
+                        {
+                            "Emp_No": "2305005"
+                        },
+                        {
+                            "Emp_No": "2305008"
+                        },
+                        {
+                            "Emp_No": "2305009"
+                        },
+                        {
+                            "Emp_No": "2305010"
+                        },
+                        {
+                            "Emp_No": "2306002"
+                        },
+                        {
+                            "Emp_No": "2306003"
+                        },
+                        {
+                            "Emp_No": "2306004"
+                        },
+                        {
+                            "Emp_No": "2306005"
+                        },
+                        {
+                            "Emp_No": "2306006"
+                        },
+                        {
+                            "Emp_No": "2306007"
+                        },
+                        {
+                            "Emp_No": "2306008"
+                        },
+                        {
+                            "Emp_No": "2306009"
+                        },
+                        {
+                            "Emp_No": "2306010"
+                        },
+                        {
+                            "Emp_No": "2306013"
+                        },
+                        {
+                            "Emp_No": "2308001"
+                        },
+                        {
+                            "Emp_No": "2308002"
+                        },
+                        {
+                            "Emp_No": "2308003"
+                        },
+                        {
+                            "Emp_No": "2308004"
+                        },
+                        {
+                            "Emp_No": "2308005"
+                        },
+                        {
+                            "Emp_No": "2309001"
+                        },
+                        {
+                            "Emp_No": "2309002"
+                        },
+                        {
+                            "Emp_No": "2309003"
+                        },
+                        {
+                            "Emp_No": "2309004"
+                        },
+                        {
+                            "Emp_No": "2309005"
+                        },
+                        {
+                            "Emp_No": "2309008"
+                        },
+                        {
+                            "Emp_No": "2311001"
+                        },
+                        {
+                            "Emp_No": "2311002"
+                        },
+                        {
+                            "Emp_No": "2312001"
+                        },
+                        {
+                            "Emp_No": "2312002"
+                        },
+                        {
+                            "Emp_No": "2403002"
+                        },
+                        {
+                            "Emp_No": "2403003"
+                        },
+                        {
+                            "Emp_No": "2403004"
+                        },
+                        {
+                            "Emp_No": "2403005"
+                        },
+                        {
+                            "Emp_No": "2403006"
+                        },
+                        {
+                            "Emp_No": "2403009"
+                        },
+                        {
+                            "Emp_No": "2403010"
+                        },
+                        {
+                            "Emp_No": "2403011"
+                        },
+                        {
+                            "Emp_No": "2403012"
+                        },
+                        {
+                            "Emp_No": "2403013"
+                        },
+                        {
+                            "Emp_No": "2403015"
+                        },
+                        {
+                            "Emp_No": "2403016"
+                        },
+                        {
+                            "Emp_No": "2403017"
+                        },
+                        {
+                            "Emp_No": "2404001"
+                        },
+                        {
+                            "Emp_No": "2404002"
+                        },
+                        {
+                            "Emp_No": "2405001"
+                        },
+                        {
+                            "Emp_No": "2405003"
+                        },
+                        {
+                            "Emp_No": "2405004"
+                        },
+                        {
+                            "Emp_No": "2405006"
+                        },
+                        {
+                            "Emp_No": "2405007"
+                        },
+                        {
+                            "Emp_No": "2405008"
+                        },
+                        {
+                            "Emp_No": "2406001"
+                        },
+                        {
+                            "Emp_No": "2407001"
+                        },
+                        {
+                            "Emp_No": "2407002"
+                        },
+                        {
+                            "Emp_No": "2408001"
+                        },
+                        {
+                            "Emp_No": "2408002"
+                        },
+                        {
+                            "Emp_No": "2408003"
+                        },
+                        {
+                            "Emp_No": "2408004"
+                        },
+                        {
+                            "Emp_No": "2408005"
+                        },
+                        {
+                            "Emp_No": "2408006"
+                        },
+                        {
+                            "Emp_No": "2408007"
+                        },
+                        {
+                            "Emp_No": "2408008"
+                        },
+                        {
+                            "Emp_No": "2408009"
+                        },
+                        {
+                            "Emp_No": "2408010"
+                        },
+                        {
+                            "Emp_No": "2408011"
+                        },
+                        {
+                            "Emp_No": "2408012"
+                        },
+                        {
+                            "Emp_No": "2409001"
+                        },
+                        {
+                            "Emp_No": "2409002"
+                        },
+                        {
+                            "Emp_No": "2409003"
+                        },
+                        {
+                            "Emp_No": "2410001"
+                        },
+                        {
+                            "Emp_No": "2412001"
+                        },
+                        {
+                            "Emp_No": "2501001"
+                        },
+                        {
+                            "Emp_No": "2501002"
+                        },
+                        {
+                            "Emp_No": "2502002"
+                        },
+                        {
+                            "Emp_No": "2502003"
+                        },
+                        {
+                            "Emp_No": "2502004"
+                        },
+                        {
+                            "Emp_No": "2505001"
+                        },
+                        {
+                            "Emp_No": "2505002"
+                        },
+                        {
+                            "Emp_No": "2505003"
+                        },
+                        {
+                            "Emp_No": "2505004"
+                        },
+                        {
+                            "Emp_No": "2506001"
+                        },
+                        {
+                            "Emp_No": "2507001"
+                        },
+                        {
+                            "Emp_No": "8901080"
+                        },
+                        {
+                            "Emp_No": "8903001"
+                        },
+                        {
+                            "Emp_No": "8904026"
+                        },
+                        {
+                            "Emp_No": "8910074"
+                        },
+                        {
+                            "Emp_No": "8910081"
+                        },
+                        {
+                            "Emp_No": "9002076"
+                        },
+                        {
+                            "Emp_No": "9002084"
+                        },
+                        {
+                            "Emp_No": "9105071"
+                        },
+                        {
+                            "Emp_No": "9107076"
+                        },
+                        {
+                            "Emp_No": "9107077"
+                        },
+                        {
+                            "Emp_No": "9109009"
+                        },
+                        {
+                            "Emp_No": "9205012"
+                        },
+                        {
+                            "Emp_No": "9209073"
+                        },
+                        {
+                            "Emp_No": "9210011"
+                        },
+                        {
+                            "Emp_No": "9302072"
+                        },
+                        {
+                            "Emp_No": "9305007"
+                        },
+                        {
+                            "Emp_No": "9305072"
+                        },
+                        {
+                            "Emp_No": "9306071"
+                        },
+                        {
+                            "Emp_No": "9307002"
+                        },
+                        {
+                            "Emp_No": "9310005"
+                        },
+                        {
+                            "Emp_No": "9311071"
+                        },
+                        {
+                            "Emp_No": "9311072"
+                        },
+                        {
+                            "Emp_No": "9401004"
+                        },
+                        {
+                            "Emp_No": "9402071"
+                        },
+                        {
+                            "Emp_No": "9403005"
+                        },
+                        {
+                            "Emp_No": "9404072"
+                        },
+                        {
+                            "Emp_No": "9404077"
+                        },
+                        {
+                            "Emp_No": "9404082"
+                        },
+                        {
+                            "Emp_No": "9405009"
+                        },
+                        {
+                            "Emp_No": "9405022"
+                        },
+                        {
+                            "Emp_No": "9405026"
+                        },
+                        {
+                            "Emp_No": "9405039"
+                        },
+                        {
+                            "Emp_No": "9406022"
+                        },
+                        {
+                            "Emp_No": "9406041"
+                        },
+                        {
+                            "Emp_No": "9406044"
+                        },
+                        {
+                            "Emp_No": "9407008"
+                        },
+                        {
+                            "Emp_No": "9408024"
+                        },
+                        {
+                            "Emp_No": "9408028"
+                        },
+                        {
+                            "Emp_No": "9408032"
+                        },
+                        {
+                            "Emp_No": "9408034"
+                        },
+                        {
+                            "Emp_No": "9409011"
+                        },
+                        {
+                            "Emp_No": "9409012"
+                        },
+                        {
+                            "Emp_No": "9411003"
+                        },
+                        {
+                            "Emp_No": "9412004"
+                        },
+                        {
+                            "Emp_No": "9501024"
+                        },
+                        {
+                            "Emp_No": "9501026"
+                        },
+                        {
+                            "Emp_No": "9501030"
+                        },
+                        {
+                            "Emp_No": "9501034"
+                        },
+                        {
+                            "Emp_No": "9501038"
+                        },
+                        {
+                            "Emp_No": "9501043"
+                        },
+                        {
+                            "Emp_No": "9501072"
+                        },
+                        {
+                            "Emp_No": "9502004"
+                        },
+                        {
+                            "Emp_No": "9502013"
+                        },
+                        {
+                            "Emp_No": "9502015"
+                        },
+                        {
+                            "Emp_No": "9502038"
+                        },
+                        {
+                            "Emp_No": "9502041"
+                        },
+                        {
+                            "Emp_No": "9502071"
+                        },
+                        {
+                            "Emp_No": "9502074"
+                        },
+                        {
+                            "Emp_No": "9504009"
+                        },
+                        {
+                            "Emp_No": "9504019"
+                        },
+                        {
+                            "Emp_No": "9504023"
+                        },
+                        {
+                            "Emp_No": "9504039"
+                        },
+                        {
+                            "Emp_No": "9504047"
+                        },
+                        {
+                            "Emp_No": "9504053"
+                        },
+                        {
+                            "Emp_No": "9504059"
+                        },
+                        {
+                            "Emp_No": "9504063"
+                        },
+                        {
+                            "Emp_No": "9505023"
+                        },
+                        {
+                            "Emp_No": "9505030"
+                        },
+                        {
+                            "Emp_No": "9506003"
+                        },
+                        {
+                            "Emp_No": "9506009"
+                        },
+                        {
+                            "Emp_No": "9506012"
+                        },
+                        {
+                            "Emp_No": "9506022"
+                        },
+                        {
+                            "Emp_No": "9506027"
+                        },
+                        {
+                            "Emp_No": "9506028"
+                        },
+                        {
+                            "Emp_No": "9506071"
+                        },
+                        {
+                            "Emp_No": "9506073"
+                        },
+                        {
+                            "Emp_No": "9507006"
+                        },
+                        {
+                            "Emp_No": "9507071"
+                        },
+                        {
+                            "Emp_No": "9507074"
+                        },
+                        {
+                            "Emp_No": "9508001"
+                        },
+                        {
+                            "Emp_No": "9508025"
+                        },
+                        {
+                            "Emp_No": "9508042"
+                        },
+                        {
+                            "Emp_No": "9509001"
+                        },
+                        {
+                            "Emp_No": "9509029"
+                        },
+                        {
+                            "Emp_No": "9509037"
+                        },
+                        {
+                            "Emp_No": "9509038"
+                        },
+                        {
+                            "Emp_No": "9511001"
+                        },
+                        {
+                            "Emp_No": "9511012"
+                        },
+                        {
+                            "Emp_No": "9512006"
+                        },
+                        {
+                            "Emp_No": "9601078"
+                        },
+                        {
+                            "Emp_No": "9602003"
+                        },
+                        {
+                            "Emp_No": "9602079"
+                        },
+                        {
+                            "Emp_No": "9604007"
+                        },
+                        {
+                            "Emp_No": "9604015"
+                        },
+                        {
+                            "Emp_No": "9604019"
+                        },
+                        {
+                            "Emp_No": "9604024"
+                        },
+                        {
+                            "Emp_No": "9604032"
+                        },
+                        {
+                            "Emp_No": "9604056"
+                        },
+                        {
+                            "Emp_No": "9604073"
+                        },
+                        {
+                            "Emp_No": "9605001"
+                        },
+                        {
+                            "Emp_No": "9605005"
+                        },
+                        {
+                            "Emp_No": "9605007"
+                        },
+                        {
+                            "Emp_No": "9605017"
+                        },
+                        {
+                            "Emp_No": "9605072"
+                        },
+                        {
+                            "Emp_No": "9605074"
+                        },
+                        {
+                            "Emp_No": "9606071"
+                        },
+                        {
+                            "Emp_No": "9607001"
+                        },
+                        {
+                            "Emp_No": "9607010"
+                        },
+                        {
+                            "Emp_No": "9607021"
+                        },
+                        {
+                            "Emp_No": "9607026"
+                        },
+                        {
+                            "Emp_No": "9607045"
+                        },
+                        {
+                            "Emp_No": "9607055"
+                        },
+                        {
+                            "Emp_No": "9607057"
+                        },
+                        {
+                            "Emp_No": "9607058"
+                        },
+                        {
+                            "Emp_No": "9608003"
+                        },
+                        {
+                            "Emp_No": "9608004"
+                        },
+                        {
+                            "Emp_No": "9608021"
+                        },
+                        {
+                            "Emp_No": "9608028"
+                        },
+                        {
+                            "Emp_No": "9608038"
+                        },
+                        {
+                            "Emp_No": "9608062"
+                        },
+                        {
+                            "Emp_No": "9608072"
+                        },
+                        {
+                            "Emp_No": "9609013"
+                        },
+                        {
+                            "Emp_No": "9609026"
+                        },
+                        {
+                            "Emp_No": "9609035"
+                        },
+                        {
+                            "Emp_No": "9609038"
+                        },
+                        {
+                            "Emp_No": "9609044"
+                        },
+                        {
+                            "Emp_No": "9609056"
+                        },
+                        {
+                            "Emp_No": "9610007"
+                        },
+                        {
+                            "Emp_No": "9610015"
+                        },
+                        {
+                            "Emp_No": "9610021"
+                        },
+                        {
+                            "Emp_No": "9610024"
+                        },
+                        {
+                            "Emp_No": "9701002"
+                        },
+                        {
+                            "Emp_No": "9702001"
+                        },
+                        {
+                            "Emp_No": "9702012"
+                        },
+                        {
+                            "Emp_No": "9702014"
+                        },
+                        {
+                            "Emp_No": "9702023"
+                        },
+                        {
+                            "Emp_No": "9702026"
+                        },
+                        {
+                            "Emp_No": "9702028"
+                        },
+                        {
+                            "Emp_No": "9702033"
+                        },
+                        {
+                            "Emp_No": "9702073"
+                        },
+                        {
+                            "Emp_No": "9702076"
+                        },
+                        {
+                            "Emp_No": "9703006"
+                        },
+                        {
+                            "Emp_No": "9705019"
+                        },
+                        {
+                            "Emp_No": "9707005"
+                        },
+                        {
+                            "Emp_No": "9708002"
+                        },
+                        {
+                            "Emp_No": "9711072"
+                        },
+                        {
+                            "Emp_No": "9801005"
+                        },
+                        {
+                            "Emp_No": "9801007"
+                        },
+                        {
+                            "Emp_No": "9801016"
+                        },
+                        {
+                            "Emp_No": "9801020"
+                        },
+                        {
+                            "Emp_No": "9801071"
+                        },
+                        {
+                            "Emp_No": "9801072"
+                        },
+                        {
+                            "Emp_No": "9802002"
+                        },
+                        {
+                            "Emp_No": "9806001"
+                        },
+                        {
+                            "Emp_No": "9806002"
+                        },
+                        {
+                            "Emp_No": "9806003"
+                        },
+                        {
+                            "Emp_No": "9806005"
+                        },
+                        {
+                            "Emp_No": "9806009"
+                        },
+                        {
+                            "Emp_No": "9901024"
+                        },
+                        {
+                            "Emp_No": "9901026"
+                        },
+                        {
+                            "Emp_No": "9901034"
+                        },
+                        {
+                            "Emp_No": "9904003"
+                        },
+                        {
+                            "Emp_No": "9909012"
+                        },
+                        {
+                            "Emp_No": "9909017"
+                        },
+                        {
+                            "Emp_No": "9909018"
+                        },
+                        {
+                            "Emp_No": "9909021"
+                        },
+                        {
+                            "Emp_No": "9910004"
+                        },
+                        {
+                            "Emp_No": "9910010"
+                        },
+                        {
+                            "Emp_No": "9912001"
+                        },
+                        {
+                            "Emp_No": "BN1-2203008"
+                        },
+                        {
+                            "Emp_No": "BN1-2302012"
+                        },
+                        {
+                            "Emp_No": "BN1-2306003"
+                        },
+                        {
+                            "Emp_No": "BN1-2308003"
+                        },
+                        {
+                            "Emp_No": "BN1-2308004"
+                        },
+                        {
+                            "Emp_No": "BN1-2310008"
+                        },
+                        {
+                            "Emp_No": "BN1-2311001"
+                        },
+                        {
+                            "Emp_No": "BN1-2312002"
+                        },
+                        {
+                            "Emp_No": "BN1-2312004"
+                        },
+                        {
+                            "Emp_No": "BN1-2402015"
+                        },
+                        {
+                            "Emp_No": "BN1-2402017"
+                        },
+                        {
+                            "Emp_No": "BN1-2402018"
+                        },
+                        {
+                            "Emp_No": "BN1-2403016"
+                        },
+                        {
+                            "Emp_No": "BN1-2403020"
+                        },
+                        {
+                            "Emp_No": "BN1-2404007"
+                        },
+                        {
+                            "Emp_No": "BN1-2404008"
+                        },
+                        {
+                            "Emp_No": "BN1-2405001"
+                        },
+                        {
+                            "Emp_No": "BN1-2405009"
+                        },
+                        {
+                            "Emp_No": "BN1-2405011"
+                        },
+                        {
+                            "Emp_No": "BN1-2406001"
+                        },
+                        {
+                            "Emp_No": "BN1-2406010"
+                        },
+                        {
+                            "Emp_No": "BN1-2407002"
+                        },
+                        {
+                            "Emp_No": "BN1-2409003"
+                        },
+                        {
+                            "Emp_No": "BN1-2409006"
+                        },
+                        {
+                            "Emp_No": "BN1-2410008"
+                        },
+                        {
+                            "Emp_No": "BN1-2410009"
+                        },
+                        {
+                            "Emp_No": "BN1-2410010"
+                        },
+                        {
+                            "Emp_No": "BN1-2411007"
+                        },
+                        {
+                            "Emp_No": "BN1-2412003"
+                        },
+                        {
+                            "Emp_No": "BN1-2501002"
+                        },
+                        {
+                            "Emp_No": "BN1-2501003"
+                        },
+                        {
+                            "Emp_No": "BN1-2501004"
+                        },
+                        {
+                            "Emp_No": "BN1-2501006"
+                        },
+                        {
+                            "Emp_No": "BN1-2501016"
+                        },
+                        {
+                            "Emp_No": "BN1-2501017"
+                        },
+                        {
+                            "Emp_No": "BN1-2501018"
+                        },
+                        {
+                            "Emp_No": "BN1-2501020"
+                        },
+                        {
+                            "Emp_No": "BN1-2501021"
+                        },
+                        {
+                            "Emp_No": "BN1-2502001"
+                        },
+                        {
+                            "Emp_No": "BN1-2502004"
+                        },
+                        {
+                            "Emp_No": "BN1-2502007"
+                        },
+                        {
+                            "Emp_No": "BN1-2502008"
+                        },
+                        {
+                            "Emp_No": "BN1-2502016"
+                        },
+                        {
+                            "Emp_No": "BN1-2503004"
+                        },
+                        {
+                            "Emp_No": "BN1-2503005"
+                        },
+                        {
+                            "Emp_No": "BN1-2503007"
+                        },
+                        {
+                            "Emp_No": "BN1-2503009"
+                        },
+                        {
+                            "Emp_No": "BN1-2503010"
+                        },
+                        {
+                            "Emp_No": "BN1-2503013"
+                        },
+                        {
+                            "Emp_No": "BN1-2503021"
+                        },
+                        {
+                            "Emp_No": "BN1-2503022"
+                        },
+                        {
+                            "Emp_No": "BN1-2503023"
+                        },
+                        {
+                            "Emp_No": "BN1-2503029"
+                        },
+                        {
+                            "Emp_No": "BN1-2504002"
+                        },
+                        {
+                            "Emp_No": "BN1-2504006"
+                        },
+                        {
+                            "Emp_No": "BN1-2504011"
+                        },
+                        {
+                            "Emp_No": "BN1-2504015"
+                        },
+                        {
+                            "Emp_No": "BN1-2504018"
+                        },
+                        {
+                            "Emp_No": "BN1-2504021"
+                        },
+                        {
+                            "Emp_No": "BN1-2505007"
+                        },
+                        {
+                            "Emp_No": "BN1-2505011"
+                        },
+                        {
+                            "Emp_No": "BN1-2505013"
+                        },
+                        {
+                            "Emp_No": "BN1-2505016"
+                        },
+                        {
+                            "Emp_No": "BN1-2506002"
+                        },
+                        {
+                            "Emp_No": "BN1-2506003"
+                        },
+                        {
+                            "Emp_No": "BN1-2506004"
+                        },
+                        {
+                            "Emp_No": "BN1-2506007"
+                        },
+                        {
+                            "Emp_No": "BN1-2506008"
+                        },
+                        {
+                            "Emp_No": "BN1-2506010"
+                        },
+                        {
+                            "Emp_No": "BN1-2506011"
+                        },
+                        {
+                            "Emp_No": "BN1-2506013"
+                        },
+                        {
+                            "Emp_No": "BN1-2506014"
+                        },
+                        {
+                            "Emp_No": "BN1-2506015"
+                        },
+                        {
+                            "Emp_No": "BN1-2506016"
+                        },
+                        {
+                            "Emp_No": "BN1-2506017"
+                        },
+                        {
+                            "Emp_No": "BN1-2506018"
+                        },
+                        {
+                            "Emp_No": "BN1-2506019"
+                        },
+                        {
+                            "Emp_No": "BN1-2506021"
+                        },
+                        {
+                            "Emp_No": "BN1-2506024"
+                        },
+                        {
+                            "Emp_No": "BN1-2506025"
+                        },
+                        {
+                            "Emp_No": "BN1-2506026"
+                        },
+                        {
+                            "Emp_No": "BN1-2507002"
+                        },
+                        {
+                            "Emp_No": "BN1-2507003"
+                        },
+                        {
+                            "Emp_No": "BN1-2507004"
+                        },
+                        {
+                            "Emp_No": "BN1-2507005"
+                        },
+                        {
+                            "Emp_No": "BN1-2507006"
+                        },
+                        {
+                            "Emp_No": "BN1-2507007"
+                        },
+                        {
+                            "Emp_No": "BN1-2507008"
+                        },
+                        {
+                            "Emp_No": "BN1-2507009"
+                        },
+                        {
+                            "Emp_No": "BN1-2507010"
+                        },
+                        {
+                            "Emp_No": "BN1-2507011"
+                        },
+                        {
+                            "Emp_No": "BN1-2507012"
+                        },
+                        {
+                            "Emp_No": "BN1-2507019"
+                        },
+                        {
+                            "Emp_No": "BN1-2507037"
+                        },
+                        {
+                            "Emp_No": "BN1-2508010"
+                        },
+                        {
+                            "Emp_No": "BN1-6504042"
+                        },
+                        {
+                            "Emp_No": "BN1-6508026"
+                        },
+                        {
+                            "Emp_No": "BN1-6601024"
+                        },
+                        {
+                            "Emp_No": "BN1-6601030"
+                        },
+                        {
+                            "Emp_No": "BN1-6605008"
+                        },
+                        {
+                            "Emp_No": "BN1-6608004"
+                        },
+                        {
+                            "Emp_No": "BN1-6609004"
+                        },
+                        {
+                            "Emp_No": "BN1-6610005"
+                        },
+                        {
+                            "Emp_No": "BN1-6610007"
+                        },
+                        {
+                            "Emp_No": "BN1-6702001"
+                        },
+                        {
+                            "Emp_No": "BN1-6702002"
+                        },
+                        {
+                            "Emp_No": "BN1-6702007"
+                        },
+                        {
+                            "Emp_No": "BN1-6702012"
+                        },
+                        {
+                            "Emp_No": "BN1-6702014"
+                        },
+                        {
+                            "Emp_No": "BN1-6703015"
+                        },
+                        {
+                            "Emp_No": "BN1-6703019"
+                        },
+                        {
+                            "Emp_No": "BN1-6704005"
+                        },
+                        {
+                            "Emp_No": "BN1-6704007"
+                        },
+                        {
+                            "Emp_No": "BN1-6705012"
+                        },
+                        {
+                            "Emp_No": "BN1-6705013"
+                        },
+                        {
+                            "Emp_No": "BN1-6705016"
+                        },
+                        {
+                            "Emp_No": "BN1-6706002"
+                        },
+                        {
+                            "Emp_No": "BN1-6706003"
+                        },
+                        {
+                            "Emp_No": "BN1-6706005"
+                        },
+                        {
+                            "Emp_No": "BN1-6707003"
+                        },
+                        {
+                            "Emp_No": "BN1-6707005"
+                        },
+                        {
+                            "Emp_No": "BN1-6707007"
+                        },
+                        {
+                            "Emp_No": "BN1-6707011"
+                        },
+                        {
+                            "Emp_No": "BN1-6708006"
+                        },
+                        {
+                            "Emp_No": "BN1-6708011"
+                        },
+                        {
+                            "Emp_No": "BN1-6709001"
+                        },
+                        {
+                            "Emp_No": "BN1-6710001"
+                        },
+                        {
+                            "Emp_No": "BN1-6710011"
+                        },
+                        {
+                            "Emp_No": "BN1-6711001"
+                        },
+                        {
+                            "Emp_No": "BN1-6711007"
+                        },
+                        {
+                            "Emp_No": "BN1-6712002"
+                        },
+                        {
+                            "Emp_No": "BN1-6712003"
+                        },
+                        {
+                            "Emp_No": "BN1-6801001"
+                        },
+                        {
+                            "Emp_No": "BN1-6801003"
+                        },
+                        {
+                            "Emp_No": "BN1-6801004"
+                        },
+                        {
+                            "Emp_No": "BN1-6801005"
+                        },
+                        {
+                            "Emp_No": "BN1-6801006"
+                        },
+                        {
+                            "Emp_No": "BN1-6801007"
+                        }
+                    ];
+
+                    $(`#emp_no_select,#emp_dept,#emp_sec,#emp_post,#route_workingday,#route_holiday`).empty();
+                    $(`#emp_no_select,#emp_dept,#emp_sec,#emp_post,#route_workingday,#route_holiday`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(DDL_dept, function (index, e) {
+                        $('#emp_dept').append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                    });
+                    $.each(DDL_sec, function (index, e) {
+                        $('#emp_sec').append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                    });
+                    $.each(DDL_post, function (index, e) {
+                        $('#emp_post').append($('<option></option>').attr('value', e.Position_Id).text(e.Position_Name));
+                    });
+                    $.each(DDL_emp_no, function (index, e) {
+                        $('#emp_no_select').append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_No));
+                    });
+                    $.each(DDL_route, function (index, e) {
+                        $(`#route_workingday,#route_holiday`).append($('<option></option>').attr('value', e.code).text(e.destination));
+                    });
+
+        }
+
+    // ---------- Event ---------- //
+
+    var Data_Emp = [];
+    var Emp_Info = [];
+
+    $('#emp_no_select').on('change', function () {
+
+       
+
+    });
+
+    // ---------- clearInput ---------- //
+
+    function clearInput() {
+
+        $(`#route_workingday,#route_holiday`).val(' ').trigger('change');
+        $(`#switch_RB,#switch_SIOF`).prop('checked',false);
+        $('#emp_name').val('');
+
+    }
+
+    // ---------- SaveInfo ---------- //
+
+    function SaveInfo() {
+
+    }
+
+    // ---------- DeleteInfo ---------- //
+
+    function DeleteInfo() {
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

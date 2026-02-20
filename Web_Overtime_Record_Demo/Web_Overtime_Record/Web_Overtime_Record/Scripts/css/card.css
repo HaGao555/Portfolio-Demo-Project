@@ -1,0 +1,240 @@
+/* From Uiverse.io by Praashoo7 */
+.flip-card {
+    background-color: transparent;
+    width: 530px;
+    height: 304px;
+    perspective: 1000px;
+    color: white;
+}
+
+.heading_back {
+    position: absolute;
+    font-size: 1.5em;
+    top: -0.5em;
+    left: 1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_1 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 2.5em;
+    left: 1.1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_2 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 4.5em;
+    left: 1.1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_3 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 6.5em;
+    left: 1.1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_4 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 8.5em;
+    left: 1.1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_5 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 10.5em;
+    left: 1.1em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.text_back_5_1 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 12.5em;
+    left: 2.8em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.emp_pic {
+    width: 200px;
+    height: 220px;
+    position: absolute;
+    left: 19px;
+    top: 34px;
+    color: #020695;
+}
+
+.text_back_foot {
+    position: absolute;
+    font-size: 1.2em;
+    top: 15em;
+    left: 21em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.heading_8264 {
+    position: absolute;
+    letter-spacing: .2em;
+    font-size: 2.3em;
+    top: -0.3em;
+    left: 10em;
+    color: #020695;
+    font-family: "NEC";
+}
+
+.heading_8265 {
+    position: absolute;
+    font-size: 1.2em;
+    top: 2.5em;
+    left: 14.5em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.blue_line {
+    position: absolute;
+    font-size: 1em;
+    top: 5em;
+    left: 0em;
+    color: #020695;
+    font-family: monospace;
+    border: solid 3px;
+    width: 99%;
+}
+
+.logo {
+    position: absolute;
+    top: 6.8em;
+    left: 11.7em;
+}
+
+.chip {
+    position: absolute;
+    top: 2.3em;
+    left: 1.5em;
+}
+
+.contactless {
+    position: absolute;
+    top: 3.5em;
+    left: 12.4em;
+}
+
+.number {
+    position: absolute;
+    font-weight: bold;
+    font-size: .6em;
+    top: 8.3em;
+    left: 1.6em;
+    color: aqua;
+}
+
+.emp_no {
+    position: absolute;
+    font-weight: 500;
+    top: 240px;
+    font-size: 1.5em;
+    left: 77px;
+    color: #000000;
+    font-family: sans-serif;
+}
+
+.date_8264 {
+    position: absolute;
+    font-weight: 500;
+    font-size: 0.7em;
+    top: 24em;
+    left: 4.6em;
+    color: #000000;
+    font-family: sans-serif;
+}
+
+.name {
+    position: absolute;
+    font-size: 1.6em;
+    top: 4em;
+    left: 11em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.name_en {
+    position: absolute;
+    font-size: 1.6em;
+    top: 6.2em;
+    left: 11em;
+    color: #000000;
+    font-family: monospace;
+}
+
+.name_dept {
+    position: absolute;
+    font-size: 1.6em;
+    top: 8.5em;
+    left: 11em;
+    color: #000000;
+    font-family: monospace;
+}
+
+
+.barcode {
+    position: absolute;
+    font-size: 1.6em;
+    top: 11.4em;
+    left: 10.2em;
+    color: #000000;
+}
+
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.2);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 1rem !important;
+}
+
+.flip-card-front {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 2px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -1px 0px inset;
+    background-color: #ffffff;
+}
+
+.flip-card-back {
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 2px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -1px 0px inset;
+    background-color: #ffffff;
+    transform: rotateY(180deg);
+}

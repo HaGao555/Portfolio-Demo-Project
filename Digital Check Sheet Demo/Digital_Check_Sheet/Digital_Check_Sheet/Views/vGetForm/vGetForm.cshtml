@@ -1,0 +1,453 @@
+﻿
+@{
+    ViewBag.Title = "vGetForm";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Index</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Get Form
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project</label>
+                                                <select id="select_Project_GF" class=" form-control input-sm select2-multiple "></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Control No</label>
+                                                    <select id="select_Conno_GF" class=" form-control input-sm select2-multiple "></select>
+                                                </div>
+
+                                                <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Revision</label>
+                                                    <select id="select_Revision_GF" class=" form-control input-sm select2-multiple "></select>
+                                                </div>
+
+                                        </div>
+
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">Production Line</label>
+                                                    <input type="text" id="input_Prod_line_GF" class="form-control">
+                                                </div>
+
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">Date</label>
+                                                    <input type="text" id="input_Date_GF" class="form-control" disabled>
+                                                </div>
+
+                                            </div>*@
+                                        @*<div class="row">
+
+                                                <button id="btn_GF" onclick="load_data_table_Sheet()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ค้นหา </button>
+
+                                            </div>*@
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style=" margin-bottom: 20px;">
+        <button id="btn_add_NEWCL" onclick="go_add_new_CL()" type="button" class="btn green pull-right" style="margin-right: 15px;"> เพิ่มเอกสารใหม่ </button>
+    </div>
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Sheet List
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="sheet_list_table">
+                <thead>
+                    <tr>
+                        <th style=" max-width: 30px;"> No. </th>
+                        <th> Project </th>
+                        <th> Control No </th>
+                        <th> Sheet Name </th>
+                        <th> Revision </th>
+                        <th> Effective Date </th>
+                        <th style=" max-width: 50px;"> Status </th>
+                        <th style=" max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="sheet_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+
+</body>
+
+</html>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        var PJGF_ID = '';
+        var CONNOGF_ID = '';
+        var RVGF_ID = '';
+
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            GETDDL_PJ_GF();
+
+        });
+
+
+//-------------------------------------- GET DDL PROJECT GETFORM -------------------------------------------// 
+
+        var DDL_PJ_GF;
+
+        function GETDDL_PJ_GF() {
+
+                $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GETDDL_PJ_GF", "cGetForm")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDL_PJ_GF = model.GETDDLPJs;
+                       console.log("DDL_PJ_GF", DDL_PJ_GF);
+
+                       $('#select_Project_GF').empty();
+                       $('#select_Project_GF').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_Revision_GF').empty();
+                       $('#select_Revision_GF').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+
+                       $.each(model.GETDDLPJs, function (index, e) {
+                           $('#select_Project_GF').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+          
+                       });
+
+                       load_data_table_PJGF();
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }
+
+
+//----------------------------------------------------------------------------------------------------------//
+//----------------------- GET CONNO -------------------------//
+
+        var DDL_CONNO_GF;
+
+        $('#select_Project_GF').change(function () {
+
+            var Project_GF = $('#select_Project_GF').val();
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GETDDL_CONNO_GF", "cGetForm")",
+                data: { Project_GF: Project_GF },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    DDL_CONNO_GF = model.Conno_DDL_GFs;
+                    console.log("DDL_CONNO_GF", DDL_CONNO_GF);
+
+                    $('#select_Conno_GF').empty();
+                    $('#select_Conno_GF').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                    $('#select_Revision_GF').empty();
+                    $('#select_Revision_GF').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(model.Conno_DDL_GFs, function (index, e) {
+                        $('#select_Conno_GF').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+
+                    });
+
+                    CONNOGF_ID = '';
+                    RVGF_ID = '';
+                    PJGF_ID = $('#select_Project_GF').val().trim();
+                    load_data_table_PJGF();
+                    $('#myLoader').hide();
+                }
+
+            });
+        });
+
+
+
+//-----------------------------------------------------------//
+//----------------------- GET CONNO -------------------------//
+
+        var DDL_REVI_GF;
+
+        $('#select_Conno_GF').change(function () {
+
+            var Conno_GF = $('#select_Conno_GF').val();
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GETDDL_REVI_GF", "cGetForm")",
+                data: { Conno_GF: Conno_GF },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    DDL_REVI_GF = model.REVI_DDL_GFs;
+                    console.log("DDL_REVI_GF", DDL_REVI_GF);
+
+                    $('#select_Revision_GF').empty();
+                    $('#select_Revision_GF').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(model.REVI_DDL_GFs, function (index, e) {
+                        $('#select_Revision_GF').append($('<option></option>').attr('value', e.revision).text(e.revision));
+
+                    });
+
+                    RVGF_ID = '';
+                    CONNOGF_ID = $('#select_Conno_GF').val().trim();
+                    load_data_table_PJGF();
+                    $('#myLoader').hide();
+                }
+
+            });
+        });
+
+
+
+//-----------------------------------------------------------//
+//-- event---//
+
+        $('#select_Revision_GF').change(function () {
+
+            RVGF_ID = $('#select_Revision_GF').val().trim();
+            load_data_table_PJGF();
+
+        });
+
+
+
+
+
+//--------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+var Load_PJ_GF;
+
+function load_data_table_PJGF() {
+
+    $('#sheet_list_table').DataTable().destroy();
+    var table = $('#sheet_list_table').DataTable({
+        paging: true
+    });
+
+            // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+
+    $('#myLoader').show()
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_PJGF", "cGetForm")',
+        data: { PJGF_ID: PJGF_ID, CONNOGF_ID: CONNOGF_ID, RVGF_ID: RVGF_ID },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            Load_PJ_GF = model.load_SHEET_GFs;
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            Load_PJ_GF.forEach(function (item, index) {
+
+                var dateString = item.effective_date.split(' ')[0];
+
+                var editButton = '<img src="assets/pages/img/pencil.png" onclick="edit_revision_sheet(' + item.project_id + ',' + item.sheet_id + ',' + item.revision + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" onclick="delete_revision_sheet(' + item.header_check_sheet_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.project_name,
+                    item.control_no,
+                    item.sheet_name,
+                    item.revision,
+                    dateString,
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                // เข้าถึงเซลล์สุดท้ายของแถวที่เพิ่มลงในตารางและกำหนดสีพื้นหลัง
+                var cell = table.cell(index, 6).node(); // 4 คือ index ของคอลัมน์ Status
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+            $('#myLoader').hide()
+        },
+        error: function (xhr, status, error) {
+            // กรณีเกิดข้อผิดพลาดในการโหลดข้อมูล
+            $('#myLoader').hide()
+            console.error("Error loading data:", error);
+        }
+            });
+
+
+        }
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//------------------------- delete sheet revision -----------------------------//
+
+        function delete_revision_sheet(id) {
+
+            swal({
+                title: 'ยืนยันการลบข้อมูล?',
+                text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'ยืนยันการลบ!',
+                cancelButtonText: 'ยกเลิก!',
+                confirmButtonClass: 'btn btn-success',
+                cancelButtonClass: 'btn btn-danger',
+                buttonsStyling: false,
+                closeOnConfirm: false
+            }, function (willDelete) {
+                if (willDelete) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("delete_revision_sheet", "cGetForm")',
+                        //url: "/cProductionLine/delete_ProductLine_new",
+                        data: { id: id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+                            load_data_table_PJGF();
+                            swal({
+                                title: 'ลบข้อมูล สำเร็จ!',
+                                type: 'success',
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'ลบข้อมูล ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+                } else {
+                    swal("Your imaginary file is safe!");
+                }
+            });
+
+
+        }
+
+
+//-----------------------------------------------------------------------------//
+//------------- go_add_new_CL -------------//
+
+        function go_add_new_CL() {
+
+             window.location.href = '@Url.Action("Index", "cCreateForm")';
+
+        }
+
+//-----------------------------------------//
+//------------------- edit_revision_sheet ----------------------//
+
+        function edit_revision_sheet(project_id, sheet_id, revision) {
+
+            window.location.href = '@Url.Action("Index", "cCreateForm")' + '?project_id=' + project_id + '&sheet_id=' + sheet_id + '&revision=' + revision;
+        }
+
+
+
+//---------------------------------------------------------------//
+
+
+
+
+
+
+
+
+
+    </script>
+}

@@ -1,0 +1,1090 @@
+﻿
+@{
+    ViewBag.Title = "vBlankReport";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets_specifically/components.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets_specifically/page_report.css" rel="stylesheet" type="text/css" />
+
+    @*<style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+        #example_wrapper {
+            border-radius: 0px !important;
+            overflow: auto;
+        }
+    </style>*@
+
+    <style type="text/css">
+        @@media print {
+            @@page {
+                size: landscape;
+                margin: 0.25in; /* Adjust margins if necessary */
+            }
+
+            body {
+                zoom: 43%; /* Adjust scaling */
+            }
+            /* Specific adjustments for the table */
+            #example {
+                width: 100%;
+                border: 1px solid #797979;
+                border-collapse: collapse;
+                font-family: Arial;
+            }
+        }
+    </style>
+
+    <style type="text/css">
+
+        .link {
+            position: relative;
+            padding: 1px 9px;
+            color: #000000;
+            border: 2px solid #fff;
+            /*transition: all 0.3s ease;*/
+            /*text-transform: uppercase;
+            text-decoration: none;*/
+        }
+
+            
+    </style>
+
+
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cPageReport")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Report (รายงาน)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div style=" border:1px solid #999999; " class="portlet box blue">
+                        <div style=" background-color: #999999; " class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Frequency (ความถี่)</label>
+                                                <select id="select_FQ_BR" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Time Check (ช่วงเวลาเช็ค)</label>
+                                                <select id="select_TC_BR" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Date To (ตั้งแต่วันที่)</label>
+                                                <input type="number" value="1" id="select_dateto_BR" class="form-control" style="text-align: right;">
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: -20px;">
+
+                                            <div style="position: relative; display: inline-block;">
+                                                <button id="print_page" onclick="printElementById('tbReport')" type="button" class="fa fa-print btn green" style="margin-left: 15px; border-color: #11b700; background-color: #ffffff00; color: #000000; position: relative;"> ปริ้น</button>
+                                                <a id="tooltip_link" class="link" style="position: absolute; top: -12px; right: -12px; border: 1px solid; border-radius: 50% !important; background-color: #adff79;" target="_blank" draggable="false">
+                                                    !
+                                                    <span class="data-tooltip" style="display: none; position: absolute; background-color: #555; color: white; padding: 5px; border-radius: 5px; width: 200px; left: 120%; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity 0.3s;">Tooltip text</span>
+                                                </a>
+                                            </div>
+
+                                            <div style="margin-left: 30px;position: relative; display: inline-block;" id="time_check_print">
+                                                <a style=" border: 1px solid; padding: 5px; color: #2bb000; ">AM</a>
+                                            </div>
+
+
+                                            <button id="btn_claer_inputBR" onclick="claer_input_filter()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ล้างค่า </button>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    @*@using (Html.BeginForm("Export", "cReport", FormMethod.Post))
+        {
+            <input type="hidden" name="GridHtml" />
+            <input type="submit" id="btnSubmit" class="btn green" value="Export" style="border-color: #11b700;margin-bottom: 10px;background-color: #ffffff00;color: #000000;" />
+        }*@
+
+    @*<button id="print_page" onclick="printElementById('tbReport')" type="button" class="btn green" style="border-color: #11b700;margin-bottom: 10px;background-color: #ffffff00;color: #000000;"> ปริ้น </button>*@
+
+
+    <div id="tbReport" style="overflow: auto;">
+        <table id="example" class="display" style="width: 100%; border: 1px solid #797979; border-collapse: collapse; font-family: Arial;">
+            <thead id="thead">
+
+            </thead>
+
+            <tbody id="tbody"></tbody>
+
+
+            <tfoot id="tfoot">
+
+
+            </tfoot>
+
+
+
+        </table>
+    </div>
+
+
+
+    <br />
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("#btnSubmit").click(function () {
+                $("input[name='GridHtml']").val($("#tbReport").html());
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+
+<script>
+
+    const tooltipLink = document.getElementById('tooltip_link');
+    const tooltipText = 'ตั้งค่าหน้ากระดาษ<br>- Layout = Landscape<br>- Margins = 5mm.<br>- Scale = ตามความเหมาะสม แนะนำที่ 90%';
+    document.querySelector('.data-tooltip').innerHTML = tooltipText;
+
+    // ทำให้ tooltip แสดงเมื่อ hover
+    tooltipLink.addEventListener('mouseenter', function () {
+        const tooltip = this.querySelector('.data-tooltip');
+        tooltip.style.display = 'block';
+        tooltip.style.zIndex = '99999999999';
+        tooltip.style.opacity = '1';
+    });
+
+    tooltipLink.addEventListener('mouseleave', function () {
+        const tooltip = this.querySelector('.data-tooltip');
+        tooltip.style.opacity = '0';
+        setTimeout(() => {
+            tooltip.style.display = 'none';
+        }, 300);
+    });
+
+
+</script>
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        var header_check_sheet_id = '@Html.Raw(ViewBag.header_check_sheet_id)';
+        var project_id = '@Html.Raw(ViewBag.project_id)';
+        var sheet_id = '@Html.Raw(ViewBag.sheet_id)';
+        var revision = '@Html.Raw(ViewBag.revision)';
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            load_data_table_PR();
+            load_DDL_FQ();
+            load_DDL_TC();
+
+            if (Emp_No == '') {
+
+        swal({
+            title: 'ขออภัยในความไม่สะดวก',
+            text: 'กรุณา Login ใหม่อีกครั้ง!',
+            type: 'warning',
+            customClass: 'swal-overlay',
+            appendTo: '#edit_project'
+         }, function (willlogin) {
+
+            if (willlogin) {
+                 window.location.href = '@Url.Action("Logout", "cLogin")';
+             }
+
+         });
+
+
+        }
+
+        });
+
+        
+
+        function printElementById(elementId) {
+
+            var printContents = document.getElementById(elementId).innerHTML;
+            var originalContents = document.body.innerHTML;
+
+            console.log(printContents);
+
+            var style = document.createElement('style');
+            style.innerHTML = `
+        @@media print {
+            body * {
+                visibility: hidden;
+            }
+            #${elementId} * {
+                visibility: visible;
+            }
+            #${elementId} {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+            tr, th, td {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            thead {
+                display: table-header-group;
+            }
+            tfoot {
+                display: table-footer-group;
+            }
+        }
+    `;
+            document.head.appendChild(style);
+            window.print();
+            document.head.removeChild(style);
+        }
+
+//------------ load_DDL_TC ------------//
+
+        var GET_DDL_SFs = [];
+
+        function load_DDL_TC() {
+
+            var data = {
+
+                project_id: project_id,
+                sheet_id: sheet_id,
+                revision: revision
+
+            };
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("load_DDL_TC", "cBlankReport")",
+                data: data,
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       GET_DDL_SFs = model.GET_DDL_SFs;
+                       console.log("GET_DDL_SFs", GET_DDL_SFs);
+
+                       $('#select_TC_BR').empty();
+                       $('#select_TC_BR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(GET_DDL_SFs, function (index, e) {
+                           $('#select_TC_BR').append($('<option></option>').attr('value', e.shift_id).text(e.shift_name));
+
+                       });
+
+                       load_data_table_PR();
+                       $('#myLoader').hide();
+                   }
+            });
+        }
+
+//-------------------------------------//
+//------------ load_DDL_FQ ------------//
+
+        var GET_DDL_FQs = [];
+
+        function load_DDL_FQ() {
+
+            var data = {
+
+                project_id: project_id,
+                sheet_id: sheet_id,
+                revision: revision
+
+            };
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("load_DDL_FQ", "cBlankReport")",
+                data: data,
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       GET_DDL_FQs = model.GET_DDL_FQs;
+                       console.log("GET_DDL_FQs", GET_DDL_FQs);
+
+                       $('#select_FQ_BR').empty();
+                       $('#select_FQ_BR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(GET_DDL_FQs, function (index, e) {
+                           $('#select_FQ_BR').append($('<option></option>').attr('value', e.frequency_id).text(e.frequency_name));
+
+                       });
+
+                       load_data_table_PR();
+                       $('#myLoader').hide();
+                   }
+            });
+        }
+
+//-------------------------------------//
+
+        //------------ event change --------------//
+
+        $('#select_FQ_BR').change(function () {
+
+            load_data_table_PR();
+
+        });
+
+        $('#select_TC_BR').change(function () {
+
+            load_data_table_PR();
+
+        });
+
+        var set_i = 1;
+
+        $('#select_dateto_BR').change(function () {
+
+            if ($('#select_dateto_BR').val() > 31) {
+
+                $('#select_dateto_BR').val(31);
+
+            } else if ($('#select_dateto_BR').val() < 1) {
+
+                $('#select_dateto_BR').val(1);
+
+            }
+
+            set_i = $('#select_dateto_BR').val();
+            load_data_table_PR();
+
+        });
+
+//-------------------------------------//
+//-------------------------------- claer_input_filter --------------------------------//
+
+        function claer_input_filter() {
+
+            $('#select_FQ_BR').val(' ').trigger('change');
+            $('#select_TC_BR').val(' ').trigger('change');
+            $('#select_dateto_BR').val(1).trigger('change');
+
+        }
+
+
+//-------------------------------------------------------------------------------------//
+//----------------------------------- load_data_table_PR ------------------------------------//
+
+        var GET_DATA_HEADERs = [];
+        var GET_DATA_BODYs = [];
+        var GET_DATA_Optionss = [];
+        var GET_DATA_TIME_CHECKs = [];
+        var GET_DATA_TIME_CHECK_PRINTs = [];
+
+
+        function load_data_table_PR() {
+
+                console.log('w');
+
+                var shift_id = '';
+            if ($('#select_TC_BR').val() == null || $('#select_TC_BR').val() == ' ') {
+                    shift_id = '';
+                } else {
+                shift_id = $('#select_TC_BR').val();
+                }
+
+                var frequency_id = '';
+            if ($('#select_FQ_BR').val() == null || $('#select_FQ_BR').val() == ' ') {
+                    frequency_id = '';
+                } else {
+                frequency_id = $('#select_FQ_BR').val();
+                }
+
+                var data = {
+
+                    project_id: project_id,
+                    sheet_id: sheet_id,
+                    revision: revision,
+                    shift_id: shift_id,
+                    frequency_id: frequency_id
+
+                };
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("load_data_table_PR", "cBlankReport")",
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    GET_DATA_HEADERs = model.GET_DATA_HEADERs;
+                    GET_DATA_BODYs = model.GET_DATA_BODYs;
+                    GET_DATA_Optionss = model.GET_DATA_Optionss;
+                    GET_DATA_TIME_CHECKs = model.GET_DATA_TIME_CHECKs;
+                    GET_DATA_TIME_CHECK_PRINTs = model.GET_DATA_TIME_CHECK_PRINTs;
+
+                    $('#myLoader').hide();
+
+                    $('#thead').empty();
+                    if (GET_DATA_HEADERs.length > 0) {
+
+                        var eff_date = GET_DATA_HEADERs[0].effective_date_val.split('-');
+
+                        var monthF;
+                        switch (eff_date[1]) {
+                            case '01':
+                                monthF = "Jan";
+                                break;
+                            case '02':
+                                monthF = "Feb";
+                                break;
+                            case '03':
+                                monthF = "Mar";
+                                break;
+                            case '04':
+                                monthF = "Apr";
+                                break;
+                            case '05':
+                                monthF = "May";
+                                break;
+                            case '06':
+                                monthF = "Jun";
+                                break;
+                            case '07':
+                                monthF = "Jul";
+                                break;
+                            case '08':
+                                monthF = "Aug";
+                                break;
+                            case '09':
+                                monthF = "Sep";
+                                break;
+                            case '10':
+                                monthF = "Oct";
+                                break;
+                            case '11':
+                                monthF = "Nov";
+                                break;
+                            case '12':
+                                monthF = "Dec";
+                                break;
+                        }
+
+                        var fullMonthF;
+
+                        switch (eff_date[1]) {
+                            case '01':
+                                fullMonthF = "January";
+                                break;
+                            case '02':
+                                fullMonthF = "February";
+                                break;
+                            case '03':
+                                fullMonthF = "March";
+                                break;
+                            case '04':
+                                fullMonthF = "April";
+                                break;
+                            case '05':
+                                fullMonthF = "May";
+                                break;
+                            case '06':
+                                fullMonthF = "June";
+                                break;
+                            case '07':
+                                fullMonthF = "July";
+                                break;
+                            case '08':
+                                fullMonthF = "August";
+                                break;
+                            case '09':
+                                fullMonthF = "September";
+                                break;
+                            case '10':
+                                fullMonthF = "October";
+                                break;
+                            case '11':
+                                fullMonthF = "November";
+                                break;
+                            case '12':
+                                fullMonthF = "December";
+                                break;
+                        }
+
+                        var run_date = '';
+
+                        for (var i = set_i; i <= 31; i++) {
+                            run_date += ` <td style="text-align: center;word-wrap: break-word;max-width: 50px; min-width: 50px; border: 1px solid #797979; font-size: 16pt; font-family: Tahoma;"colspan="1" rowspan="2"></td> `
+                        }
+
+                        var eff_dateUSE = eff_date[2] + '-' + monthF + '-' + eff_date[0];
+
+                        $('#thead').append(` <tr>
+                    <th style="border: 1px solid #797979;" colspan="32" rowspan="1"></th>
+                    <th style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="4"> Effective Date : </th>
+                    <th style="border: 1px solid #797979; text-align: center;"rowspan="1" colspan="4">${eff_dateUSE}</th>
+                    <th style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="2">Page</th>
+                    <th style="min-width: 50px;border: 1px solid #797979;"rowspan="1" colspan="2"></th>
+                </tr>
+                <tr>
+                    <th style="text-align: center; border: 1px solid #797979; font-size: 20pt; font-weight: normal;" rowspan="1" colspan="32">NEC Platforms Thai Co.,Ltd.</th>
+                    <th style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;" rowspan="1" colspan="4"> Control No.: </th>
+                    <th style="border: 1px solid #797979;text-align: center;" rowspan="1" colspan="4">${GET_DATA_HEADERs[0].control_no}</th>
+                    <th style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;" rowspan="1" colspan="2"> Rev </th>
+                    <th style="min-width: 50px;border: 1px solid #797979; text-align: center;" rowspan="1" colspan="2">${GET_DATA_HEADERs[0].revision}</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center; border: 1px solid #797979; font-size: 20pt; font-weight: normal;"rowspan="1" colspan="32">${GET_DATA_HEADERs[0].sheet_name}</th>
+                    <th style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="6">Checked</th>
+                    <th style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="6">Approved</th>
+                </tr>
+
+                <tr>
+                    <td style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Equipment name</td>
+                    <td style="border: 1px solid #797979;text-align: center;"rowspan="1" colspan="7">${GET_DATA_HEADERs[0].equipment_name}</td>
+                    <td style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="4">Shift</td>
+                    <td style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="6">Production Line</td>
+                    <td style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Month</td>
+                    <td style="border: 1px solid #797979; text-align: center; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Year</td>
+                    <td id="LD_approv_area" onclick="LD_approval()" style="cursor: pointer;text-align: center;border: 1px solid #797979;" colspan="6" rowspan="2"></td>
+                    <td id="SV_approv_area" onclick="SV_approval()" style="cursor: pointer;text-align: center;border: 1px solid #797979;" colspan="6" rowspan="2"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Maker</td>
+                    <td style="border: 1px solid #797979;text-align: center;" rowspan="1" colspan="7"></td>
+                    <td style="border: 1px solid #797979;text-align: center;" rowspan="2" colspan="4"></td>
+                    <td style="border: 1px solid #797979;text-align: center;min-width: 300px;"  rowspan="2" colspan="6"></td>
+                    <td style="border: 1px solid #797979;text-align: center;min-width: 300px;"  rowspan="2" colspan="5"></td>
+                    <td style="border: 1px solid #797979;text-align: center;min-width: 300px;"  rowspan="2" colspan="5"></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Machine No.</td>
+                    <td style="border: 1px solid #797979;text-align: center;"rowspan="1" colspan="7"></td>
+                    <td id="LD_date_area" style="text-align: center;border: 1px solid #797979;"rowspan="1" colspan="6">DATE_______/_______/________</td>
+                    <td id="SV_date_area" style="text-align: center;border: 1px solid #797979;"rowspan="1" colspan="6">DATE_______/_______/________</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #797979; text-align: left; font-size: 14pt; font-weight: bold;"rowspan="1" colspan="5">Section</td>
+                    <td style="border: 1px solid #797979;text-align: center;"rowspan="1" colspan="7">${GET_DATA_HEADERs[0].project_name}</td>
+                    <td style="text-align: center; border: 1px solid #797979; font-family: Tahoma;"rowspan="1" colspan="1">Date</td>
+
+                    ${run_date}
+
+                    @*@for (int i = 1; i <= 31; i++)
+                    {
+                        <td style="text-align: center; width: auto; min-width: 35px; border: 1px solid #797979; font-size: 16pt; font-family: Tahoma;"colspan="1" rowspan="2">@i</td>
+                    }*@
+
+                </tr>
+                <tr>
+                    <td style="max-width: 150px;min-width: 150px; border: 1px solid #797979; text-align: center; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="2">ช่วงเวลาตรวจสอบ</td>
+                    <td style="max-width: 60px;min-width: 60px; text-align: center; border: 1px solid #797979; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="1">SC Point</td>
+                    <td style="text-align: center; max-width: 150px;min-width: 150px; width: auto; border: 1px solid #797979; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="2">รายการ</td>
+                    <td style="max-width: 150px;min-width: 150px; text-align: center; border: 1px solid #797979; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="2">วิธีการตรวจสอบ</td>
+                    <td style="text-align: center;max-width: 50px; min-width: 50px; border: 1px solid #797979; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="1">Value</td>
+                    <td style="max-width: 280px;min-width: 280px; text-align: center; border: 1px solid #797979; font-size: 14pt; font-family: Tahoma;"rowspan="1" colspan="5">รายละเอียดและจุดที่ต้องตรวจสอบ</td>
+                </tr> `);
+
+                    }
+
+                    //--------------------------------------------------------------------------//
+
+
+                    $('#tbody').empty();
+                    if (GET_DATA_BODYs.length > 0) {
+
+                        for (let i = 0; i < GET_DATA_BODYs.length; i++) {
+
+
+                            let fre_count = 1;
+                            let frequency_td = '';
+                            for (let j = i + 1; j < GET_DATA_BODYs.length; j++) {
+                                if (GET_DATA_BODYs[i].frequency_id == GET_DATA_BODYs[j].frequency_id) {
+                                    fre_count++;
+                                } else {
+                                    break;
+                                }
+                            }
+
+                            if (i === 0 || GET_DATA_BODYs[i - 1].frequency_id != GET_DATA_BODYs[i].frequency_id) {
+                                frequency_td = ` <td style="padding: 10px;text-align: center;border: 1px solid #797979; font-size: 12pt; font-weight:bold; font-family: Arial;transform: rotate(180deg); writing-mode: vertical-rl;" colspan="1" rowspan="${fre_count}">${GET_DATA_BODYs[i].frequency_name}</td> `;
+                            }
+
+
+                            let LO_count = 1;
+                            let LO_td = '';
+                            for (let j = i + 1; j < GET_DATA_BODYs.length; j++) {
+                                if (GET_DATA_BODYs[i].listorder_id == GET_DATA_BODYs[j].listorder_id) {
+                                    LO_count++;
+                                } else {
+                                    break;
+                                }
+                            }
+
+                            if (i === 0 || GET_DATA_BODYs[i - 1].listorder_id != GET_DATA_BODYs[i].listorder_id) {
+
+                                var SC_LO = '';
+                                if (GET_DATA_BODYs[i].SC_status_LO === 'Y') {
+
+                                    if (GET_DATA_BODYs[i].shape_LO === 'circle') {
+                                        SC_LO = `<br><svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <circle cx="19.5" cy="19.5" r="18.2" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else if (GET_DATA_BODYs[i].shape_LO === 'square') {
+                                        SC_LO = `<br><svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <rect x="1" y="1" width="38" height="38" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else if (GET_DATA_BODYs[i].shape_LO === 'rectangle') {
+                                        SC_LO = `<br><svg width="52" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <rect x="1" y="1" width="51" height="38" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else if (GET_DATA_BODYs[i].shape_LO === 'triangle') {
+                                        SC_LO = `<br><svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <polygon points="19.5,1 1,38 38,38" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else if (GET_DATA_BODYs[i].shape_LO === 'pentagon') {
+                                        SC_LO = `<br><svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <polygon points="19.5,1 38,14.3 31.2,38 7.8,38 1,14.3" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else if (GET_DATA_BODYs[i].shape_LO === 'hexagon') {
+                                        SC_LO = `<br><svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LO}</title>
+            <polygon points="19.5,1 32.5,9.1 32.5,28.9 19.5,38 6.5,28.9 6.5,9.1" stroke="${GET_DATA_BODYs[i].color_LO}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LO}" font-size="13">${GET_DATA_BODYs[i].texts_LO}</text>
+        </svg>`;
+                                    } else {
+                                        SC_LO = '';
+                                    }
+                                }
+
+
+
+                                var img = '';
+                                if (GET_DATA_BODYs[i].listorder_upload_id != '') {
+                                    img = `<br><img src="upload/image/OR_${GET_DATA_BODYs[i].listorder_id}_${GET_DATA_BODYs[i].sheet_id}_${GET_DATA_BODYs[i].revision}_${GET_DATA_BODYs[i].file_name}.${GET_DATA_BODYs[i].file_type}" style=" width: 180px; height: 120px; " />`;
+                                }
+
+                                LO_td = ` <td style="min-width: 180px;font-size: 16px ;padding: 10px;text-align: center;border: 1px solid #797979;" colspan="2" rowspan="${LO_count}">${GET_DATA_BODYs[i].listorder_name} ${SC_LO} ${img}</td> `;
+                            }
+
+                            var icon_type = '';
+                            if (GET_DATA_BODYs[i].type_input == 'C') {
+                                icon_type = '-';
+                            } else if (GET_DATA_BODYs[i].type_input == 'N') {
+                                icon_type = '*';
+                            } else {
+                                icon_type = '•';
+                            }
+
+                            var svgShapeTB2 = '';
+                            if (GET_DATA_BODYs[i].SC_status_LD === 'Y') {
+
+                                if (GET_DATA_BODYs[i].shape_LD === 'circle') {
+                                    svgShapeTB2 = `<svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <circle cx="19.5" cy="19.5" r="18.2" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else if (GET_DATA_BODYs[i].shape_LD === 'square') {
+                                    svgShapeTB2 = `<svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <rect x="1" y="1" width="38" height="38" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else if (GET_DATA_BODYs[i].shape_LD === 'rectangle') {
+                                    svgShapeTB2 = `<svg width="52" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <rect x="1" y="1" width="51" height="38" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else if (GET_DATA_BODYs[i].shape_LD === 'triangle') {
+                                    svgShapeTB2 = `<svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <polygon points="19.5,1 1,38 38,38" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else if (GET_DATA_BODYs[i].shape_LD === 'pentagon') {
+                                    svgShapeTB2 = `<svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <polygon points="19.5,1 38,14.3 31.2,38 7.8,38 1,14.3" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else if (GET_DATA_BODYs[i].shape_LD === 'hexagon') {
+                                    svgShapeTB2 = `<svg width="39" height="39" style=" margin-left: auto; ">
+            <title>${GET_DATA_BODYs[i].remark_LD}</title>
+            <polygon points="19.5,1 32.5,9.1 32.5,28.9 19.5,38 6.5,28.9 6.5,9.1" stroke="${GET_DATA_BODYs[i].color_LD}" fill="none" stroke-width="1" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${GET_DATA_BODYs[i].color_LD}" font-size="13">${GET_DATA_BODYs[i].texts_LD}</text>
+        </svg>`;
+                                } else {
+                                    svgShapeTB2 = '-';
+                                }
+                            }
+
+
+                            let options = '';  // Initialize options string
+
+                            if (GET_DATA_Optionss.length > 0) {
+
+                                for (let o = 0; o < GET_DATA_Optionss.length; o++) {
+
+                                    if (GET_DATA_Optionss[o].listorderdetail_id == GET_DATA_BODYs[i].listorderdetail_id
+                                        && GET_DATA_Optionss[o].shift_id == GET_DATA_BODYs[i].shift_id) {
+
+                                        let currentOption = '';
+
+                                        if (GET_DATA_Optionss[o].option_type == 'D') {
+
+                                            if (GET_DATA_Optionss[o].option_value_date) {
+                                                currentOption = GET_DATA_Optionss[o].option_value_date;
+                                            } else {
+                                                currentOption = ' __________ ';
+                                            }
+
+                                        } else if (GET_DATA_Optionss[o].option_type == 'N') {
+
+                                            if (GET_DATA_Optionss[o].option_value_int) {
+                                                currentOption = GET_DATA_Optionss[o].option_value_int;
+                                            } else {
+                                                currentOption = ' __________ ';
+                                            }
+
+                                        } else if (GET_DATA_Optionss[o].option_type == 'T') {
+
+                                            if (GET_DATA_Optionss[o].option_value_text) {
+                                                currentOption = GET_DATA_Optionss[o].option_value_text;
+                                            } else {
+                                                currentOption = ' __________ ';
+                                            }
+
+                                        }
+
+                                        options += ` ${GET_DATA_Optionss[o].option_head} <strong>${currentOption}</strong> ${GET_DATA_Optionss[o].option_foot} <br>`;
+                                    }
+                                }
+                            }
+
+                            var run_date_body = '';
+
+                            for (var l = set_i; l <= 31; l++) {
+                                run_date_body += ` <td id="${l}_${GET_DATA_BODYs[i].listorderdetail_id}_${GET_DATA_BODYs[i].shift_id}" style="word-wrap: break-word;max-width: 50px;min-width: 50px;text-align: center;padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td> `;
+                            }
+
+                            var body_list = ` <tr>
+                    ${frequency_td}
+                    <td style="font-size: 16px;padding: 10px;text-align: center;border: 1px solid #797979;" rowspan="1" colspan="1">${GET_DATA_BODYs[i].shift_name}</td>
+                    <td style="text-align: center;border: 1px solid #797979;" rowspan="1" colspan="1">${svgShapeTB2}</td>
+                    ${LO_td}
+                    <td style="min-width: 30px;text-align: center;border: 1px solid #797979;" rowspan="1" colspan="1">${i + 1}</td>
+                    <td style="max-width: 150px;min-width: 150px;font-size: 16px;padding: 10px;text-align: center;border: 1px solid #797979;" rowspan="1" colspan="1">${GET_DATA_BODYs[i].method_names}</td>
+                    <td style="font-size: 16px;text-align: center;border: 1px solid #797979;" rowspan="1" colspan="1">${icon_type}</td>
+                    <td style="word-wrap: break-word;max-width: 350px;font-size: 16px;padding: 10px;border: 1px solid #797979;" rowspan="1" colspan="5">${GET_DATA_BODYs[i].listorderdetail_name} <br> ${options}</td>
+
+                    ${run_date_body}
+
+                    @*@for (var l = 1; l <= 31; l++)
+                    {
+                        var num =@l;
+                        <td id="${@num
+                        } _${ GET_DATA_BODYs[i].listorderdetail_id } _${ GET_DATA_BODYs[i].shift_id } " style="min - width: 75px; text - align: center; padding: 5px; border: 1px solid #797979; " rowspan="1" colspan="1">-</td>
+                    }*@
+                </tr > `;
+
+
+                                $('#tbody').append(` ${ body_list } `);
+
+                            }
+                        }
+
+
+                    //-------------------------------------------------------------------------------------------------//
+
+                    $('#tfoot').empty();
+
+                    if (GET_DATA_TIME_CHECKs.length > 0) {
+
+                        var lengthR = 0;
+                        if (GET_DATA_TIME_CHECKs.length < 2) {
+                            lengthR = 1;
+                        } else {
+                            lengthR = GET_DATA_TIME_CHECKs.length;
+                        }
+
+                        var text_alignH = '';
+                        if (GET_DATA_TIME_CHECKs[0].condition_stock == 'Y') {
+
+                            text_alignH = 'text-align: left;padding-left: 10px;';
+
+                        } else {
+
+                            text_alignH = 'text-align: center;';
+
+                        }
+
+                        var run_date_footH_cb = '';
+
+                        for (var l = set_i; l <= 31; l++) {
+                            run_date_footH_cb += ` <td id="${l}_${GET_DATA_TIME_CHECKs[0].shift_id}_${GET_DATA_TIME_CHECKs[0].timey}_CB" style="word-wrap: break-word;max-width: 50px;text-align: center;padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td> `;
+                        }
+                        var run_date_footH_ap = '';
+
+                        for (var l = set_i; l <= 31; l++) {
+                            run_date_footH_ap += ` <td id="${l}_${GET_DATA_TIME_CHECKs[0].shift_id}_${GET_DATA_TIME_CHECKs[0].timey}_AP" style="word-wrap: break-word;max-width: 50px;text-align: center;border-radius: 0px !important;padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td> `;
+                        }
+
+
+                        var footer_list1 = `
+                <tr>
+                    <td style="font-size: 16px;border: 1px solid #797979; font-size: 16pt; font-weight:bold; text-align: center;" colspan="2" rowspan="${lengthR}">Check mark</td>
+                    <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" rowspan="${lengthR}" colspan="4">[ตรวจสอบผ่าน],[ผิดปกติ],[ไม่มีการผลิต],[ปรับปรุงแก้ไข]</td>
+                    <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" rowspan="${lengthR}" colspan="2">[✔],[✖],[-],[⊗]</td>
+                    <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" colspan="4" rowspan="${lengthR}">Checked by<br />ผู้ปฎิบัติงาน</td>
+                    <td id="HCB_${GET_DATA_TIME_CHECKs[0].shift_id}_${GET_DATA_TIME_CHECKs[0].timey}" style="font-size: 16px;border: 1px solid #797979;${text_alignH}" rowspan="1" colspan="1">${GET_DATA_TIME_CHECKs[0].shift_name}</td>
+
+                    ${run_date_footH_cb}
+
+                    @*@for (var i = 1; i <= 31; i++)
+                    {
+                        <td id="${@i
+                    } _${ GET_DATA_TIME_CHECKs[0].shift_id } _${ GET_DATA_TIME_CHECKs[0].timey } _CB" style="text - align: center; padding: 5px; border: 1px solid #797979; " rowspan="1" colspan="1"></td>
+                } *@
+                </tr > `;
+
+                        var footer_list2 = `
+                < tr >
+                <td style="font-size: 16px;border: 1px solid #797979; font-size: 16pt; font-weight:bold; text-align: center;" colspan="2" rowspan="${lengthR}">Value</td>
+                <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" rowspan="${lengthR}" colspan="4">[บันทึกคำเป็นตัวเลข],[บันทึกก่อนเริ่มทำงานและเปลี่ยนรุ่น],[Check Mark]</td>
+                <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" rowspan="${lengthR}" colspan="2">[*],[●],[-]</td>
+                <td style="font-size: 16px;border: 1px solid #797979; text-align: center;" colspan="4" rowspan="${lengthR}">Approved by<br />ผู้ตรวจสอบ</td>
+                <td id="HAP_${GET_DATA_TIME_CHECKs[0].shift_id}_${GET_DATA_TIME_CHECKs[0].timey}" style="font-size: 16px;border: 1px solid #797979; ${text_alignH}" rowspan="1" colspan="1">${GET_DATA_TIME_CHECKs[0].shift_name}</td>
+
+                    ${ run_date_footH_ap }
+
+            @*@for (var i = 1; i <= 31; i++) {
+                <td id="${@i}_${GET_DATA_TIME_CHECKs[0].shift_id}_${GET_DATA_TIME_CHECKs[0].timey}_AP" onclick="daily_app('${@i}','${GET_DATA_TIME_CHECKs[0].shift_id}','${GET_DATA_TIME_CHECKs[0].timey}','${GET_DATA_TIME_CHECKs[0].condition_stock}')" style="text-align: center;cursor: pointer;border-radius: 0px !important; background-color: #c9c9c9;padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td>
+            }*@
+                </tr > `;
+
+
+                        var text_align = '';
+                        for (let x = 1; x < (GET_DATA_TIME_CHECKs.length < 1 ? 1 : GET_DATA_TIME_CHECKs.length); x++) {
+
+                           
+                            var pre_shift_id = '';
+                            var pre_shift_name = '';
+                            var pre_timey = '';
+                            var pre_condition_stock = '';
+
+                            if (GET_DATA_TIME_CHECKs[x] == undefined) {
+                                pre_shift_id = '';
+                                pre_shift_name = '';
+                                pre_timey = '';
+                                pre_condition_stock = '';
+
+                            } else {
+                                pre_shift_id = GET_DATA_TIME_CHECKs[x].shift_id;
+                                pre_shift_name = GET_DATA_TIME_CHECKs[x].shift_name;
+                                pre_timey = GET_DATA_TIME_CHECKs[x].timey;
+                                pre_condition_stock = GET_DATA_TIME_CHECKs[x].condition_stock;
+
+                            }
+
+
+                            if (GET_DATA_TIME_CHECKs.length > x && GET_DATA_TIME_CHECKs[x].condition_stock !== undefined) {
+                                if (GET_DATA_TIME_CHECKs[x].condition_stock == 'Y') {
+                                    text_align = 'text-align: left;padding-left: 10px;';
+                                } else {
+                                    text_align = 'text-align: center;';
+                                }
+                            } else {
+                                text_align = '';
+                            }
+
+
+
+                            var Rrun_date_foot_cb = '';
+
+                            for (var l = set_i; l <= 31; l++) {
+                                Rrun_date_foot_cb += `<td id="${l}_${pre_shift_id}_${pre_timey}_CB" style="word-wrap: break-word;max-width: 50px;text-align: center;padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td>`;
+                            }
+                            var Rrun_date_foot_ap = '';
+
+                            for (var l = set_i; l <= 31; l++) {
+                                Rrun_date_foot_ap += `<td id="${l}_${pre_shift_id}_${pre_timey}_AP" style="word-wrap: break-word;max-width: 50px;text-align: center;border-radius: 0px !important; padding: 5px; border: 1px solid #797979;" rowspan="1" colspan="1"></td>`;
+
+                            }
+
+
+                             footer_list1 += `
+                < tr >
+
+                <td id="HCB_${pre_shift_id}_${pre_timey}" style="font-size: 16px;border: 1px solid #797979; ${text_align}" rowspan="1" colspan="1">${pre_shift_name}</td>
+
+            ${ Rrun_date_foot_cb }
+
+                </tr > `;
+
+                         footer_list2 += `
+                < tr >
+
+                <td id="HAP_${pre_shift_id}_${pre_timey}" style="font-size: 16px;border: 1px solid #797979; ${text_align}" rowspan="1" colspan="1">${pre_shift_name}</td>
+
+            ${ Rrun_date_foot_ap }
+
+                </tr > `;
+
+                        }
+
+
+                        $('#tfoot').append(` ${ footer_list1 } ${ footer_list2 }
+
+            <tr id="trfooter">
+                <td style="font-size: 16px;border: 1px solid #797979;" rowspan="1" colspan="44">Remark  :</td>
+            </tr>
+
+                        `);
+
+                    }
+
+                    //------------------------------------------------------------------//
+
+                    $('#time_check_print').empty();
+                    if (GET_DATA_TIME_CHECK_PRINTs.length > 0) {
+
+                        for (let q = 0; q < GET_DATA_TIME_CHECK_PRINTs.length; q++) {
+
+                            $('#time_check_print').append(`<a onclick="print_set_TC(${GET_DATA_TIME_CHECK_PRINTs[q].shift_id})" style="margin-right: 5px;border: 1px solid; padding: 5px; color: #2bb000; ">${GET_DATA_TIME_CHECK_PRINTs[q].shift_name}</a>`);
+
+                        }
+
+
+                    }
+
+                    //------------------------------------------------------------------//
+
+
+
+
+                }
+            });
+
+
+        }
+
+
+//-------------------------------------------------------------------------------------------//
+//---------------------------- print_set_TC -----------------------------//
+
+        function print_set_TC(shift_id) {
+
+            $('#select_TC_BR').val(shift_id).trigger('change');
+            load_data_table_PR();
+
+            $('#myLoader').show();
+            setTimeout(function () {
+                printElementById('tbReport');
+                $('#myLoader').hide();
+            }, 500);
+            
+            
+
+        }
+
+
+//---------------------------------------------------------------------//
+
+
+    </script>
+}

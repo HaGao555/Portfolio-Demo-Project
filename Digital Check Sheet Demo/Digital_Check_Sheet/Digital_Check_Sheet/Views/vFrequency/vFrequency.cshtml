@@ -1,0 +1,419 @@
+﻿
+@{
+    ViewBag.Title = "vFrequency";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Frequency</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Frequency (ความถี่การเช็ค)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Frequency (เพิ่ม ความถี่การเช็ค)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค) <span style="color: red;">*</span></label>
+                                                <select id="select_add_frequency_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Frequency (ความถี่การเช็ค) <span style="color: red;">*</span></label>
+                                                <input type="text" id="input_frequency_name" class="form-control">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span></label>
+                                                <select id="select_add_frequency_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_shift" onclick="save_frequency_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Frequency List (รายการ ความถี่การเช็ค)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="frequency_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th style="max-width: 100px;"> Project </th>
+                        <th> Frequency </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="frequency_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_frequency" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Frequency (แก้ไข ความถี่การเช็ค)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style=" display: none; ">
+                                    <label class="control-label">Frequency ID (รหัส ความถี่การเช็ค)<span style="color: red;">*</span></label>
+                                    <input type="text" id="input_frequency_id_edit" class="form-control" disabled>
+                                </p>
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)<span style="color: red;">*</span></label>
+                                    <select id="select_add_frequency_project_edit" class=" form-control input-sm select2-multiple" disabled></select>
+                                </p>
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)<span style="color: red;">*</span></label>
+                                    <select id="select_add_frequency_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Frequency (ความถี่การเช็ค)<span style="color: red;">*</span></label>
+                                    <input type="text" id="input_frequency_name_edit" class="form-control">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_frequency()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var load_frequency;
+    var F_Name;
+    var EF_ID;
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide()
+            load_data_table_frequency();
+            Get_DDl_project_FQ();
+        });
+//--------------------- get ddl project --------------------//
+
+        var ProjectFQs = [];
+
+        function Get_DDl_project_FQ() {
+
+            $('#myLoader').show();
+            ProjectFQs = [
+                {
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:06",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "4",
+                    "project_name": "KINGSTON",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:31",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "6",
+                    "project_name": "ttt",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "12/12/2024 17:20:03",
+                    "update_by": "",
+                    "update_date": ""
+                }
+            ];
+                       console.log("ProjectFQs", ProjectFQs);
+
+                       $('#select_add_frequency_project').empty();
+                       $('#select_add_frequency_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_add_frequency_project_edit').empty();
+                       $('#select_add_frequency_project_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(ProjectFQs, function (index, e) {
+                           $('#select_add_frequency_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                           $('#select_add_frequency_project_edit').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_frequency_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                    $('#myLoader').hide();
+
+
+        }
+
+
+//-----------------------------------------------------------//
+//-- event --//
+
+        var FQ_ID = '';
+
+        $('#select_add_frequency_project').change(function () {
+
+            FQ_ID = $('#select_add_frequency_project').val();
+            load_data_table_frequency();
+
+        });
+
+//------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+function load_data_table_frequency() {
+
+    $('#frequency_list_table').DataTable().destroy();
+    var table = $('#frequency_list_table').DataTable({
+    paging: true
+    });
+
+    $('#myLoader').show()
+
+    load_frequency = [
+        {
+            "frequency_id": "4",
+            "frequency_name": "Daily Chack",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "frequency_id": "5",
+            "frequency_name": "Weekly Check",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "frequency_id": "6",
+            "frequency_name": "Monthly Check",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "frequency_id": "7",
+            "frequency_name": "Model Change",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        }
+    ];
+
+    // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+    table.clear().draw();
+
+    // เพิ่มข้อมูลลงในตาราง
+    load_frequency.forEach(function (item, index) {
+
+        var editButton = '<img src="assets/pages/img/pencil.png" frequency_id="' + item.frequency_id + '" onclick="openModal_edit_frequency(' + item.frequency_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+        var deleteButton = '<img src="assets/pages/img/bin.png" frequency_id="' + item.frequency_id + '" onclick="deleteFrequency(' + item.frequency_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+        var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+        var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+        table.row.add([
+            '<div style="text-align: right;">' + (index + 1) + '</div>',
+            item.project_name,
+            item.frequency_name,
+            item.status_text,
+            buttons
+        ]).draw();
+
+        // เข้าถึงเซลล์สุดท้ายของแถวที่เพิ่มลงในตารางและกำหนดสีพื้นหลัง
+        var cell = table.cell(index, 3).node(); // 4 คือ index ของคอลัมน์ Status
+        cell.style.backgroundColor = statusBackgroundColor;
+    });
+
+    $('#myLoader').hide()
+
+}
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+
+//---------------------------------------------- save frequency master start --------------------------------------------------//
+function save_frequency_new() {
+   
+
+}
+//---------------------------------------------- save frequency master end --------------------------------------------------//
+
+//---------------------------------------------- delete frequency master start --------------------------------------------------//
+        function deleteFrequency(id) {
+
+          
+        }
+//---------------------------------------------- delete frequency master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        function openModal_edit_frequency(id) {
+            console.log('id', id);
+            var EF_ID = id;
+            $('#edit_frequency').modal('show');
+
+
+            F_Name = [
+                        {
+                            "project_id": null,
+                            "frequency_id": "4",
+                            "frequency_name": "Daily Chack"
+                        }
+                    ];
+                    console.log("F_Name", F_Name);
+
+            for (var i = 0; i < load_frequency.length; i++) {
+                if (load_frequency[i].frequency_id == id) {
+                    $('#input_frequency_id_edit').val(load_frequency[i].frequency_id);
+                    $('#input_frequency_name_edit').val(load_frequency[i].frequency_name);
+                    $('#select_add_frequency_status_edit').val(load_frequency[i].status).trigger('change');
+                    $('#select_add_frequency_project_edit').val(load_frequency[i].project_id).trigger('change');
+                }
+            }
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+        function save_edit_frequency() {
+
+        }
+
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+    </script>
+}

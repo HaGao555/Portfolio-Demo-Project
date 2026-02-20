@@ -1,0 +1,438 @@
+﻿
+@{
+    ViewBag.Title = "vPageReport";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+    <style>
+
+        .switch {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            background: #b3b3b3;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            padding: 0 10px;
+        }
+
+            .switch span {
+                position: absolute;
+                width: 20px;
+                height: 5px;
+                top: 50%;
+                left: 50%;
+                margin: -2px 0 0 -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch label {
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.2);
+            width: 60px;
+            line-height: 50px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        label[for^="check_OK_"] {
+            position: absolute;
+            left: 0;
+            height: 45px;
+        }
+
+        label[for^="check_NG_"] {
+            position: absolute;
+            right: 0;
+            height: 45px;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch {
+            background: #ff866a;
+        }
+
+        input[id^="check_OK_"]:checked ~ .switch {
+            background: #a5d3dd;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch span {
+            background: #fff;
+            margin-left: -8px;
+        }
+
+            input[id^="check_NG_"]:checked ~ .switch span:after {
+                background: #fff;
+                height: 20px;
+                margin-top: -8px;
+                margin-left: 8px;
+            }
+
+        input[id^="check_OK_"]:checked ~ .switch label[for^="check_OK_"] {
+            color: #fff;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch label[for^="check_NG_"] {
+            color: #fff;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Report (รายงาน)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div style=" border:1px solid #999999; " class="portlet box blue">
+                        <div style=" background-color: #999999; " class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค) <span style="color: red;">*</span></label>
+                                                <select id="select_project_PR" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม) <span style="color: red;">*</span></label>
+                                                <select id="select_conno_PR" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข) <span style="color: red;">*</span></label>
+                                                <select id="select_revision_PR" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+
+
+
+
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <button id="btn_claer_input_PR" onclick="claer_input_filter_PR()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ล้างค่า </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div id="div_NGL" class="portlet box green" style="display:block ; border:1px solid #999999; ">
+        <div class="portlet-title" style=" background-color: #999999; ">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Sheet List (รายการ เอกสาร)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="Sheet_list_table_PR">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Effective Date </th>
+                        <th> Control No </th>
+                        <th> Revision </th>
+                    </tr>
+                </thead>
+                <tbody id="Sheet_list_body_PR"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+
+            setTimeout(function () {
+                PR_GET_DDL_PJ_MPP();
+            }, 300);
+
+        });
+
+        function claer_input_filter_PR() {
+
+            $('#select_project_PR').val(' ').trigger('change');
+            $('#select_conno_PR').val(' ').trigger('change');
+            $('#select_revision_PR').val(' ').trigger('change');
+
+            load_data_table_PR();
+
+        }
+
+
+//-------------------------------------------- GET PJ Filter ----------------------------------------------//
+
+        var PR_GET_DDL_PJ_MPPs = [];
+
+        function PR_GET_DDL_PJ_MPP() {
+
+            PR_GET_DDL_PJ_MPPs = [
+    {
+        "project_id": "2",
+        "project_name": "MFP",
+        "status": "Y",
+        "create_by": null,
+        "create_date": null,
+        "update_by": null,
+        "update_date": null
+    }
+];
+                       console.log("PR_GET_DDL_PJ_MPPs", PR_GET_DDL_PJ_MPPs);
+
+                       $('#select_project_PR').empty();
+                       $('#select_project_PR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_revision_PR').empty();
+                       $('#select_revision_PR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(PR_GET_DDL_PJ_MPPs, function (index, e) {
+                           $('#select_project_PR').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                       });
+
+                       $('#myLoader').hide();
+        }
+
+
+
+//-----------------------------------------------------------------------------------------------//
+
+//------------------ relet ----------------//
+
+        var PR_GET_DDL_Conno_MPPs = [];
+
+        $('#select_project_PR').change(function (){
+
+          PR_GET_DDL_Conno_MPPs = [
+                            {
+                                "project_id": "2",
+                                "prod_line_id": null,
+                                "sheet_id": "15",
+                                "control_no": "1231312312321qweqwe",
+                                "sheet_name": "qwe123"
+                            }
+                        ];
+
+
+                        $('#select_conno_PR').empty();
+                        $('#select_conno_PR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(PR_GET_DDL_Conno_MPPs, function (index, e) {
+                            $('#select_conno_PR').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+                        });
+
+                        load_data_table_PR();
+                        $('#myLoader').hide();
+    });
+
+
+//-----------------------------------------//
+
+//------------------ relet ----------------//
+
+        var PR_GET_DDL_Rev_MPPs = [];
+
+        $('#select_conno_PR').change(function (){
+
+           PR_GET_DDL_Rev_MPPs = [
+                            {
+                                "revision": "0",
+                                "project_id": "2",
+                                "project_name": "MFP",
+                                "equipment_id": "1",
+                                "equipment_name": "TEST EQUIPMENTS",
+                                "sheet_id": "15",
+                                "control_no": "1231312312321qweqwe",
+                                "sheet_name": "qwe123"
+                            }
+                        ];
+
+                        $('#select_revision_PR').empty();
+                        $('#select_revision_PR').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(PR_GET_DDL_Rev_MPPs, function (index, e) {
+                            $('#select_revision_PR').append($('<option></option>').attr('value', e.revision).text(e.revision));
+                        });
+
+                        load_data_table_PR();
+                        $('#myLoader').hide();
+    });
+
+
+//-----------------------------------------//
+//------------------ relet ----------------//
+
+
+
+        $('#select_revision_PR').change(function (){
+
+            load_data_table_PR();
+
+        });
+
+
+//-----------------------------------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+        var PR_GET_DATA_TABLE_SHEETs = [];
+
+function load_data_table_PR() {
+
+    $('#Sheet_list_table_PR').DataTable().destroy();
+    var table = $('#Sheet_list_table_PR').DataTable({
+    paging: true
+    });
+
+    PR_GET_DATA_TABLE_SHEETs = [
+                {
+                    "header_check_sheet_id": "18",
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "equipment_id": "1",
+                    "equipment_name": "TEST EQUIPMENTS",
+                    "sheet_id": "15",
+                    "sheet_name": "qwe123",
+                    "control_no": "1231312312321qweqwe",
+                    "revision": "0",
+                    "effective_date": "11/11/2024 00:00:00",
+                    "effective_date_val": "2024-11-11"
+                }
+            ];
+
+            table.clear().draw();
+
+            PR_GET_DATA_TABLE_SHEETs.forEach(function (item, index) {
+
+                var check_date = item.effective_date_val.split('-');
+                var years = check_date[0];
+                var month = parseInt(check_date[1], 10).toString();
+
+                var C_date = check_date[2] + '/' + check_date[1] + '/' + check_date[0];
+
+                table.row.add([
+                    '<div onclick="see_blank_report(\'' + item.header_check_sheet_id + '\',\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.sheet_id + '\')" style="text-align: right;">' + (index + 1) + '</div>',
+                    '<div onclick="see_blank_report(\'' + item.header_check_sheet_id + '\',\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.sheet_id + '\')" style="text-align: center;min-width: 10px;">' + C_date + '</div>',
+                    '<div onclick="see_blank_report(\'' + item.header_check_sheet_id + '\',\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.sheet_id + '\')" style="min-width: 100px;">' + item.control_no + '</div>',
+                    '<div onclick="see_blank_report(\'' + item.header_check_sheet_id + '\',\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.sheet_id + '\')" style="text-align: center;min-width: 10px;">' + item.revision + '</div>',
+                ]).draw();
+            });
+
+        }
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+
+//------------------------------ see_Monthly_Results -------------------------------//
+
+        function see_blank_report(header_check_sheet_id,revision,project_id, sheet_id) {
+
+            console.log('go');
+            window.location.href = '@Url.Action("Index", "cBlankReport")'
+                + '?project_id=' + project_id
+                + '&sheet_id=' + sheet_id
+                + '&revision=' + revision
+                + '&header_check_sheet_id=' + header_check_sheet_id;
+
+        }
+
+
+//----------------------------------------------------------------------------------//
+
+
+
+    </script>
+
+}

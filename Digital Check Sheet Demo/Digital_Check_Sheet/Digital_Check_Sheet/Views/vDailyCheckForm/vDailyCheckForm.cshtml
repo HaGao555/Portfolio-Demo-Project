@@ -1,0 +1,1080 @@
+﻿
+@{
+    ViewBag.Title = "vDailyCheckForm";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Index</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+    <style>
+
+        .switch {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            background: #b3b3b3;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            padding: 0 10px;
+        }
+
+            .switch span {
+                position: absolute;
+                width: 20px;
+                height: 5px;
+                top: 50%;
+                left: 50%;
+                margin: -2px 0 0 -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch label {
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.2);
+            width: 60px;
+            line-height: 50px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        label[for^="check_OK_"] {
+            position: absolute;
+            left: 0;
+            height: 45px;
+        }
+
+        label[for^="check_NG_"] {
+            position: absolute;
+            right: 0;
+            height: 45px;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch {
+            background: #ff866a;
+        }
+
+        input[id^="check_OK_"]:checked ~ .switch {
+            background: #a5d3dd;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch span {
+            background: #fff;
+            margin-left: -8px;
+        }
+
+            input[id^="check_NG_"]:checked ~ .switch span:after {
+                background: #fff;
+                height: 20px;
+                margin-top: -8px;
+                margin-left: 8px;
+            }
+
+        input[id^="check_OK_"]:checked ~ .switch label[for^="check_OK_"] {
+            color: #fff;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch label[for^="check_NG_"] {
+            color: #fff;
+        }
+
+
+
+        #watermark {
+            -webkit-transform: rotate(331deg);
+            -moz-transform: rotate(331deg);
+            -o-transform: rotate(331deg);
+            transform: rotate(331deg);
+            font-size: 12em;
+            color: rgba(255, 5, 5, 0.17);
+            position: fixed; /* Change to fixed to make it scroll with the page */
+            font-family: 'Denk One', sans-serif;
+            text-transform: uppercase;
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%) rotate(331deg); /* Center and rotate */
+            pointer-events: none; /* Make sure it doesn't interfere with other elements */
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center;">
+            <div id="loader-wheel" style="border: 16px solid #cdcbcb; border-top: 16px solid #89faff; border-radius: 50% !important; width: 120px; height: 120px; animation: spin 2s linear infinite; animation-timing-function: steps(50, end);"></div>
+        </div>*@
+
+    <p id="watermark" style="display:none" class="rotingtxt">Approval</p>
+
+    <div class="container" style="position: relative; width: 100%; font-family: 'Roboto', sans-serif; font-size: 2.0rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <span onclick="back_filter_sheet()" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></span>
+            <div id="con_rev_check_div" style="flex: 1;">
+                WPE-A-0160-01 / Rev. 1
+            </div>
+            <div id="date_shift_check_div" style="font-weight: 700;">
+                1-Jun-2024 / SHIFT A
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="width: 100%; text-align: center; font-family: 'Roboto', sans-serif; font-size: 3.25rem; margin-bottom: 30px; font-weight: 700;">
+        NEC Platforms Thai Co., Ltd
+    </div>
+
+    <div id="sheet_name_div" class="row" style="width: 100%; text-align: center; font-family: 'Roboto', sans-serif; font-size: 2.50rem; margin-bottom: 5px; font-weight: 700;">
+        Flow 1 Spray Flux Machine Daily Self Check
+    </div>
+
+
+    <div class="container" style="position: relative; width: 100%; font-family: 'Roboto', sans-serif; font-size: 2.0rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <div id="stock_check_div" style="flex: 1;">
+                WPE-A-0160-01 / Rev. 1
+            </div>
+            <div id="mac_check_div" style="font-weight: 700;">
+                1-Jun-2024 / SHIFT A
+            </div>
+        </div>
+    </div>
+
+
+    <div id="div_watermark">
+
+        <div id="box_Check_list">
+
+            @*<div id="div_Check_list" class="row" style="margin: 20px; padding: 20px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0px 4px 0px 1px rgb(0 0 0 / 18%);">
+
+
+                    <div style="margin-bottom: 20px; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px;">
+
+                        <div style="display: flex; align-items: flex-start; margin-bottom: 5px;">
+
+                            <div style="margin-right: 15px; background-color: #007bff; font-size: 1.4em; padding: 5px 14px; border-radius: 50% !important; color: white;">
+                                1
+                            </div>
+
+                            <h4 style="margin: 0 15px 0 0; color: #333; font-weight: 500; line-height: 1.4; word-break: break-word;">
+                                ปุ่มสัมผัสต่างๆ
+                            </h4>
+
+                            <div style="margin-left: auto; color: red; border: 2px solid red; border-radius: 50% !important; padding: 7px 11px; font-size: 1.2em; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                                重
+                            </div>
+
+                        </div>
+
+                        <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                            <h5 style="margin: 0; color: #333; font-weight: 500; flex: 1; line-height: 1.4; word-break: break-word;">ตรวจสอบ</h5>
+                        </div>
+
+                    </div>
+
+                    <img src="assets/pages/img/photos.png" onclick="openphotos()" style="cursor: pointer; width: 24px; height: 24px;" />
+
+                    <p style="font-size: 16px;color: #555; margin-bottom: 20px; line-height: 1.4; word-break: break-word;">ตรวจสอบปุ่มสัมผัสต่างๆว่าทำงานได้ตามปกติหรือไม่มมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมมม</p>
+
+                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;">ก่อน</label>
+                        <input type="text" class="form-control" style="flex: 4; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: left; margin-left: 10px;">หลัง</label>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;">ก่อนงงงงงงงงงงงงงงงงงงงงงงงงงงงงงงงงงงง</label>
+                        <input type="text" class="form-control" style="flex: 4; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: left; margin-left: 10px;">หลัง</label>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;"></label>
+                        <input type="text" class="form-control" style="flex: 4; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                        <label style="flex: 1; color: #333; font-weight: 500; text-align: left; margin-left: 10px;">หลังงงงงงงงงงงงงงงงงงงงงงงงงงงงง</label>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; align-items: center;">
+                        <span id="C_icon_2" class="fa fa-edit" style="cursor: pointer; font-size: 36px; color: #007bff;"></span>
+                        <input id="C_input_2" type="text" class="form-control hidden" style="width: 50%; margin-left: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                    </div>
+
+
+                </div>*@
+
+        </div>
+
+        <div style=" margin: 20px;">
+
+            <div class="row" style=" margin-bottom: 20px;">
+
+                <button id="btn_finally_check" onclick="back_filter_sheet()" type="button" class="btn green pull-right" style="display: none; margin-right: 15px;background-color: #6cc46c;border-color: #6cc46c;"> เสร็จสิ้น </button>
+                <button id="btn_move_to_check" onclick="move_to_check()" type="button" class="btn green pull-right" style="background: #ff7575;border-color: #ff7575;margin-right: 15px;"> ยังมีรายการที่ไม่ได้เช็ค ! </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+
+
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        var CHproject_id = '@Html.Raw(ViewBag.project_id)';
+        var CHprod_line_id = '@Html.Raw(ViewBag.prod_line_id)';
+        var CHpattern_line = '@Html.Raw(ViewBag.pattern_line)';
+        var CHposition_line = '@Html.Raw(ViewBag.position_line)';
+        var CHtime_check = '@Html.Raw(ViewBag.time_check)';
+        var CHcheck_date = '@Html.Raw(ViewBag.check_date)';
+        var CHsheet_id = '@Html.Raw(ViewBag.sheet_id)';
+        var CHrevision = '@Html.Raw(ViewBag.revision)';
+
+        var CHfrequency_id = '@Html.Raw(ViewBag.frequency_id)';
+
+        var CHshift = '@Html.Raw(ViewBag.shift)';
+        var CHstock_no = '@Html.Raw(ViewBag.stock_no)';
+        var CHcondition_stock = '@Html.Raw(ViewBag.condition_stock)';
+        var CHmachine_no = '@Html.Raw(ViewBag.machine_no)';
+        var CHcreate_by = '@Html.Raw(ViewBag.create_by)';
+        var CHshop_order = '@Html.Raw(ViewBag.shop_order)';
+
+
+    $(document).ready(function () {
+        $('#myLoader').hide()
+        //Get_Sheet_Chack_List();
+        check_daily_check();
+
+
+
+
+    });
+
+//------------- back_filter_sheet --------------//
+
+    var options_per = '';
+
+    function op_check() {
+
+        if (Permission_Point >= 5) {
+            options_per = '';
+        } else {
+            options_per = 'disabled = "diabled"';
+        }
+
+    }
+
+
+    @*function back_filter_sheet() {
+
+        window.location.href = '@Url.Action("Index", "cCheckSheetFilter")'
+
+    }*@
+
+    function back_filter_sheet() {
+        localStorage.setItem('back_state', 'B');
+        window.history.back();
+    }
+
+
+//-----------------------------------------------//
+//--------- check_daily_check ---------//
+
+    function check_daily_check() {
+
+        get_daily_detail();
+    }
+//-------------------------------------//
+//-------------------------------- insert_new_daily_check -----------------------------------//
+
+    function insert_new_daily_check() {
+
+    }
+
+//--------------------------------------------------------------------------------------------//
+//---------------------- get_daily_detail --------------------//
+
+    var LOAD_DATA_CHECK_LISTs = [];
+    var Option_Check_Lists = [];
+    var Header_Check_Lists = [];
+
+    function get_daily_detail() {
+
+        var project_id = CHproject_id;
+        var prod_line_id = CHprod_line_id;
+        var pattern_line = CHpattern_line;
+        var position_line = CHposition_line;
+        var time_check = CHtime_check;
+        var check_date = CHcheck_date;
+        var sheet_id = CHsheet_id;
+        var revision = CHrevision;
+        var frequency_id = CHfrequency_id;
+        var shift = CHshift;
+        var stock_no = CHstock_no;
+        var condition_stock = CHcondition_stock;
+        var machine_no = CHmachine_no;
+        var create_by = CHcreate_by;
+
+        var data = {
+
+            project_id: project_id,
+            prod_line_id: prod_line_id,
+            pattern_line: pattern_line,
+            position_line: position_line,
+            time_check: time_check,
+            check_date: check_date,
+            sheet_id: sheet_id,
+            revision: revision,
+            frequency_id: frequency_id,
+            shift: shift,
+            stock_no: stock_no,
+            condition_stock: condition_stock,
+            create_by: create_by,
+            machine_no: machine_no
+
+        };
+
+        LOAD_DATA_CHECK_LISTs = [
+            {
+                "daily_check_id": "606",
+                "sort_app": "1",
+                "shift_work": "A",
+                "shift_id": "3",
+                "shift_name": "AM",
+                "project_id": "2",
+                "project_name": "MFP",
+                "equipment_id": "1",
+                "equipment_name": "TEST EQUIPMENTS",
+                "prod_line_id": "12",
+                "sheet_id": "15",
+                "sheet_name": "qwe123",
+                "control_no": "1231312312321qweqwe",
+                "revision": "0",
+                "listorder_id": "46",
+                "listorder_name": "11111",
+                "listorderdetail_id": "172",
+                "listorderdetail_name": "qweqw",
+                "effective_date": "11/11/2024 00:00:00",
+                "machine_no": "1",
+                "type_input": "C",
+                "value_input": "Y",
+                "type_status": "N",
+                "min_value": "",
+                "max_value": "",
+                "frequency_id": "4",
+                "stock_no": "",
+                "condition_stock": "N",
+                "listorder_upload_id": "",
+                "file_name": "",
+                "file_type": "",
+                "file_size": "",
+                "file_path": "",
+                "SC_status": "Y",
+                "shape_id": "0",
+                "shape": "",
+                "texts": "",
+                "color": "",
+                "remark": "",
+                "method_ids": "3",
+                "method_names": "ตรวจสอบ",
+                "check_date": "20/02/2026 00:00:00",
+                "remark_check_daily": "",
+                "status": "OK",
+                "create_by": "2404002",
+                "create_date": "20/02/2026 13:29:15",
+                "update_by": "",
+                "update_date": ""
+            }
+        ];
+        Option_Check_Lists = [];
+        Header_Check_Lists = [
+            {
+                "header_daily_check_id": "72",
+                "shift_work": "A",
+                "shift_id": "3",
+                "project_id": "2",
+                "prod_line_id": "12",
+                "sheet_id": "15",
+                "revision": "0",
+                "frequency_id": "4",
+                "control_no": "1231312312321qweqwe",
+                "check_date": "20/02/2026 00:00:00",
+                "sheet_name": "qwe123",
+                "machine_no": "1",
+                "daily_status": "E",
+                "create_by": "2404002",
+                "create_date": "20/02/2026 13:29:15",
+                "update_by": "",
+                "update_date": "",
+                "equipment_id": "1",
+                "equipment_name": "TEST EQUIPMENTS",
+                "stock_no": "",
+                "serial_no": "1",
+                "maker": "1"
+            }
+        ];
+
+                var format_date;
+                check_date = check_date.split('-');
+                var month;
+
+                switch (check_date[1]) {
+                    case '01':
+                        month = "Jan";
+                        break;
+                    case '02':
+                        month = "Feb";
+                        break;
+                    case '03':
+                        month = "Mar";
+                        break;
+                    case '04':
+                        month = "Apr";
+                        break;
+                    case '05':
+                        month = "May";
+                        break;
+                    case '06':
+                        month = "Jun";
+                        break;
+                    case '07':
+                        month = "Jul";
+                        break;
+                    case '08':
+                        month = "Aug";
+                        break;
+                    case '09':
+                        month = "Sep";
+                        break;
+                    case '10':
+                        month = "Oct";
+                        break;
+                    case '11':
+                        month = "Nov";
+                        break;
+                    case '12':
+                        month = "Dec";
+                        break;
+                }
+
+
+
+                format_date = check_date[2] + '-' + month + '-' + check_date[0];
+
+                if (Header_Check_Lists.length > 0) {
+
+                    if (Header_Check_Lists[0].daily_status == 'AP') {
+
+                        $('#div_watermark').css('pointer-events', 'none');
+                        $('#watermark').show();
+
+                    } else if (Header_Check_Lists[0].daily_status == 'WL') {
+
+                        $('#div_watermark').css('pointer-events', '');
+                        $('#watermark').hide();
+
+                    }
+
+
+                    $('#sheet_name_div').text(Header_Check_Lists[0].sheet_name);
+                    $('#con_rev_check_div').text(Header_Check_Lists[0].control_no + ' / Rev. ' + Header_Check_Lists[0].revision);
+                    $('#date_shift_check_div').text(format_date + ' / SHIFT ' + shift);
+
+                    //$('#stock_check_div').text('Stock No : ' + Header_Check_Lists[0].stock_no);
+                    $('#stock_check_div').text('Stock No : ' + localStorage.getItem('STOCK_NO'));
+
+                    $('#mac_check_div').text('Mac No : ' + Header_Check_Lists[0].machine_no + ' / Serial No : ' + Header_Check_Lists[0].serial_no);
+                }
+
+                if (LOAD_DATA_CHECK_LISTs.length > 0) {
+
+                    check_finish_case();
+
+                    for (let i = 0; i < LOAD_DATA_CHECK_LISTs.length; i++) {
+
+
+                        var check_input_Type;
+                        if (LOAD_DATA_CHECK_LISTs[i].type_input == 'C') {
+
+                            check_input_Type = `<div style="display: flex; justify-content: flex-end; align-items: center;">
+
+                            <div id="C_input_${i}" class="toggle-radio">
+                                <input type="radio" dc_id="${LOAD_DATA_CHECK_LISTs[i].daily_check_id}" name="group_${i}" id="check_OK_${i}" value="Y">
+                                <input type="radio" dc_id="${LOAD_DATA_CHECK_LISTs[i].daily_check_id}" name="group_${i}" id="check_NG_${i}" value="N">
+
+                                <div class="switch">
+                                    <label for="check_OK_${i}">OK</label>
+                                    <label for="check_NG_${i}">NG</label>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                    </div>`;
+
+                        } else if (LOAD_DATA_CHECK_LISTs[i].type_input == 'N') {
+
+                            check_input_Type = `<div style="display: flex; justify-content: flex-end; align-items: center;">
+                        <input dc_id="${LOAD_DATA_CHECK_LISTs[i].daily_check_id}" id="N_input_${i}" min_value="${LOAD_DATA_CHECK_LISTs[i].min_value}" max_value="${LOAD_DATA_CHECK_LISTs[i].max_value}" type="number" class="form-control" style="width: 50%; margin-left: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                        <button id="N_Con_Button_${i}" onclick="Confirm_value_N(${i},${LOAD_DATA_CHECK_LISTs[i].daily_check_id},${LOAD_DATA_CHECK_LISTs[i].min_value},${LOAD_DATA_CHECK_LISTs[i].max_value})" type="button" class="btn green pull-right" style=" margin-left: 15px;background-color: #6cc46c;border-color: #6cc46c;" > ยืนยัน </button>
+
+                    </div>`;
+
+                        } else {
+
+                            check_input_Type = `<div style="display: flex; justify-content: flex-end; align-items: center;">
+                        <input dc_id="${LOAD_DATA_CHECK_LISTs[i].daily_check_id}" id="T_input_${i}" type="text" class="form-control" style="width: 50%; margin-left: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Input here">
+                        <button id="T_Con_Button_${i}" onclick="Confirm_value_T(${i},${LOAD_DATA_CHECK_LISTs[i].daily_check_id})" type="button" class="btn green pull-right" style=" margin-left: 15px;background-color: #6cc46c;border-color: #6cc46c;" > ยืนยัน </button>
+
+                    </div>`;
+
+                        }
+
+
+
+
+                        var svgShapeTB2 = '';
+                        if (LOAD_DATA_CHECK_LISTs[i].SC_status = 'Y') {
+
+                            if (LOAD_DATA_CHECK_LISTs[i].shape === 'circle') {
+                                svgShapeTB2 = `<svg width="60" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <circle cx="30" cy="30" r="28" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else if (LOAD_DATA_CHECK_LISTs[i].shape === 'square') {
+                                svgShapeTB2 = `<svg width="60" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <rect x="1" y="1" width="58" height="58" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else if (LOAD_DATA_CHECK_LISTs[i].shape === 'rectangle') {
+                                svgShapeTB2 = `<svg width="80" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <rect x="1" y="1" width="78" height="58" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else if (LOAD_DATA_CHECK_LISTs[i].shape === 'triangle') {
+                                svgShapeTB2 = `<svg width="60" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <polygon points="30,2 2,58 58,58" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="65%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else if (LOAD_DATA_CHECK_LISTs[i].shape === 'pentagon') {
+                                svgShapeTB2 = `<svg width="60" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <polygon points="30,2 58,22 48,58 12,58 2,22" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else if (LOAD_DATA_CHECK_LISTs[i].shape === 'hexagon') {
+                                svgShapeTB2 = `<svg width="60" height="60" style=" margin-left: auto; ">
+            <title>${LOAD_DATA_CHECK_LISTs[i].remark}</title>
+            <polygon points="30,2 50,15 50,45 30,58 10,45 10,15" stroke="${LOAD_DATA_CHECK_LISTs[i].color}" fill="none" stroke-width="2" />
+            <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="${LOAD_DATA_CHECK_LISTs[i].color}" font-size="20">${LOAD_DATA_CHECK_LISTs[i].texts}</text>
+        </svg>`;
+                            } else {
+                                svgShapeTB2 = '';
+                            }
+                        }
+
+                        var image_show = '';
+
+                        if (LOAD_DATA_CHECK_LISTs[i].listorder_upload_id == '' || LOAD_DATA_CHECK_LISTs[i].listorder_upload_id == null) {
+
+                            image_show = '';
+                            console.log("empty photo");
+
+                        } else {
+
+                            image_show = `
+    <div style="display: flex; justify-content: center;">
+        <img src="upload/image/OR_${LOAD_DATA_CHECK_LISTs[i].listorder_id}_${LOAD_DATA_CHECK_LISTs[i].sheet_id}_${LOAD_DATA_CHECK_LISTs[i].revision}_${LOAD_DATA_CHECK_LISTs[i].file_name}.${LOAD_DATA_CHECK_LISTs[i].file_type}"
+        onclick="openphotos()"
+        style="cursor: pointer; width: 300px; height: 300px;" />
+    </div>
+`;
+                            console.log("have photo");
+                        }
+
+                        var options_div = '';
+                        var count_options = 0;
+
+                        if (Option_Check_Lists.length > 0) {
+
+                            op_check();
+
+                            for (let j = 0; j < Option_Check_Lists.length; j++) {
+
+                                if (Option_Check_Lists[j].listorderdetail_id == LOAD_DATA_CHECK_LISTs[i].listorderdetail_id) {
+
+                                    var step_N = '';
+                                    var type_options = '';
+                                    var val_options = '';
+                                    var color_date_alert = '';
+                                    if (Option_Check_Lists[j].option_type == 'D') {
+
+                                        if (Option_Check_Lists[j].conditional == 'Y' && Option_Check_Lists[j].option_value_date != '') {
+
+                                            var Current_date = new Date();
+                                            Current_date.setHours(0, 0, 0, 0);
+
+//var date_val = Option_Check_Lists[j].option_value_date.split(' ');
+                                            var date_val = Option_Check_Lists[j].option_value_date.split('/');
+                                            date_val = new Date(date_val[2] + '-' + date_val[1] + '-' + date_val[0]);
+                                            date_val.setHours(0, 0, 0, 0);
+
+                                            if (date_val < Current_date) {
+
+                                                color_date_alert = `red`;
+
+                                            } else if (date_val > Current_date) {
+
+                                                color_date_alert = `green`;
+
+                                            } else if (date_val = Current_date) {
+
+                                                color_date_alert = `#ffcc00`;
+
+                                            }
+
+                                        }
+
+                                        //var dateC = Option_Check_Lists[j].option_value_date.split(' ');
+                                        var dateC = Option_Check_Lists[j].option_value_date.split('/');
+                                        dateC = dateC[2] + '-' + dateC[1] + '-' + dateC[0];
+
+                                        val_options = dateC;
+
+
+
+                                        count_options += 1;
+                                        type_options = 'date';
+                                        step_N = '';
+
+                                    } else if (Option_Check_Lists[j].option_type == 'T') {
+
+                                        val_options = Option_Check_Lists[j].option_value_text;
+
+                                        count_options += 1;
+                                        type_options = 'text';
+                                        step_N = '';
+
+                                    } else {
+
+                                        val_options = Option_Check_Lists[j].option_value_int;
+
+                                        count_options += 1;
+                                        type_options = 'number';
+                                        step_N = 'step="0.1"';
+
+                                    }
+
+                                    if (count_options == 1) {
+
+                                        options_div = `
+                                                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                                                        <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;">${Option_Check_Lists[j].option_head}</label>
+                                                        <input ${options_per} value="${val_options}" id="options_${i}_${count_options}" type="${type_options}" dt_id="${Option_Check_Lists[j].detail_option_id}" op_id="${Option_Check_Lists[j].daily_check_option_id}" class="form-control" style="  flex: 4; padding: 10px; border: 1px solid ${color_date_alert}; border-radius: 4px;" placeholder="Input here" ${step_N}>
+                                                        <label style="flex: 1; color: #333; font-weight: 500; text-align: left; margin-left: 10px;">${Option_Check_Lists[j].option_foot}</label>
+                                                    </div>
+                                                `;
+
+                                    } else {
+
+                                        console.log(count_options);
+                                        options_div += `
+                                                    <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                                                        <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;">${Option_Check_Lists[j].option_head}</label>
+                                                        <input ${options_per} value="${val_options}" id="options_${i}_${count_options}" type="${type_options}" dt_id="${Option_Check_Lists[j].detail_option_id}" op_id="${Option_Check_Lists[j].daily_check_option_id}" class="form-control" style="  flex: 4; padding: 10px; border: 1px solid ${color_date_alert}; border-radius: 4px;" placeholder="Input here" ${step_N}>
+                                                        <label style="flex: 1; color: #333; font-weight: 500; text-align: left; margin-left: 10px;">${Option_Check_Lists[j].option_foot}</label>
+                                                    </div>
+                                                `;
+
+                                    }
+
+
+                                }
+                            }
+
+                            //setTimeout(function () {
+                            //    op_check();
+                            //}, 500);
+
+                        }
+
+                        $('#box_Check_list').append(`
+
+                 <div id="div_Check_list_${i}" class="row" style="margin: 20px; padding: 20px; background-color: #f5f5f5; border-radius: 8px; box-shadow: 0px 4px 0px 1px rgb(0 0 0 / 18%);">
+
+
+                    <div id="header_Check_list_${i} style="margin-bottom: 20px; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px;">
+
+                        <div style="display: flex; align-items: flex-start; margin-bottom: 5px;">
+
+                            <div style="margin-right: 15px; background-color: #007bff; font-size: 1.4em; padding: 5px 14px; border-radius: 50% !important; color: white;">
+                                ${i + 1}
+                            </div>
+
+                            <h3 style="margin: 0 15px 0 0; color: #333; font-weight: 500; line-height: 1.4; word-break: break-word;">
+                                ${LOAD_DATA_CHECK_LISTs[i].listorder_name}
+                            </h4>
+
+                            ${svgShapeTB2}
+
+                        </div>
+
+                        <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                            <h4 style="margin: 0; color: #333; font-weight: 500; flex: 1; line-height: 1.4; word-break: break-word;">${LOAD_DATA_CHECK_LISTs[i].method_names}</h5>
+                        </div>
+
+                    </div>
+
+                    ${image_show}
+
+                    <p style="background-color: #fbff69; font-size: 20px; color: #555; margin-bottom: 20px; line-height: 1.4; word-break: break-word;white-space: pre-line;"><strong>${LOAD_DATA_CHECK_LISTs[i].listorderdetail_name}</strong>
+                    </p>
+
+
+                    ${options_div}
+
+                    ${check_input_Type}
+
+
+
+                   <label style="flex: 1; color: #333; font-weight: 500; text-align: right; margin-right: 10px;">หมายเหตุ <span style="color: red;">* กรุณากรอกหมายเหตุ กรณีรายการเป็น NG</span></label>
+                   <textarea type="text" dc_id="${LOAD_DATA_CHECK_LISTs[i].daily_check_id}" id="remark_Check_list_${i}" class="form-control" placeholder="กรอกรายละเอียด..." style="margin-top: 10px;resize: vertical;"></textarea>
+
+                </div>
+
+                        `);
+
+                        if (LOAD_DATA_CHECK_LISTs[i].type_input == 'T') {
+
+                            if (LOAD_DATA_CHECK_LISTs[i].status == 'OK') {
+                                $('#T_input_' + i).css('border-color', 'green');
+                            } else if (LOAD_DATA_CHECK_LISTs[i].status == 'NG') {
+                                $('#T_input_' + i).css('border-color', 'red');
+                            } else {
+                                $('#T_input_' + i).css('border-color', '');
+                            }
+
+                            $('#T_input_' + i).val(LOAD_DATA_CHECK_LISTs[i].value_input);
+                            old_inputT = LOAD_DATA_CHECK_LISTs[i].value_input;
+
+                        } else if (LOAD_DATA_CHECK_LISTs[i].type_input == 'N') {
+
+                            if (LOAD_DATA_CHECK_LISTs[i].status == 'OK') {
+                                $('#N_input_' + i).css('border-color', 'green');
+                            } else if (LOAD_DATA_CHECK_LISTs[i].status == 'NG') {
+                                $('#N_input_' + i).css('border-color', 'red');
+                            } else {
+                                $('#N_input_' + i).css('border-color', '');
+                            }
+
+                            $('#N_input_' + i).val(LOAD_DATA_CHECK_LISTs[i].value_input);
+                            old_input = LOAD_DATA_CHECK_LISTs[i].value_input;
+
+                        } else {
+
+                            if (LOAD_DATA_CHECK_LISTs[i].value_input == 'Y') {
+
+                                $('#check_OK_' + i).iCheck('check');
+
+                            } else if (LOAD_DATA_CHECK_LISTs[i].value_input == 'N'){
+
+                                $('#check_NG_' + i).iCheck('check');
+
+                            } else {
+
+                            }
+
+                        }
+
+                        if (LOAD_DATA_CHECK_LISTs[i].status == 'OK' || LOAD_DATA_CHECK_LISTs[i].status == 'OE' ) {
+
+                            $('#div_Check_list_' + i).css('border', 'solid 6px green');
+
+                        } else if (LOAD_DATA_CHECK_LISTs[i].status == 'NG') {
+
+                            $('#div_Check_list_' + i).css('border', 'solid 6px red');
+
+                        } else {
+
+                        }
+
+                        $('#remark_Check_list_' + i).val(LOAD_DATA_CHECK_LISTs[i].remark_check_daily);
+
+
+                    }
+
+
+                } else {
+
+                    $('#box_Check_list').append(`<h5 id="div_Check_list_empty" style="font-weight: 600;color: #333;margin: 0;font-size: 20px;text-align: center;margin-top: 50px;">ไม่พบข้อมูล</h5>`);
+
+                }
+
+    }
+
+
+
+//------------------------------------------------------------//
+
+
+
+
+//----------------------------------------------------------------------------------------------------------//
+//--- event ---//
+
+    $(document).on('input', '[id^=N_input_]', function () {
+        console.log($(this).attr('id'));
+
+        var min = parseFloat($(this).attr('min_value'));
+        console.log(min);
+        var max = parseFloat($(this).attr('max_value'));
+        console.log(max);
+
+        var value = parseFloat($(this).val());
+
+        if (value >= min && value <= max) {
+            $(this).css('border-color', 'green');
+            console.log(value);
+        } else {
+            $(this).css('border-color', 'red');
+            console.log(value);
+        }
+    });
+
+//--------------//
+//---------- save_check_daily -------------//
+
+
+//------------------------------------------//
+//------------------------------ option_update -------------------------------//
+
+    $(document).on('blur', '[id^=options_]', function () {
+
+        console.log($(this).attr('id'));
+        console.log($(this).attr('op_id'));
+        console.log($(this).attr('type'));
+
+        var check_date = CHcheck_date;
+        var machine_no = CHmachine_no;
+        var detail_option_id = $(this).attr('dt_id');
+        var daily_check_option_id = $(this).attr('op_id');
+        var update_by = Emp_No;
+        var option_value_text = null;
+        var option_value_int = null;
+        var option_value_date = null;
+
+        if ($(this).attr('type') == 'text') {
+
+            option_value_text = $(this).val();
+            option_value_int = null;
+            option_value_date = null;
+
+        } else if ($(this).attr('type') == 'date') {
+
+            option_value_text = null;
+            option_value_int = null;
+            option_value_date = $(this).val();
+
+        } else {
+
+            option_value_text = null;
+            option_value_int = parseFloat($(this).val());
+            option_value_date = null;
+
+        }
+
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------ remark_update -------------------------------//
+
+    $(document).on('blur', '[id^=remark_Check_list_]', function () {
+
+        console.log($(this).attr('id'));
+        console.log($(this).attr('dc_id'));
+
+        var update_by = Emp_No;
+        var remark_check_daily = $(this).val();
+        var daily_check_id = $(this).attr('dc_id');
+
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------ T_input_update -------------------------------//
+
+    var old_inputT = '';
+
+    $(document).on('click', '[id^=T_input_]', function () {
+
+        console.log($(this).val());
+        old_inputT = $(this).val();
+
+    });
+
+    function Confirm_value_T(index, dc_id) {
+
+       
+    }
+
+
+//-----------------------------------------------------------------------------//
+//------------------------------ N_input_update -------------------------------//
+
+    var old_input = '';
+
+    $(document).on('click', '[id^=N_input_]', function () {
+
+        console.log($(this).val());
+        old_input = $(this).val();
+
+    });
+
+    function Confirm_value_N(index, dc_id,miny,maxy) {
+
+
+        
+
+    }
+  
+//-----------------------------------------------------------------------------//
+//------------------------------ C_input_update -------------------------------//
+
+    $(document).on('click', 'input[name^="group_"]', function () {
+
+     
+    });
+
+//-----------------------------------------------------------------------------//
+
+//--------------- check_finish_case -------------//
+
+    function check_finish_case() {
+
+        var check_value = true;
+
+        for (var i = 0; i < LOAD_DATA_CHECK_LISTs.length; i++) {
+
+            if (LOAD_DATA_CHECK_LISTs[i].value_input == '') {
+
+                check_value = false;
+
+            }
+
+        }
+
+        if (check_value == true) {
+
+            $('#btn_finally_check').show();
+            $('#btn_move_to_check').hide();
+
+        }
+    }
+
+//------------------------------------------------//
+
+//------------- update_status_check_daily ------------//
+
+    function update_status_check_daily(daily_check_id) {
+
+     
+    }
+
+
+//----------------------------------------------------//
+//------------------------------------ insert_history_record -----------------------------------//
+
+    function insert_history_record(daily_check_id) {
+
+      
+    }
+
+//----------------------------------------------------------------------------------------------//
+
+//------------- send_approval -------------//
+
+    function send_approval() {
+
+    }
+
+//------------------------------------------//
+
+//------------------------------- move_to_check ------------------------------------//
+
+    function move_to_check() {
+
+        for (let i = 0; i < LOAD_DATA_CHECK_LISTs.length; i++) {
+
+            if (LOAD_DATA_CHECK_LISTs[i].value_input == '') {
+
+                console.log(i);
+
+                const targetOffset = $('#div_Check_list_' + i).offset().top;
+                const windowHeight = $(window).height();
+                const scrollPosition = targetOffset - (windowHeight / 2) + ($('#div_Check_list_' + i).outerHeight() / 2);
+
+                $('html, body').animate({
+                    scrollTop: scrollPosition
+                }, 'slow');
+
+                break;
+            }
+        }
+    }
+
+//----------------------------------------------------------------------------------//
+
+
+    </script>
+}

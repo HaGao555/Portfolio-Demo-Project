@@ -1,0 +1,761 @@
+﻿
+@{
+    ViewBag.Title = "vMonthlyApproval";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+    <style>
+
+        .switch {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            background: #b3b3b3;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            padding: 0 10px;
+        }
+
+            .switch span {
+                position: absolute;
+                width: 20px;
+                height: 5px;
+                top: 50%;
+                left: 50%;
+                margin: -2px 0 0 -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch label {
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.2);
+            width: 60px;
+            line-height: 50px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        label[for^="check_OK_"] {
+            position: absolute;
+            left: 0;
+            height: 45px;
+        }
+
+        label[for^="check_NG_"] {
+            position: absolute;
+            right: 0;
+            height: 45px;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch {
+            background: #ff866a;
+        }
+
+        input[id^="check_OK_"]:checked ~ .switch {
+            background: #a5d3dd;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch span {
+            background: #fff;
+            margin-left: -8px;
+        }
+
+            input[id^="check_NG_"]:checked ~ .switch span:after {
+                background: #fff;
+                height: 20px;
+                margin-top: -8px;
+                margin-left: 8px;
+            }
+
+        input[id^="check_OK_"]:checked ~ .switch label[for^="check_OK_"] {
+            color: #fff;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch label[for^="check_NG_"] {
+            color: #fff;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Sheet Results
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div style=" border:1px solid #999999; " class="portlet box blue">
+                        <div style=" background-color: #999999; " class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค) <span style="color: red;">*</span></label>
+                                                <select id="select_project_S" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายการผลิต) <span style="color: red;">*</span></label>
+                                                <select id="select_prodL_S" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม) <span style="color: red;">*</span></label>
+                                                <select id="select_conno_S" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Machine (เครื่องจักร) <span style="color: red;">*</span></label>
+                                                <select id="input_mac_S" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Years (ปี) <span style="color: red;">*</span></label>
+                                                <select id="input_check_Y_S" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select_M_S" class="control-label">Month (เดือน) <span style="color: red;">*</span></label>
+                                                <select id="select_M_S" class="form-control input-sm select2-multiple">
+                                                    <option value=" ">กรุณาเลือก</option>
+                                                    <option value="1">1 มกราคม (January)</option>
+                                                    <option value="2">2 กุมภาพันธ์ (February)</option>
+                                                    <option value="3">3 มีนาคม (March)</option>
+                                                    <option value="4">4 เมษายน (April)</option>
+                                                    <option value="5">5 พฤษภาคม (May)</option>
+                                                    <option value="6">6 มิถุนายน (June)</option>
+                                                    <option value="7">7 กรกฎาคม (July)</option>
+                                                    <option value="8">8 สิงหาคม (August)</option>
+                                                    <option value="9">9 กันยายน (September)</option>
+                                                    <option value="10">10 ตุลาคม (October)</option>
+                                                    <option value="11">11 พฤศจิกายน (November)</option>
+                                                    <option value="12">12 ธันวาคม (December)</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Shift (กะ) <span style="color: red;">*</span></label>
+                                                <select id="select_shift_S" class=" form-control input-sm select2-multiple">
+                                                    <option value=" ">กรุณาเลือก</option>
+                                                    <option value="A">A</option>
+                                                    <option value="B">B</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_search_input" onclick="load_data_table_MPP()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ค้นหา </button>
+
+                                            <button id="btn_claer_input" onclick="claer_input_filter()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ล้างค่า </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    @*<div style=" margin-bottom: 5px; display: flex; ">
+
+            <button id="btn_SH_table_NG" onclick="show_NGL()" type="button" class="btn green pull-right" style="margin-right: 15px;background-color: #ff4646;border-color: #ff4646;"> รายการ NG </button>
+            <button id="btn_SH_table_MENG" onclick="show_MEE()" type="button" class="btn green pull-right" style="margin-right: 15px;background-color: #ff9100;border-color: #ff9100;"> รายการที่ Engineer แก้ไข </button>
+
+        </div>*@
+
+    <div id="div_NGL" class="portlet box green" style="display:block ; border:1px solid #999999; ">
+        <div class="portlet-title" style=" background-color: #999999; ">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Sheet List (รายการ เอกสาร)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="Sheet_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Check Date </th>
+                        <th> Shift </th>
+                        <th> Control No </th>
+                        <th> Revision </th>
+                        <th> Production Line </th>
+                        <th> Machine No </th>
+                    </tr>
+                </thead>
+                <tbody id="Sheet_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    @*<div id="NG_LIST_LD" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog" style="width: auto;margin: 20px;">
+                <div class="modal-content" style="height: auto;">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                        <h4 class="modal-title">NG LIST (รายการ NG)</h4>
+                    </div>
+
+
+                    <div style=" margin: 20px;">
+
+                        <div id="box_Check_list_NG">
+
+
+
+                        </div>
+
+                    </div>
+
+                    <div style="margin: 20px 40px 20px 20px;display: flex;justify-content: flex-end;align-items: center;">
+
+                        <button onclick="send_ME_fix()" type="button" style="background-color: #dddddd;" class="fa fa-wrench btn dark btn-outline"> ส่งรายการให้ Eengineer แก้ไข</button>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button onclick="load_data_table_NGN()" type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="MEE_LIST_LD" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog" style="width: auto;margin: 20px;">
+                <div class="modal-content" style="height: auto;">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                        <h4 class="modal-title">ENGINEER FIX LIST (รายการ แก้ไขจาก Engineer)</h4>
+                    </div>
+
+
+                    <div style=" margin: 20px;">
+
+                        <div id="box_Check_list_MEE">
+
+
+
+                        </div>
+
+                    </div>
+
+                    <div style="margin: 20px 40px 20px 20px;display: flex;justify-content: flex-end;align-items: center;">
+
+                        <button onclick="send_ME_fix_agian()" type="button" style="background-color: #dddddd;" class="fa fa-wrench btn dark btn-outline" > ส่งรายการให้ Eengineer แก้ไขอีกครั้ง</button>
+                        <button id="btn_Acknow" onclick="Acknow()" type="button" class="btn green pull-right" style=" margin-left: 10px; "> รับทราบ </button>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button onclick="load_data_table_MEE()" type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+</body>
+
+</html>
+
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+
+            setTimeout(function () {
+                GET_DDL_YEAR();
+                GET_DDL_PJ_MPP();
+            }, 300);
+
+            if (Emp_No == '') {
+
+        swal({
+            title: 'ขออภัยในความไม่สะดวก',
+            text: 'กรุณา Login ใหม่อีกครั้ง!',
+            type: 'warning',
+            customClass: 'swal-overlay',
+            appendTo: '#edit_project'
+         }, function (willlogin) {
+
+            if (willlogin) {
+                 window.location.href = '@Url.Action("Logout", "cLogin")';
+             }
+
+         });
+
+
+            }
+
+            
+
+        });
+
+       
+//-------------------------------------------- GET_DDL_YEAR ----------------------------------------------//
+
+        var GET_DDL_YEARSs = [];
+
+        function GET_DDL_YEAR() {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GET_DDL_YEAR", "cMonthlyApproval")",
+                data: { Emp_No: Emp_No },
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       GET_DDL_YEARSs = model.GET_DDL_YEARSs;
+                       console.log("GET_DDL_YEARSs", GET_DDL_YEARSs);
+
+                       $('#input_check_Y_S').empty();
+                       $('#input_check_Y_S').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(GET_DDL_YEARSs, function (index, e) {
+                           $('#input_check_Y_S').append($('<option></option>').attr('value', e.years).text(e.years));
+
+                       });
+
+                       set_years();
+                       set_month();
+                       $('#myLoader').hide();
+                   }
+            });
+        }
+
+
+//-----------------------------------------------------------------------------------------------//
+//------- set_years --------//
+
+        function set_years() {
+
+            var currentYear = new Date().getFullYear();
+
+            for (let i = 0; i < GET_DDL_YEARSs.length;i++) {
+
+                if (currentYear.toString() == GET_DDL_YEARSs[i].years) {
+
+                    $('#input_check_Y_S').val(GET_DDL_YEARSs[i].years).trigger('change');
+
+                }
+
+            }
+        }
+
+//--------------------------//
+//------- set_month --------//
+
+        var monthOptions = [
+            { value: " ", text: "กรุณาเลือก" },
+            { value: "1", text: "1 มกราคม (January)" },
+            { value: "2", text: "2 กุมภาพันธ์ (February)" },
+            { value: "3", text: "3 มีนาคม (March)" },
+            { value: "4", text: "4 เมษายน (April)" },
+            { value: "5", text: "5 พฤษภาคม (May)" },
+            { value: "6", text: "6 มิถุนายน (June)" },
+            { value: "7", text: "7 กรกฎาคม (July)" },
+            { value: "8", text: "8 สิงหาคม (August)" },
+            { value: "9", text: "9 กันยายน (September)" },
+            { value: "10", text: "10 ตุลาคม (October)" },
+            { value: "11", text: "11 พฤศจิกายน (November)" },
+            { value: "12", text: "12 ธันวาคม (December)" }
+        ];
+
+        function set_month() {
+
+            var currentMonthIndex = new Date().getMonth();
+            var currentMonth = currentMonthIndex + 1; 
+
+
+            for (let i = 0; i < monthOptions.length; i++) {
+
+                if (currentMonth.toString() == monthOptions[i].value) {
+
+                    $('#select_M_S').val(monthOptions[i].value).trigger('change');
+
+                }
+
+            }
+        }
+
+//--------------------------//
+//-------------------------------------------- GET PJ Filter ----------------------------------------------//
+
+        var GET_DDL_PJ_MPPs = [];
+
+        function GET_DDL_PJ_MPP() {
+
+            $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GET_DDL_PJ_MPP", "cMonthlyApproval")",
+                data: { Emp_No: Emp_No },
+                dataType: "json",
+                contentType: "application/json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       GET_DDL_PJ_MPPs = model.GET_DDL_PJ_MPPs;
+                       console.log("GET_DDL_PJ_MPPs", GET_DDL_PJ_MPPs);
+
+                       $('#select_project_S').empty();
+                       $('#select_project_S').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(GET_DDL_PJ_MPPs, function (index, e) {
+                           $('#select_project_S').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_project_S').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       $('#myLoader').hide();
+                   }
+            });
+        }
+
+
+
+//-----------------------------------------------------------------------------------------------//
+//------------------ relet ----------------//
+
+        var GET_DDL_PL_MPPs = [];
+
+        $('#select_project_S').change(function (){
+
+            var PJ_MPP = $('#select_project_S').val();
+            console.log("PJ_MPP", PJ_MPP)
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GET_DDL_DATA_MPP", "cMonthlyApproval")",
+                    data: { PJ_MPP: PJ_MPP, Emp_No: Emp_No },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        GET_DDL_PL_MPPs = model.GET_DDL_PL_MPPs;
+
+
+                        $('#select_prodL_S').empty();
+                        $('#select_prodL_S').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(GET_DDL_PL_MPPs, function (index, e) {
+                            $('#select_prodL_S').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+//------------------ relet ----------------//
+
+        var GET_DDL_Conno_MPPs = [];
+
+        $('#select_prodL_S').change(function (){
+
+            var PJ_MPP = $('#select_project_S').val();
+            var PL_MPP = $('#select_prodL_S').val();
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GET_DDL_Conno_MPP", "cMonthlyApproval")",
+                    data: { PJ_MPP: PJ_MPP, Emp_No: Emp_No, PL_MPP: PL_MPP },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        GET_DDL_Conno_MPPs = model.GET_DDL_Conno_MPPs;
+
+
+                        $('#select_conno_S').empty();
+                        $('#select_conno_S').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(GET_DDL_Conno_MPPs, function (index, e) {
+                            $('#select_conno_S').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+                        });
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+
+//------------------ relet ----------------//
+
+        var GET_DDL_Mac_MPPs = [];
+
+        $('#select_conno_S').change(function (){
+
+            var PJ_MPP = $('#select_project_S').val();
+            var PL_MPP = $('#select_prodL_S').val();
+            var SHEET_MPP = $('#select_conno_S').val();
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("GET_DDL_Mac_MPP", "cMonthlyApproval")",
+                    data: { PJ_MPP: PJ_MPP, Emp_No: Emp_No, PL_MPP: PL_MPP, SHEET_MPP: SHEET_MPP },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        GET_DDL_Mac_MPPs = model.GET_DDL_Mac_MPPs;
+
+                        $('#input_mac_S').empty();
+                        $('#input_mac_S').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(GET_DDL_Mac_MPPs, function (index, e) {
+                            $('#input_mac_S').append($('<option></option>').attr('value', e.machine_no).text(e.machine_no));
+                        });
+
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });
+
+
+//-----------------------------------------//
+
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+        var GET_DATA_TABLE_SHEETs = [];
+
+function load_data_table_MPP() {
+
+    $('#Sheet_list_table').DataTable().destroy();
+    var table = $('#Sheet_list_table').DataTable({
+    paging: true
+    });
+
+    var project_id = '';
+    if ($('#select_project_S').val() == null || $('#select_project_S').val() == ' ') {
+        project_id = '';
+    } else {
+        project_id = $('#select_project_S').val();
+    }
+
+    var prod_line_id = '';
+    if ($('#select_prodL_S').val() == null || $('#select_prodL_S').val() == ' ') {
+        prod_line_id = '';
+    } else {
+        prod_line_id = $('#select_prodL_S').val();
+    }
+
+    var sheet_id = '';
+    if ($('#select_conno_S').val() == null || $('#select_conno_S').val() == ' ') {
+        sheet_id = '';
+    } else {
+        sheet_id = $('#select_conno_S').val();
+    }
+
+    var years = '';
+    if ($('#input_check_Y_S').val() == null || $('#input_check_Y_S').val() == ' ') {
+        years = '';
+    } else {
+        years = $('#input_check_Y_S').val();
+    }
+
+    var month = '';
+    if ($('#select_M_S').val() == null || $('#select_M_S').val() == ' ') {
+        month = '';
+    } else {
+        month = $('#select_M_S').val();
+    }
+
+    var shift = '';
+    if ($('#select_shift_S').val() == null || $('#select_shift_S').val() == ' ') {
+        shift = '';
+    } else {
+        shift = $('#select_shift_S').val();
+    }
+
+    var machine_no = '';
+    if ($('#input_mac_S').val() == null || $('#input_mac_S').val() == ' ') {
+        machine_no = '';
+    } else {
+        machine_no = $('#input_mac_S').val();
+    }
+
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_data_table_MPP", "cMonthlyApproval")',
+        data: { project_id: project_id, prod_line_id: prod_line_id, sheet_id: sheet_id, years: years, month: month, shift: shift, machine_no: machine_no },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+
+            GET_DATA_TABLE_SHEETs = model.GET_DATA_TABLE_SHEETs;
+
+            table.clear().draw();
+
+            GET_DATA_TABLE_SHEETs.forEach(function (item, index) {
+
+                var check_date = item.check_date_para.split('-');
+                var years = check_date[0];
+                var month = parseInt(check_date[1], 10).toString();
+
+                var C_date = check_date[2] + '/' + check_date[1] + '/' + check_date[0];
+
+                var editButton = '<img src="assets/pages/img/pencil.png" onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + '</div>';
+
+                table.row.add([
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="text-align: right;">' + (index + 1) + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="text-align: center;min-width: 10px;">' + C_date + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="text-align: center;min-width: 10px;">' + item.shift_work + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="min-width: 100px;">' + item.control_no + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="text-align: center;min-width: 10px;">' + item.revision + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="min-width: 50px;">' + item.prod_line_name + '</div>',
+                    '<div onclick="see_Monthly_Results(\'' + item.revision + '\',\'' + item.project_id + '\',\'' + item.shift_work + '\',\'' + item.sheet_id + '\',\'' + item.prod_line_id + '\',\'' + item.machine_no + '\',\'' + years + '\',\'' + month + '\')" style="min-width: 50px;">' + item.machine_no + '</div>',
+                ]).draw();
+            });
+        },
+        error: function (xhr, status, error) {
+
+            console.error("Error loading data:", error);
+        }
+        });
+
+        }
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+
+//------------------------------ see_Monthly_Results -------------------------------//
+
+        function see_Monthly_Results(revision,project_id, shift_work, sheet_id, prod_line_id, machine_no, years, month) {
+
+            console.log('go');
+            window.location.href = '@Url.Action("Index", "cResultsSheet")'
+                + '?project_id=' + project_id
+                + '&shift_work=' + shift_work
+                + '&sheet_id=' + sheet_id
+                + '&prod_line_id=' + prod_line_id
+                + '&machine_no=' + machine_no
+                + '&years=' + years
+                + '&month=' + month
+                + '&revision=' + revision;
+
+        }
+
+
+//----------------------------------------------------------------------------------//
+
+    </script>
+}

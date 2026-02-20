@@ -1,0 +1,170 @@
+﻿
+@{
+    ViewBag.Title = "UploadDataView";
+}
+
+<link href="~/Content/css/Report-Page.css" rel="stylesheet" type="text/css" />
+<link href="~/Content/css/font-transform.css" rel="stylesheet" type="text/css" />
+
+<style>
+    .dz-success-mark {
+        display: none !important;
+    }
+
+    .dz-error-mark {
+        display: none !important;
+    }
+</style>
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a onclick="go_Home()">หน้าหลัก</a></li>
+        <li class="breadcrumb-item active" aria-current="page">อัพโหลดข้อมูล</li>
+    </ol>
+</nav>
+
+<div style="display: flex; align-items: center; margin-bottom:20px;">
+    <p style="font-size: 30px; color: #7d7d7d; font-weight: bold; text-shadow: 1px 1px 1px #FFF; margin: 0;">อัพโหลดข้อมูล</p>
+</div>
+
+<div class="row" style="margin-bottom: 20px;">
+
+    <div class="col-sm-3  caption">
+        <label for="select2-single-input-sm" class="control-label">ค้นหา</label>
+        <div class="input-icon">
+            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+            <input id="search_upload" type="text" class="form-control input-for-Report-Page" placeholder="ค้นหารายการอัพโหลด...">
+        </div>
+    </div>
+
+</div>
+
+<div id="FirstDivBlock" class="container-fluid">
+    <div id="SecondDivBlock" class="row">
+
+        @*Q-Demand-F*@
+
+        <div id="Q_Demand_F_Upload" class="rectangle-block-main col-6 searchable-block">
+            <div class="rectangle-block">
+                <div class="rectangle-block-content">
+                    <div class="row" style=" height: 100%;">
+                        <div style="height:100%;display: flex;flex-direction: column;" class="col-xs-4">
+                            <div class="row" style="width:100%;text-align:start;padding-left:20px;">
+                                <p class="text_header">Q-Demand-F</p>
+                            </div>
+                            <div class="row" style="width:100%;text-align:start;padding-left:20px;">
+                                <p class="text_detail-1">Inventory End Day</p>
+                            </div>
+                            <div class="row" style="width:100%;text-align:start;padding-left:20px;margin-top: auto;">
+                                <p class="text_footer">By : Patiphan K.</p>
+                            </div>
+                            <div class="row" style="width:100%;text-align:start;padding-left:20px;">
+                                <p class="text_footer">Latest upload : 17-Feb-26</p>
+                            </div>
+                        </div>
+                        <div style="height:100%" class="col-xs-4">
+                            <form class="dropzone dropzone-file-area dz-clickable"
+                                  id="dropzone_upload_q_demand_f"
+                                  style="height:100%;border-radius:10px !important;display:flex;justify-content:center;flex-direction:column;">
+
+                                <div class="dz-default dz-message">
+                                    <h3 id="h_dropzone" class="text_header-1">
+                                        วางไฟล์ หรือ คลิกเพื่ออัพโหลด
+                                    </h3>
+                                    <p id="p_dropzone" class="text_footer">
+                                        สามารถลากไฟล์ที่ต้องการมาวางบน Drop Zone เพื่ออัพโหลด
+                                    </p>
+                                </div>
+
+                            </form>
+
+                        </div>
+                        <div style="height:100%;display: flex;justify-content:space-evenly;align-items: center;flex-direction: column;" class="col-xs-4">
+                            <div class="row" style="">
+                                <div id="btn_upload_q_demand_f" class="btn-Blue-Color" onclick="">
+                                    <img src="~/assets/pages/img/save-icon.png" class="img-Blue-Color">
+                                    <label class="label-Blue-Color"> &nbsp; <strong>อัพโหลดข้อมูล</strong> </label>
+                                </div>
+                            </div>
+                            <div class="row" style="">
+                                <div id="btn_see_q_demand_f" class="btn-Purple-Color" onclick="">
+                                    <img src="~/assets/pages/img/search-100.png" class="img-Purple-Color">
+                                    <label class="label-Purple-Color"> &nbsp; <strong>ตรวจดูข้อมูล</strong> </label>
+                                </div>
+                            </div>
+                            <div class="row" style="">
+                                <div id="btn_export_q_demand_f" class="btn-Green-Color" onclick="">
+                                    <img src="~/assets/pages/img/excel-50-color.png" class="img-Green-Color">
+                                    <label class="label-Green-Color"> &nbsp; <strong>ส่งออกเป็น CSV</strong> </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*Coming Soon*@
+
+        <div id="d1" class="rectangle-block-main col-6 searchable-block">
+            <div class="rectangle-block">
+                <div class="rectangle-block-content" style=" display: flex; align-items: center; justify-content: center; ">
+                    <p class="text_header">Coming Soon</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="d1" class="rectangle-block-main col-6 searchable-block">
+            <div class="rectangle-block">
+                <div class="rectangle-block-content" style=" display: flex; align-items: center; justify-content: center; ">
+                    <p class="text_header">Coming Soon</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="d1" class="rectangle-block-main col-6 searchable-block">
+            <div class="rectangle-block">
+                <div class="rectangle-block-content" style=" display: flex; align-items: center; justify-content: center; ">
+                    <p class="text_header">Coming Soon</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+
+    @Scripts.Render("~/bundles/Upload-Page-js")
+
+    <script>
+
+        var urlUpload_Q_Demand_F = `@Url.Action("Upload", "Upload_Q_Demand_F")`;
+
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

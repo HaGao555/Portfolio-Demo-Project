@@ -1,0 +1,232 @@
+﻿
+@{
+    ViewBag.Title = "LoginView";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.TitlePage | Purchase Application</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Preview page of Metronic Admin Theme #1 for " name="description" />
+    <meta content="" name="author" />
+
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/global/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/select2/css/select2-bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/global/css/components.min.css" rel="stylesheet" id="style_components" type="text/css" />
+    <link href="~/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/pages/css/login-2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/snow_back.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/Content/css/loader.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/css/custom-tool-tip.css" rel="stylesheet" type="text/css" />
+
+    <link rel="shortcut icon" href="~/assets/pages/img/logos/purchase.ico" />
+
+</head>
+
+<body class=" login">
+
+    <!-- From Uiverse.io by mihocsaszilard -->
+    <div id="LayoutLoader" style="position: fixed; z-index: 99999999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <!-- From Uiverse.io by reesaldles -->
+        <div class="spinner">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">
+            ❅
+        </div>
+        <div class="snowflake">
+            ❅
+        </div>
+        <div class="snowflake">
+            ❆
+        </div>
+        <div class="snowflake">
+            ❄
+        </div>
+        <div class="snowflake">
+            ❅
+        </div>
+        <div class="snowflake">
+            ❆
+        </div>
+        <div class="snowflake">
+            ❄
+        </div>
+        <div class="snowflake">
+            ❅
+        </div>
+        <div class="snowflake">
+            ❆
+        </div>
+        <div class="snowflake">
+            ❄
+        </div>
+    </div>
+
+    <div class="logo">
+        <a onclick="go_Loing()">
+            <img src="~/assets/pages/img/logos/purchase.png" style="height: 50px;" alt="" />
+        </a>
+    </div>
+    <div class="content">
+        <form id="loginForm" class="login-form">
+            <div class="form-title">
+                <span class="form-title">เข้าสู่ระบบ</span>
+            </div>
+            @*<div class="alert alert-danger display-hide">
+                    <button class="close" data-close="alert"></button>
+                    <span> กรุณาระบุ ชื่อผู้ใช้ / รหัสผ่าน </span>
+                </div>*@
+            <div id="loginForm" class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกชื่อผู้ใช้">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control form-control-solid placeholder-no-fix" data-close="alert" type="text" placeholder="ชื่อผู้ใช้" name="username" />
+                <label for="username" class="label-input-login">ชื่อผู้ใช้</label>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกรหัสผ่าน">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control form-control-solid placeholder-no-fix" data-close="alert" type="password" placeholder="รหัสผ่าน" name="password" />
+                <label for="password" class="label-input-login">รหัสผ่าน</label>
+            </div>
+            <div style="margin-bottom:10px">
+                <button type="button" onclick="LoginWebPu()" class="button-Login">เข้าสู่ระบบ</button>
+            </div>
+            <div class="form-actions">
+                <div class="pull-left">
+                    @*<label class="rememberme mt-checkbox mt-checkbox-outline">
+                            <input type="checkbox" id="rememberMe" name="remember" value="1" /> จดจำฉัน
+                            <span></span>
+                        </label>*@
+                </div>
+                <div class="pull-right forget-password-block">
+                    <a href="javascript:;" id="forget-password" class="forget-password">ลืมรหัสผ่าน?</a>
+                </div>
+            </div>
+            <div class="create-account">
+                <p>
+                    <a href="javascript:;" class="btn" id="register-btn">สร้างบัญชีใหม่</a>
+                </p>
+            </div>
+        </form>
+        <!-- END LOGIN FORM -->
+        <!-- BEGIN FORGOT PASSWORD FORM -->
+        <form class="forget-form" action="index.html">
+            <div class="form-title" style=" display: flex; align-items: center; justify-content: center; flex-direction: column; ">
+                <span class="form-title">ลืมรหัสผ่าน ?</span>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกอีเมลล์">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="อีเมลล์" name="email" />
+                <label for="email" class="label-input-login">อีเมลล์</label>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="back-btn" class="btn">กลับ</button>
+                <button type="button" onclick="SendEmailForResetPassword()" class="btn pull-right">ส่ง</button>
+            </div>
+        </form>
+        <!-- END FORGOT PASSWORD FORM -->
+        <!-- BEGIN REGISTRATION FORM -->
+        <form id="registerForm" class="register-form">
+            <div class="form-title">
+                <span class="form-title">สร้างบัญชีใหม่</span>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกรหัสพนักงาน">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control placeholder-no-fix" type="text" placeholder="รหัสพนักงาน" name="Regis_EmployeeNo" />
+                <label for="Regis_EmployeeNo" class="label-input-login">รหัสพนักงาน</label>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกชื่อผู้ใช้">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="ชื่อผู้ใช้" name="Regis_Username" />
+                <label for="Regis_Username" class="label-input-login">ชื่อผู้ใช้</label>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณากรอกรหัสผ่าน">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control placeholder-no-fix" type="password" autocomplete="off" id="register_password" placeholder="รหัสผ่าน" name="Regis_Password" />
+                <label for="Regis_Password" class="label-input-login">รหัสผ่าน</label>
+            </div>
+            <div class="form-group" style="position:relative">
+                <span style="display:none;" class="input-icon-custom" data-tooltip="กรุณายืนยันรหัสผ่าน">
+                    <i class="fa fa-exclamation"></i>
+                </span>
+                <input class="form-control placeholder-no-fix" type="password" autocomplete="off" placeholder="ยืนยันรหัสผ่าน" name="Regis_Confirm_Password" />
+                <label for="Regis_Confirm_Password" class="label-input-login">ยืนยันรหัสผ่าน</label>
+
+            </div>
+            <div class="form-group margin-top-20 margin-bottom-20">
+                <label class="mt-checkbox mt-checkbox-outline">
+                    <input id="CheckBoxConditionPrivacy" type="checkbox" /> ฉันยอมรับ
+                    <a>เงื่อนไข </a> และ
+                    <a>ความเป็นส่วนตัว </a>
+                    <span></span>
+                </label>
+                <div id="register_tnc_error"> </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" id="register-back-btn" class="btn">กลับ</button>
+                <button type="button" onclick="RegisterWebPu()" id="register-submit-btn" class="btn pull-right">สมัครสมาชิก</button>
+            </div>
+        </form>
+        <!-- END REGISTRATION FORM -->
+    </div>
+
+    <!-- กำหนด URL ให้ JS อ่าน -->
+    <div id="page-config" style="display:none"
+         data-url-Register="@Url.Action("Register","Account")"
+         data-url-Login="@Url.Action("Login","Account")"
+         data-url-Redirect-Home="@Url.Action("Redirect_Home","Page")">
+    </div>
+
+    @Scripts.Render("~/bundles/Login-COREPLUGINS-js")
+    @Scripts.Render("~/bundles/Login-LEVELPLUGINS-js")
+    @Scripts.Render("~/bundles/Login-GLOBALSCRIPTS-js")
+    @Scripts.Render("~/bundles/Login-LEVELSCRIPTS-js")
+    @Scripts.Render("~/bundles/Page-js")
+    @Scripts.Render("~/bundles/Login-Page-js")
+    @Scripts.Render("~/bundles/Custom-Tooltip-js")
+
+    <script>
+        $(document).ready(function () {
+            hideLoader();
+        })
+    </script>
+
+</body>
+
+</html>
+

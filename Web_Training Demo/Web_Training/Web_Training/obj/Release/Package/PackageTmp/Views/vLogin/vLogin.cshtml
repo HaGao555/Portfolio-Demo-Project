@@ -1,0 +1,132 @@
+﻿
+@{
+    ViewBag.Title = "vLogin";
+    Layout = null;
+}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Training | Login</title>
+    <link rel="shortcut icon" type="image/png" href="~/assets/images/logos/favicon.png" />
+    <link rel="stylesheet" href="~/assets/css/styles.min.css" />
+    <link href="~/assets/css/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/animate.min.css" rel="stylesheet" type="text/css" />
+    @*<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />*@
+    <link href="~/assets/css/loading.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+    <div id="HmyLoader" style=" display:none; ">
+        <div id="myLoader" style=" position: fixed; z-index: 99999999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+            <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+        </div>
+    </div>
+
+    <!--  Body Wrapper -->
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+         data-sidebar-position="fixed" data-header-position="fixed">
+        <div class="position-relative overflow-hidden radial-gradient min-vh-100 d-flex align-items-center justify-content-center">
+
+            <div class="dropdown position-absolute top-0 end-0 p-3">
+                <button class="btn btn-primary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img style=" margin-bottom: 5px; " src="~/assets/images/flags/4x3/gb.svg" width="20" alt="">
+                    <span class="flag-icon flag-icon-us me-1"></span> <span>English</span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <img src="~/assets/images/flags/4x3/gb.svg" width="20" alt="">
+                            <span value="EN" class="flag-icon flag-icon-jp me-1"></span>
+                            <span>English</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <img src="~/assets/images/flags/4x3/th.svg" width="20" alt="">
+                            <span value="TH" class="flag-icon flag-icon-jp me-1"></span>
+                            <span>Thai</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <img src="~/assets/images/flags/4x3/jp.svg" width="20" alt="">
+                            <span value="JP" class="flag-icon flag-icon-jp me-1"></span>
+                            <span>Japan</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-center w-100">
+                <div class="row justify-content-center w-100">
+                    <div class="col-md-8 col-lg-6 col-xxl-3">
+                        <div class="card mb-0">
+                            <div class="card-body">
+                                <h1 class="form-label animate__bounceIn " style=" text-align: center; "> <img style=" margin-bottom: 5px; " src="~/assets/images/logos/favicon.png" width="50" alt=""> Environmental Training </h1>
+                                <p id="sub_header" class="text-center">Welcome To Environmental Training</p>
+                                <form>
+                                    <div class="mb-3">
+                                        <label id="txt_Emp_No" for="exampleInputEmployeeNumber" class="form-label">Emp No.</label>
+                                        <input type="text" class="form-control" id="exampleInputEmployeeNumber" aria-describedby="emailHelp">
+                                        <p id="txt_emp_alert" style=" color: red;display:none "> Please enter your employee code ! </p>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label id="txt_Password" for="exampleInputPassword1" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="exampleInputPassword1">
+                                        <p id="txt_pass_alert" style=" color: red;display:none "> Please enter your password ! </p>
+                                        <p id="txt_EP_alert" style=" color: red;display:none ;text-align: center ">Employee ID or password is incorrect. Please check again !</p>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input primary" type="checkbox" value="" id="flexCheckChecked" checked>
+                                            <label id="txt_Remember_Me" class="form-check-label text-dark" for="flexCheckChecked">
+                                                Remember me
+                                            </label>
+                                        </div>
+                                        @*<a style=" cursor: pointer; " onclick="Go_Page_Login('Forgor_Password')" id="txt_Forgot_Pass" class="text-primary fw-bold">Forgot Password ?</a>*@
+                                    </div>
+                                    <a id="txt_Sign_In" class="btn btn-primary w-100 fs-4 mb-4 rounded-2">Sign In</a>
+                                    <div style=" display: none; ">
+                                        <p id="txt_New_M" class="fs-4 mb-0 fw-bold">New Member ?</p>
+                                        <a style=" cursor: pointer; " id="txt_Create_New_Acc" class="text-primary fw-bold ms-2" onclick="Go_Page_Login('Register')">Create an account</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="~/assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/sweetalert2@11.js"></script>
+    <script src="~/assets/js/cookieHelper.js"></script>
+    @*---------------- variable -----------------*@
+    <script>
+        //var registerUrl = '@Url.Action("Index", "cRegister")';
+        var forgotUrl = '@Url.Action("Index", "cForgot_Password")';
+        var apiUrl = '@System.Configuration.ConfigurationManager.AppSettings["url"]';
+        var CheckUser = '@Url.Action("CheckUser", "cLogin")';
+
+        //--- โหลด หน้าต่าง ---
+        var go_Dashboard = '@Url.Action("Index", "cDashboard")';
+        var go_T1 = '@Url.Action("Index", "cT1")';
+        var go_T2 = '@Url.Action("Index", "cT2")';
+
+    </script>
+    <script src="~/Scripts/fjs/jsLogin.js"></script>
+
+</body>
+
+</html>
+
+

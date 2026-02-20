@@ -1,0 +1,780 @@
+﻿
+@{
+    ViewBag.Title = "vEdit_OT_Plan";
+}
+
+<link href="~/Scripts/css/card_emp.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a style=" color: #000382;" onclick="go_OT_ListPlan()">รายการใบคำขอ OT</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">OT Plan (แก้ไขใบคำขอ)</span>
+        </li>
+    </ul>
+</div>
+
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">OT Plan (แก้ไขใบคำขอ)</p>
+</div>
+
+<div class="row" style="margin-bottom: 10px;display: flex;align-items: flex-end;">
+
+    <div class="col-sm-2 caption">
+        <label for="select2-single-input-sm" class="control-label">วันที่ขอ OT <span style="color: red;">*</span></label>
+        <input disabled type="date" id="date_request" class="form-control">
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-12">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style="margin-bottom:10px;" class="row">
+
+                    <div style=" font-size: 18px; " class="col-sm-8 caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-user-plus font-red"></i>
+                        <span style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Employee</span>
+                    </div>
+
+                    <div class="col-sm-4 caption">
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="s_search_emp" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="margin-bottom:10px;" class="row">
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Department</label>
+                        <select id="s_select_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Section</label>
+                        <select id="s_select_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Group</label>
+                        <select id="s_select_group" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="scroll-container" style=" display: flex; align-items: center; ">
+
+                <div id="div_list_empS" class="card-wrapper ">
+
+
+                    @*<div style="cursor:pointer;" class="card">
+                            <div class="img">
+                                <img style="width: 30px;height: 30px;position: relative;top: -42px;right: 16px;" src="~/assets/pages/img/star-50.png" alt="NO IMAGE" />
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;left: -14.5px;" src="~/employee_image/2404002.jpg" alt="NO IMAGE" />
+                            </div>
+                            <div style=" display: flex; flex-direction: column; ">
+                                <span class="heading">2404002</span>
+                                <span class="heading">ปฏิภาณ การุญบริรักษ์</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img">
+                                <img style="filter: grayscale(100%); width: 30px;height: 30px;position: relative;top: -42px;right: 16px;" src="~/assets/pages/img/star-50.png" alt="NO IMAGE" />
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;left: -14.5px;" src="~/employee_image/2404002.jpg" alt="NO IMAGE" />
+                            </div>
+                            <div style=" display: flex; flex-direction: column; ">
+                                <span class="heading">2404002</span>
+                                <span class="heading">ปฏิภาณ การุญบริรักษ์</span>
+                            </div>
+                        </div>*@
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+
+
+<div id="divEmpList" class="row">
+
+    <div class="col-md-12">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+            <div class="portlet-title">
+                <div style=" margin-bottom: 15px; " class="row">
+
+                    <div style=" font-size: 18px; " class="col-sm-8 caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-exchange font-red"></i>
+                        <span id="role_text_mo" style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">กรุณาเลือกพนักงานที่จะทำ OT <span style="color: red;">*</span></span>
+                    </div>
+
+                    <div class="col-sm-4 caption">
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="search_emp" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+
+                </div>
+                <div style="margin-bottom:10px;" class="row">
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Department <span style="color:red;">*</span> </label>
+                        <select disabled id="select_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Section <span style="color:red;">*</span> </label>
+                        <select disabled id="select_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Group <span style="color:red;">*</span> </label>
+                        <select disabled id="select_group" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="portlet-body form">
+                <form style=" overflow-x: auto; " role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="emp_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="max-width: 50px;"> Action </th>
+                                                    <th style="max-width: 100px;"> Status </th>
+                                                    <th style="max-width: 100px;"> Image </th>
+                                                    <th style="max-width: 200px;"> Detail </th>
+                                                    <th style="max-width: 150px;"> Select Time </th>
+                                                    <th style="max-width: 150px;"> Select Reason </th>
+                                                    <th style="max-width: 300px;"> Remark </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="emp_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+
+            <div class="portlet-title">
+                <div style="margin-bottom:10px;display: flex;justify-content: flex-end;" class="row">
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Supervisor </label>
+                        <select id="select_SV" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Manager <span style="color: red;">*</span></label>
+                        <select id="select_MG" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="row" style="margin-right: 10px;margin-bottom: 20px;">
+                <div style=" margin-top: 30px; " class="col-sm-12">
+
+                    <button id="btn_back_page" onclick="go_OT_ListPlan()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ย้อนกลับ </button>
+
+                    <button id="btn_Edit_OT" onclick="SaveEditOT()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    var ID_FOREDIT = '@Html.Raw(ViewBag.ID)';
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    async function load_page() {
+        $('#HmyLoader').show();
+
+        try {
+            await GetListDropdown(); // ใส่ await ตรงนี้
+
+            await GETDDL_SUPANDMANAGE();
+
+            if (ID_FOREDIT != '') {
+                GetDataForEdit(ID_FOREDIT);
+            }
+
+        } catch (ex) {
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+        } finally {
+            setTimeout(function () {
+                $('#HmyLoader').hide();
+            }, 3000);
+        }
+    }
+
+    // ---------- GetListDropdown ---------- //
+
+    var DDL_Dept = [];
+    var DDL_Sec = [];
+    var DDL_Group = [];
+    var DDL_Reason = [];
+    var DDL_Timeperiod = [];
+
+    async function GetListDropdown() {
+      
+    }
+
+    // ---------- GetDataForEdit ---------- //
+
+    var Group_Detail = [];
+    var List_Emp = [];
+    var EmpOTCompareList = [];
+
+    function GetDataForEdit(ID_FOREDIT) {
+
+
+    }
+
+    // ---------- event ---------- //
+
+    $('#s_select_dept').on('change', function () {
+
+        var pdept = ($('#s_select_dept').val() || '').trim();
+
+        $(`#s_select_sec,#s_select_group`).empty();
+        $(`#s_select_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+        $(`#s_select_group`).empty().append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+        if (pdept != '') {
+
+            var filtered = (pdept) ? DDL_Sec.filter(p => pdept ? p.Dept_Id === pdept : true): [];   
+
+            $.each(filtered, function (index, e) {
+                $(`#s_select_sec`).append($('<option></option>')
+                    .attr('value', e.Section_Id)
+                    .attr('Dept_Id', e.Dept_Id)
+                    .text(e.Section_Full_Name));
+            });
+
+        }
+
+    });
+
+    $('#s_select_sec').on('change', function () {
+
+        var psec = ($('#s_select_sec').val() || '').trim();
+
+        $(`#s_select_group`).empty();
+        $(`#s_select_group`).empty().append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+        if (psec != '') {
+
+            var filtered = (psec) ? DDL_Group.filter(p => psec ? p.section_id === psec : true) : [];
+
+            $.each(filtered, function (index, e) {
+                $(`#s_select_group`).append($('<option></option>').attr('value', e.group_id).attr('section_id', e.section_id).text(e.group_name));
+            });
+
+        }
+
+    });
+
+    // ---------- load emp ---------- //
+
+    var list_empS = [];
+
+    function load_list_emp2() {
+
+    }
+
+    // ---------- load table add emp ---------- //
+
+    function loadTableOTEmp() {
+
+        $('#emp_list_table').DataTable().destroy();
+        var table = $('#emp_list_table').DataTable({
+            paging: true,
+            searching: false,
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            pageLength: 50,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+            columnDefs: [
+                { "orderable": false, "targets": 0 } // ปิดการ Sort คอลัมน์แรก
+            ]
+        });
+
+        var p_search = ($('#search_emp').val() || '').trim();
+        var p_dept = ($('#select_dept').val() || '').trim();
+        var p_sec = ($('#select_sec').val() || '').trim();
+        var p_group = ($('#select_group').val() || '').trim();
+
+        var filtered;
+        if (p_search) {
+            const search = p_search.toLowerCase();
+            filtered = List_Emp.filter(emp =>
+                emp.emp_no.toLowerCase().includes(search) ||
+                emp.fullname.toLowerCase().includes(search)
+            );
+        } else {
+            filtered = List_Emp;
+        }
+
+
+        if (filtered.length > 0) {
+
+            table.clear().draw();
+
+            filtered.forEach(function (item, index) {
+
+                //var emp_image = `/employee_image/${item.emp_no}.jpg` || '/assets/pages/img/male-user-100.png';
+                var emp_image = `/Web_Overtime_Record/employee_image/${item.emp_no}.jpg` || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                var deleteButton = '<img src="/Web_Overtime_Record/assets/pages/img/bin.png" id="' + item.emp_no + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                var emp_Id_p = item.emp_no;
+                var buttons = '<div style="display: flex;justify-content: center;align-items: center;height: 100px;">' + '<div onclick="deleteAddList(\'' + emp_Id_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                var select_time = `<select onchange="updateTime('${item.emp_no}')" style="width: 100%;" id="select_time_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+                //var select_reason = `<select id="select_reason_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+                var input_remark = `<textarea onchange="updateRemark('${item.emp_no}')" style="padding: 10px;width: 100%; height: 100px;resize: vertical;background: #ffffff;border: 1px solid #c2cad8;" type="text" id="input_mark_${item.emp_no}" class="form-control" placeholder="  หมายเหตุ..."></textarea>`
+
+                var select_reason = `<select onchange="updateReason('${item.emp_no}')" style="width: 100%;" id="select_reason_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+
+                var StatusText;
+                var statusBackgroundColor;
+                if (item.emp_acknow == '' || item.emp_acknow == null) {
+                    StatusText = 'รอรับทราบ';
+                    statusBackgroundColor = '#ee8300';
+                } else if (item.emp_acknow == 'N') {
+                    StatusText = 'ปฏิเสธ';
+                    statusBackgroundColor = '#ff0000';
+                } else if (item.emp_acknow == 'new') {
+                    StatusText = 'เพิ่มใหม่';
+                    statusBackgroundColor = '#7f7f7f';
+                } else if (item.emp_acknow == 'Y' && (item.personal_status == '' || item.personal_status == null)) {
+                    StatusText = 'รับทราบแล้ว';
+                    statusBackgroundColor = '#0080ff';
+                } else if (item.emp_acknow == 'Y' && (item.personal_status == 'SAP' || item.personal_status == 'MAP')) {
+                    StatusText = 'อนุมัติ';
+                    statusBackgroundColor = '#009b00';
+                } else if (item.emp_acknow == 'Y' && (item.personal_status == 'SRJ' || item.personal_status == 'MRJ')) {
+                    StatusText = 'ไม่อนุมัติ';
+                    statusBackgroundColor = '#ae1100';
+                }
+
+                var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                table.row.add([
+                    buttons,
+                    '<div style="' + status_style + '">' + StatusText + '</div>',
+                    '<div style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                    `<div style="min-width: 200px; height: 100px; cursor: pointer;" >(${item.emp_no}) ${item.full_name}</div>`,
+                    `<div style="width: 100%; height: 100px; cursor: pointer;" >${select_time}</div>`,
+                    `<div style="max-width: 160px;width: 100%; height: 100px; cursor: pointer;" >${select_reason}</div>`,
+                    `<div style="width: 100%; height: 100px; cursor: pointer;" >${input_remark}</div>`,
+                ]).draw();
+            });
+
+
+        } else {
+            table.clear().draw();
+        }
+
+    }
+
+    $('#emp_list_table').on('draw.dt', function () {
+
+        $("[id^='select_time_']").select2();
+        $("[id^='select_reason_']").select2();
+
+        getListtToTable();
+
+        setTimeout(function () {
+            checkListTableEmp();
+        }, 500);
+
+    });
+
+    function checkListTableEmp() {
+
+        if (List_Emp.length > 0) {
+
+            for (var i = 0; i < List_Emp.length; i++) {
+                for (var j = 0; j < $('#emp_list_body textarea').length; j++) {
+
+                    var remarkID = $('#emp_list_body textarea').eq(j).attr('id');
+                    var selectID = $('#emp_list_body select[id^="select_time_"]').eq(j).attr('id');
+                    var reasonID = $('#emp_list_body select[id^="select_reason_"]').eq(j).attr('id');
+                    var P_selectID = selectID.split('_')[2];
+
+                    if (List_Emp[i].emp_no == P_selectID) {
+                        $(`#${selectID}`).val(List_Emp[i].time_period).trigger('change');
+                        $(`#${reasonID}`).val(List_Emp[i].reason).trigger('change');
+                        $(`#${remarkID}`).val(List_Emp[i].remark);
+                    }
+                }
+            }
+        }
+    }
+
+    function getListtToTable() {
+
+        if (DDL_Timeperiod.length > 0) {
+
+            $("[id^='select_time_']").empty();
+            $("[id^='select_time_']").append($('<option></option>').val(" ").html("กรุณาเลือก Time Period"));
+
+            $("[id^='select_reason_']").empty();
+            $("[id^='select_reason_']").append($('<option></option>').val(" ").html("กรุณาเลือก Reason"));
+
+            $.each(DDL_Timeperiod, function (index, e) {
+                $("[id^='select_time_']").append($('<option></option>')
+                    .attr('value', e.time_id)
+                    .attr('type', e.day_type)
+                    .text(e.time_description));
+            });
+
+            var gID = $('#select_dept').val();
+            var filter_reason = DDL_Reason.filter(p => p.dept_id == gID);
+
+            console.log(filter_reason);
+
+            $.each(filter_reason, function (index, e) {
+                $("[id^='select_reason_']").append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+            });
+
+        }
+    }
+
+    function updateRemark(id) {
+        const val = $(`#input_mark_${id}`).val();
+        for (let i = 0; i < List_Emp.length; i++) {
+            if (List_Emp[i].emp_no === id) {
+                List_Emp[i].remark = val;
+            }
+        }
+    }
+
+    function updateReason(id) {
+        const val = $(`#select_reason_${id}`).val();
+        const textval = $(`#select_reason_${id} option:selected`).text();
+
+        if ($(`#select_reason_${id}`).val() != '' || $(`#select_reason_${id}`).val() != ' ') {
+
+            for (let i = 0; i < List_Emp.length; i++) {
+                if (List_Emp[i].emp_no === id) {
+                    List_Emp[i].reason_text = textval;
+                    List_Emp[i].reason = val;
+
+                }
+            }
+
+        } else {
+            $(`#select_reason_${id}`).val(' ').trigger('change');
+        }
+
+
+    }
+
+    function updateTime(id) {
+        const val = $(`#select_time_${id}`).val();
+        const textval = $(`#select_time_${id} option:selected`).text();
+
+        var dayRequest = ($('#date_request').val() || '').trim();
+
+        if ($(`#select_time_${id}`).val() != '' || $(`#select_time_${id}`).val() != ' ') {
+
+            var selectedOption = $(`#select_time_${id} option:selected`);
+            var selectedType = selectedOption.attr('type');
+
+            var STday = textval.split('-')[0].trim();
+            var ETday = textval.split('-')[1].trim();
+
+            var startDateTime = CountingTheDAy(dayRequest, STday, ETday, 'S');
+            var endDateTime = CountingTheDAy(dayRequest, STday, ETday, 'E');
+
+            for (let i = 0; i < List_Emp.length; i++) {
+                if (List_Emp[i].emp_no === id) {
+                    List_Emp[i].time_period_text = textval;
+                    List_Emp[i].time_period = val;
+                    List_Emp[i].startday = startDateTime;
+                    List_Emp[i].endday = endDateTime;
+                    List_Emp[i].totalhours = calculateHours(STday, ETday, selectedType);
+                }
+            }
+
+        } else {
+            $(`#select_time_${id}`).val('4').trigger('change');
+        }
+
+
+    }
+
+    function CountingTheDAy(dayRequest, STday, ETday, Pday) {
+
+        var DateReturn;
+
+        if (Pday == 'S') {
+
+            DateReturn = dayRequest + ' ' + STday;
+
+        } else if (Pday == 'E') {
+
+            STday = STday.split(':')[0];
+            STday = parseInt(STday, 10).toString();
+
+            var PETday = ETday.split(':')[0];
+            var PETday = parseInt(ETday, 10).toString();
+
+            var resulteD1
+            var resulteD2;
+
+            resulteD1 = parseInt(PETday) - parseInt(PETday);
+            if (resulteD1 < 0) {
+                resulteD1 = parseInt(resulteD1) * -1;
+            }
+            resulteD2 = parseInt(PETday) + parseInt(resulteD1);
+
+            if (PETday == 0 || (resulteD1 != 0 && resulteD2 >= 24)) {
+
+                var newDate = new Date(dayRequest);
+                newDate.setDate(newDate.getDate() + 1);
+                DateReturn = newDate.toISOString().split('T')[0] + ' ' + ETday;
+
+            } else {
+
+                DateReturn = dayRequest + ' ' + ETday;
+
+            }
+
+
+        }
+
+        return DateReturn
+
+    }
+
+    function calculateHours(startTime, endTime, dayType) {
+        const [startHour, startMinute] = startTime.split(":").map(Number);
+        const [endHour, endMinute] = endTime.split(":").map(Number);
+
+        const now = new Date();
+        const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), startHour, startMinute);
+        let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), endHour, endMinute);
+
+        if (endDate < startDate) {
+            endDate.setDate(endDate.getDate() + 1);
+        }
+
+        var diffInMs = endDate - startDate;
+        var diffInHours;
+        if (diffInMs == 0) {
+            diffInHours = 0
+        } else {
+            diffInHours = Math.floor(diffInMs / (1000 * 60 * 60)); // ปัดเศษลงเป็นชั่วโมง
+        }
+
+        if (dayType == 'H' && (startHour < 12 && endHour > 12)) {
+            diffInHours -= 1;
+        }
+
+        const breakStart = new Date(startDate);
+        breakStart.setHours(0, 0, 0, 0); // 00:00
+
+        const breakEnd = new Date(startDate);
+        breakEnd.setHours(1, 0, 0, 0); // 01:00
+        if (breakEnd < startDate) breakEnd.setDate(breakEnd.getDate() + 1);
+        if (breakStart < startDate) breakStart.setDate(breakStart.getDate() + 1);
+
+        if (dayType === 'H' && startDate < breakEnd && endDate > breakStart) {
+            diffInHours -= 1;
+        }
+
+        return diffInHours;
+    }
+
+    // ---------- addEmpOTList ---------- //
+
+    var toastIndex = 0;
+    var lastClickTime = 0;
+    var doubleClickThreshold = 300;
+
+    //var List_Emp = [];
+
+    function addEmpOTList(emp_no, emp_fullname, Oridept, Orisec, Oripost, Origroup) {
+
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            var hSelectTime = ($('#select_PtimeAll').val() || '').trim();
+            var hSelectTimeText;
+
+            if (hSelectTime != '') {
+                hSelectTimeText = $('#select_PtimeAll option:selected').text();
+
+            } else {
+                hSelectTime = '4';
+                hSelectTimeText = '17:20 - 20:20';
+            }
+
+            var SelectReason = ($('#search_reason').val() || '').trim();
+            var SelectReasonText;
+
+            if (SelectReason != '') {
+                SelectReasonText = $('#search_reason option:selected').text();
+
+            } else {
+                SelectReason = ' ';
+                SelectReasonText = '';
+            }
+
+            var dayRequest = ($('#date_request').val() || '').trim();
+
+            var selectedOption = $('#select_PtimeAll option:selected');
+            var selectedType = selectedOption.attr('type');
+
+            var STday = hSelectTimeText.split('-')[0].trim();
+            var ETday = hSelectTimeText.split('-')[1].trim();
+
+            var startDateTime = CountingTheDAy(dayRequest, STday, ETday, 'S');
+            var endDateTime = CountingTheDAy(dayRequest, STday, ETday, 'E');
+
+            var CompareSet = new Set(EmpOTCompareList.map(e => e.emp_no));
+            if (CompareSet.has(emp_no)) {
+                let matched = EmpOTCompareList.filter(e => e.emp_no === emp_no);
+                List_Emp.push(...matched);
+            } else {
+                List_Emp.push({
+                    emp_no: emp_no,
+                    full_name: emp_fullname,
+                    time_period_text: hSelectTimeText,
+                    time_period: hSelectTime,
+                    remark: "",
+                    startday: startDateTime,
+                    endday: endDateTime,
+                    totalhours: calculateHours(STday, ETday, selectedType),
+                    original_dept_id: Oridept,
+                    original_sec_id: Orisec,
+                    //Position_Id: Oripost,
+                    original_group_id: Origroup,
+                    emp_acknow: 'new',
+                    reason: SelectReason,
+                    reason_text: SelectReasonText
+                });
+            }
+
+            
+        
+            loadTableOTEmp();
+            load_list_emp2();
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+
+    }
+
+    // ---------- deleteAddList ---------- //
+
+    function deleteAddList(id) {
+
+        for (var i = 0; i < List_Emp.length; i++) {
+            if (List_Emp[i].emp_no == id) {
+                List_Emp.splice(i, 1);
+            }
+        }
+
+        loadTableOTEmp();
+        load_list_emp2();
+
+    }
+
+    // ---------- SaveEditOT ---------- //
+
+    function SaveEditOT() {
+
+    }
+
+
+
+    var DDL_SUP = [];
+    var DDL_MANAGE = [];
+
+    async function GETDDL_SUPANDMANAGE() {
+    
+    }
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

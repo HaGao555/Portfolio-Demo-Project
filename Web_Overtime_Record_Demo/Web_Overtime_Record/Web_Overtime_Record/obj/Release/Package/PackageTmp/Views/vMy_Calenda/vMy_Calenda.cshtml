@@ -1,0 +1,252 @@
+﻿
+@{
+    ViewBag.Title = "vMy_Calenda";
+}
+
+<link href="~/assets/global/plugins/fullcalendar/fullcalendar.min.css" rel="stylesheet" type="text/css" />
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light portlet-fit bordered calendar">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i style=" color: #000382 !important;" class=" icon-layers font-green"></i>
+                    <span style=" color: #000382 !important; font-weight: bold !important; " class="caption-subject font-green sbold uppercase">ปฏิทิน</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row" style=" display: flex; justify-content: center; ">
+
+                    @*<div class="col-md-3 col-sm-12">
+                        <h3 class="event-form-title margin-bottom-20">Draggable Events</h3>
+                        <div id="external-events">
+                            <form class="inline-form">
+                                <input type="text" value="" class="form-control" placeholder="Event Title..." id="event_title" />
+                                <br />
+                                <a href="javascript:;" id="event_add" class="btn green"> Add Event </a>
+                            </form>
+                            <hr />
+                            <div id="event_box" class="margin-bottom-10"></div>
+                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline" for="drop-remove">
+                                remove after drop
+                                <input type="checkbox" class="group-checkable" id="drop-remove" />
+                                <span></span>
+                            </label>
+                            <hr class="visible-xs" />
+                        </div>
+                    </div>*@
+
+                    <div class="col-md-9 col-sm-12">
+                        <div id="calendar" class="has-toolbar"> </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/assets/global/plugins/moment.min.js" type="text/javascript"></script>
+<script src="~/assets/global/plugins/fullcalendar/fullcalendar.min.js" type="text/javascript"></script>
+<script src="~/assets/global/plugins/jquery-ui/jquery-ui.min.js" type="text/javascript"></script>
+@*<script src="~/assets/apps/scripts/calendar.min.js" type="text/javascript"></script>*@
+
+<script>
+
+    $(document).ready(function () {
+        AppCalendar.init();
+    });
+
+    var AppCalendar = function () {
+
+        return {
+            init: function () {
+                this.getHoliday(); // โหลดวันหยุดก่อนเริ่มต้นปฏิทิน
+            },
+
+            getHoliday: function () {
+                var self = this; // เก็บ reference เพื่อใช้ใน callback
+
+                $.ajax({
+                    type: 'GET',
+                    url: '@Url.Action("getHoliday", "cMy_Calenda")',
+                    dataType: 'json',
+                    success: function (model) {
+                        var calenda_list = model.calenda_table;
+                        console.log("วันหยุดที่โหลด:", calenda_list);
+
+                        self.initCalendar(calenda_list); // เรียกใช้ initCalendar พร้อมส่งข้อมูลวันหยุด
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'ล้มเหลว',
+                            text: 'เกิดข้อผิดพลาดกับระบบเบื้องหลัง!',
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+            },
+
+            initCalendar: function (calenda_list) {
+                if (!jQuery().fullCalendar) {
+                    return;
+                }
+
+                var date = new Date();
+                var d = date.getDate();
+                var m = date.getMonth();
+                var y = date.getFullYear();
+
+                var h = {};
+
+                if (App.isRTL()) {
+                    h = ($('#calendar').parents(".portlet").width() <= 720)
+                        ? { right: 'title, prev, next', center: '', left: 'agendaDay, agendaWeek, month, today' }
+                        : { right: 'title', center: '', left: 'agendaDay, agendaWeek, month, today, prev,next' };
+                } else {
+                    h = ($('#calendar').parents(".portlet").width() <= 720)
+                        ? { left: 'title, prev, next', center: '', right: 'today,month,agendaWeek,agendaDay' }
+                        : { left: 'title', center: '', right: 'prev,next,today,month,agendaWeek,agendaDay' };
+                }
+
+                var initDrag = function (el) {
+                    var eventObject = { title: $.trim(el.text()) };
+                    el.data('eventObject', eventObject);
+                    el.draggable({
+                        zIndex: 999,
+                        revert: true,
+                        revertDuration: 0
+                    });
+                };
+
+                var addEvent = function (title) {
+                    title = title.length === 0 ? "Untitled Event" : title;
+                    var html = $('<div class="external-event label label-default">' + title + '</div>');
+                    jQuery('#event_box').append(html);
+                    initDrag(html);
+                };
+
+                $('#external-events div.external-event').each(function () {
+                    initDrag($(this));
+                });
+
+                $('#event_add').unbind('click').click(function () {
+                    var title = $('#event_title').val();
+                    addEvent(title);
+                });
+
+                $('#event_box').html("");
+
+                $('#calendar').fullCalendar('destroy'); // รีเซ็ตปฏิทินก่อนโหลดใหม่
+                $('#calendar').fullCalendar({
+                    header: h,
+                    defaultView: 'month',
+                    slotMinutes: 15,
+                    editable: true,
+                    droppable: true,
+                    drop: function (date, allDay) {
+                        var originalEventObject = $(this).data('eventObject');
+                        var copiedEventObject = $.extend({}, originalEventObject);
+
+                        copiedEventObject.start = date;
+                        copiedEventObject.allDay = allDay;
+                        copiedEventObject.className = $(this).attr("data-class");
+
+                        $('#calendar').fullCalendar('renderEvent', copiedEventObject, true);
+
+                        if ($('#drop-remove').is(':checked')) {
+                            $(this).remove();
+                        }
+                    },
+                    dayRender: function (date, cell) {
+
+                        var formattedDate = date.format('YYYY-MM-DD');
+                        var years = formattedDate.split('-')[0];
+                        var month = formattedDate.split('-')[1];
+                        var day = formattedDate.split('-')[2];
+
+                        console.log(month);
+
+                        if (calenda_list.includes(formattedDate)) {
+                            cell.css("background-color", "#ffcccc");
+                        }
+
+                        if (calenda_list.length > 0) {
+
+                            var filter_years_lost = (years.trim()) ?
+                                calenda_list.filter(p =>
+                                    p.YEAR.trim() === (years - 1).toString() && p.SEQ_NO == 1
+                                )
+                                : [];
+
+                            var filter_years = (years.trim()) ?
+                                calenda_list.filter(p => years.trim() ? p.YEAR.trim() === years.trim() : true
+                                )
+                                : [];
+
+                            if (filter_years.length > 0) {
+
+                                if (filter_years_lost.length > 0) {
+                                    filter_years = filter_years.concat(filter_years_lost);
+                                }
+
+                                filter_years.forEach(function (item, index) {
+
+                                    if (item.DATE_MONDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_MONDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_TUESDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_TUESDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_WEDNESDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_WEDNESDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_THURSDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_THURSDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_FRIDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_FRIDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_SATURDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_SATURDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    } else if (item.DATE_SUNDAY == formattedDate) {
+                                        if (item.HOLIDAY_FLAG_SUNDAY_DB == 'Y') {
+                                            cell.css("background-color", "#ffcccc");
+                                        }
+                                    }
+                                })
+                            }
+                        }
+
+
+                    }
+                });
+            }
+        };
+
+    }();
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

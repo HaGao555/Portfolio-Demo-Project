@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewBag.Title = "ReportView";
+}
+
+<link href="~/Content/css/Report-Page.css" rel="stylesheet" type="text/css" />
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a onclick="go_Home()">หน้าหลัก</a></li>
+        <li class="breadcrumb-item active" aria-current="page">รายงาน</li>
+    </ol>
+</nav>
+
+<div style="display: flex; align-items: center; margin-bottom:20px;">
+    <p style="font-size: 30px; color: #7d7d7d; font-weight: bold; text-shadow: 1px 1px 1px #FFF; margin: 0;">รายงาน</p>
+</div>
+
+<div class="row" style="margin-bottom: 20px;">
+
+    <div class="col-sm-3  caption">
+        <label for="select2-single-input-sm" class="control-label">ค้นหา</label>
+        <div class="input-icon">
+            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+            <input id="search_report" type="text" class="form-control input-for-Report-Page" placeholder="ค้นหารายงาน...">
+        </div>
+    </div>
+
+</div>
+
+<div id="FirstDivReportBlock" class="container-fluid">
+    <div id="SecondDivReportBlock" class="row">
+
+        <div id="Budget_Request_Report" onclick="go_Report_Page(urlRedirect_Budget_Request_Report)" class="square-block-main col-6 col-sm-4 col-md-3 searchable-block">
+            <div class="square-block">
+                <div class="square-block-content">
+                    <div class="icon-wrapper">
+                        <i class="fa fa-file-excel-o"></i>
+                    </div>
+                    <div class="label-wrapper">
+                        <label id="LabelReport_Budget_Request_Report">Budget Request (Buyer)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="Inventory_Budget_Report" onclick="go_Report_Page(urlRedirect_Inventory_Budget_Report)" class="square-block-main col-6 col-sm-4 col-md-3 searchable-block">
+            <div class="square-block">
+                <div class="square-block-content">
+                    <div class="icon-wrapper">
+                        <i class="fa fa-file-excel-o"></i>
+                    </div>
+                    <div class="label-wrapper">
+                        <label id="LabelReport_Inventory_Budget_Report">Inventory & Budget</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/Report-Page-js")
+
+    <script>
+
+        var urlRedirect_Budget_Request_Report = `@Url.Action("Redirect_Budget_Request_Report", "Page")`;
+        var urlRedirect_Inventory_Budget_Report = `@Url.Action("Redirect_Inventory_Budget_Report", "Page")`;
+
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

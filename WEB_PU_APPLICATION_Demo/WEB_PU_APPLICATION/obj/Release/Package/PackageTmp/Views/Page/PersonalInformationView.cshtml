@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "PersonalInformationView";
+}
+
+<link href="~/Content/css/PersonalInformation-Page.css" rel="stylesheet" type="text/css" />
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a onclick="go_Home()">หน้าหลัก</a></li>
+        <li class="breadcrumb-item active" aria-current="page">ช้อมูลส่วนตัว</li>
+    </ol>
+</nav>
+
+<div style="display: flex; align-items: center; margin-bottom:20px;">
+    <p style="font-size: 30px; color: #7d7d7d; font-weight: bold; text-shadow: 1px 1px 1px #FFF; margin: 0;">ข้อมูลส่วนตัว</p>
+</div>
+
+<div style="display: flex ; justify-content: space-around;">
+    <div class="style-div profile-div">
+        <div class="image-div" id="imageDiv">
+            <img id="profileImage" class="img-responsive" src="~/assets/pages/media/profile/profile_user.jpg" alt="Profile Image" />
+        </div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" />
+    </div>
+    <div class="style-div detail-div">
+        <!-- รายละเอียดอื่น ๆ -->
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/PersonalInformation-Page-js")
+
+}
+

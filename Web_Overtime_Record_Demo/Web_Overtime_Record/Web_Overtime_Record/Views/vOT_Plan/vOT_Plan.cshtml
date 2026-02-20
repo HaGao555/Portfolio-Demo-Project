@@ -1,0 +1,2205 @@
+﻿
+@{
+    ViewBag.Title = "vOT_Plan";
+}
+
+<link href="~/Scripts/css/card_emp.css" rel="stylesheet" type="text/css" />
+
+
+<style>
+
+    #btn_draft_use {
+        display: block;
+        margin-left: 10px;
+        color: #00bed3;
+        border: 1px solid #00bed3;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_draft_use:hover {
+            background: #00bed3; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+    #btn_draft_del {
+        display: block;
+        margin-left: 10px;
+        color: #ae1100;
+        border: 1px solid #ae1100;
+        background: #ffffff;
+        padding: 6px 12px;
+        border-radius: 10px !important;
+        transition: all 0.3s ease; /* เพิ่ม transition ให้ลื่นขึ้นตอน hover */
+    }
+
+        #btn_draft_del:hover {
+            background: #ae1100; /* เปลี่ยนพื้นหลังให้สีเดียวกับ border */
+            color: #ffffff;
+            padding: 6px 12px; /* เปลี่ยนสีตัวอักษรให้ตัดกับพื้นหลัง */
+            cursor: pointer; /* เปลี่ยน cursor เป็นรูปมือ */
+        }
+
+
+
+    .autocomplete-items {
+        position: absolute;
+        border: 1px solid #ddd;
+        border-top: none;
+        z-index: 99;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        border-radius: 10px !important;
+        margin-top: 5px;
+    }
+
+        .autocomplete-items div {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+            .autocomplete-items div:hover {
+                background-color: #e9e9e9;
+            }
+
+</style>
+
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a style=" color: #000382;" onclick="go_OT_ListPlan()">รายการใบคำขอ OT</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">OT Plan</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">OT Plan</p>
+</div>
+
+<div class="row" style="margin-bottom: 10px;display: flex;align-items: flex-end;">
+
+    <div class="col-sm-2 caption">
+        <label for="select2-single-input-sm" class="control-label">วันที่ขอ OT <span style="color: red;">*</span></label>
+        <input type="date" id="date_request" class="form-control">
+    </div>
+
+    <div class="col-sm-4 caption">
+        <label for="select2-single-input-sm" class="control-label">แบบร่าง</label>
+        <select onchange="chooseDarft()" id="select_draft" class=" form-control input-sm select2-multiple"></select>
+    </div>
+
+    <div style="padding: 0; display: flex; " class="col-sm-4 caption">
+
+        <button id="btn_draft_use" onclick="UseDraftOT()" type="button" style="display:none; margin-left: 10px;"> โหลดแบบร่าง </button>
+        <button id="btn_draft_del" onclick="DelDraftOT()" type="button" style="display:none; margin-left: 10px;"> ลบแบบร่าง </button>
+
+    </div>
+
+    <div id="text_status_backward" style=" display: flex; justify-content: flex-end; " class="col-sm-2">
+
+        <div id="btn_status_backward" style='display:none; cursor: pointer; margin-right: 10px; border: solid 1px #0051ff; padding: 10px; background-color: #0051ff; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;'>
+            <label style="cursor: pointer;color: #fff900;margin: 0;"> <strong>ย้อนหลัง</strong> </label>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-12">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style="margin-bottom:10px;" class="row">
+
+                    <div style=" font-size: 18px; " class="col-sm-9 caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-user-plus font-red"></i>
+                        <span style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Employee</span>
+                    </div>
+
+                    <div class="col-sm-3 caption">
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="s_search_emp" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="margin-bottom:10px;" class="row">
+                    <div class="col-sm-3 caption">
+                        <label for="select2-single-input-sm" class="control-label">Department</label>
+                        <select id="s_select_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-3 caption">
+                        <label for="select2-single-input-sm" class="control-label">Section</label>
+                        <select id="s_select_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-3 caption">
+                        <label for="select2-single-input-sm" class="control-label">Project</label>
+                        <select id="s_select_project" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-3 caption">
+                        <label for="select2-single-input-sm" class="control-label">Group</label>
+                        <select id="s_select_group" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="scroll-container" style=" display: flex; align-items: center; ">
+
+                <div id="div_list_emp" class="card-wrapper ">
+
+
+                    @*<div style="cursor:pointer;" class="card">
+                            <div class="img">
+                                <img style="width: 30px;height: 30px;position: relative;top: -42px;right: 16px;" src="~/assets/pages/img/star-50.png" alt="NO IMAGE" />
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;left: -14.5px;" src="~/employee_image/2404002.jpg" alt="NO IMAGE" />
+                            </div>
+                            <div style=" display: flex; flex-direction: column; ">
+                                <span class="heading">2404002</span>
+                                <span class="heading">ปฏิภาณ การุญบริรักษ์</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img">
+                                <img style="filter: grayscale(100%); width: 30px;height: 30px;position: relative;top: -42px;right: 16px;" src="~/assets/pages/img/star-50.png" alt="NO IMAGE" />
+                                <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;left: -14.5px;" src="~/employee_image/2404002.jpg" alt="NO IMAGE" />
+                            </div>
+                            <div style=" display: flex; flex-direction: column; ">
+                                <span class="heading">2404002</span>
+                                <span class="heading">ปฏิภาณ การุญบริรักษ์</span>
+                            </div>
+                        </div>*@
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+
+<div id="divEmpList" class="row">
+
+    <div class="col-md-12">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+            <div class="portlet-title">
+                <div style=" margin-bottom: 15px; " class="row">
+
+                    <div style=" font-size: 18px; " class="col-sm-9 caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-exchange font-red"></i>
+                        <span id="role_text_mo" style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">กรุณาเลือกพนักงานที่จะทำ OT <span style="color: red;">*</span></span>
+                    </div>
+
+                    <div class="col-sm-3 caption">
+                        <div class="input-icon">
+                            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+                            <input id="search_emp" type="text" class="form-control" placeholder="ค้นหา">
+                        </div>
+                    </div>
+
+                </div>
+                <div style="margin-bottom:10px;" class="row">
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Department <span style="color:red;">*</span> </label>
+                        <select id="select_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Section <span style="color:red;">*</span> </label>
+                        <select id="select_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    @*<div class="col-sm-3 caption">
+                    <label for="select2-single-input-sm" class="control-label">Project <span style="color:red;">*</span> </label>
+                    <select id="select_project" class=" form-control input-sm select2-multiple"></select>
+                </div>*@
+
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Group <span style="color:red;">*</span> </label>
+                        <select id="select_group" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:10px;" class="row">
+
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Reason</label>
+                        <select id="search_reason" class=" form-control input-sm select2-multiple"></select>
+
+                        @*<div class="input-icon" style="position: relative;">
+                        <i style="margin: 9px 2px 4px 10px !important;" class="fa fa-exclamation"></i>
+                        <input id="search_reason" type="text" class="form-control" placeholder="ระบุเหตุผล">
+                        <div id="autocomplete-list" style="display:none;" class="autocomplete-items"></div>
+                    </div>*@
+
+                    </div>
+
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Time Period</label>
+                        <select id="select_PtimeAll" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            <div class="portlet-body form">
+                <form style=" overflow-x: auto; " role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="emp_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="max-width: 50px;"> Action </th>
+                                                    <th style="max-width: 100px;"> Image </th>
+                                                    <th style="max-width: 200px;"> Detail </th>
+                                                    <th style="max-width: 150px;"> Select Time </th>
+                                                    <th style="max-width: 150px;"> Select Reason </th>
+                                                    <th style="max-width: 300px;"> Remark </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="emp_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="portlet-title">
+                <div style="margin-bottom:10px;display: flex;justify-content: flex-end;" class="row">
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Supervisor </label>
+                        <select id="select_SV" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                    <div class="col-sm-4 caption">
+                        <label for="select2-single-input-sm" class="control-label">Manager <span style="color: red;">*</span></label>
+                        <select id="select_MG" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="row" style="margin-right: 10px;margin-bottom: 20px;">
+                <div style=" margin-top: 30px; " class="col-sm-12">
+                    <button id="btn_draft_OT" onclick="SaveDraftOT('D')" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึกร่าง </button>
+                    <button id="btn_save_OT" onclick="SaveDraftOT('S')" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                    <button id="btn_Edit_OT" onclick="SaveDraftOT('E')" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> แก้ไข </button>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+  
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            getDDLot();
+            getDDLt();
+            getDDLDradt();
+            getDDLreason('');
+            GETDDL_SUPANDMANAGE();
+
+            var today = new Date();
+            var formattedDate = today.toISOString().split('T')[0];
+            $('#date_request').val(formattedDate);
+
+            $('#div_list_emp').empty();
+            $('#div_list_emp').append('<label style="margin-left: 10px; font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูลพนักงาน</label>');
+
+            $(`#btn_draft_del,#btn_draft_use`).hide();
+
+            var ID_FOREDIT = '@Html.Raw(ViewBag.ID)';  
+
+            if (ID_FOREDIT != '') {
+
+                GetDataForEdit(ID_FOREDIT);
+
+                $('#btn_save_OT').hide();
+                $('#btn_draft_OT').hide();
+                $('#btn_Edit_OT').show();
+
+            }
+
+            setTimeout(function () {
+                $(`#s_select_dept , #select_dept`).val(getCookie('DepartmentID')).trigger('change');
+                setTimeout(function () {
+                    $(`#s_select_sec, #select_sec`).val(getCookie('Section_Id')).trigger('change');
+                    setTimeout(function () {
+                        if (getCookie('project_id')) {
+                            $(`#s_select_project`).val(getCookie('project_id')).trigger('change');
+                        } else {
+                            $(`#s_select_project`).val(' ').trigger('change');
+                        }
+                    }, 200);
+                    setTimeout(function () {
+                        if (getCookie('group_id')) {
+                            $(`#s_select_group, #select_group`).val(getCookie('group_id')).trigger('change');
+                        } else {
+                            $(`#s_select_group, #select_group`).val(' ').trigger('change');
+                        }
+                    }, 300);
+                    
+                }, 200);
+            }, 200);
+
+
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+            setTimeout(function () {
+                $('#HmyLoader').hide();
+            }, 3000);
+        }
+
+    }
+
+    // ---------- chooseDarft ---------- //
+
+    function chooseDarft() {
+
+        var CD = ($('#select_draft').val() || '').trim();
+
+        if (CD != '') {
+
+            $(`#btn_draft_del,#btn_draft_use`).show();
+
+        } else {
+            $(`#btn_draft_del,#btn_draft_use`).hide();
+        }
+
+    }
+
+    // ---------- UseDraftOT ---------- //
+
+    var list_draftGroup = [];
+    var list_draftEmp = [];
+
+    function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    var list_EditGroup = [];
+    var list_EditEmp = [];
+
+    async function GetDataForEdit(ID) {
+
+        list_emp_ot = [];
+        $('#emp_list_table tbody').empty();
+        $('#div_list_emp').empty();
+
+        await delay(300);
+
+        try {
+          
+        } catch (error) {
+
+        } finally {
+            ScrollHelper.toElement('divEmpList');
+        }
+    }
+
+    async function UseDraftOT() {
+
+        var CD = ($('#select_draft').val() || '').trim();
+
+        $('#HmyLoader').show();
+
+        list_emp_ot = [];
+        $('#emp_list_table tbody').empty();
+        $('#div_list_emp').empty();
+
+        await delay(300);
+
+       list_draftGroup = [
+                {
+                    "ot_group_id": "112",
+                    "dept_id": "D01",
+                    "sec_id": "S01",
+                    "group_id": "4",
+                    "group_name": null,
+                    "group_type": null,
+                    "reason": "",
+                    "request_date": "2025-08-15"
+                }
+            ];
+            list_draftEmp = [
+                {
+                    "emp_no": "123232424",
+                    "fullname": "sdasdsa sdafds",
+                    "time_period_text": "17:20 - 20:20",
+                    "time_period": "4",
+                    "remark": "",
+                    "startday": "2025-08-15 17:20",
+                    "endday": "2025-08-15 20:20",
+                    "totalhours": 3,
+                    "ot_hrs": null,
+                    "Dept_Id": "D01",
+                    "Section_Id": "S01",
+                    "Position_Id": null,
+                    "group_id": "0",
+                    "reason": "2",
+                    "reason_description": null,
+                    "reason_text": "Check spare part SI"
+                },
+                {
+                    "emp_no": "34343535",
+                    "fullname": "fdgh ffsfdf",
+                    "time_period_text": "17:20 - 20:20",
+                    "time_period": "4",
+                    "remark": "",
+                    "startday": "2025-08-15 17:20",
+                    "endday": "2025-08-15 20:20",
+                    "totalhours": 3,
+                    "ot_hrs": null,
+                    "Dept_Id": "D01",
+                    "Section_Id": "S01",
+                    "Position_Id": null,
+                    "group_id": "0",
+                    "reason": "3",
+                    "reason_description": null,
+                    "reason_text": "Repair computer and update window/PC"
+                },
+                {
+                    "emp_no": "576867",
+                    "fullname": "wgfjt ewrqew",
+                    "time_period_text": "17:20 - 20:20",
+                    "time_period": "4",
+                    "remark": "",
+                    "startday": "2025-08-15 17:20",
+                    "endday": "2025-08-15 20:20",
+                    "totalhours": 3,
+                    "ot_hrs": null,
+                    "Dept_Id": "D01",
+                    "Section_Id": "S01",
+                    "Position_Id": null,
+                    "group_id": "0",
+                    "reason": "7",
+                    "reason_description": null,
+                    "reason_text": "Summary sale report BOI"
+                },
+                {
+                    "emp_no": "7896754",
+                    "fullname": "fgdf dsfsf",
+                    "time_period_text": "17:20 - 20:20",
+                    "time_period": "4",
+                    "remark": "",
+                    "startday": "2025-08-15 17:20",
+                    "endday": "2025-08-15 20:20",
+                    "totalhours": 3,
+                    "ot_hrs": null,
+                    "Dept_Id": "D01",
+                    "Section_Id": "S01",
+                    "Position_Id": null,
+                    "group_id": "0",
+                    "reason": "8",
+                    "reason_description": null,
+                    "reason_text": "Other"
+                }
+            ];
+
+            if (list_draftGroup.length > 0) {
+
+                $(`#s_select_dept, #select_dept`).val(list_draftGroup[0].dept_id).trigger('change');
+                await delay(200);
+
+                $(`#s_select_sec, #select_sec`).val(list_draftGroup[0].sec_id).trigger('change');
+                await delay(200);
+
+                $(`#s_select_group, #select_group`).val(list_draftGroup[0].group_id).trigger('change');
+                await delay(200);
+
+                $(`#search_reason`).val(list_draftGroup[0].reason).trigger('change');
+                await delay(200);
+            }
+
+            if (list_draftEmp.length > 0) {
+
+                list_emp_ot = [...list_draftEmp];
+
+                for (let i = list_emp_ot.length - 1; i >= 0; i--) {
+                    for (let j = 0; j < list_emp.length; j++) {
+                        if (list_emp_ot[i].emp_no == list_emp[j].Emp_No) {
+                            if (list_emp[j].varidate_status == 'Y') {
+                                list_emp_ot.splice(i, 1);
+                                console.log('1');
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+
+            await delay(500);
+
+            load_list_emp();
+
+            await delay(500);
+
+        loadTableOTEmp();
+
+        $('#HmyLoader').hide();
+
+    }
+
+
+    async function DelDraftOT() {
+
+        var CD = ($('#select_draft').val() || '').trim();
+
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: "btn btn-success",
+                cancelButton: "btn btn-danger"
+            },
+            buttonsStyling: false
+        });
+
+        const result = await swalWithBootstrapButtons.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบแบบร่างนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: true
+        });
+
+        if (result.isConfirmed) {
+
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+            await swalWithBootstrapButtons.fire({
+                title: "ยกเลิก",
+                text: "แบบร่างยังไม่ถูกลบ",
+                icon: "error",
+                confirmButtonText: 'ตกลง'
+            });
+        }
+    }
+
+
+
+
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_dept = [];
+    var ddl_list_Ssec = [];
+    var ddl_list_sec = [];
+    var ddl_list_group = [];
+    var ddl_list_project = [];
+    var ddl_list_Sgroup = [];
+    var ddl_list_Sproject = [];
+    var ddl_draft = [];
+
+    function getDDLDradt() {
+
+        var emp_no = getCookie('Employee_No');
+
+        ddl_draft = [
+                    {
+                        "ot_group_id": "112",
+                        "group_name": "ggggg",
+                        "group_type": "D",
+                        "create_by": "2404002"
+                    },
+                    {
+                        "ot_group_id": "110",
+                        "group_name": "programmer",
+                        "group_type": "D",
+                        "create_by": "2404002"
+                    }
+                ];
+
+
+                $(`#select_draft`).empty();
+                $(`#select_draft`).append($('<option></option>').val(" ").html("เลือกแบบร่าง"));
+
+                $.each(ddl_draft, function (index, e) {
+                    $(`#select_draft`).append($('<option></option>').attr('value', e.ot_group_id).text(e.group_name));
+                });
+    }
+
+    function getDDLot() {
+
+        ddl_list_dept = [
+                    {
+                        "Dept_Id": "D01",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Dept_Id": "D02",
+                        "Dept_Full_Name": "Finance & Accounting"
+                    },
+                    {
+                        "Dept_Id": "D03",
+                        "Dept_Full_Name": "Purchasing"
+                    },
+                    {
+                        "Dept_Id": "D05",
+                        "Dept_Full_Name": "Business Planning"
+                    },
+                    {
+                        "Dept_Id": "D06",
+                        "Dept_Full_Name": "General Affairs"
+                    },
+                    {
+                        "Dept_Id": "D07",
+                        "Dept_Full_Name": "Human Resources"
+                    },
+                    {
+                        "Dept_Id": "D08",
+                        "Dept_Full_Name": "Internal Audit"
+                    },
+                    {
+                        "Dept_Id": "D09",
+                        "Dept_Full_Name": "ME"
+                    },
+                    {
+                        "Dept_Id": "D10",
+                        "Dept_Full_Name": "Module"
+                    },
+                    {
+                        "Dept_Id": "D11",
+                        "Dept_Full_Name": "Production Planning"
+                    },
+                    {
+                        "Dept_Id": "D12",
+                        "Dept_Full_Name": "Production"
+                    },
+                    {
+                        "Dept_Id": "D13",
+                        "Dept_Full_Name": "Quality Control"
+                    },
+                    {
+                        "Dept_Id": "D15",
+                        "Dept_Full_Name": "Total Productive Management"
+                    },
+                    {
+                        "Dept_Id": "D16",
+                        "Dept_Full_Name": "JP"
+                    },
+                    {
+                        "Dept_Id": "D17",
+                        "Dept_Full_Name": "Managing Director"
+                    },
+                    {
+                        "Dept_Id": "D18",
+                        "Dept_Full_Name": "Administration Division"
+                    }
+                ];
+
+                $(`#s_select_dept , #select_dept`).empty();
+                $(`#s_select_dept , #select_dept`).append($('<option></option>').val(" ").html("กรุณาเลือก Department"));
+
+                $(`#s_select_sec , #select_sec`).empty();
+                $(`#s_select_sec , #select_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $(`#s_select_group , #select_group`).empty();
+                $(`#s_select_group , #select_group`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(ddl_list_dept, function (index, e) {
+                    $(`#s_select_dept , #select_dept`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+    }
+
+    $('#s_select_dept').on('change', function () {
+
+        var dept_id = $('#s_select_dept').val();
+
+        list_emp_ot = [];
+        loadTableOTEmp();
+
+        ddl_list_Ssec = [
+                    {
+                        "Section_Id": "S01",
+                        "Section_Full_Name": "System Integration_Improvement&Network"
+                    },
+                    {
+                        "Section_Id": "S17",
+                        "Section_Full_Name": "System Integration_ERP System"
+                    }
+                ];
+
+                $(`#s_select_sec`).empty();
+                $(`#s_select_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $(`#s_select_group`).empty();
+                $(`#s_select_group`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(ddl_list_Ssec, function (index, e) {
+                    $(`#s_select_sec`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+        $('#div_list_emp').empty();
+        $('#div_list_emp').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูลพนักงาน</label>');
+
+        //var sg = ($('#s_select_dept').val() || '').trim();
+        //var g = ($('#select_dept').val() || '').trim();
+
+        //if (g == '' & sg != '') {
+        //    getDDLreason(sg);
+        //}
+
+    });
+
+    $('#select_dept').on('change', function () {
+
+        var dept_id = $('#select_dept').val();
+
+        ddl_list_sec = [
+                    {
+                        "Section_Id": "S01",
+                        "Section_Full_Name": "System Integration_Improvement&Network"
+                    },
+                    {
+                        "Section_Id": "S17",
+                        "Section_Full_Name": "System Integration_ERP System"
+                    }
+                ];
+
+                $(`#select_sec`).empty();
+                $(`#select_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $(`#select_group`).empty();
+                $(`#select_group`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#select_sec`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+        //var sg = ($('#s_select_dept').val() || '').trim();
+        var g = ($('#select_dept').val() || '').trim();
+
+        if (g != '') {
+            getDDLreason(g);
+        }
+
+        //load_list_emp();
+
+    });
+
+    $('#s_select_sec').on('change', function () {
+
+        var sec_id = $('#s_select_sec').val();
+
+        list_emp_ot = [];
+        loadTableOTEmp();
+
+        ddl_list_Sgroup = [
+                    {
+                        "group_id": "4",
+                        "group_name": "g1"
+                    }
+                ];
+                ddl_list_Sproject = [
+                    {
+                        "project_id": "20",
+                        "project_name": "test"
+                    }
+                ];
+
+                $(`#s_select_group,#s_select_project`).empty();
+                $(`#s_select_group`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+                $(`#s_select_project`).append($('<option></option>').val(" ").html("กรุณาเลือก Project"));
+
+                $.each(ddl_list_Sgroup, function (index, e) {
+                    $(`#s_select_group`).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                });
+                $.each(ddl_list_Sproject, function (index, e) {
+                    $(`#s_select_project`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                });
+
+        load_list_emp();
+
+    });
+
+    $('#select_sec').on('change', function () {
+
+        var sec_id = $('#select_sec').val();
+
+        ddl_list_group = [
+                    {
+                        "group_id": "4",
+                        "group_name": "g1"
+                    }
+                ];
+                ddl_list_project = [
+                    {
+                        "project_id": "20",
+                        "project_name": "test"
+                    }
+                ];
+
+                $(`#select_group`).empty();
+                $(`#select_group`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+                //$(`#select_project`).append($('<option></option>').val(" ").html("กรุณาเลือก Project"));
+
+
+                $.each(ddl_list_group, function (index, e) {
+                    $(`#select_group`).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                });
+
+                //$.each(ddl_list_project, function (index, e) {
+                //    $(`#select_project`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                //});
+    });
+
+    var ddl_list_t = [];
+
+    function getDDLt() {
+
+        var p_restor;
+
+        var dateNow = new Date();
+        var dateReq = new Date($('#date_request').val());
+
+        // เซ็ตเวลาให้เป็น 00:00:00 เพื่อเปรียบเทียบแค่ ปี/เดือน/วัน
+        dateNow.setHours(0, 0, 0, 0);
+        dateReq.setHours(0, 0, 0, 0);
+
+        var p_restor = (dateNow > dateReq) ? 'Y' : 'N';
+
+        ddl_list_t = [
+                    {
+                        "time_id": "4",
+                        "time_description": "17:20 - 20:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "6",
+                        "time_description": "17:20 - 22:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "8",
+                        "time_description": "17:20 - 00:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "11",
+                        "time_description": "05:20 - 08:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "13",
+                        "time_description": "05:20 - 10:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "15",
+                        "time_description": "05:20 - 12:20",
+                        "day_type": "W",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "16",
+                        "time_description": "08:00 - 17:00",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "17",
+                        "time_description": "08:00 - 20:20",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "18",
+                        "time_description": "08:00 - 22:20",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "19",
+                        "time_description": "08:00 - 00:20",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "9",
+                        "time_description": "20:00 - 05:00",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    },
+                    {
+                        "time_id": "10",
+                        "time_description": "20:00 - 08:20",
+                        "day_type": "H",
+                        "retrospect": "N"
+                    }
+                ];
+
+                $('#select_PtimeAll').empty();
+                $('#select_PtimeAll').append($('<option></option>').val(" ").html("กรุณาเลือก Time Period"));
+
+                $.each(ddl_list_t, function (index, e) {
+                    $('#select_PtimeAll').append($('<option></option>')
+                        .attr('value', e.time_id)
+                        .attr('type', e.day_type)
+                        .text(e.time_description));
+                });
+    }
+
+    function getListtToTable() {
+
+        if (ddl_list_t.length > 0) {
+
+            $("[id^='select_time_']").empty();
+            $("[id^='select_time_']").append($('<option></option>').val(" ").html("กรุณาเลือก Time Period"));
+
+            $("[id^='select_reason_']").empty();
+            $("[id^='select_reason_']").append($('<option></option>').val(" ").html("กรุณาเลือก Reason"));
+
+            $.each(ddl_list_t, function (index, e) {
+                $("[id^='select_time_']").append($('<option></option>')
+                    .attr('value', e.time_id)
+                    .attr('type', e.day_type)
+                    .text(e.time_description));
+            });
+
+            $.each(DDL_REASON, function (index, e) {
+                $("[id^='select_reason_']").append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+            });
+
+        }
+    }
+
+
+    $('#s_select_sec').on('change', function () {
+
+        load_list_emp();
+
+        //var sg = ($('#s_select_sec').val() || '').trim();
+        //var g = ($('#select_sec').val() || '').trim();
+
+        //if (g == '' & sg != '') {
+        //    getDDLreason(sg);
+        //}
+
+    });
+
+    $('#s_select_project').on('change', function () {
+
+        load_list_emp();
+
+        //var sg = ($('#s_select_project').val() || '').trim();
+        //var g = ($('#select_project').val() || '').trim();
+
+        //if (sg != '') {
+        //    getDDLreason(sg);
+        //}
+
+    });
+
+    $('#s_select_group').on('change', function () {
+
+        load_list_emp();
+
+    });
+
+    //$('#select_group').on('change', function () {
+
+    //    var sg = ($('#s_select_project').val() || '').trim();
+    //    var g = ($('#select_project').val() || '').trim();
+
+    //    if (g == '' & sg != '') {
+    //        getDDLreason(sg);
+    //    } else {
+    //        getDDLreason(g);
+    //    }
+        
+
+    //});
+
+    $('#select_sec').on('change', function () {
+
+        //var sg = ($('#s_select_sec').val() || '').trim();
+        //var g = ($('#select_sec').val() || '').trim();
+
+        //if (g == '' & sg != '') {
+        //    getDDLreason(sg);
+        //} else {
+        //    getDDLreason(g);
+        //}
+
+
+    });
+
+
+    $('#date_request').on('change', function () {
+
+        list_emp_ot = [];
+
+        var secV = ($('#s_select_sec').val() || '').trim();
+        if (secV != '' && secV != ' ') {
+            load_list_emp();
+        } else {
+            $('#div_list_emp').empty();
+            $('#div_list_emp').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูลพนักงาน</label>');
+        }
+
+        var current_date = new Date();
+        current_date.setHours(0, 0, 0, 0);
+
+        var my_date_str = $('#date_request').val();
+        var my_date = new Date(my_date_str);
+        my_date.setHours(0, 0, 0, 0);
+
+        if (my_date < current_date) {
+            $('#btn_status_backward').show();
+        } else {
+            $('#btn_status_backward').hide();
+        }
+
+        loadTableOTEmp();
+        clearOTtable();
+        getDDLt();
+   
+        
+    });
+
+    $('#s_search_emp').on('keyup', function () {
+        var secV = ($('#s_select_sec').val().trim() || '');
+        if (secV != '') {
+            load_list_emp();
+        } else {
+            $('#div_list_emp').empty();
+            $('#div_list_emp').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูลพนักงาน</label>');
+        }
+    });
+
+    $('#search_emp').on('keyup', function () {
+        loadTableOTEmp();
+    });
+
+    // ---------- load emp ---------- //
+
+    var list_emp = [];
+
+    function load_list_emp() {
+
+        list_emp = [];
+
+        var p_search = ($('#s_search_emp').val() || '').trim();
+        var p_date = ($('#date_request').val() || '').trim();
+        var p_dept = ($('#s_select_dept').val() || '').trim();
+        var p_sec = ($('#s_select_sec').val() || '').trim();
+        var p_group = ($('#s_select_group').val() || '').trim();
+        var create_by = getCookie('Employee_No');
+
+        var p_project = ($('#s_select_project').val() || '').trim();
+
+        var data = {
+            p_search: p_search,
+            p_date: p_date,
+            p_dept: p_dept,
+            p_sec: p_sec,
+            p_group: p_group,
+            create_by: create_by,
+            p_project: p_project
+        };
+
+            list_emp = [
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "1111111",
+                        "Emp_Sur_Name_TH": "zzz",
+                        "Emp_Last_Name_TH": "zzz",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P29",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "2222222",
+                        "Emp_Sur_Name_TH": "xxx",
+                        "Emp_Last_Name_TH": "xxx",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P04",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "3333333",
+                        "Emp_Sur_Name_TH": "ccc",
+                        "Emp_Last_Name_TH": "ccc",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P33",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "4444444",
+                        "Emp_Sur_Name_TH": "aaa",
+                        "Emp_Last_Name_TH": "aaa",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P36",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "5555555",
+                        "Emp_Sur_Name_TH": "sss",
+                        "Emp_Last_Name_TH": "sss",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P04",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "5555555",
+                        "Emp_Sur_Name_TH": "ddd",
+                        "Emp_Last_Name_TH": "ddd",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P05",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "6666666",
+                        "Emp_Sur_Name_TH": "hhh",
+                        "Emp_Last_Name_TH": "hhh",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P04",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "7777777",
+                        "Emp_Sur_Name_TH": "yyy",
+                        "Emp_Last_Name_TH": "yyy",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P32",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "8888888",
+                        "Emp_Sur_Name_TH": "jjjj",
+                        "Emp_Last_Name_TH": "jjj",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P01",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "9999999",
+                        "Emp_Sur_Name_TH": "nnn",
+                        "Emp_Last_Name_TH": "nnn",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "N",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P17",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "1245784",
+                        "Emp_Sur_Name_TH": "mmm",
+                        "Emp_Last_Name_TH": "mmm",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "Y",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P04",
+                        "group_id": "4"
+                    },
+                    {
+                        "total_OT_days": "0",
+                        "Emp_No": "1231231",
+                        "Emp_Sur_Name_TH": "vvb",
+                        "Emp_Last_Name_TH": "bvb",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "N",
+                        "varidate_status": "Y",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "0",
+                        "total_ot_hrs_in_month": "0",
+                        "total_ot_All": "0",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P06",
+                        "group_id": "0"
+                    },
+                    {
+                        "total_OT_days": "1",
+                        "Emp_No": "5675675",
+                        "Emp_Sur_Name_TH": "nmmm",
+                        "Emp_Last_Name_TH": "mmmn",
+                        "Group_Status_map": "N",
+                        "Request_Status_map": "Y",
+                        "varidate_status": "Y",
+                        "reason": "",
+                        "time_period": "",
+                        "time_period_text": "",
+                        "remark": "",
+                        "startday": "",
+                        "endday": "",
+                        "totalhours": "",
+                        "total_ot_hrs_in_week": "3",
+                        "total_ot_hrs_in_month": "3",
+                        "total_ot_All": "3",
+                        "Dept_Id": "D01",
+                        "Section_Id": "S01",
+                        "Position_Id": "P05",
+                        "group_id": "0"
+                    }
+                ];
+
+                if (p_dept.trim() == '') {
+
+                    $('#div_list_emp').empty();
+                    $('#div_list_emp').append('<label style="margin-left: 10px;font-size: 20px;display: block;width: 100%;text-align: center;font-weight: bold;">ไม่พบข้อมูลพนักงาน</label>');
+
+                } else {
+
+                    $('#div_list_emp').empty();
+
+                    if (list_emp.length > 0) {
+
+                        for (let i = 0; i < list_emp.length; i++) {
+                            if (list_emp[i].Request_Status_map == 'Y') {
+                                list_emp[i].varidate_status = 'Y';
+                            }
+                        }
+
+                        list_emp.sort((a, b) => (a.varidate_status === 'Y') - (b.varidate_status === 'Y'));
+
+                        if (list_emp_ot.length > 0) {
+                            for (var i = 0; i < list_emp.length; i++) {
+                                for (var j = 0; j < list_emp_ot.length ; j++) {
+                                    if (list_emp[i].Emp_No === list_emp_ot[j].emp_no) {
+                                        list_emp[i].varidate_status = 'Y';
+                                    }
+                                }
+                            }
+                        }
+
+                        list_emp.sort((a, b) => (a.varidate_status === 'Y') - (b.varidate_status === 'Y'));
+
+
+                        for (let i = 0; i < list_emp.length; i++) {
+
+                            var emp_fullname = list_emp[i].Emp_Sur_Name_TH + ' ' + list_emp[i].Emp_Last_Name_TH;
+                            var emp_no = list_emp[i].Emp_No.toString();
+
+                            var star_style;
+                            if (list_emp[i].Group_Status_map == 'Y') {
+                                star_style = '';
+                            } else {
+                                star_style = 'filter: grayscale(100%);';
+                            }
+
+                            var group_style;
+                            if (!p_group && !p_project) {
+                                group_style = 'opacity: 0;';
+                            } else {
+                                group_style = '';
+                            }
+
+                            var varidate_status = list_emp[i].varidate_status;
+                            var varidate_style;
+                            if (varidate_status == 'Y') {
+                                varidate_style = 'pointer-events: none;opacity: 0.3;cursor: not - allowed;filter: grayscale(100%);'
+                            } else {
+                                varidate_style = 'cursor:pointer;'
+                            }
+
+                            var OTW = list_emp[i].total_ot_hrs_in_week;
+                            var IntOTW = parseInt(OTW);
+                            var colorOTW;
+
+                            if (IntOTW < 10) {
+                                colorOTW = 'color: #00c3aa;';
+                            } else if (IntOTW >= 10 && IntOTW < 31) {
+                                colorOTW = 'color: #14cb00;';
+                            } else if (IntOTW >= 31 && IntOTW < 35) {
+                                colorOTW = 'color: #d7d200;';
+                            } else if (IntOTW >= 35 && IntOTW < 36) {
+                                colorOTW = 'color: #ffa700;';
+                            } else if (IntOTW >= 36) {
+                                colorOTW = 'color: #ff0000;';
+                            }
+
+                            var Oridept = list_emp[i].Dept_Id;
+                            var Orisec = list_emp[i].Section_Id;
+                            var Oripost = list_emp[i].Position_Id;
+                            var Origroup = list_emp[i].group_id;
+                            var total_OT_days = list_emp[i].total_OT_days;
+
+                            var OTM = list_emp[i].total_ot_hrs_in_month;
+
+                            $('#div_list_emp').append(`
+                                <div onclick = "addEmpOTList('${emp_no}','${emp_fullname}','${Oridept}','${Orisec}','${Oripost}','${Origroup}','${total_OT_days}')" style="${varidate_style}" class="card">
+                                    <div class="img">
+                                        <img style="${group_style}${star_style}width: 30px;height: 30px;position: relative;top: -42px;right: 16px;" src="/Web_Overtime_Record/assets/pages/img/star-50.png" alt="NO IMAGE" />
+                                        <img class="svg-card" style="width: 80px;height: 80px;border-radius: 10px !important;position: relative;left: -14.5px;" src="/Web_Overtime_Record/employee_image/${emp_no}.jpg" alt="NO IMAGEEEE" />
+                                    </div>
+                                    <div style=" display: flex; flex-direction: column; ">
+                                        <span class="heading">${emp_no}</span>
+                                        <span class="heading">${emp_fullname}</span>
+                                        <span class="heading">OT/W : <strong style = "${colorOTW}">${OTW}</strong> Hrs.</span>
+                                        <span class="heading">OT/M : <strong>${OTM}</strong> Hrs.</span>
+                                    </div>
+                                </div>
+                            `);
+
+                        }
+                    }
+                }
+
+    }
+
+
+    // ---------- addEmpOTList ---------- //
+
+    var toastIndex = 0;
+    var lastClickTime = 0;
+    var doubleClickThreshold = 300;
+
+    var list_emp_ot = [];
+
+    function addEmpOTList(emp_no, emp_fullname, Oridept, Orisec, Oripost, Origroup, total_OT_days) {
+
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            var hSelectTime = ($('#select_PtimeAll').val() || '').trim();
+            var hSelectTimeText;
+
+            if (hSelectTime != '') {
+                hSelectTimeText = $('#select_PtimeAll option:selected').text();
+
+            } else {
+                hSelectTime = '4';
+                hSelectTimeText = '17:20 - 20:20';
+            }
+
+            var SelectReason = ($('#search_reason').val() || '').trim();
+            var SelectReasonText;
+
+            if (SelectReason != '') {
+                SelectReasonText = $('#search_reason option:selected').text();
+
+            } else {
+                SelectReason = ' ';
+                SelectReasonText = '';
+            }
+
+            var dayRequest = ($('#date_request').val() || '').trim();
+
+            var selectedOption = $('#select_PtimeAll option:selected');
+            var selectedType = selectedOption.attr('type');
+
+            var STday = hSelectTimeText.split('-')[0].trim();
+            var ETday = hSelectTimeText.split('-')[1].trim();
+
+            var startDateTime = CountingTheDAy(dayRequest, STday, ETday, 'S');
+            var endDateTime = CountingTheDAy(dayRequest, STday, ETday, 'E');
+
+            if (parseInt(total_OT_days) >= 6) {
+
+                Swal.fire({
+                    title: "พนักงานทำ OT ต่อเนื่องมาเกิน 6 วันแล้ว!",
+                    text: "ยืนยันการเลือกหรือไม่!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "ตกลง",
+                    cancelButtonText: "ยกเลิก",
+                    reverseButtons: false
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        list_emp_ot.push({
+                            emp_no: emp_no,
+                            fullname: emp_fullname,
+                            time_period_text: hSelectTimeText,
+                            time_period: hSelectTime,
+                            remark: "",
+                            startday: startDateTime,
+                            endday: endDateTime,
+                            totalhours: calculateHours(STday, ETday, selectedType),
+                            Dept_Id: Oridept,
+                            Section_Id: Orisec,
+                            Position_Id: Oripost,
+                            group_id: Origroup,
+
+                            reason: SelectReason,
+                            reason_text: SelectReasonText
+                        });
+
+                        loadTableOTEmp();
+                        load_list_emp();
+
+                    }
+                });
+
+            } else {
+
+                list_emp_ot.push({
+                    emp_no: emp_no,
+                    fullname: emp_fullname,
+                    time_period_text: hSelectTimeText,
+                    time_period: hSelectTime,
+                    remark: "",
+                    startday: startDateTime,
+                    endday: endDateTime,
+                    totalhours: calculateHours(STday, ETday, selectedType),
+                    Dept_Id: Oridept,
+                    Section_Id: Orisec,
+                    Position_Id: Oripost,
+                    group_id: Origroup,
+
+                    reason: SelectReason,
+                    reason_text: SelectReasonText
+                });
+
+                loadTableOTEmp();
+                load_list_emp();
+
+            }
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+
+    }
+
+    function CountingTheDAy(dayRequest, STday, ETday ,Pday) {
+
+        var DateReturn;
+
+        if (Pday == 'S') {
+
+            DateReturn = dayRequest + ' ' + STday;
+
+        } else if (Pday == 'E') {
+
+            STday = STday.split(':')[0];
+            STday = parseInt(STday, 10).toString();
+
+            var PETday = ETday.split(':')[0];
+            var PETday = parseInt(ETday, 10).toString();
+
+            var resulteD1
+            var resulteD2;
+
+            resulteD1 = parseInt(PETday) - parseInt(PETday);
+            if (resulteD1 < 0) {
+                resulteD1 = parseInt(resulteD1) * -1;
+            }
+            console.log('resulteD1 ' + resulteD1);
+            resulteD2 = parseInt(PETday) + parseInt(resulteD1);
+            console.log('resulteD2 ' + resulteD2);
+
+            if (PETday == 0 || (resulteD1 != 0 && resulteD2 >= 24)) {
+
+                console.log('+1');
+                var newDate = new Date(dayRequest);
+                newDate.setDate(newDate.getDate() + 1);
+                DateReturn = newDate.toISOString().split('T')[0] + ' ' + ETday;
+
+            } else {
+
+                console.log('+0');
+                DateReturn = dayRequest + ' ' + ETday;
+
+            }
+
+
+        }
+
+        return DateReturn
+
+    }
+
+    function calculateHours(startTime, endTime, dayType) {
+        const [startHour, startMinute] = startTime.split(":").map(Number);
+        const [endHour, endMinute] = endTime.split(":").map(Number);
+
+        const now = new Date();
+        const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), startHour, startMinute);
+        let endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), endHour, endMinute);
+
+        if (endDate < startDate) {
+            endDate.setDate(endDate.getDate() + 1);
+        }
+
+        var diffInMs = endDate - startDate;
+        var diffInHours;
+        if (diffInMs == 0) {
+            diffInHours = 0
+        } else {
+            diffInHours = Math.floor(diffInMs / (1000 * 60 * 60)); // ปัดเศษลงเป็นชั่วโมง
+        }
+
+        if (dayType == 'H' && (startHour < 12 && endHour > 12)) {
+            diffInHours -= 1;
+        }
+
+        const breakStart = new Date(startDate);
+        breakStart.setHours(0, 0, 0, 0); // 00:00
+
+        const breakEnd = new Date(startDate);
+        breakEnd.setHours(1, 0, 0, 0); // 01:00
+        if (breakEnd < startDate) breakEnd.setDate(breakEnd.getDate() + 1);
+        if (breakStart < startDate) breakStart.setDate(breakStart.getDate() + 1);
+
+        if (dayType === 'H' && startDate < breakEnd && endDate > breakStart) {
+            diffInHours -= 1;
+        }
+
+        return diffInHours;
+    }
+
+
+    // ---------- addRemark/time ---------- //
+
+    function updateRemark(id) {
+        const val = $(`#input_mark_${id}`).val();
+        for (let i = 0; i < list_emp_ot.length; i++) {
+            if (list_emp_ot[i].emp_no === id) {
+                list_emp_ot[i].remark = val;
+            }
+        }
+    }
+
+    function updateTime(id) {
+        const val = $(`#select_time_${id}`).val();
+        const textval = $(`#select_time_${id} option:selected`).text();
+
+        var dayRequest = ($('#date_request').val() || '').trim();
+
+        if ($(`#select_time_${id}`).val() != '' || $(`#select_time_${id}`).val() != ' ') {
+
+            var selectedOption = $(`#select_time_${id} option:selected`);
+            var selectedType = selectedOption.attr('type');
+
+            var STday = textval.split('-')[0].trim();
+            var ETday = textval.split('-')[1].trim();
+
+            var startDateTime = CountingTheDAy(dayRequest, STday, ETday, 'S');
+            var endDateTime = CountingTheDAy(dayRequest, STday, ETday, 'E');
+
+            for (let i = 0; i < list_emp_ot.length; i++) {
+                if (list_emp_ot[i].emp_no === id) {
+                    list_emp_ot[i].time_period_text = textval;
+                    list_emp_ot[i].time_period = val;
+                    list_emp_ot[i].startday = startDateTime;
+                    list_emp_ot[i].endday = endDateTime;
+                    list_emp_ot[i].totalhours = calculateHours(STday, ETday, selectedType);
+                }
+            }
+
+        } else {
+            $(`#select_time_${id}`).val('4').trigger('change');
+        }
+
+        
+    }
+
+    function updateReason(id) {
+        const val = $(`#select_reason_${id}`).val();
+        const textval = $(`#select_reason_${id} option:selected`).text();
+
+        if ($(`#select_reason_${id}`).val() != '' || $(`#select_reason_${id}`).val() != ' ') {
+
+            for (let i = 0; i < list_emp_ot.length; i++) {
+                if (list_emp_ot[i].emp_no === id) {
+                    list_emp_ot[i].reason_text = textval;
+                    list_emp_ot[i].reason = val;
+
+                }
+            }
+
+        } else {
+            $(`#select_reason_${id}`).val(' ').trigger('change');
+        }
+
+
+    }
+
+    // ---------- load table add emp ---------- //
+
+    function loadTableOTEmp() {
+
+        $('#emp_list_table').DataTable().destroy();
+        var table = $('#emp_list_table').DataTable({
+            paging: true,
+            searching: false,
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            pageLength: 50,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+            columnDefs: [
+                { "orderable": false, "targets": 0 } // ปิดการ Sort คอลัมน์แรก
+            ]
+        });
+
+        var p_search = ($('#search_emp').val() || '').trim();
+        var p_dept = ($('#select_dept').val() || '').trim();
+        var p_sec = ($('#select_sec').val() || '').trim();
+        var p_group = ($('#select_group').val() || '').trim();
+
+        var filtered;
+        if (p_search) {
+            const search = p_search.toLowerCase();
+            filtered = list_emp_ot.filter(emp =>
+                emp.emp_no.toLowerCase().includes(search) ||
+                emp.fullname.toLowerCase().includes(search)
+            );
+        } else {
+            filtered = list_emp_ot;
+        }
+
+
+            if (filtered.length > 0) {
+
+                table.clear().draw();
+
+                filtered.forEach(function (item, index) {
+
+                    //var emp_image = `/employee_image/${item.emp_no}.jpg` || '/assets/pages/img/male-user-100.png';
+                    var emp_image = `/Web_Overtime_Record/employee_image/${item.emp_no}.jpg` || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                    var deleteButton = '<img src="/Web_Overtime_Record/assets/pages/img/bin.png" id="' + item.emp_no + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var emp_Id_p = item.emp_no;
+                    var buttons = '<div style="display: flex;justify-content: center;align-items: center;height: 100px;">' + '<div onclick="deleteAddList(\'' + emp_Id_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var select_time = `<select onchange="updateTime('${item.emp_no}')" style="width: 100%;" id="select_time_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+                    //var select_reason = `<select id="select_reason_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+                    var input_remark = `<textarea onchange="updateRemark('${item.emp_no}')" style="padding: 10px;width: 100%; height: 100px;resize: vertical;background: #ffffff;border: 1px solid #c2cad8;" type="text" id="input_mark_${item.emp_no}" class="form-control" placeholder="  หมายเหตุ..."></textarea>`
+
+                    var select_reason = `<select onchange="updateReason('${item.emp_no}')" style="width: 100%;" id="select_reason_${item.emp_no}" class=" form-control input-sm select2-multiple"></select>`
+
+
+                    table.row.add([
+                        buttons,
+                        '<div style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                        `<div style="min-width: 200px; height: 100px; cursor: pointer;" >(${item.emp_no}) ${item.fullname}</div>`,
+                        `<div style="width: 100%; height: 100px; cursor: pointer;" >${select_time}</div>`,
+                        `<div style="max-width: 160px;width: 100%; height: 100px; cursor: pointer;" >${select_reason}</div>`,
+                        `<div style="width: 100%; height: 100px; cursor: pointer;" >${input_remark}</div>`,
+                    ]).draw();
+                });
+
+ 
+            } else {
+                table.clear().draw();
+            }
+
+    }
+
+    $('#emp_list_table').on('draw.dt', function () {
+
+        $("[id^='select_time_']").select2();
+        $("[id^='select_reason_']").select2();
+
+        getListtToTable();
+
+        setTimeout(function () {
+            checkListTableEmp();
+        }, 500);
+
+    });
+
+    // ---------- table select --------- //
+
+    function checkListTableEmp() {
+
+        if (list_emp_ot.length > 0) {
+
+            for (var i = 0; i < list_emp_ot.length; i++) {
+                for (var j = 0; j < $('#emp_list_body textarea').length; j++) {
+
+                    var remarkID = $('#emp_list_body textarea').eq(j).attr('id');
+                    var selectID = $('#emp_list_body select[id^="select_time_"]').eq(j).attr('id');
+                    var reasonID = $('#emp_list_body select[id^="select_reason_"]').eq(j).attr('id');
+                    var P_selectID = selectID.split('_')[2];
+
+                    if (list_emp_ot[i].emp_no == P_selectID) {
+                        $(`#${selectID}`).val(list_emp_ot[i].time_period).trigger('change');
+                        $(`#${reasonID}`).val(list_emp_ot[i].reason).trigger('change');
+                        $(`#${remarkID}`).val(list_emp_ot[i].remark);
+                    }
+                }
+            }
+        }
+    }
+
+
+    // ---------- deleteAddList ---------- //
+
+    function deleteAddList(id) {
+        for (var i = 0; i < list_emp_ot.length; i++) {
+            if (list_emp_ot[i].emp_no == id) {
+                list_emp_ot.splice(i, 1);
+            }
+        }
+        loadTableOTEmp();
+        load_list_emp();
+    }
+
+    // ---------- suggestions reason ---------- //
+
+    var DDL_REASON = [];
+
+    function getDDLreason(id) {
+
+        DDL_REASON = [
+                    {
+                        "reason_id": "1",
+                        "reason_description": "Check IFS system"
+                    },
+                    {
+                        "reason_id": "2",
+                        "reason_description": "Check spare part SI"
+                    },
+                    {
+                        "reason_id": "3",
+                        "reason_description": "Repair computer and update window/PC"
+                    },
+                    {
+                        "reason_id": "4",
+                        "reason_description": "RFQ material manuel"
+                    },
+                    {
+                        "reason_id": "5",
+                        "reason_description": "Run MRP night shift"
+                    },
+                    {
+                        "reason_id": "6",
+                        "reason_description": "Run procurement plan"
+                    },
+                    {
+                        "reason_id": "7",
+                        "reason_description": "Summary sale report BOI"
+                    },
+                    {
+                        "reason_id": "8",
+                        "reason_description": "Other"
+                    }
+                ];
+
+                $(`#search_reason`).empty();
+                $(`#search_reason`).append($('<option></option>').val(" ").html("กรุณาเลือก Reason"));
+                $('[id^="select_reason_"]').empty();
+                $('[id^="select_reason_"]').append($('<option></option>').val(" ").html("กรุณาเลือก Reason"));
+
+                $.each(DDL_REASON, function (index, e) {
+                    $(`#search_reason`).append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+                });
+                $.each(DDL_REASON, function (index, e) {
+                    $('[id^="select_reason_"]').append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+                });
+    }
+
+    // ---------- GETDDL SUP & MANAGE ---------- //
+
+    var DDL_SUP = [];
+    var DDL_MANAGE = [];
+
+    function GETDDL_SUPANDMANAGE() {
+        
+        var p_dept = (getCookie('DepartmentID') || '').trim();
+        var p_sec = (getCookie('Section_Id') || '').trim();
+        var p_group = ($('#s_select_group').val() || '').trim();
+
+        DDL_SUP = [
+                    {
+                        "Emp_No": "234234",
+                        "Prefix_TH": "นาย",
+                        "Emp_Sur_Name_TH": "sdfdsf",
+                        "Emp_Last_Name_TH": "sdgsgsdg",
+                        "Position_Id": "P04",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "kumthorn_s@nec.com",
+                        "Position_Name": "Senior Supervisor",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Emp_No": "3434343",
+                        "Prefix_TH": "นาง",
+                        "Emp_Sur_Name_TH": "dfgdfg",
+                        "Emp_Last_Name_TH": "gfgd",
+                        "Position_Id": "P04",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "Tassawan_P@nec.com",
+                        "Position_Name": "Senior Supervisor",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Emp_No": "123213",
+                        "Prefix_TH": "นาย",
+                        "Emp_Sur_Name_TH": "sdg",
+                        "Emp_Last_Name_TH": "dfgdf",
+                        "Position_Id": "P04",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "wiwat_w@nec.com",
+                        "Position_Name": "Senior Supervisor",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Emp_No": "123123",
+                        "Prefix_TH": "นาย",
+                        "Emp_Sur_Name_TH": "dsfsd",
+                        "Emp_Last_Name_TH": "sdfdf",
+                        "Position_Id": "P04",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "Surasak-B@nec.com",
+                        "Position_Name": "Senior Supervisor",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    }
+                ];
+ 
+
+                DDL_MANAGE = [
+                    {
+                        "Emp_No": "1232323",
+                        "Prefix_TH": "นางสาว",
+                        "Emp_Sur_Name_TH": "fgfgfg",
+                        "Emp_Last_Name_TH": "fgfg",
+                        "Position_Id": "P06",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "wanisa_s@nec.com",
+                        "Position_Name": "Senior Manager",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Emp_No": "232323",
+                        "Prefix_TH": "นางสาว",
+                        "Emp_Sur_Name_TH": "dfdfdf",
+                        "Emp_Last_Name_TH": "dfdf",
+                        "Position_Id": "P05",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "Wipawee-S@nec.com",
+                        "Position_Name": "Manager",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Emp_No": "123213",
+                        "Prefix_TH": "นาย",
+                        "Emp_Sur_Name_TH": "gdfsv",
+                        "Emp_Last_Name_TH": "sdfdsf",
+                        "Position_Id": "P05",
+                        "Section_Id": "S01",
+                        "Dept_Id": "D01",
+                        "Emp_Email": "Patiphan-K@nec.com",
+                        "Position_Name": "Manager",
+                        "Section_Full_Name": "System Integration_Improvement&Network",
+                        "Dept_Full_Name": "System Integration"
+                    }
+                ];
+
+                $(`#select_SV , #select_MG`).empty();
+                $(`#select_SV , #select_MG`).append($('<option></option>').val(" ").html("กรุณาเลือกผู้อนุมัติ"));
+
+                $.each(DDL_SUP, function (index, e) {
+                    $(`#select_SV`).append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                });
+
+                $.each(DDL_MANAGE, function (index, e) {
+                    $(`#select_MG`).append($('<option></option>').attr('value', e.Emp_No).text(e.Emp_Sur_Name_TH + ' ' + e.Emp_Last_Name_TH));
+                });
+    }
+
+
+
+
+    // ---------- save_OT ---------- //
+
+    async function SaveDraftOT(Stype) {
+
+       
+    }
+
+    function Go_SaveDraftOT(data, textDN) {
+   
+    }
+
+    function clearOTtable() {
+
+        $('#select_dept').val(' ').trigger('change');
+        $('#search_reason').val(' ').trigger('change');
+        $('#select_PtimeAll').val(' ').trigger('change');
+
+    }
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

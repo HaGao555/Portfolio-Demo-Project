@@ -1,0 +1,394 @@
+﻿
+@{
+    ViewBag.Title = "Budget_Request_Report_View";
+}
+
+<link href="~/Content/css/Budget-Request-Report-Page.css" rel="stylesheet" type="text/css" />
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a onclick="go_Home()">หน้าหลัก</a></li>
+        <li class="breadcrumb-item"><a onclick="go_Report()">รายงาน</a></li>
+        <li class="breadcrumb-item active" aria-current="page">รายงาน : Budget Request (Buyer)</li>
+    </ol>
+</nav>
+
+<div style="display: flex; align-items: center; margin-bottom:20px;">
+    <p style="font-size: 30px; color: #7d7d7d; font-weight: bold; text-shadow: 1px 1px 1px #FFF; margin: 0;">รายงาน : Budget Request (Buyer)</p>
+</div>
+
+<div style="display: flex;flex-wrap: wrap;justify-content: space-between;align-items: flex-start;gap: 15px;margin-bottom: 20px;">
+    <div style="display: flex;flex-direction: row;flex-wrap: wrap;justify-content: flex-end;align-items: center;gap: 15px;">
+
+        <div id="btnLoadReport" active="false" class="btn-Blue-Color" style=" filter: grayscale(1); ">
+            <img src="~/assets/pages/img/open-document-100.png" class="img-Yellow-Color" style="width:24px;height:24px;">
+            <label class="label-Blue-Color"><strong>ข้อมูลเอกสารในระบบ</strong></label>
+        </div>
+
+        <div id="btnSaveReport" active="false" class="btn-Blue-Color" style=" filter: grayscale(1); ">
+            <img src="~/assets/pages/img/save-100.png" class="img-Yellow-Color" style="width:24px;height:24px;">
+            <label class="label-Blue-Color"><strong>เพิ่มไฟล์เอกสารใหม่</strong></label>
+        </div>
+
+    </div>
+
+    <div id="div_save_file" style="flex: 1;min-width: 300px;display: flex;flex-direction: column;align-items: stretch;">
+    </div>
+
+</div>
+
+<div style="display: flex;flex-wrap: wrap;justify-content: space-between;align-items: flex-start;gap: 15px;margin-bottom: 20px;">
+
+    <div id="div_load_file" style="flex: 1;min-width: 300px;display: flex;flex-direction: column;align-items: stretch;">
+    </div>
+
+</div>
+
+<div style="display: flex ; justify-content: space-around; margin-bottom:20px;">
+
+    <div style="width:30%;display: flex;flex-direction: column;align-items: flex-end;">
+        <div class="style-div upload-div" style=" margin-bottom: 20px; ">
+            <form class="dropzone dropzone-file-area dz-clickable"
+                  id="dropzone_Budget_Request"
+                  style="height:100%;border-radius:10px !important;display:flex;justify-content:center;flex-direction:column;">
+
+                <div class="dz-default dz-message">
+                    <h3 id="h_dropzone" class="bold">
+                        วางไฟล์ หรือ คลิกเพื่ออัพโหลด
+                    </h3>
+                    <p id="p_dropzone">
+                        สามารถลากไฟล์ที่ต้องการมาวางบน Drop Zone เพื่ออัพโหลด
+                    </p>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div>
+            <div id="btnRead" class="btn-Yellow-Color">
+                <img src="~/assets/pages/img/read-50.png" class="img-Yellow-Color">
+                <label class="label-Yellow-Color"> &nbsp; <strong id="textBtnRead">อ่านไฟล์ Excel</strong> </label>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="width:65%">
+        <div class="style-div plan-div">
+
+            <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;">
+
+
+
+            </div>
+
+            <div class="row" style="margin-bottom: 20px;">
+
+                <div class="col-sm-6">
+                    <label class="control-label">วางแผน ณ เดือน <span style="color:red;">*</span></label>
+                    <div>
+                        <input id="start_month" type="month" class="form-control">
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">ครอบคลุม (เดือน) <span style="color:red;">*</span></label>
+                    <div>
+                        <input id="cover_month" type="number" value="1" class="form-control">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;">
+                <div class="col-sm-6">
+                    <label  class="control-label">อัตราแลกเปลี่ยน ( USD ) </label>
+                    <input id="Currency_Type_Input" type="number" value="1" class="form-control">
+                </div>
+            </div>
+
+            <div class="row" style="margin-bottom: 20px;display: none;align-items: center;">
+
+                <div class="col-sm-6">
+                    <label id="HeaderTextExchangeRate" class="control-label">อัตราแลกเปลี่ยน ( USD ) </label>
+                    <label id="exchange_text" class="control-label"></label>
+                    <select disabled id="Currency_Type" class="select2-multiple">
+                        <option value="USD" selected>USD</option>
+                        <option value="THB">THB</option>
+                        <option value="EUR">EUR</option>
+                        <option value="JPY">JPY</option>
+                        <option value="CNY">CNY</option>
+                        <option value="SGD">SGD</option>
+                    </select>
+                </div>
+
+                <div class="col-sm-6">
+                    @*<label id="exchange_text" class="control-label"></label>*@
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="plan_detail_div" style="display: none;justify-content: space-between;margin-bottom: 20px;flex-direction: column;align-items: flex-end;">
+
+    <div class="style-div plan-main-div" style="width:100%;margin-bottom: 20px;">
+
+        <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;">
+
+            <div class="col-sm-6">
+                <label id="text_ddl_vendor" class="control-label">Vendor (ผู้ขาย)</label>
+                <select id="ddl_vendor" multiple="multiple" class="select2-multiple" style="width:100%"></select>
+            </div>
+
+            <div class="col-sm-6">
+                <label id="text_ddl_month_cover" class="control-label">Status (สถานะ)</label>
+                <select id="ddl_status" class="select2-multiple">
+                    <option value="all" selected>ทั้งหมด</option>
+                    <option value="NO">Non OCK</option>
+                    <option value="O">OCK</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="row" style="margin-bottom: 20px;display: flex;align-items: center;">
+
+            <div class="col-sm-4">
+                <label id="text_ddl_month_cover" class="control-label">Cover Month (เดือนที่ครอบคลุม)</label>
+                <select id="ddl_month_cover" class="select2-multiple"></select>
+            </div>
+
+            <div class="col-sm-4">
+                <label class="control-label" style=" display: flex; align-items: center; ">
+                    วันที่ครอบคลุม (ใหม่)
+
+                    <div class="checkbox-wrapper-19" style="margin-left: 10px;">
+                        <input id="cb_new_cover_date" type="checkbox">
+                        <label class="check-box" for="cb_new_cover_date" style="margin-bottom: 0px;">
+                        </label>
+                    </div>
+                </label>
+                <div>
+                    <input disabled id="new_cover_date" type="date" class="form-control">
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <label class="control-label" style=" display: flex; align-items: center; ">
+                    LOP (ใหม่)
+
+                    <div class="checkbox-wrapper-19" style="margin-left: 10px;">
+                        <input id="cb_new_lop" type="checkbox">
+                        <label class="check-box" for="cb_new_lop" style="margin-bottom: 0px;">
+                        </label>
+                    </div>
+
+                </label>
+
+                <div>
+                    <input disabled id="new_lop" type="number" value="0" class="form-control">
+                </div>
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+    <div style=" width: 100%; display: flex; justify-content: flex-end; align-items: center; ">
+
+        <div id="btnClearFilter" class="btn-Grey-Color" onclick="ClearFilter()" style="margin-right:15px;">
+            <img src="~/assets/pages/img/clear-100.png" class="img-Grey-Color">
+            <label class="label-Grey-Color"> &nbsp; <strong>เคลียร์ข้อมูลตัวกรอง</strong> </label>
+        </div>
+
+        <div id="btnSaveChangeDataReport" class="btn-Brown-Color" onclick="UpdateDataBudgetReoport()">
+            <img src="~/assets/pages/img/pencil-100.png" class="img-Brown-Color">
+            <label class="label-Brown-Color"> &nbsp; <strong>ยืนยันการเปลี่ยนแปลง</strong> </label>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="plan_main_div" style="display: none; justify-content: space-between; margin-bottom:20px;">
+
+    <div style="width:100%;display: flex;flex-direction: column;align-items: flex-end;">
+
+        <div class="style-div plan-main-div" style="margin-bottom: 20px; ">
+            <div style=" padding: 10px;">
+                <table id="table_OCK_plan" class="table table-striped table-bordered table-hover">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style=" width: 100%; display: flex; justify-content: flex-end; align-items: center;">
+            <div id="btnExportTabelByVendor" class="btn-Orange-Color" style="margin-right:15px;">
+                <img src="~/assets/pages/img/vendor-100.png" class="img-Orange-Color">
+                <label class="label-Orange-Color"> &nbsp; <strong>รายชื่อ Vendor</strong> </label>
+            </div>
+            <div id="btnExport" class="btn-Green-Color">
+                <img src="~/assets/pages/img/excel-50-color.png" class="img-Green-Color">
+                <label class="label-Green-Color"> &nbsp; <strong>ส่งออกข้อมูล (ทั้งหมด)</strong> </label>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal fade" id="MD_ExportReportByVendor" tabindex="-1" role="basic" aria-hidden="true" style="display: none; padding-right: 15px;">
+    <div style=" width: 1000px; " class="modal-dialog">
+        <div class="modal-content" style=" border-radius: 10px !important; ">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title">รายชื่อ Vendor</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="portlet-body">
+                    <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table id="Detail_Vendor_list_table" class="table table-striped table-bordered table-hover dt-responsive" width="100%" style="position: relative;">
+                                    <thead>
+                                        <tr role="row">
+                                            <th style="max-width: 30px; text-align: center;">
+                                                <div class="checkbox-wrapper-19">
+                                                    <input id="cb_vendor_all" type="checkbox">
+                                                    <label class="check-box" for="cb_vendor_all"></label>
+                                                </div>
+                                            </th>
+                                            <th style="max-width: 30px; text-align: left;">Vendor Code</th>
+                                            <th style="width: auto; text-align: left;">Vendor Name</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="Detail_Vendor_list_body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" style="display: flex;justify-content: flex-end;">
+                <div id="btnExportMD" class="btn-Green-Color">
+                    <img src="~/assets/pages/img/excel-50-color.png" class="img-Green-Color">
+                    <label class="label-Green-Color"> &nbsp; <strong>ส่งออกข้อมูล</strong> </label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="MD_HistoryCoverDate" tabindex="-1" role="basic" aria-hidden="true" style="display: none; padding-right: 15px;">
+    <div style=" width: 1000px; " class="modal-dialog">
+        <div class="modal-content" style=" border-radius: 10px !important; ">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title">ประวัติการแก้ไข Cover Date</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="portlet-body">
+                    <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table id="HistoryCoverDate_table" class="table table-striped table-bordered table-hover dt-responsive" width="100%" style="position: relative;">
+                                    <thead>
+                                        <tr role="row">
+                                            <th style="max-width: 30px; text-align: left;">No.</th>
+                                            <th style="width: auto; text-align: left;">Cover Date</th>
+                                            <th style="width: auto; text-align: left;">ผู้แก้ไข</th>
+                                            <th style="width: auto; text-align: left;">วันที่แก้ไข</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="HistoryCoverDate_body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="MD_HistoryLOP" tabindex="-1" role="basic" aria-hidden="true" style="display: none; padding-right: 15px;">
+    <div style=" width: 1000px; " class="modal-dialog">
+        <div class="modal-content" style=" border-radius: 10px !important; ">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                <h4 class="modal-title">ประวัติการแก้ไข LOP</h4>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="portlet-body">
+                    <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table id="HistoryLOP_table" class="table table-striped table-bordered table-hover dt-responsive" width="100%" style="position: relative;">
+                                    <thead>
+                                        <tr role="row">
+                                            <th style="max-width: 30px; text-align: left;">No.</th>
+                                            <th style="width: auto; text-align: left;">LOP</th>
+                                            <th style="width: auto; text-align: left;">ผู้แก้ไข</th>
+                                            <th style="width: auto; text-align: left;">วันที่แก้ไข</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="HistoryLOP_body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.8/jquery.inputmask.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+
+    @Scripts.Render("~/bundles/Budget-Request-Report-Page-js")
+
+    <script>
+
+        var urlRead_Budget_Request = `@Url.Action("Read_Budget_Request", "PageReportBudgetRequest")`;
+        var urlExport_Budget_Request = `@Url.Action("Export_Budget_Request", "PageReportBudgetRequest")`;
+        var urlGetListBudgetReport = `@Url.Action("GetListBudgetReport", "PageReportBudgetRequest")`;
+        var excelIconPath = '@Url.Content("~/assets/pages/img/excel-50-color.png")';
+        var downloadIconPath = '@Url.Content("~/assets/pages/img/save-100.png")';
+        var getdataIconPath = '@Url.Content("~/assets/pages/img/data-backup-100.png")';
+        var deleteIconPath = '@Url.Content("~/assets/pages/img/delete-100.png")';
+        var urlDownloadBudgetReport = `@Url.Action("DownloadBudgetReport", "PageReportBudgetRequest")`;
+        var urlDeleteBudgetReport = `@Url.Action("DeleteBudgetReport", "PageReportBudgetRequest")`;
+        var urlSave_Budget_Request = `@Url.Action("Save_Budget_Request", "PageReportBudgetRequest")`;
+        var urlLoadData_Budget_Request = `@Url.Action("LoadData_Budget_Request", "PageReportBudgetRequest")`;
+        var urlLoadFileToDropzone = `@Url.Action("LoadFileToDropzone", "PageReportBudgetRequest")`;
+        var urlUpdateDataBudgetReoport = `@Url.Action("UpdateDataBudgetReoport", "PageReportBudgetRequest")`;
+        var urlGetDataListRefresh = `@Url.Action("GetDataListRefresh", "PageReportBudgetRequest")`;
+        var urlUpdateDataByID = `@Url.Action("UpdateDataByID", "PageReportBudgetRequest")`;
+        var urlCheckCurrentRevisionByFileName = `@Url.Action("CheckCurrentRevisionByFileName", "PageReportBudgetRequest")`;
+        var urlGetHistoryCoverDate = `@Url.Action("GetHistoryCoverDate", "PageReportBudgetRequest")`;
+        var urlGetHistoryLOP = `@Url.Action("GetHistoryLOP", "PageReportBudgetRequest")`;
+
+    </script>
+
+}

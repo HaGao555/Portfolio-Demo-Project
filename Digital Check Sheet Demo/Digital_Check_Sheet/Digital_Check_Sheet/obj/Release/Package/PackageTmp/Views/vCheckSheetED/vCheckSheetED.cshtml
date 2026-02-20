@@ -1,0 +1,1131 @@
+﻿
+@{
+    ViewBag.Title = "vCheckSheetED";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Index</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    @*<style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>*@
+
+
+</head>
+
+<body>
+
+
+    <div  class="page-bar">
+        <ul style=" display: flex; align-items: center; " class="page-breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style="margin: 8px 5px 1px -10px;font-size: 30px;cursor: pointer;"></a>
+            </li>
+            <li>
+                <a style=" font-size: 18px; " href="@Url.Action("Index", "cCheckSheetED")">Control No</a>
+                <i class="fa fa-circle"></i>
+            </li>
+
+        </ul>
+    </div>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                                                <select id="select_Project_GCS" class=" form-control input-sm select2-multiple "></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขเอกสาร)</label>
+                                                <select id="select_Conno_GCS" class=" form-control input-sm select2-multiple "></select>
+                                            </div>
+
+
+
+                                        </div>
+
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">Production Line</label>
+                                                    <input type="text" id="input_Prod_line_GF" class="form-control">
+                                                </div>
+
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">Date</label>
+                                                    <input type="text" id="input_Date_GF" class="form-control" disabled>
+                                                </div>
+
+                                            </div>*@
+                                        @*<div class="row">
+
+                                                <button id="btn_GF" onclick="load_data_table_Sheet()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ค้นหา </button>
+
+                                            </div>*@
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style=" margin-bottom: 20px;">
+        <button id="btn_add_NEW_Conno" onclick="add_new_Conno_modal()" type="button" class="btn green pull-right" style="margin-right: 15px;"> เพิ่มหมายเลขเอกสาร </button>
+    </div>
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Control No List (รายการ)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="sheetGCS_list_table">
+                <thead>
+                    <tr>
+                        <th style=" max-width: 30px;"> No. </th>
+                        <th> Control No </th>
+                        <th> Sheet Name </th>
+                        <th> Equipment Name </th>
+                        <th> Status </th>
+                        <th style=" max-width: 60px;"> Tools </th>
+                    </tr>
+                </thead>
+                <tbody id="sheetGCS_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="add_new_Conno" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Add Control No (เพิ่มหมายเลขเอกสาร)</h4>
+                </div>
+                <div class="modal-body">
+                    @*<div class="scroller" style="height:700px" data-always-visible="1" data-rail-visible1="1">*@
+                    <div class="row" style=" margin: 0;">
+
+
+
+                        <div class="form-group">
+
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_sheet_project" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_sheet_prodline" multiple="multiple" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_sheet_equipment" class=" form-control input-sm select2-multiple"></select>
+                                </div>
+
+
+                            </div>
+                            <div class="row" style=" margin-bottom: 20px;">
+
+                                <div class="col-sm-4">
+                                    <label class="control-label">Control No (หมายเลขเอกสาร)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_sheet_conno" class="form-control">
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label class="control-label">Sheet Name (ชื่อเอกสาร)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <textarea type="text" id="input_sheet_sheetname" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                    @*<input type="text" id="input_sheet_sheetname" class="form-control">*@
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_sheet_status" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                    @*</div>*@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_Sheet_new()" type="button" class="btn green">เพิ่ม</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit_Sheet" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit sheet (แก้ไขเอกสาร)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style=" display: none; ">
+                                    <label class="control-label">Sheet ID (รหัสเอกสาร)</label>
+                                    <input type="text" id="input_sheet_id_edit" class="form-control" disabled>
+                                </p>
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค) <span style="color: red;">*</span></label>
+                                    <input type="text" id="select_add_project_sheet_edit" class="form-control" disabled>
+                                </p>
+                                @*<p>
+                                        <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                        <input type="text" id="select_add_prodLine_sheet_edit" class="form-control" disabled>
+                                    </p>*@
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Equipment Name (ชื่ออุปกรณ์) <span style="color: red;">*</span></label>
+                                    <input type="text" id="select_add_equipment_sheet_edit" class="form-control" disabled>
+                                </p>
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Sheet Name (ชื่อเอกสาร) <span style="color: red;">*</span></label>
+                                    <textarea type="text" id="select_add_sheet_name_edit" class="form-control" placeholder="กรอกรายละเอียด..." style="resize: vertical;"></textarea>
+                                    @*<input type="text" id="select_add_sheet_name_edit" class="form-control">*@
+                                </p>
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขเอกสาร) <span style="color: red;">*</span></label>
+                                    <input type="text" id="select_add_conno_sheet_edit" class="form-control">
+                                </p>
+                                @*<p>
+                                        <label for="select2-single-input-sm" class="control-label">Maker (ชื่อผู้สร้างเอกสาร)</label>
+                                        <input type="text" id="select_add_maker_sheet_edit" class="form-control">
+                                    </p>*@
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span></label>
+                                    <select id="select_add_sheet_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_sheet_prodline_edit" multiple="multiple" class=" form-control input-sm select2-multiple"></select>
+                                </p>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_Sheet()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            GETDDL_PJ_GCS();
+            load_data_table_PJGF();
+
+        });
+
+        function back_filter_sheet() {
+            window.history.back();
+        }
+
+//-------------------------------------- GET DDL PROJECT GETFORM -------------------------------------------// 
+
+        var DDL_PJ_GCS;
+
+        function GETDDL_PJ_GCS() {
+
+                $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("GETDDL_PJ_GF", "cCheckSheetED")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       DDL_PJ_GCS = model.GETDDLPJs;
+                       console.log("DDL_PJ_GCS", DDL_PJ_GCS);
+
+                       $('#select_Project_GCS').empty();
+                       $('#select_Project_GCS').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_Conno_GCS').empty();
+                       $('#select_Conno_GCS').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_Revision_GCS').empty();
+                       $('#select_Revision_GCS').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+
+                       $.each(model.GETDDLPJs, function (index, e) {
+                           $('#select_Project_GCS').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+          
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_Project_GCS').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+
+        }
+
+
+//----------------------------------------------------------------------------------------------------------//
+//----------------------- GET CONNO -------------------------//
+
+        var DDL_CONNO_GCS;
+
+        var PJGCS_ID = '';
+        var CONNOGCS_ID = '';
+
+        $('#select_Project_GCS').change(function () {
+
+            var Project_GCS = $('#select_Project_GCS').val();
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("GETDDL_CONNO_GCS", "cCheckSheetED")",
+                data: { Project_GCS: Project_GCS },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    DDL_CONNO_GCS = model.Conno_DDL_GCSs;
+                    console.log("DDL_CONNO_GCS", DDL_CONNO_GCS);
+
+                    $('#select_Conno_GCS').empty();
+                    $('#select_Conno_GCS').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                    $('#select_Revision_GCS').empty();
+                    $('#select_Revision_GCS').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(model.Conno_DDL_GCSs, function (index, e) {
+                        $('#select_Conno_GCS').append($('<option></option>').attr('value', e.sheet_id).text(e.control_no));
+
+                    });
+
+                    CONNOGCS_ID = '';
+                    PJGCS_ID = $('#select_Project_GCS').val().trim();
+                    load_data_table_PJGF();
+                    $('#myLoader').hide();
+                }
+
+            });
+        });
+
+
+
+//-----------------------------------------------------------//
+//---- evnet ---//
+
+        $('#select_Conno_GCS').change(function () {
+
+            CONNOGCS_ID = $('#select_Conno_GCS').val().trim();
+            load_data_table_PJGF();
+
+        });
+
+
+//---------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+var Load_PJ_GCS;
+        var LoadProdLines = [];
+
+
+    function formatMacDetails(equipmentId) {
+        console.log(equipmentId);
+        var pls = LoadProdLines.filter(mac => mac.sheet_id === equipmentId);
+        console.log(pls);
+
+ 
+        var details = '<table class="table table-bordered">';
+        details += '<thead><tr><th style="background-color: #a6dd99;">Production Line</th><th style="background-color: #a6dd99;">Status</th></thead>';
+        details += '<tbody>';
+
+        pls.forEach(pl => {
+            details += '<tr>';
+            details += `<td style="background-color: #e0dcff;">${pl.prod_line_name}</a></td>`;
+            details += `<td style="background-color: ${pl.status === 'Y' ? '#d4edda' : '#f8d7da'};">${pl.status_text}</td>`;
+
+
+            details += '</tr>';
+        });
+
+        details += '</tbody></table>';
+        return details;
+        }
+
+function load_data_table_PJGF() {
+
+    $('#sheetGCS_list_table').DataTable().destroy();
+    var table = $('#sheetGCS_list_table').DataTable({
+        paging: true
+    });
+
+            // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+
+    $('#myLoader').show();
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_PJGCS", "cCheckSheetED")',
+        data: { PJGCS_ID: PJGCS_ID, CONNOGCS_ID: CONNOGCS_ID },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            Load_PJ_GCS = model.Load_data_GCSs;
+            LoadProdLines = model.LoadProdLines;
+
+            // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+            table.clear().draw();
+
+            // เพิ่มข้อมูลลงในตาราง
+            Load_PJ_GCS.forEach(function (item, index) {
+
+                var DetailButton = '<img src="assets/pages/img/Detail.png" onclick="see_detail_sheet_GCS(' + item.sheet_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(27%) sepia(82%) saturate(4596%) hue-rotate(235deg) brightness(85%) contrast(120%);" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" onclick="delete_sheet_GCS(' + item.sheet_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var editButton = '<img src="assets/pages/img/pencil.png" Sheet_id="' + item.sheet_id + '" onclick="openModal_edit_Sheet(' + item.sheet_id + ')" style="margin-left: 5px; cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + DetailButton + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                var plButton = '<span style=" color: forestgreen; " class="fa fa-plus" onclick="toggleMacDetails(' + index + ', \'' + item.sheet_id + '\')"></span>';
+
+
+                table.row.add([
+                    '<div style=" display: flex; justify-content: space-between; align-items: center; ">' + plButton + (index + 1) + '</div>',
+                    item.control_no,
+                    item.sheet_name,
+                    item.equipment_name,
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                var cell = table.cell(index, 4).node();
+                cell.style.backgroundColor = statusBackgroundColor;
+
+            });
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            // กรณีเกิดข้อผิดพลาดในการโหลดข้อมูล
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+            });
+
+
+        }
+
+        function toggleMacDetails(rowIndex, equipmentId) {
+            var table = $('#sheetGCS_list_table').DataTable();
+            var row = table.row(rowIndex);
+            if (row.child.isShown()) {
+                row.child.hide();
+            } else {
+                row.child(formatMacDetails(equipmentId)).show();
+            }
+        }
+
+        $(document).ready(function () {
+            load_data_table_PJGF();
+        });
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//--------------- see_detail_sheet_GCS ------------------//
+
+        function see_detail_sheet_GCS(sheet_id) {
+
+            console.log('go');
+            window.location.href = '@Url.Action("Index", "cCheckSheetRevision")' + '?sheet_id=' + sheet_id ;
+
+
+        }
+
+
+//-------------------------------------------------------//
+//-------------------------------------- add_new_Conno_modal ---------------------------------------//
+
+        function add_new_Conno_modal() {
+
+            $('#add_new_Conno').modal('show');
+            GETDDLPROJECTGCS();
+        }
+
+
+//--------------------------------------------------------------------------------------------------//
+//--------- load pj conno --------//
+
+function GETDDLPROJECTGCS() {
+
+              $('#myLoader').show();
+            $.ajax({
+                   type: "GET",
+                   url: "@Url.Action("dropdown_project_Sheet", "cSheet")",
+                   dataType: "json",
+                   success: function (model) {
+                       console.log("succcc", model);
+
+                       projects_ddl_Sheet = model.Master_Select_Project_Sheet;
+                       console.log("projects_ddl_Sheet", projects_ddl_Sheet);
+
+                       $('#select_add_sheet_project').empty();
+                       $('#select_add_sheet_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(model.Master_Select_Project_Sheet, function (index, e) {
+                           $('#select_add_sheet_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_sheet_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       $('#myLoader').hide();
+                   }
+
+            });
+ 
+}
+
+//--------------------------------//
+//------ pj conno change -------//
+
+        var equipment_Sheet_GCS = [];
+        var prodlineDDLs = [];
+
+        $('#select_add_sheet_project').change(async function () {
+
+
+            var PJ_Sheet = $('#select_add_sheet_project').val();
+        console.log("PJ_Sheet", PJ_Sheet)
+
+
+            $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_equipment_Sheet", "cSheet")",
+                    data: { PJ_Sheet: PJ_Sheet },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        equipment_Sheet_GCS = model.Master_Select_Equipment_Sheet;
+                        console.log("equipment_Sheet_GCS", equipment_Sheet_GCS);
+                        prodlineDDLs = model.prodlineDDLs;
+
+
+                        $('#select_add_sheet_equipment').empty();
+                        $('#select_add_sheet_equipment').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        $('#select_add_sheet_prodline').empty();
+                        $('#select_add_sheet_prodline').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(model.Master_Select_Equipment_Sheet, function (index, e) {
+                            $('#select_add_sheet_equipment').append($('<option></option>').attr('value', e.equipment_id).text(e.equipment_name));
+                        });
+                        $.each(model.prodlineDDLs, function (index, e) {
+                            $('#select_add_sheet_prodline').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+                        $('#myLoader').hide();
+
+
+                    }
+
+                });
+
+
+
+
+
+        });
+
+
+
+//------------------------------//
+//-------------------------------------------------- save sheet --------------------------------------------------//
+        
+        var CSName = [];
+
+        function save_Sheet_new() {
+
+            var ProdL_Conno = $('#select_add_sheet_prodline').val();
+            if (ProdL_Conno.length != 0) {
+                for (let i = 0; i < ProdL_Conno.length; i++) {
+                    ProdL_Conno[i] = { prod_line_id: ProdL_Conno[i] };
+                }
+            }
+
+            var project_Sheet = $('#select_add_sheet_project').val();
+            var equipment_Sheet = $('#select_add_sheet_equipment').val();
+            var conno_Sheet = $('#input_sheet_conno').val().trim();
+            var sheetname_Sheet = $('#input_sheet_sheetname').val().trim();
+            var status_Sheet = $('#select_add_sheet_status').val();
+            var create_by_Sheet = Emp_No;
+
+            var data = {
+                project_Sheet: project_Sheet,
+                equipment_Sheet: equipment_Sheet,
+                conno_Sheet: conno_Sheet,
+                sheetname_Sheet: sheetname_Sheet,
+                status_Sheet: status_Sheet,
+                create_by_Sheet: create_by_Sheet,
+            };
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Sheet_Name", "cSheet")",
+                data: { conno_Sheet: conno_Sheet },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    CSName = model.Sheet_names;
+                    console.log("CSName", CSName);
+
+                    if (!conno_Sheet.trim() || !sheetname_Sheet.trim() || $('#select_add_sheet_project').val().trim() === '' || $('#select_add_sheet_equipment').val().trim() === '' || $('#select_add_sheet_status').val().trim() === '') {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                        $('#input_sheet_conno').val('');
+                        $('#input_sheet_sheetname').val('');
+
+
+                    } else if (CSName.length > 0) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'มี Control No แล้ว',
+                            type: 'warning',
+                        });
+
+                    } else if (!create_by_Sheet.trim()) {
+
+                        swal({
+                            title: 'ขออภัยในความไม่สะดวก',
+                            text: 'กรุณา Login ใหม่อีกครั้ง!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        }, function (willlogin) {
+
+                            if (willlogin) {
+                                window.location.href = '@Url.Action("Logout", "cLogin")';
+                            }
+
+                        });
+
+                    } else {
+
+                        $('#myLoader').show()
+
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("save_Sheet_new", "cSheet")",
+                            data: JSON.stringify({ model: data, prodL_Lists: ProdL_Conno }),
+                            dataType: "json",
+                            contentType: "application/json; charset=utf-8",
+                            success: function (model) {
+
+                                $('#myLoader').hide();
+                                swal({
+                                    title: 'บันทึก สำเร็จ!',
+                                    type: 'success',
+                                });
+                                $('#add_new_Conno').modal('hide');
+                                load_data_table_PJGF();
+                            },
+                            error: function (xhr, status, error) {
+
+                                $('#myLoader').hide()
+                                swal({
+                                    title: 'เกิดข้อผิดพลาด!',
+                                    text: 'บันทึก ล้มเหลว',
+                                    type: 'error',
+                                });
+                            }
+                        });
+                        $('#input_ProdLine_name').val('')
+                    }
+                }
+            });
+
+
+        }
+
+//-------------------------------------------------- save sheet --------------------------------------------------//
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+        var DDLPLs = [];
+
+        function getddlPL(project_id) {
+
+        $('#myLoader').show()
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("getddlPL", "cCheckSheetED")",
+        data: { project_id: project_id },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            DDLPLs = model.DDLPLs;
+            console.log("DDLPLs", DDLPLs);
+
+            $('#select_add_sheet_prodline_edit').empty();
+            $('#select_add_sheet_prodline_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       
+            $.each(DDLPLs, function (index, e) {
+                $('#select_add_sheet_prodline_edit').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+              
+            });
+
+        $('#myLoader').hide()
+        }
+
+    });
+
+
+}
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+
+        var CSName = [];
+        var SS_ID;
+
+        function openModal_edit_Sheet(id) {
+        console.log('id', id)
+        var Sheet_ID = id;
+        $('#edit_Sheet').modal('show');
+
+
+        $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Sheet_Name_2", "cSheet")",
+                data: { Sheet_ID: Sheet_ID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    CSName = model.Sheet_names;
+                    console.log("CSName", CSName);
+                    SS_ID = CSName[0].sheet_id;
+
+                }
+            });
+
+
+            for (var i = 0; i < Load_PJ_GCS.length; i++) {
+                if (Load_PJ_GCS[i].sheet_id == id) {
+                    $('#input_sheet_id_edit').val(Load_PJ_GCS[i].sheet_id);
+
+                    $('#select_add_project_sheet_edit').attr('data-project-id', Load_PJ_GCS[i].project_id);
+                    $('#select_add_equipment_sheet_edit').attr('data-equipment-id', Load_PJ_GCS[i].equipment_id);
+
+
+                    $('#select_add_project_sheet_edit').val(Load_PJ_GCS[i].project_name);
+                    $('#select_add_equipment_sheet_edit').val(Load_PJ_GCS[i].equipment_name);
+                    $('#select_add_sheet_name_edit').val(Load_PJ_GCS[i].sheet_name);
+                    $('#select_add_conno_sheet_edit').val(Load_PJ_GCS[i].control_no);
+                    $('#select_add_prodLine_sheet_edit').val(Load_PJ_GCS[i].prod_line_name);
+                //$('#select_add_maker_sheet_edit').val(Load_PJ_GCS[i].maker);
+                    $('#select_add_sheet_status_edit').val(Load_PJ_GCS[i].status).trigger('change');
+
+                    getddlPL(Load_PJ_GCS[i].project_id);
+
+                    let SD = Load_PJ_GCS[i].sheet_id;
+
+                    setTimeout(function () {
+                        if (LoadProdLines.length !== 0) {
+                            let plss = LoadProdLines.filter(e => e.sheet_id === SD);
+                            if (plss.length > 0) {
+                                let prodLineIds = plss.map(e => e.prod_line_id);
+                                console.log('prodLineIds', prodLineIds);
+                                $('#select_add_sheet_prodline_edit').val(prodLineIds).trigger('change');
+                            }
+                        }
+                    }, 800);
+
+
+            }
+        }
+    }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+
+        function save_edit_Sheet() {
+
+            var e_Sheet_id = $('#input_sheet_id_edit').val();
+            var e_Sheet_project = $('#select_add_project_sheet_edit').val();
+            var e_Sheet_equipment = $('#select_add_equipment_sheet_edit').val();
+            var e_Sheet_name = $('#select_add_sheet_name_edit').val();
+            var e_Sheet_conno = $('#select_add_conno_sheet_edit').val();
+            //var e_Sheet_maker = $('#select_add_maker_sheet_edit').val();
+            var e_Sheet_status = $('#select_add_sheet_status_edit').val();
+
+            var e_Sheet_user_update = Emp_No;
+
+            var project_id = $('#select_add_project_sheet_edit').data('project-id');
+            var equipment_id = $('#select_add_equipment_sheet_edit').data('equipment-id');
+
+            var EC_SSName;
+
+            var prod_line_id = $('#select_add_sheet_prodline_edit').val();
+            if (prod_line_id.length != 0) {
+                for (let i = 0; i < prod_line_id.length; i++) {
+                    prod_line_id[i] = { prod_line_id: prod_line_id[i] };
+                }
+            }
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Sheet_Name", "cSheet")",
+                data: { conno_Sheet: e_Sheet_conno },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    EC_SSName = model.Sheet_names;
+                    console.log("EC_SSName", EC_SSName);
+
+                    if (!e_Sheet_name.trim() || !e_Sheet_conno.trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                        $('#select_add_sheet_name_edit').val('');
+                        $('#select_add_conno_sheet_edit').val('');
+
+                    } else if (EC_SSName.length != 0 && CSName[0].control_no != EC_SSName[0].control_no) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'มี Control No นี้แล้ว',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                    } else if (!e_Sheet_user_update.trim()) {
+
+                        swal({
+                            title: 'ขออภัยในความไม่สะดวก',
+                            text: 'กรุณา Login ใหม่อีกครั้ง!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        }, function (willlogin) {
+
+                            if (willlogin) {
+                                window.location.href = '@Url.Action("Logout", "cLogin")';
+                            }
+
+                        });
+
+                    } else {
+
+
+                        swal({
+                            title: 'ยืนยันการแก้ไข?',
+                            text: "คุณต้องการแก้ไขเอกสาร " + e_Sheet_name + " หรือไม่!",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'ยืนยันการแก้ไข!',
+                            cancelButtonText: 'ยกเลิก!',
+                            confirmButtonClass: 'btn btn-success',
+                            cancelButtonClass: 'btn btn-danger',
+                            buttonsStyling: false,
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_process',
+                            closeOnConfirm: false
+                        }, function (willEdit) {
+                            if (willEdit) {
+
+                                $('#myLoader').show()
+                                $.ajax({
+                                    type: "POST",
+                                    url: '@Url.Action("edit_Sheet_detail", "cSheet")',
+                                    //url: "/cSheet/edit_Sheet_detail",
+                                    data: { equipment_id:equipment_id,project_id:project_id,para_prod_lines:prod_line_id,e_Sheet_id: e_Sheet_id, e_Sheet_project: e_Sheet_project, e_Sheet_equipment: e_Sheet_equipment, e_Sheet_name: e_Sheet_name, e_Sheet_conno: e_Sheet_conno, e_Sheet_status: e_Sheet_status, e_Sheet_user_update: e_Sheet_user_update },
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (model) {
+                                        $('#myLoader').hide()
+                                        $('#edit_Sheet').modal('hide');
+                                        load_data_table_PJGF();
+
+                                        swal({
+                                            title: 'แก้ไขข้อมูล สำเร็จ!',
+                                            type: 'success',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+
+
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#myLoader').hide()
+                                        swal({
+                                            title: 'เกิดข้อผิดพลาด!',
+                                            text: 'แก้ไข ล้มเหลว',
+                                            type: 'error',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    }
+                                });
+                            } else {
+                                $('#myLoader').hide()
+                                swal("Your imaginary file is safe!");
+                            }
+                        });
+
+
+                    }
+                }
+            });
+
+
+
+
+
+        }
+//---------------------------------------------- save edit end --------------------------------------------------//
+//------------------- delete conno ------------------//
+
+        var CheckListSheets = [];
+
+        function delete_sheet_GCS(sheet_id) {
+
+
+            $('#myLoader').show();
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("CheckListSheet", "cCheckSheetED")",
+                data: { sheet_id: sheet_id },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+
+                    CheckListSheets = model.CheckListSheets
+                    console.log('CheckListSheets', CheckListSheets);
+
+                    if (CheckListSheets.length > 0) {
+
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'Control No นี้ยังมี Revision อยู่ ไม่สามารถลบได้',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_product'
+                        });
+
+                    } else {
+
+
+                        swal({
+                        title: 'ยืนยันการแก้ไข?',
+                        text: "คุณต้องการลบ Control No นี้หรือไม่!",
+                        type: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'ยืนยันการลบ!',
+                        cancelButtonText: 'ยกเลิก!',
+                        confirmButtonClass: 'btn btn-success',
+                        cancelButtonClass: 'btn btn-danger',
+                        buttonsStyling: false,
+                        customClass: 'swal-overlay',
+                        appendTo: '#edit_project',
+                        closeOnConfirm: false
+                    }, function (willDelete) {
+                        if (willDelete) {
+
+                            $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("Delete_Sheet", "cCheckSheetED")",
+                        data: { sheet_id: sheet_id },
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function () {
+
+                            load_data_table_PJGF();
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'การลบ สำเร็จ!',
+                                type: 'success',
+                            });
+
+
+                        },
+                        error: function (xhr, status, error) {
+
+                            load_data_table_PJGF();
+                            $('#myLoader').hide();
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: 'การลบ ล้มเหลว',
+                                type: 'error',
+                            });
+                        }
+                    });
+
+
+                        } else {
+
+                            $('#myLoader').hide()
+                            swal({
+                                title: 'ข้อมูลไม่ได้ถูกลบ!',
+                                type: 'error',
+                                customClass: 'swal-overlay',
+                                appendTo: '#edit_project'
+                            });
+                        }
+                    });
+                    }
+                }
+            });
+        }
+
+
+
+
+
+//---------------------------------------------------//
+
+
+
+
+
+
+    </script>
+}

@@ -1,0 +1,3405 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Reason";
+}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Reason</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Reason</p>
+    <button id="add_new_rs" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Reason </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1;">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px; min-width: 100px; " class="control-label">More Master :</label>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+        @*<button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>*@
+
+    </div>
+</div>
+
+
+<div id="div_search_rs" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Reason
+        </div>
+        <div class="tools">
+            <a id="oh_serach_rs" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_rs" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <select id="s_dll_dprs" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        @*<div class="col-sm-4">
+            <label for="select2-single-input-sm" class="control-label">Section</label>
+            <select id="s_dll_srs" class=" form-control input-sm select2-multiple"></select>
+        </div>*@
+
+                        @*<div class="col-sm-4">
+            <label for="select2-single-input-sm" class="control-label">Group</label>
+            <select id="s_dll_grs" class=" form-control input-sm select2-multiple"></select>
+        </div>*@
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Reason</label>
+                            <select id="s_dll_rsrs" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_strs" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+               
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="s_btn_rs_clear" onclick="clear_rs_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="s_btn_rs_search" onclick="search_rs()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+
+<div id="div_add_rs" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Reason
+        </div>
+        <div class="tools">
+            <a id="oh_add_rs" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_rs" class="portlet-body form" style="display:none;">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_dprs" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        @*<div class="col-sm-4">
+            <label for="select2-single-input-sm" class="control-label">Section</label>
+            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+            <select id="dll_srs" class=" form-control input-sm select2-multiple"></select>
+        </div>*@
+
+                        @*<div class="col-sm-4">
+            <label for="select2-single-input-sm" class="control-label">Group</label>
+            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+            <select id="dll_grs" class=" form-control input-sm select2-multiple"></select>
+        </div>*@
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Reason</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input type="text" id="input_rsrs" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_strs" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="switch_btn_rs" onclick="switch_button_rs()" type="button" class="fa fa-remove stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"></button>
+                            <button id="btn_add_rs" onclick="save_rs_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                            <button id="btn_edit_rs" onclick="edit_rs_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> บันทึก </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_rs" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Reason List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="rs_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 150px;"> Department </th>
+                                @*<th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 150px;"> Section </th>*@
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="width: 300px;"> Reason </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="3" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="rs_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        try {
+
+            getDDLDepartment();
+            load_data_table_rs();
+            clear_input_rs();
+            $(`#ddl_strs`).val('Y').trigger('change');
+
+        } catch (ex) {
+
+            Swal.fire({
+                icon: "error",
+                title: "เกิดข้อผิดพลาด",
+                text: "โหลดข้อมูลล้มเหลว!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } finally {
+            $('#HmyLoader').hide();
+        }
+    }
+
+    // ---------- add new ---------- //
+
+    function add_new() {
+
+        $('#oh_add_rs').addClass('collapse');
+        $('#box_add_rs').css('display', 'block');
+        ScrollHelper.toElement('div_add_rs');
+
+    }
+
+    // ---------- search ---------- //
+
+    function search_rs() {
+
+        load_data_table_rs();
+        ScrollHelper.toElement('div_list_rs');
+
+    }
+
+    // ---------- clear value ---------- //
+
+    function clear_rs_value() {
+
+        $(`#s_dll_dprs, #s_dll_rsrs, #s_ddl_strs`).val(' ').trigger('change');
+
+        load_data_table_rs();
+
+    }
+
+    // ---------- clear input ---------- //
+
+    function clear_input_rs() {
+
+        $('#input_rsrs').val('');
+        $(`#dll_dprs,#input_rsrs`).val(' ').trigger('change');
+        $(`#ddl_strs`).val('Y').trigger('change');
+
+        if (getCookie('role_id') != '1' && (getCookie('PositionID') == 'P11' || getCookie('PositionID') == 'P04' || getCookie('PositionID') == 'P03')) {
+
+            setTimeout(function () {
+                $('#s_dll_dprs').val(getCookie('DepartmentID')).trigger('change');
+                $('#dll_dprs').val(getCookie('DepartmentID')).trigger('change');
+            }, 200);
+
+            $('#s_dll_dprs').attr('disabled', true);
+            $('#dll_dprs').attr('disabled', true);
+        }
+
+    }
+
+
+    // ----------  getDDL ---------- //
+
+    var DDL_DEPARTMENT = [];
+    var DDL_SECTION = [];
+    var DDL_GROUP = [];
+    var DDL_REASON = [];
+
+    function getDDLDepartment() {
+
+        $('#HmyLoader').show();
+
+        DDL_DEPARTMENT = [
+                    {
+                        "Dept_Id": "D01",
+                        "Dept_Full_Name": "System Integration"
+                    },
+                    {
+                        "Dept_Id": "D02",
+                        "Dept_Full_Name": "Finance & Accounting"
+                    },
+                    {
+                        "Dept_Id": "D03",
+                        "Dept_Full_Name": "Purchasing"
+                    },
+                    {
+                        "Dept_Id": "D05",
+                        "Dept_Full_Name": "Business Planning"
+                    },
+                    {
+                        "Dept_Id": "D06",
+                        "Dept_Full_Name": "General Affairs"
+                    },
+                    {
+                        "Dept_Id": "D07",
+                        "Dept_Full_Name": "Human Resources"
+                    },
+                    {
+                        "Dept_Id": "D08",
+                        "Dept_Full_Name": "Internal Audit"
+                    },
+                    {
+                        "Dept_Id": "D09",
+                        "Dept_Full_Name": "ME"
+                    },
+                    {
+                        "Dept_Id": "D10",
+                        "Dept_Full_Name": "Module"
+                    },
+                    {
+                        "Dept_Id": "D11",
+                        "Dept_Full_Name": "Production Planning"
+                    },
+                    {
+                        "Dept_Id": "D12",
+                        "Dept_Full_Name": "Production"
+                    },
+                    {
+                        "Dept_Id": "D13",
+                        "Dept_Full_Name": "Quality Control"
+                    },
+                    {
+                        "Dept_Id": "D15",
+                        "Dept_Full_Name": "Total Productive Management"
+                    },
+                    {
+                        "Dept_Id": "D16",
+                        "Dept_Full_Name": "JP"
+                    },
+                    {
+                        "Dept_Id": "D17",
+                        "Dept_Full_Name": "Managing Director"
+                    },
+                    {
+                        "Dept_Id": "D18",
+                        "Dept_Full_Name": "Administration Division"
+                    }
+                ];
+
+                $(`#s_dll_rsrs ,#s_dll_dprs, #dll_dprs`).empty();
+                $(`#s_dll_rsrs ,#s_dll_dprs, #dll_dprs`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(DDL_DEPARTMENT, function (index, e) {
+                    $(`#s_dll_dprs, #dll_dprs`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $('#HmyLoader').hide();
+
+    }
+
+    //$('#s_dll_dprs').change(async function () {
+    //    bindSectionDropdown('#s_dll_dprs', '#s_dll_srs');
+    //});
+
+    //$('#dll_dprs').change(async function () {
+    //    bindSectionDropdown('#dll_dprs', '#dll_srs');
+    //});
+
+    //$('#s_dll_srs').change(async function () {
+    //    bindGroupDropdown('#s_dll_srs');
+    //});
+
+    //$('#dll_srs').change(async function () {
+    //    bindGroupDropdown('#dll_srs');
+    //});
+
+    $('#s_dll_dprs').change(async function () {
+        bindReasonDropdown('#s_dll_dprs','#s_dll_rsrs');
+    });
+
+    @*function bindSectionDropdown(deptSelector, sectionSelector) {
+
+        var p_dept = $(deptSelector).val();
+
+        if (p_dept) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("getDDLSection", "cMaster_Reason")",
+                data: { p_dept: p_dept },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    DDL_SECTION = model.DDL_SECTION;
+
+                    $(sectionSelector).empty().trigger('change');
+                    $(sectionSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(DDL_SECTION, function (index, e) {
+                        $(sectionSelector).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                    });
+                }
+            });
+        } else {
+            $(sectionSelector).empty();
+            $(sectionSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+        }
+
+    }*@
+
+    @*function bindGroupDropdown(SecSelector, GroupSelector) {
+
+        var p_sec = $(SecSelector).val();
+
+        if (p_sec) {
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("getDDLGroup", "cMaster_Reason")",
+                data: { p_sec: p_sec },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    DDL_GROUP = model.DDL_GROUP;
+
+                    $(GroupSelector).empty().trigger('change');
+                    $(GroupSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(DDL_GROUP, function (index, e) {
+                        $(GroupSelector).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                    });
+                }
+            });
+        } else {
+            $(GroupSelector).empty();
+            $(GroupSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+        }
+
+    }*@
+
+    function bindReasonDropdown(deptSelector,ReasonSelector) {
+
+        var p_detp = $(deptSelector).val();
+
+        if (p_detp) {
+            DDL_REASON = [
+                {
+                    "reason_id": "1",
+                    "reason_description": "Check IFS system"
+                },
+                {
+                    "reason_id": "2",
+                    "reason_description": "Check spare part SI"
+                },
+                {
+                    "reason_id": "3",
+                    "reason_description": "Repair computer and update window/PC"
+                },
+                {
+                    "reason_id": "4",
+                    "reason_description": "RFQ material manuel"
+                },
+                {
+                    "reason_id": "5",
+                    "reason_description": "Run MRP night shift"
+                },
+                {
+                    "reason_id": "6",
+                    "reason_description": "Run procurement plan"
+                },
+                {
+                    "reason_id": "7",
+                    "reason_description": "Summary sale report BOI"
+                },
+                {
+                    "reason_id": "8",
+                    "reason_description": "Other"
+                }
+            ];
+
+                    $(ReasonSelector).empty().trigger('change');
+                    $(ReasonSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                    $.each(DDL_REASON, function (index, e) {
+                        $(ReasonSelector).append($('<option></option>').attr('value', e.reason_id).text(e.reason_description));
+                    });
+        } else {
+            $(ReasonSelector).empty();
+            $(ReasonSelector).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+        }
+
+    }
+
+    // ----------  getDDL ---------- //
+
+    // ---------- load data table ---------- //
+
+    var LOAD_DATA_RASON = [];
+
+    function load_data_table_rs() {
+
+        var p_dept = ($('#s_dll_dprs').val() || '').trim();
+       // var p_sec = ($('#s_dll_srs').val() || '').trim();
+        //var p_group = ($('#s_dll_grs').val() || '').trim();
+        var p_reason = ($('#s_dll_rsrs').val() || '').trim();
+        var p_status = ($('#s_ddl_strs').val() || '').trim();
+
+        var data = {
+            p_dept: p_dept,
+            //p_sec: p_sec,
+            //p_group: p_group,
+            p_reason: p_reason,
+            p_status: p_status
+        };
+
+        $('#rs_list_table').DataTable().destroy();
+        var table = $('#rs_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        LOAD_DATA_RASON = [
+            {
+                "reason_id": "172",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 16:00:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D05",
+                "section_id": null,
+                "dept_name": "Business Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "171",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 16:00:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D08",
+                "section_id": null,
+                "dept_name": "Internal Audit",
+                "section_name": null
+            },
+            {
+                "reason_id": "170",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:34:41",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D15",
+                "section_id": null,
+                "dept_name": "Total Productive Management",
+                "section_name": null
+            },
+            {
+                "reason_id": "169",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:32:56",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D07",
+                "section_id": null,
+                "dept_name": "Human Resources",
+                "section_name": null
+            },
+            {
+                "reason_id": "168",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:32:35",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "167",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:31:28",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "166",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:30:54",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D02",
+                "section_id": null,
+                "dept_name": "Finance & Accounting",
+                "section_name": null
+            },
+            {
+                "reason_id": "165",
+                "reason_description": "Packing in-process new model quartz",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:28:37",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "164",
+                "reason_description": "New sample mold transfer",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:28:27",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "163",
+                "reason_description": "New LOC part sample new model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:28:17",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "162",
+                "reason_description": "Monitoring robot jig for new model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:28:07",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "161",
+                "reason_description": "Support line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:27:52",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "160",
+                "reason_description": "Trial mold (modify/transfer)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:27:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "159",
+                "reason_description": "Maintenance Machine",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:27:10",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "158",
+                "reason_description": "Support Screw cleaning for machine",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:27:00",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "157",
+                "reason_description": "Input Dimension check point new model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:26:48",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "156",
+                "reason_description": "Modify new model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:26:38",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "155",
+                "reason_description": "Data (mold transfer/new model)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:26:25",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "154",
+                "reason_description": "Data condition for new model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:26:15",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "153",
+                "reason_description": "1st Piece Dimension",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:26:02",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "152",
+                "reason_description": "Support Maintenace",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:25:32",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "151",
+                "reason_description": "Support report SMT",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:25:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "150",
+                "reason_description": "Support line (Mizu/Mounting/SMT)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:25:10",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "149",
+                "reason_description": "SMT Machine arrangement",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:25:00",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "148",
+                "reason_description": "Repair Analyze",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:24:48",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "147",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:24:31",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "146",
+                "reason_description": "Trial mold housing quartz",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:24:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "145",
+                "reason_description": "Test Mold Transfer",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:24:08",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "144",
+                "reason_description": "Support production line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:23:46",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "143",
+                "reason_description": "Prepare equipement control and purchasing order",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:23:32",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "142",
+                "reason_description": "Prepare (ECN / BOM )",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:23:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "141",
+                "reason_description": "PM production line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:23:10",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "140",
+                "reason_description": "Part sample approve mold transfer",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:22:58",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "139",
+                "reason_description": "Make Jig for machine",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:22:43",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "138",
+                "reason_description": "Issue Thai-ECN for chang route",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:22:31",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "137",
+                "reason_description": "Improvement packing",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:22:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "136",
+                "reason_description": "Check mold transfer/check part",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 15:22:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D09",
+                "section_id": null,
+                "dept_name": "ME",
+                "section_name": null
+            },
+            {
+                "reason_id": "135",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:03:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "134",
+                "reason_description": "Support TPM",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:03:19",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "133",
+                "reason_description": "Support IL",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:03:08",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "132",
+                "reason_description": "Support QC/CQA",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:58",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "131",
+                "reason_description": "Support ME",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:51",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "130",
+                "reason_description": "Follow production plan (AD) Transton",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:42",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "129",
+                "reason_description": "Follow production plan (AD) Kingston",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:38",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "128",
+                "reason_description": "Follow production plan (AD) Kastoria",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:28",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "127",
+                "reason_description": "Follow production plan (AD) Scanner",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "126",
+                "reason_description": "Follow production plan (PJT) Sub Assy",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:13",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "125",
+                "reason_description": "Follow production plan (PJT) Spare parts",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:02:07",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "124",
+                "reason_description": "Follow production plan (PJT) Final",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:58",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "123",
+                "reason_description": "Follow production plan (MFP) PCBAs",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:51",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "122",
+                "reason_description": "Follow production plan (MFP) Operation panel",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:43",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "121",
+                "reason_description": "Follow production plan (UC Spare parts",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:36",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "120",
+                "reason_description": "Follow production plan (UC)DDPT",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "119",
+                "reason_description": "Follow production plan (UC)Roland",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:17",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "118",
+                "reason_description": "Follow production plan (UC)KSU",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:01:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "117",
+                "reason_description": "PM reflow production line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 12:01:08",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "116",
+                "reason_description": "Follow production plan (UC)KTU",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:00:58",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "115",
+                "reason_description": "Follow production plan (UC)TEL",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:00:45",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "114",
+                "reason_description": "Issue P/R",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 12:00:27",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "113",
+                "reason_description": "ติด Sheet  part",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:00:22",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "112",
+                "reason_description": "Prepare New Model",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:00:13",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "111",
+                "reason_description": "Design stancil TEL improvement",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 12:00:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "110",
+                "reason_description": "M/C. Maintenance / Repair",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 12:00:05",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "109",
+                "reason_description": "Mold Maintenance",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "108",
+                "reason_description": "Analyze model change stop",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:59:49",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "107",
+                "reason_description": "Trial New Mold/Mold Repair",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:46",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "106",
+                "reason_description": "Improvement",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:40",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "105",
+                "reason_description": "Prepare box/ 2rd FL.",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:31",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "104",
+                "reason_description": "1st piece dimension",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "103",
+                "reason_description": "Monthly report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:59:17",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "102",
+                "reason_description": "Mizu",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:59:12",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "101",
+                "reason_description": "Trial mold",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:58:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "100",
+                "reason_description": "Summary report defect",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:58:49",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "99",
+                "reason_description": "Develop program",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:58:39",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "98",
+                "reason_description": "Support inscpection line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:58:28",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "97",
+                "reason_description": "Inspection part",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:58:17",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "96",
+                "reason_description": "Shipping plan",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:57:40",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "95",
+                "reason_description": "Review ECN",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:56:37",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "94",
+                "reason_description": "Packing IPO",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:56:27",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "93",
+                "reason_description": "Clear part and recheck material",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:56:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "92",
+                "reason_description": "Prepare parts for Sub Assy",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:56:20",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "91",
+                "reason_description": "Support  plan",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:56:14",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "90",
+                "reason_description": "PAD 1-5   Visual inspection",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:56:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "89",
+                "reason_description": "Check PKG and daily plan",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:56:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "88",
+                "reason_description": "M/C 1-12   Visual inspection",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:56:02",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "87",
+                "reason_description": "Check part shortage",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:55:56",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "86",
+                "reason_description": "Adjust (DPS Final / DPS-PKG)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:55:45",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "85",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:39",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "84",
+                "reason_description": "Cross section / Temp. test",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:35",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "83",
+                "reason_description": "Support CQA",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "82",
+                "reason_description": "Supplier process audit",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:21",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "81",
+                "reason_description": "New model preparation",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:14",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "80",
+                "reason_description": "Inspection JATE",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:10",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "79",
+                "reason_description": "Record Certificate",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:55:01",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "78",
+                "reason_description": "Support production line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:54:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D12",
+                "section_id": null,
+                "dept_name": "Production",
+                "section_name": null
+            },
+            {
+                "reason_id": "77",
+                "reason_description": "Support Production Line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:54:57",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "76",
+                "reason_description": "Support indirect material",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:54:28",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D15",
+                "section_id": null,
+                "dept_name": "Total Productive Management",
+                "section_name": null
+            },
+            {
+                "reason_id": "75",
+                "reason_description": "Preventive maintenace",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:54:17",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D15",
+                "section_id": null,
+                "dept_name": "Total Productive Management",
+                "section_name": null
+            },
+            {
+                "reason_id": "74",
+                "reason_description": "Inspect New Part",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:54:15",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "73",
+                "reason_description": "Problem analysis",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:54:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "72",
+                "reason_description": "Improvement (Master jig / Touch up)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:54:05",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D15",
+                "section_id": null,
+                "dept_name": "Total Productive Management",
+                "section_name": null
+            },
+            {
+                "reason_id": "71",
+                "reason_description": "Weekly and Monthly Report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:54:02",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "70",
+                "reason_description": "Inspection part/ product",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:53:56",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D13",
+                "section_id": null,
+                "dept_name": "Quality Control",
+                "section_name": null
+            },
+            {
+                "reason_id": "69",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:53:46",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "68",
+                "reason_description": "Tooling calibration",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:53:08",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "67",
+                "reason_description": "Mizuzumashi",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "66",
+                "reason_description": "Touch up",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:53",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "65",
+                "reason_description": "Wave machine control",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:40",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "64",
+                "reason_description": "Manual mount",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:36",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "63",
+                "reason_description": "Auto insert machine",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:27",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "62",
+                "reason_description": "Repair & X-ray",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:23",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "61",
+                "reason_description": "Visual inspection",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:15",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "60",
+                "reason_description": "Machine Setting & Part spiciling",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:52:10",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "59",
+                "reason_description": "Support data stock",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:52:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "58",
+                "reason_description": "Support data inventory",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:51:55",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "57",
+                "reason_description": "SMT Machine control",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:54",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "56",
+                "reason_description": "Model change",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:48",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "55",
+                "reason_description": "Summary monthly result",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:51:40",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "54",
+                "reason_description": "2D Label print",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:38",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "53",
+                "reason_description": "2D Laser",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:29",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "52",
+                "reason_description": "Review media training",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:51:23",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "51",
+                "reason_description": "IC Rom",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:19",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "50",
+                "reason_description": "Inkjet",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:14",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "49",
+                "reason_description": "Part preparation",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:51:03",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D10",
+                "section_id": null,
+                "dept_name": "Module",
+                "section_name": null
+            },
+            {
+                "reason_id": "48",
+                "reason_description": "Data receiving",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:50:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "47",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:50:42",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "45",
+                "reason_description": "Summary budget, delivery req.",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:50:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "44",
+                "reason_description": "Submit license import shipment",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:49:45",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "43",
+                "reason_description": "Quotation Ex-rate",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:49:14",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "42",
+                "reason_description": "Prepare AVL list",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:49:01",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "41",
+                "reason_description": "Monthly devilery",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:48:51",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "40",
+                "reason_description": "Max reflection",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:48:37",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "39",
+                "reason_description": "Follow up delivery",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:48:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "38",
+                "reason_description": "Delivery Req./Re Phase ECN",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:48:06",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "37",
+                "reason_description": "Cut stock report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:47:51",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "36",
+                "reason_description": "Check 2nd delivery reply",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:47:25",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D03",
+                "section_id": null,
+                "dept_name": "Purchasing",
+                "section_name": null
+            },
+            {
+                "reason_id": "34",
+                "reason_description": "Test load lift (KONE)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:46:38",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "33",
+                "reason_description": "Record driver expense",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:46:26",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "32",
+                "reason_description": "Prepare safety sign for elavator",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:46:14",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "31",
+                "reason_description": "Summary monthly expense",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:45:57",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "30",
+                "reason_description": "Install UPS FM+CCTV data for the past 30 days",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:45:23",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "29",
+                "reason_description": "Close monthly POS system",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:45:06",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "28",
+                "reason_description": "Change filter Air AHU",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:44:51",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "27",
+                "reason_description": "Change sling lift",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:44:35",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D06",
+                "section_id": null,
+                "dept_name": "General Affairs",
+                "section_name": null
+            },
+            {
+                "reason_id": "26",
+                "reason_description": "Others as per supervised level assignment",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:44:00",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "25",
+                "reason_description": "Packing , Pack FG for prepare shipment",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:43:50",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "24",
+                "reason_description": "Summary training report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:43:40",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D07",
+                "section_id": null,
+                "dept_name": "Human Resources",
+                "section_name": null
+            },
+            {
+                "reason_id": "23",
+                "reason_description": "Ropping MFP, Wrapping all project and move to shipping area",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:43:36",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "22",
+                "reason_description": "Monthly report (OT,Manpower,Expense)",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:43:25",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D07",
+                "section_id": null,
+                "dept_name": "Human Resources",
+                "section_name": null
+            },
+            {
+                "reason_id": "21",
+                "reason_description": "Prepare and Packing export parts shipment",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:43:23",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "20",
+                "reason_description": "Check attendance and calculate OT",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:43:13",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D07",
+                "section_id": null,
+                "dept_name": "Human Resources",
+                "section_name": null
+            },
+            {
+                "reason_id": "19",
+                "reason_description": "Supply parts to location",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:43:08",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "18",
+                "reason_description": "Check adjustment data for payroll",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:43:01",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D07",
+                "section_id": null,
+                "dept_name": "Human Resources",
+                "section_name": null
+            },
+            {
+                "reason_id": "17",
+                "reason_description": "Issue part , Stock-in part",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:42:59",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "16",
+                "reason_description": "Cleaning boxes for support production line",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:42:48",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "15",
+                "reason_description": "Change boxes material for support next process",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:42:36",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "14",
+                "reason_description": "Mizusumashi support parts to next process",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:42:03",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "13",
+                "reason_description": "Receive material",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 11:41:50",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D11",
+                "section_id": null,
+                "dept_name": "Production Planning",
+                "section_name": null
+            },
+            {
+                "reason_id": "12",
+                "reason_description": "Prepare sale report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:40:45",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D02",
+                "section_id": null,
+                "dept_name": "Finance & Accounting",
+                "section_name": null
+            },
+            {
+                "reason_id": "11",
+                "reason_description": "Prepare data A/P material",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:40:33",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D02",
+                "section_id": null,
+                "dept_name": "Finance & Accounting",
+                "section_name": null
+            },
+            {
+                "reason_id": "10",
+                "reason_description": "Prepare bank report",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:40:15",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D02",
+                "section_id": null,
+                "dept_name": "Finance & Accounting",
+                "section_name": null
+            },
+            {
+                "reason_id": "9",
+                "reason_description": "AP domestic other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2211001",
+                "create_date": "2025/07/14 11:39:53",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D02",
+                "section_id": null,
+                "dept_name": "Finance & Accounting",
+                "section_name": null
+            },
+            {
+                "reason_id": "8",
+                "reason_description": "Other",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:34",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "7",
+                "reason_description": "Summary sale report BOI",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:29",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "6",
+                "reason_description": "Run procurement plan",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:22",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "5",
+                "reason_description": "Run MRP night shift",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:16",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "4",
+                "reason_description": "RFQ material manuel",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:09",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "3",
+                "reason_description": "Repair computer and update window/PC",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:44:00",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "2",
+                "reason_description": "Check spare part SI",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:43:54",
+                "update_by": "",
+                "update_date": "",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            },
+            {
+                "reason_id": "1",
+                "reason_description": "Check IFS system",
+                "group_id": null,
+                "group_name": null,
+                "status": "Y",
+                "status_text": "Active",
+                "create_by": "2404002",
+                "create_date": "2025/07/14 08:43:31",
+                "update_by": "2404002",
+                "update_date": "2025/07/14 08:43:39",
+                "dept_id": "D01",
+                "section_id": null,
+                "dept_name": "System Integration",
+                "section_name": null
+            }
+        ];
+
+                table.clear().draw();
+
+                LOAD_DATA_RASON.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.reason_id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.reason_id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var rae_p = item.reason_id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_rs(\'' + rae_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deleters(\'' + rae_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.dept_name,
+                        //item.section_name,
+                        item.reason_description,
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 3).node(); // 4 คือ index ของคอลัมน์ Status
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+                });
+
+                $('#HmyLoader').hide();
+    }
+
+    // ---------- load data table ---------- //
+
+    // ---------- save new data ---------- //
+
+    function save_rs_new() {
+
+
+
+    }
+
+    // ---------- save new data ---------- //
+
+    // ---------- delete data ---------- //
+    function deleters(id) {
+
+      
+    }
+
+    // ---------- delete data ---------- //
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+
+    function delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function set_edit_rs(id) {
+        for (const item of LOAD_DATA_RASON) {
+            if (id == item.reason_id) {
+                $('#dll_dprs').val(item.dept_id || ' ').trigger('change');
+                await delay(100);
+
+                //$('#dll_srs').val(item.section_id || ' ').trigger('change');
+                //await delay(100);
+
+                //$('#dll_grs').val(item.group_id || ' ').trigger('change');
+                //await delay(100);
+
+                $('#ddl_strs').val(item.status || ' ').trigger('change');
+                await delay(100);
+
+                $('#input_rsrs').val(item.reason_description);
+
+                edit_no = item.reason_id;
+
+                $('#switch_btn_rs').show();
+                $('#btn_add_rs').hide();
+                $('#btn_edit_rs').show();
+
+                break; // ออกจาก loop ทันทีเมื่อเจอ item ที่ตรงกับ id
+            }
+        }
+
+        $('#oh_add_rs').addClass('collapse');
+        $('#box_add_rs').css('display', 'block');
+        ScrollHelper.toElement('div_add_rs');
+    }
+
+
+    function switch_button_rs() {
+
+        $('#switch_btn_rs').hide();
+        $('#btn_add_rs').show();
+        $('#btn_edit_rs').hide();
+
+        edit_no = '';
+
+        clear_input_rs();
+
+        ScrollHelper.toElement('div_list_rs');
+
+    }
+
+    // ---------- set edit data ---------- //
+
+    // ---------- edit data ---------- //
+
+    function edit_rs_new() {
+
+      
+    }
+
+    // ---------- edit data ---------- //
+
+
+</script>
+
+
+

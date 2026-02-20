@@ -1,0 +1,6 @@
+﻿@font-face {
+    font-family: 'Distant Galaxy';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Distant Galaxy'), url('~/fonts/galaxy_font.woff') format('woff');
+}

@@ -1,0 +1,1717 @@
+﻿
+@{
+    ViewBag.Title = "vMachine";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Machine</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .project-row td {
+            background-color: lightgray;
+            font-weight: bold;
+        }
+
+        .process-row td {
+            background-color: lightblue;
+            font-style: italic;
+        }
+
+
+        /* สีพื้นหลังของแถวโปรเจกต์ */
+        .project-row {
+            background-color: #f5f5f5;
+        }
+
+        /* สีพื้นหลังของแถวโปรเซส */
+        .process-row {
+            background-color: #ebebeb;
+        }
+
+        /* ปุ่มแก้ไขและลบ */
+        .table .btn {
+            margin-right: 5px;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Machine (เครื่องจักร)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Machine (เพิ่มเครื่องจักร)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_ProdLine" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_Mac_equipment" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            @*<div class="col-sm-4">
+                                                    <label class="control-label">Machine No (หมายเลขเครื่องจักร)</label>
+                                                    <input type="text" id="input_Mac_name" class="form-control">
+                                                </div>*@
+
+
+
+                                        </div>
+
+
+                                        <div class="row" style="margin-bottom: 20px;">
+                                            <div class="col-sm-12">
+                                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                    <label for="select2-single-input-sm" class="control-label"> Machine (เครื่องจักร) <span style="color: red;">*</span> </label>
+
+                                                    <button id="btn_add_Mac" onclick="addr_Mac()" type="button" class="btn green pull-right fa fa-plus"></button>
+                                                </div>
+                                                <div id="Mac_box" class="custom-select" style="padding: 5px;border: solid 1px #c2cad8; max-width: 100%; height: auto; display: flex; flex-direction: column;">
+
+
+                                                    <div id="div_add_Mac" class="row" style="width: 100%; display: flex; margin-bottom: 10px; margin-top: 10px;">
+
+
+                                                        <div class="col-sm-2" style="min-width: 15%;">
+                                                            <input type="text" id="input_Mac_No_new" class="form-control" placeholder="หมายเลขเครื่อง">
+                                                        </div>
+
+                                                        <div class="col-sm-3" style="min-width: 30%;">
+                                                            <input type="text" id="input_Mac_Serial_new" class="form-control" placeholder="หมายเลขผลิตภัณฑ์">
+                                                        </div>
+
+                                                        <div class="col-sm-2" style="min-width: 25%;">
+                                                            <input type="text" id="input_Mac_Maker_new" class="form-control" placeholder="ผู้ผลิต">
+                                                        </div>
+
+                                                        <div class="col-sm-3" style="min-width: 20%;">
+                                                            <select id="select_Mac_Status_new" class=" form-control input-sm select2-multiple">
+                                                                <option value="Y">Active</option>
+                                                                <option value="N">Inactive</option>
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                                                            <span id="input_confirm_Mac_new" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px;"></span>
+                                                            <span id="input_cancel_Mac_new" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px;"></span>
+                                                            <span id="input_edit_Mac_new" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: none;"></span>
+                                                        </div>
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                    <select id="select_add_Mac_status" class=" form-control input-sm select2-multiple">
+                                                        <option value="Y">Active</option>
+                                                        <option value="N">Inactive</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>*@
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_Mac" onclick="save_Mac_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Machine List (รายการเครื่องจักร)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="Mac_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project Name </th>
+                        @*<th> Production Line </th>*@
+                        <th> Equipment Name </th>
+                    </tr>
+                </thead>
+                <tbody id="Mac_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    @*<div id="edit_Mac" class="modal fade" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                        <h4 class="modal-title">Edit Machine (แก้ไขเครื่องจักร)</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p>
+                                        <label class="control-label">Machine No ID (รหัสเครื่องจักร)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_id_edit" class="form-control" disabled>
+                                    </p>
+                                    <p>
+                                        <label class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_Project_edit" class="form-control" disabled>
+                                    </p>
+                                    <p>
+                                        <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <select id="select_add_Mac_status_edit" class=" form-control input-sm select2-multiple">
+                                            <option value="Y">Active</option>
+                                            <option value="N">Inactive</option>
+                                        </select>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>
+                                        <label class="control-label">Machine No (หมายเลขเครื่องจักร)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_name_edit" class="form-control">
+                                    </p>
+                                    <p>
+                                        <label class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <input type="text" id="input_Mac_Equipment_edit" class="form-control" disabled>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                        <button onclick="save_edit_Mac()" type="button" class="btn green">บันทึก</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+    <div id="edit_mac" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Machine (แก้ไขเครื่องจักร)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Machine No (หมายเลขเครื่อง) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_no_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Serial No (ชื่หมายเลขผลิตภัณฑ์) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_serial_no_edit" class="form-control">
+                                </p>
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Maker (ผู้ผลิต) <span style="color: red;">*</span> </label>
+                                    <input type="text" id="input_mac_maker_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span> </label>
+                                    <select id="select_mac_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต) <span style="color: red;">*</span> </label>
+                                    <select id="select_add_Mac_ProdLine_edit" class=" form-control input-sm select2-multiple"></select>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_mac()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var projects_ddl_Mac;
+    var DDL_ProdL_M;
+    var DDL_Equip_M;
+    var CMACName;
+    var MAC_ID;
+
+    var TRMCproject_id = '@Html.Raw(ViewBag.project_id)';
+    var TRMCprod_line_id = '@Html.Raw(ViewBag.prod_line_id)';
+    var TRMCequipment_id = '@Html.Raw(ViewBag.equipment_id)';
+
+    var TRMC_ID = '';
+
+</script>
+
+@section scripts {
+
+<script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+            getDDL_Project();
+            //load_data_table_Mac();
+
+        });
+
+//----------------------------- get list drop down project -------------------------//
+
+        function getDDL_Project() {
+
+            projects_ddl_Mac = [
+                           {
+                               "project_id": "2",
+                               "project_name": "MFP",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:06",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "4",
+                               "project_name": "KINGSTON",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "11/09/2024 17:29:31",
+                               "update_by": "",
+                               "update_date": ""
+                           },
+                           {
+                               "project_id": "6",
+                               "project_name": "ttt",
+                               "status": "Y",
+                               "create_by": "2404002",
+                               "create_date": "12/12/2024 17:20:03",
+                               "update_by": "",
+                               "update_date": ""
+                           }
+                       ];
+                       console.log("projects_ddl_listO", projects_ddl_Mac);
+
+                       $('#select_add_Mac_project').empty();
+                       $('#select_add_Mac_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+            $.each(projects_ddl_Mac, function (index, projects_ddl_Mac) {
+                           $('#select_add_Mac_project').append($('<option></option>').attr('value', projects_ddl_Mac.project_id).text(projects_ddl_Mac.project_name));
+                       });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_Mac_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                       load_data_table_Mac();
+                       $('#myLoader').hide();
+        }
+
+//----------------------------- get list drop down project -------------------------//
+//----------- load chine data ddl -----------//
+
+//-- PJ --//
+async function populateProjects() {
+    projects_ddl_Mac = [
+            {
+                "project_id": "2",
+                "project_name": "MFP",
+                "status": "Y",
+                "create_by": "2404002",
+                "create_date": "11/09/2024 17:29:06",
+                "update_by": "",
+                "update_date": ""
+            },
+            {
+                "project_id": "4",
+                "project_name": "KINGSTON",
+                "status": "Y",
+                "create_by": "2404002",
+                "create_date": "11/09/2024 17:29:31",
+                "update_by": "",
+                "update_date": ""
+            },
+            {
+                "project_id": "6",
+                "project_name": "ttt",
+                "status": "Y",
+                "create_by": "2404002",
+                "create_date": "12/12/2024 17:20:03",
+                "update_by": "",
+                "update_date": ""
+            }
+        ];
+        console.log("projects_ddl_listO", projects_ddl_Mac);
+
+        $('#select_add_Mac_project').empty();
+        $('#select_add_Mac_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        $.each(projects_ddl_Mac, function (index, projects_ddl_Mac) {
+            $('#select_add_Mac_project').append($('<option></option>').attr('value', projects_ddl_Mac.project_id).text(projects_ddl_Mac.project_name));
+        });
+
+        if (TRMCproject_id) {
+            $('#select_add_Mac_project').val(TRMCproject_id).trigger('change');
+        }
+}
+
+
+//------------------------------------------------//
+
+//-- event --//
+
+    $('#select_add_Mac_project').change(function () {
+
+        TRMC_ID = $('#select_add_Mac_project').val();
+        load_data_table_Mac();
+
+    });
+
+
+
+//------------//
+
+//---------------------------------------------- relate ddl product to process start --------------------------------------------------//
+
+    $('#select_add_Mac_project').change(async function ()
+        {
+            console.log("project id changed.");
+
+            $('#select_add_Mac_ProdLine').empty();
+            $('#select_add_Mac_equipment').empty();
+
+            var Project_Mac = $('#select_add_Mac_project').val();
+            console.log("Project_Mac", Project_Mac)
+
+        if (TRMCprod_line_id == '') {
+
+            DDL_ProdL_M = [
+                {
+                    "prod_line_id": "12",
+                    "prod_line_name": "TEST LINE",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "13",
+                    "prod_line_name": "TEST LINE 2",
+                    "project_id": "2",
+                    "status": "Y"
+                }
+
+            ];
+            console.log("DDL_ProdL_M", DDL_ProdL_M);
+
+            $('#select_add_Mac_ProdLine').empty();
+            $('#select_add_Mac_ProdLine').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+            //$('#select_add_Mac_ProdLine_edit').empty();
+            //$('#select_add_Mac_ProdLine_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+            $.each(DDL_ProdL_M, function (index, e) {
+                //$('#select_add_Mac_ProdLine_edit').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                $('#select_add_Mac_ProdLine').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+            });
+            $('#myLoader').hide();
+
+        } else {
+
+            DDL_ProdL_M = [
+                {
+                    "prod_line_id": "12",
+                    "prod_line_name": "TEST LINE",
+                    "project_id": "2",
+                    "status": "Y"
+                },
+                {
+                    "prod_line_id": "13",
+                    "prod_line_name": "TEST LINE 2",
+                    "project_id": "2",
+                    "status": "Y"
+                }
+
+            ];
+
+            $('#select_add_Mac_ProdLine').empty();
+            $('#select_add_Mac_ProdLine').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+
+            $.each(DDL_ProdL_M, function (index, e) {
+                $('#select_add_Mac_ProdLine').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+            });
+
+            $('#select_add_Mac_ProdLine').val(TRMCprod_line_id).trigger('change');
+
+        }
+
+            });
+
+//---------------------------------------------- relate ddl product to process end  --------------------------------------------------//
+//---------------------------------------------- relate ddl product to process start --------------------------------------------------//
+
+    $('#select_add_Mac_project').change(async function ()
+        {
+
+        DDL_Equip_M = [
+                            {
+                                "equipment_id": "1",
+                                "equipment_name": "TEST EQUIPMENTS",
+                                "status": "Y",
+                                "prod_line_id": null
+                            },
+                            {
+                                "equipment_id": "2",
+                                "equipment_name": "In-Circuit Tester Model : Focus-2000",
+                                "status": "Y",
+                                "prod_line_id": null
+                            }
+                        ];
+                        console.log("DDL_Equip_M", DDL_Equip_M);
+
+                        $('#select_add_Mac_equipment').empty();
+                        $('#select_add_Mac_equipment').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(model.DDLEquip_Macs, function (index, e) {
+                            $('#select_add_Mac_equipment').append($('<option></option>').attr('value', e.equipment_id).text(e.equipment_name));
+                        });
+                        $('#myLoader').hide();
+
+            });
+
+//---------------------------------------------- relate ddl product to process end  --------------------------------------------------//
+//-------------------- add new row option --------------------//
+
+    var count_mac = 0;
+
+    function addr_Mac() {
+
+        if (count_mac == 0) {
+
+            $('#div_add_Mac').show();
+            count_mac = 1;
+
+        } else {
+
+            $('#div_add_Mac').hide();
+            $('#input_Mac_Serial_new').val('');
+            $('#input_Mac_Maker_new').val('');
+            count_mac = 0;
+
+        }
+
+    }
+//----------------------------------------------------------------//
+//------------------------------------------ add new option --------------------------------------------//
+
+    var Mac_List = [];
+    var Mac;
+        var Check_Serials;
+        var Check_Mac;
+    function addnew_Mac() {
+
+
+    }
+
+//--------------------------------------------------------------------------------------------------------//
+//------------------------------------  delete_add_option_listD  -----------------------------------//
+
+    function delete_add_Mac(id) {
+
+      
+    }
+
+//--------------------------------------------------------------------------------------------------//
+//------------------------------------------ edit_add_option_listD --------------------------------------------//
+
+    function edit_add_Mac(id) {
+      
+    }
+
+
+
+
+//----------------------------------------------------------------------------------------------------------//
+//------------------------  confirmE_addnew_option_listD  -----------------------//
+
+        var ECheck_Serials;
+        var ECheck_Mac
+    function confirmE_addnew_Mac(id) {
+
+        
+  
+    }
+
+//-----------------------------------------------------------------------------------//
+//--------- cancelE_addr_option_listD ----------//
+
+    function cancelE_addr_Mac() {
+
+    }
+
+//-------------------------------------------//
+
+
+
+//---------------------------------------------- save process master start --------------------------------------------------//
+
+        var MACName;
+        var CMAC_Serials;
+        var Chack_Serial = true;
+
+function save_Mac_new() {
+
+  
+
+}
+//---------------------------------------------- save process master end --------------------------------------------------//
+
+    //----------------------------- get list drop down project -------------------------//
+
+    var DDLProdLine_Macs = [];
+
+        function getDDL_PL(project_id) {
+
+            DDLProdLine_Macs = [];
+                       console.log("DDLProdLine_Macs", DDLProdLine_Macs);
+
+                       $('#select_add_Mac_ProdLine_edit').empty();
+                       $('#select_add_Mac_ProdLine_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(DDLProdLine_Macs, function (index, e) {
+                           $('#select_add_Mac_ProdLine_edit').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                       });
+                       //load_data_table_Mac();
+                       $('#myLoader').hide();
+
+
+        }
+
+//----------------------------- get list drop down project -------------------------//
+
+
+
+//----- edit mac -----//
+
+
+
+    var Eequipment_id = '';
+    var Emachine_id = '';
+        var EprodLineId = '';
+    function openModal_edit_Mac(project_id,prod_line_id,equipment_id, machine_id, machine_no, maker, serial_no, status) {
+            console.log(status);
+
+        getDDL_PL(project_id);
+        
+
+        $('#edit_mac').modal('show');
+        
+        Eequipment_id = equipment_id;
+            Emachine_id = machine_id;
+            //EprodLineId = prodLineId;
+        $('#input_mac_no_edit').val(machine_no);
+        $('#input_mac_serial_no_edit').val(serial_no);
+        $('#input_mac_maker_edit').val(maker);
+        $('#select_mac_status_edit').val(status).trigger('change');
+
+        setTimeout(function () {
+            $('#select_add_Mac_ProdLine_edit').val(prod_line_id).trigger('change');
+        }, 500); 
+        
+    }
+
+//--------------------//
+//----- save edit mac -----//
+
+var EECheck_Serials;
+var EECheck_Mac;
+
+function save_edit_mac() {
+   
+}
+
+
+//--------------------------//
+//----- delete mac -----//
+
+         function deleteMac(equipment_id, machine_id, machine_no, maker, serial_no, status) {
+
+
+         
+
+        }
+
+
+//----------------------//
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+
+function formatMacDetails(equipmentId) {
+    console.log(equipmentId);
+    var macs = LoadMacMs.filter(mac => mac.equipment_id === equipmentId);
+    console.log(macs);
+
+    var details = '<table class="table table-bordered">';
+    details += '<thead><tr><th style="background-color: #a6dd99;">Machine No</th><th style="background-color: #a6dd99;">Production Line</th><th style="background-color: #a6dd99;">Serial No</th><th style="background-color: #a6dd99;">Maker</th><th style="background-color: #a6dd99;">Status</th><th style="background-color: #a6dd99;">Setting</th></tr></thead>';
+    details += '<tbody>';
+
+    macs.forEach(mac => {
+        details += '<tr>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.machine_no + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.prod_line_name + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.serial_no + '</td>';
+        details += '<td style=" background-color: #e0dcff; ">' + mac.maker + '</td>';
+        details += `<td style="background-color: ${mac.status === 'Y' ? '#d4edda' : '#f8d7da'};">${mac.status_text}</td>`;
+
+        var editButton = '<img src="assets/pages/img/pencil.png" onclick="openModal_edit_Mac(\''
+            + mac.project_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.prod_line_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.equipment_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.maker.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.serial_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.status.replace(/'/g, "\\'")
+            + '\')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+
+        var deleteButton = '<img src="assets/pages/img/bin.png" onclick="deleteMac(\''
+            + mac.equipment_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_id.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.machine_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.maker.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.serial_no.replace(/'/g, "\\'")
+            + '\', \''
+            + mac.status.replace(/'/g, "\\'")
+            + '\')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+        var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+        details += '<td style=" background-color: #e0dcff; ">' + buttons + '</td>';
+        details += '</tr>';
+    });
+
+    details += '</tbody></table>';
+    return details;
+}
+
+function toggleMacDetails(rowIndex, equipmentId) {
+    var table = $('#Mac_list_table').DataTable();
+    var row = table.row(rowIndex);
+    if (row.child.isShown()) {
+        row.child.hide();
+    } else {
+        row.child(formatMacDetails(equipmentId)).show();
+    }
+}
+
+var load_EquipmentMCMs;
+var LoadMacMs;
+function load_data_table_Mac() {
+    $('#Mac_list_table').DataTable().destroy();
+    var table = $('#Mac_list_table').DataTable({
+        paging: true
+    });
+
+    load_EquipmentMCMs = [
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "1",
+            "equipment_name": "TEST EQUIPMENTS",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2404002",
+            "create_date": "11/09/2024",
+            "update_by": "2404002",
+            "update_date": "11/09/2024"
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "2",
+            "equipment_name": "In-Circuit Tester Model : Focus-2000",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "3",
+            "equipment_name": "COOK-D  MAIN FWFCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "23/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "4",
+            "equipment_name": "MD-X2020",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "23/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "5",
+            "equipment_name": "PWB dividing Machine Engraver (Dividing router) EGX-350/DE-3",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "6",
+            "equipment_name": "Cheetah-G3.0 OPU IO FCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "7",
+            "equipment_name": "Soldering Tester (HAKKO FG-101)",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "8",
+            "equipment_name": "Cheetah-G3 OPU System FCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "9",
+            "equipment_name": "Cheetah-G2.5 OPU PCBA FWFCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "10",
+            "equipment_name": "Soldering Tester (HAKKO FG-101), Digital Torque Meter (HP-10)",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "11",
+            "equipment_name": "CATHERINE MAIN FWFCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "12",
+            "equipment_name": "test",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2404002",
+            "create_date": "27/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "13",
+            "equipment_name": "Air Ionizer : FE-510",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "14",
+            "equipment_name": "BICU FWFCT",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "15",
+            "equipment_name": "BICU FCT2",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "09/10/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "2",
+            "project_name": "MFP",
+            "equipment_id": "16",
+            "equipment_name": "TSC TTP-247 / TSC TTP-345",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "6",
+            "project_name": "ttt",
+            "equipment_id": "18",
+            "equipment_name": "t11",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2404002",
+            "create_date": "12/12/2024",
+            "update_by": "",
+            "update_date": ""
+        },
+        {
+            "project_id": "6",
+            "project_name": "ttt",
+            "equipment_id": "19",
+            "equipment_name": "t22",
+            "status": "Y",
+            "status_text": "Active",
+            "create_by": "2404002",
+            "create_date": "12/12/2024",
+            "update_by": "",
+            "update_date": ""
+        }
+    ];
+    LoadMacMs = [
+        {
+            "machine_id": "1",
+            "machine_no": "1",
+            "equipment_id": "1",
+            "prod_line_id": "12",
+            "serial_no": "1",
+            "maker": "1",
+            "status": "Y",
+            "create_by": "2404002",
+            "create_date": "11/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "TEST LINE",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "2",
+            "machine_no": "2",
+            "equipment_id": "1",
+            "prod_line_id": "13",
+            "serial_no": "2",
+            "maker": "2",
+            "status": "Y",
+            "create_by": "2404002",
+            "create_date": "11/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "TEST LINE 2",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "3",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "17",
+            "serial_no": "A001",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "4",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "18",
+            "serial_no": "A002",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "5",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "19",
+            "serial_no": "A003",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP7",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "6",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "20",
+            "serial_no": "A004",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "7",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "21",
+            "serial_no": "A005",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "18/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP9",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "9",
+            "machine_no": "1",
+            "equipment_id": "4",
+            "prod_line_id": "22",
+            "serial_no": "Z001",
+            "maker": "Keyence",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "23/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "Laser Mark",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "10",
+            "machine_no": "1",
+            "equipment_id": "5",
+            "prod_line_id": "24",
+            "serial_no": "RIC-M-0418",
+            "maker": "ROLAND",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "11",
+            "machine_no": "1",
+            "equipment_id": "2",
+            "prod_line_id": "24",
+            "serial_no": "12323062M2",
+            "maker": "Kyoritsu",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "12",
+            "machine_no": "1",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC21",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "13",
+            "machine_no": "2",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC22",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "14",
+            "machine_no": "3",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC23",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "15",
+            "machine_no": "4",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC24",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "16",
+            "machine_no": "5",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC25",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "17",
+            "machine_no": "6",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC26",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "18",
+            "machine_no": "7",
+            "equipment_id": "8",
+            "prod_line_id": "24",
+            "serial_no": "D0DY5100JC27",
+            "maker": "Ricoh",
+            "status": "Y",
+            "create_by": "1810003",
+            "create_date": "24/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "19",
+            "machine_no": "2",
+            "equipment_id": "5",
+            "prod_line_id": "24",
+            "serial_no": "RIC-M-0425",
+            "maker": "ROLAND",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "25/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "PCBA-SYSTEM",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "20",
+            "machine_no": "1",
+            "equipment_id": "3",
+            "prod_line_id": "17",
+            "serial_no": "D3KK5150JC21",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "21",
+            "machine_no": "2",
+            "equipment_id": "3",
+            "prod_line_id": "17",
+            "serial_no": "D3KK5150JC22",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "22",
+            "machine_no": "3",
+            "equipment_id": "3",
+            "prod_line_id": "17",
+            "serial_no": "D3KK5150JC23",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "23",
+            "machine_no": "1",
+            "equipment_id": "11",
+            "prod_line_id": "18",
+            "serial_no": "D3K35150JC21",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "24",
+            "machine_no": "2",
+            "equipment_id": "11",
+            "prod_line_id": "18",
+            "serial_no": "D3K35150JC22",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "25",
+            "machine_no": "3",
+            "equipment_id": "11",
+            "prod_line_id": "18",
+            "serial_no": "D3K35150JC23",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "27/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "29",
+            "machine_no": "1",
+            "equipment_id": "13",
+            "prod_line_id": "17",
+            "serial_no": "08510018000246",
+            "maker": "HAKKO",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "30",
+            "machine_no": "1",
+            "equipment_id": "13",
+            "prod_line_id": "18",
+            "serial_no": "08510018000355",
+            "maker": "HAKKO",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "31",
+            "machine_no": "1",
+            "equipment_id": "14",
+            "prod_line_id": "19",
+            "serial_no": "D0E15054JC21",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP7",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "32",
+            "machine_no": "2",
+            "equipment_id": "14",
+            "prod_line_id": "19",
+            "serial_no": "D0E15054JC22",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP7",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "33",
+            "machine_no": "1",
+            "equipment_id": "13",
+            "prod_line_id": "19",
+            "serial_no": "08510021000196",
+            "maker": "HAKKO",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP7",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "34",
+            "machine_no": "1",
+            "equipment_id": "13",
+            "prod_line_id": "20",
+            "serial_no": "08510021000194",
+            "maker": "HAKKO",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "30/09/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "35",
+            "machine_no": "1",
+            "equipment_id": "13",
+            "prod_line_id": "14",
+            "serial_no": "08510018000214",
+            "maker": "HAKKO",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "01/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP1",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "36",
+            "machine_no": "1",
+            "equipment_id": "14",
+            "prod_line_id": "20",
+            "serial_no": "D0E15054JC24",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "01/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "37",
+            "machine_no": "2",
+            "equipment_id": "14",
+            "prod_line_id": "20",
+            "serial_no": "D0E15054JC25",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "09/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "38",
+            "machine_no": "1",
+            "equipment_id": "15",
+            "prod_line_id": "20",
+            "serial_no": "D0E15054JC34",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "09/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "39",
+            "machine_no": "2",
+            "equipment_id": "15",
+            "prod_line_id": "20",
+            "serial_no": "D0E15054JC35",
+            "maker": "RICOH",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "09/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "40",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "14",
+            "serial_no": "EQM-OT-2015-00085-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP1",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "41",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "15",
+            "serial_no": "EQM-RI-2022-00089-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP3",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "42",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "16",
+            "serial_no": "EQM-PE-2022-00006-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP4",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "43",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "17",
+            "serial_no": "EQM-OT-2014-00058-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP5",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "44",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "18",
+            "serial_no": "EQM-RI-2022-00090-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP6",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "45",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "19",
+            "serial_no": "EQM-PE-2015-00011-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP7",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "46",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "20",
+            "serial_no": "EQM-PE-2022-00005-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP8",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "47",
+            "machine_no": "1",
+            "equipment_id": "16",
+            "prod_line_id": "21",
+            "serial_no": "EQM-PE-2015-00024-0000",
+            "maker": "TCS",
+            "status": "Y",
+            "create_by": "2207006",
+            "create_date": "24/10/2024",
+            "status_text": "Active",
+            "prod_line_name": "MFP9",
+            "project_id": "2"
+        },
+        {
+            "machine_id": "48",
+            "machine_no": "3",
+            "equipment_id": "1",
+            "prod_line_id": "12",
+            "serial_no": "qwe123123",
+            "maker": "qweq",
+            "status": "Y",
+            "create_by": "2404002",
+            "create_date": "11/11/2024",
+            "status_text": "Active",
+            "prod_line_name": "TEST LINE",
+            "project_id": "2"
+        }
+    ];
+    // ลบข้อมูลที่อาจมีอยู่ใน tbody ก่อนจะเริ่มใส่ข้อมูลใหม่
+    table.clear().draw();
+
+    // เพิ่มข้อมูลลงในตาราง
+    load_EquipmentMCMs.forEach(function (item, index) {
+        var editButton = '<img src="assets/pages/img/pencil.png" equipment_id="' + item.equipment_id + '" onclick="openModal_edit_equipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+        var deleteButton = '<img src="assets/pages/img/bin.png" equipment_id="' + item.equipment_id + '" onclick="deleteEquipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+        var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+        var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+        var macButton = '<span style=" color: forestgreen; " class="fa fa-plus" onclick="toggleMacDetails(' + index + ', \'' + item.equipment_id + '\')"></span>';
+
+        table.row.add([
+            '<div style="display: flex; justify-content: space-between; align-items: center;">' + macButton + (index + 1) + '</div>',
+            item.project_name,
+            item.equipment_name
+            // buttons
+        ]).draw();
+
+    });
+
+    $('#myLoader').hide();
+}
+
+
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- delete process master start --------------------------------------------------//
+   
+//---------------------------------------------- delete process master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+     
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+      
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+
+</script>
+}

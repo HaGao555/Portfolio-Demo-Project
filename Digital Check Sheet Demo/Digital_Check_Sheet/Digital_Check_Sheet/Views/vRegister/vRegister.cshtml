@@ -1,0 +1,333 @@
+﻿
+@{
+    ViewBag.Title = "vRegister";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheet | User Login </title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheet " name="description" />
+    <meta content="" name="author" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <link href="~/assets2/global/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets2/global/plugins/select2/css/select2-bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN THEME GLOBAL STYLES -->
+    <link href="~/assets2/global/css/components.min.css" rel="stylesheet" id="style_components" type="text/css" />
+    <link href="~/assets2/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+    <!-- END THEME GLOBAL STYLES -->
+    <!-- BEGIN PAGE LEVEL STYLES -->
+    <link href="~/assets2/pages/css/login-4.min.css" rel="stylesheet" type="text/css" />
+    <!-- END PAGE LEVEL STYLES -->
+    <!-- BEGIN THEME LAYOUT STYLES -->
+    <!-- END THEME LAYOUT STYLES -->
+    <link rel="shortcut icon" href="favicon.ico" />
+
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/global/plugins/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" type="text/css" />
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+    </style>
+
+</head>
+<!-- END HEAD -->
+
+<body class=" login">
+
+    <div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>
+
+
+    <!-- BEGIN LOGO -->
+    <div class="logo">
+        <h1 style="color: #7b7b7b;font-family: monospace;">Digital Check Sheet</h1>
+    </div>
+    <!-- END LOGO -->
+    <!-- BEGIN LOGIN -->
+    <div class="content">
+        <!-- BEGIN LOGIN FORM -->
+
+
+        <form action="javascript:;" class="login-form" method="post">
+
+
+            <h3 id="rg_text_header" class="form-title">ลงทะเบียน</h3>
+            <div id="rg_div_text_alert" class="alert alert-danger display-hide">
+                <button class="close" data-close="alert"></button>
+                <span id="rg_text_alert"> กรุณากรอก รหัสพนักงาน </span>
+            </div>
+            <div class="form-group">
+                <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                <label class="control-label visible-ie8 visible-ie9">ชื่อผู้ให้</label>
+                <div class="input-icon">
+                    <i class="fa fa-user"></i>
+                    <label class="control-label visible-ie8 visible-ie9" id="alertEmp"></label>
+                    <input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="รหัสพนักงาน" name="username_Register" id="username_Register" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label visible-ie8 visible-ie9">รหัสผ่าน</label>
+                <div class="input-icon">
+                    <i class="fa fa-lock"></i>
+                    <input class="form-control placeholder-no-fix" type="text" autocomplete="off" placeholder="รหัสผ่าน" name="password_Register" id="password_Register" value="1234" disabled />
+                </div>
+            </div>
+            <div class="form-actions" style="margin-bottom: 20px;">
+                <a id="Logins" style="display: none;"> เข้าสู่ระบบ </a>
+                <button type="button" id="backLogin" class="btn red btn-outline"> กลับ </button>
+                <button id="btn_Register" onclick="register_new()" type="submit" class="btn green pull-right"> ลงทะเบียน </button>
+            </div>
+
+
+        </form>
+
+
+
+
+
+
+
+    </div>
+    <!-- END LOGIN -->
+    <!-- BEGIN COPYRIGHT -->
+
+
+    <div class="copyright"> Copyright &copy; NEC Platforms Thai Co.,Ltd&nbsp;|&nbsp; By SI @DateTime.Now.Year </div>
+
+
+    <!-- END COPYRIGHT -->
+    <!--[if lt IE 9]>
+    <script src="~/assets2/global/plugins/respond.min.js"></script>
+    <script src="~/assets2/global/plugins/excanvas.min.js"></script>
+    <script src="~/assets2/global/plugins/ie8.fix.min.js"></script>
+    <![endif]-->
+    <!-- BEGIN CORE PLUGINS -->
+    <script src="~/assets2/global/plugins/jquery.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js" type="text/javascript"></script>
+    <!-- END CORE PLUGINS -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script src="~/assets2/global/plugins/jquery-validation/js/jquery.validate.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/jquery-validation/js/additional-methods.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/select2/js/select2.full.min.js" type="text/javascript"></script>
+    <script src="~/assets2/global/plugins/backstretch/jquery.backstretch.min.js" type="text/javascript"></script>
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN THEME GLOBAL SCRIPTS -->
+    <script src="~/assets2/global/scripts/app.min.js" type="text/javascript"></script>
+    <!-- END THEME GLOBAL SCRIPTS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    <script src="~/assets2/pages/scripts/login-4.min.js" type="text/javascript"></script>
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- BEGIN THEME LAYOUT SCRIPTS -->
+    <!-- END THEME LAYOUT SCRIPTS -->
+    <script src="~/assets/pages/scripts/ui-sweetalert.min.js" type="text/javascript"></script>
+    <script src="~/assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js" type="text/javascript"></script>
+
+
+
+</body>
+
+</html>
+
+
+<script type="text/javascript">
+
+    var CUser;
+    var ctCUser;
+
+
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $('#myLoader').hide();
+
+
+    });
+
+
+//-------- even ----------//
+
+    $('#Logins').on('click', function () {
+
+        var username = encodeURIComponent($('#username_Register').val());
+        var password = encodeURIComponent($('#password_Register').val());
+        var url = '@Url.Action("IndexPR", "cLogin")' + '?username=' + username + '&password=' + password;
+        
+        $('#Logins').attr('href', url).show();
+
+        
+    });
+
+    $('#backLogin').on('click', function () {
+
+        console.log('go');
+        $('#myLoader').show();
+        window.location.href  = '@Url.Action("Indexb", "cLogin")';
+  
+    });
+
+//---------------------------------------------- save product master start --------------------------------------------------//
+    function register_new() {
+
+        var rg_emp_no = $('#username_Register').val().trim();
+        var rg_password = $('#password_Register').val().trim();
+        var rg_create_by = $('#username_Register').val().trim();
+
+        var en_pass = rg_emp_no.trim() + rg_password.trim();
+        var encode_sPassLogin = btoa(unescape(encodeURIComponent(en_pass.trim())));
+        console.log('en_pass', en_pass);
+        console.log('encode_sPassLogin', encode_sPassLogin);
+
+        var data = {
+            encode_sPassLogin: encode_sPassLogin,
+            rg_emp_no: rg_emp_no,
+            rg_password: rg_password,
+            rg_create_by: rg_create_by
+        };
+
+
+        if (!rg_emp_no) {
+
+            swal({
+                title: 'เกิดข้อผิดพลาด!',
+                text: 'กรุณากรอกรหัสพนักงาน',
+                type: 'warning',
+            });
+
+        } else {
+
+            $.ajax({
+            type: "GET",
+            url: "@Url.Action("Get_User_check_ct", "cRegister")",
+            data: { rg_emp_no: rg_emp_no },
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+                console.log("succcc", model);
+
+                ctCUser = model.User_Cs_ct;
+                console.log("ctCUser", ctCUser);
+
+                if (ctCUser.length == 0) {
+
+                    swal({
+                        title: 'เกิดข้อผิดพลาด!',
+                        text: 'รหัสพนักงานไม่ถูกต้อง',
+                        type: 'warning',
+                    });
+
+                } else {
+
+                    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_User_check", "cRegister")",
+        data: { rg_emp_no: rg_emp_no },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            CUser = model.User_Cs;
+            console.log("CUser", CUser);
+
+            if (!rg_emp_no.trim()) {
+
+                $('#rg_div_text_alert').show();
+
+            } else if (CUser.length > 0) {
+
+        swal({
+            title: 'เกิดข้อผิดพลาด!',
+            text: 'มีรหัสพนักงานนี้แล้ว',
+            type: 'warning',
+        });
+
+    } else {
+
+                $('#myLoader').show();
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("save_rgUser_new", "cRegister")",
+            data: data,
+            dataType: "json",
+            contentType: "application/x-www-form-urlencoded",
+            success: function (model) {
+
+                $('#myLoader').hide();
+                swal({
+                    title: 'ลงทะเบียน สำเร็จ!',
+                    type: 'success',
+                });
+
+                $('#backLogin').hide();
+                $('#Logins').show();
+
+            },
+            error: function (xhr, status, error) {
+
+                $('#myLoader').hide();
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'ลงทะเบียน ล้มเหลว',
+                    type: 'error',
+                });
+            }
+        });
+
+            }
+        }
+    });
+
+                }
+
+
+            }
+        });
+
+        }
+
+
+        
+
+
+}
+//---------------------------------------------- save product master end --------------------------------------------------//
+
+
+</script>
+
+

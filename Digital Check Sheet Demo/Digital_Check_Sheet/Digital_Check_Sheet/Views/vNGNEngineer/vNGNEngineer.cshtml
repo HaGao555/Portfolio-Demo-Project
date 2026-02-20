@@ -1,0 +1,561 @@
+﻿
+@{
+    ViewBag.Title = "vNGNEngineer";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeets | Project</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+
+    <style>
+
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+    <style>
+
+        .switch {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 150px;
+            height: 50px;
+            text-align: center;
+            background: #b3b3b3;
+            transition: all 0.2s ease;
+            border-radius: 25px;
+            padding: 0 10px;
+        }
+
+            .switch span {
+                position: absolute;
+                width: 20px;
+                height: 5px;
+                top: 50%;
+                left: 50%;
+                margin: -2px 0 0 -4px;
+                background: #fff;
+                display: block;
+                transform: rotate(-45deg);
+                transition: all 0.2s ease;
+            }
+
+                .switch span:after {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    width: 4px;
+                    height: 12px;
+                    margin-top: -8px;
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .switch label {
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.2);
+            width: 60px;
+            line-height: 50px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        label[for^="check_OK_"] {
+            position: absolute;
+            left: 0;
+            height: 45px;
+        }
+
+        label[for^="check_NG_"] {
+            position: absolute;
+            right: 0;
+            height: 45px;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch {
+            background: #ff866a;
+        }
+
+        input[id^="check_OK_"]:checked ~ .switch {
+            background: #a5d3dd;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch span {
+            background: #fff;
+            margin-left: -8px;
+        }
+
+            input[id^="check_NG_"]:checked ~ .switch span:after {
+                background: #fff;
+                height: 20px;
+                margin-top: -8px;
+                margin-left: 8px;
+            }
+
+        input[id^="check_OK_"]:checked ~ .switch label[for^="check_OK_"] {
+            color: #fff;
+        }
+
+        input[id^="check_NG_"]:checked ~ .switch label[for^="check_NG_"] {
+            color: #fff;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                NG Notification Engineer
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div style=" border:1px solid #ff4646; " class="portlet box blue">
+                        <div style=" background-color: #ff4646; " class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Search (ค้นหา)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project (โปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_project_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Production Line (รายการผลิต) <span style="color: red;">*</span></label>
+                                                <select id="select_prodL_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Control No (หมายเลขควบคุม) <span style="color: red;">*</span></label>
+                                                <select id="select_conno_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Time Check (ช่วงเวลาเช็ค) <span style="color: red;">*</span></label>
+                                                <select id="select_time_check_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Revision (การแก้ไข) <span style="color: red;">*</span></label>
+                                                <select id="select_rev_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Frequency (ความถี่) <span style="color: red;">*</span></label>
+                                                <select id="select_time_fq_NGN_ME" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Check Date (วันที่เช็ค) <span style="color: red;">*</span></label>
+                                                <input type="date" id="input_check_date_NGN_ME" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Shift (กะ) <span style="color: red;">*</span></label>
+                                                <select id="select_shift_NGN_ME" class=" form-control input-sm select2-multiple">
+                                                    <option value=" ">กรุณาเลือก</option>
+                                                    <option value="A">A</option>
+                                                    <option value="B">B</option>
+                                                </select>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_claer_input_MEE" onclick="claer_input_filter_MEE()" type="button" class="btn green pull-right" style="margin-right: 15px;"> ล้างค่า </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="portlet box green" style=" border:1px solid #ff4646; ">
+        <div class="portlet-title" style=" background-color: #ff4646; ">
+            <div class="caption">
+                <i class="fa fa-globe"></i>NG Notification List (รายการ การแจ้งเตือน)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table style="border-radius: 10px !important;" class="table table-striped table-bordered table-hover" id="NGN_list_table_ME">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th> Shift </th>
+                        <th> Control No </th>
+                        <th> Check Date </th>
+                        <th> Machine No </th>
+                        <th> Production Line </th>
+                    </tr>
+                </thead>
+                <tbody id="NGN_list_body_ME"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="NG_LIST_LD_ME" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog" style="width: auto;margin: 20px;">
+            <div class="modal-content" style="height: auto;">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">NG LIST (รายการ NG)</h4>
+                </div>
+
+
+                <div style=" margin: 20px;">
+
+                    <div id="box_Check_list_NG_ME">
+
+
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="modal-footer">
+                    <button onclick="load_data_table_NGN_ME()" type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+<script>
+
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide();
+
+            setTimeout(function () {
+                GET_DDL_PJ_NGN();
+            }, 300);
+
+        });
+
+       setInterval(load_data_table_NGN_ME, 10000);
+
+
+        $('#NG_LIST_LD_ME').on('hidden.bs.modal', function () {
+            load_data_table_NGN_ME();
+        });
+
+//-------------------------------------------- GET PJ Filter ----------------------------------------------//
+
+        var GET_DDL_PJ_NGNs = [];
+        //var project_page;
+
+        function GET_DDL_PJ_NGN() {
+
+           
+        }
+
+
+
+//-----------------------------------------------------------------------------------------------//
+//------------------ relet ----------------//
+
+        var GET_DDL_PL_NGNs = [];
+
+        var GET_DDL_FQ_NGNs = [];
+        var GET_DDL_REV_NGNs = [];
+        var GET_DDL_CONNO_NGNs = [];
+        var GET_DDL_SHIFT_NGNs = [];
+
+        $('#select_project_NGN_ME').change(function () {
+
+
+        });
+
+
+//-----------------------------------------//
+
+        $('#select_prodL_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+        $('#select_conno_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+        $('#select_time_check_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+        $('#select_rev_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+        });
+
+        $('#select_time_fq_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+        $('#input_check_date_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+        $('#select_shift_NGN_ME').change(function () {
+
+            load_data_table_NGN_ME();
+
+        });
+
+//----------------- claer_input_filter -----------------//
+
+        function claer_input_filter_MEE() {
+
+            $('#select_project_NGN_ME').val(' ').trigger('change');
+
+            $('#select_prodL_NGN_ME').empty();
+            $('#select_conno_NGN_ME').empty();
+            $('#select_time_check_NGN_ME').empty();
+            $('#select_rev_NGN_ME').empty();
+            $('#select_time_fq_NGN_ME').empty();
+
+            $('#select_shift_NGN_ME').val(' ').trigger('change');
+            $('#input_check_date_NGN_ME').val('');
+
+
+        }
+
+
+
+
+//-----------------------------------------------------//
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+        var load_DARA_NGNs = [];
+
+        function load_data_table_NGN_ME() {
+
+    $('#NGN_list_table_ME').DataTable().destroy();
+    var table = $('#NGN_list_table_ME').DataTable({
+    paging: true
+    });
+            
+        }
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+
+//------------------------ seeNGN -------------------------//
+
+        var SET_DATA_NG_LISTs = [];
+        var SET_DATA_NG_LIST_optionss = [];
+
+        function seeNGN_ME(daily_check_id) {
+
+            
+
+        }
+
+
+//-----------------------------------------------------------//
+
+//------------------------------ option_update -------------------------------//
+
+    $(document).on('blur', '[id^=options_]', function () {
+
+        
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------ remark_update -------------------------------//
+
+    $(document).on('blur', '[id^=remark_Check_list_]', function () {
+
+       
+
+    });
+
+//-----------------------------------------------------------------------------//
+//--- event ---//
+
+        $(document).on('input', '[id^=N_input_]', function () {
+            console.log($(this).attr('id'));
+
+            var min = parseFloat($(this).attr('min_value'));
+            console.log(min);
+            var max = parseFloat($(this).attr('max_value'));
+            console.log(max);
+
+            var value = parseFloat($(this).val());
+
+            if (value >= min && value <= max) {
+                $(this).css('border-color', 'green');
+                console.log(value);
+            } else {
+                $(this).css('border-color', 'red');
+                console.log(value);
+            }
+        });
+
+
+//--------------//
+//------------------------------ T_input_update -------------------------------//
+
+    var old_inputT = '';
+
+    $(document).on('click', '[id^=T_input_]', function () {
+
+        console.log($(this).val());
+        old_inputT = $(this).val();
+
+    });
+
+    $(document).on('blur', '[id^=T_input_]', function () {
+
+      
+
+
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------ N_input_update -------------------------------//
+
+    var old_input = '';
+
+    $(document).on('click', '[id^=N_input_]', function () {
+
+        console.log($(this).val());
+        old_input = $(this).val();
+
+    });
+
+    $(document).on('blur', '[id^=N_input_]', function () {
+
+        
+
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------ C_input_update -------------------------------//
+
+
+
+    $(document).on('click', 'input[name^="group_"]', function () {
+
+      
+    });
+
+//-----------------------------------------------------------------------------//
+//------------------------------------ insert_history_record -----------------------------------//
+
+    function insert_history_record(daily_check_id) {
+
+    
+
+    }
+
+
+
+//----------------------------------------------------------------------------------------------//
+//------------- update_status_check_daily ------------//
+
+    function update_status_check_daily(daily_check_id) {
+
+       
+    }
+
+
+//----------------------------------------------------//
+
+    </script>
+}

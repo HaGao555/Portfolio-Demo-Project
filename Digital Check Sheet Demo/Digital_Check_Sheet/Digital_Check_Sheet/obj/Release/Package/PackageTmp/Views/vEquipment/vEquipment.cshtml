@@ -1,0 +1,900 @@
+﻿
+@{
+    ViewBag.Title = "vEquipment";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Equipment</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Equipment (อุปกรณ์)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Equipment (เพิ่มอุปกรณ์)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_equipment_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            @*<div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                    <select id="select_add_equipment_Pord_line" class=" form-control input-sm select2-multiple" multiple="multiple"></select>
+                                                </div>*@
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <input type="text" id="input_equipment_name" class="form-control">
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                <select id="select_add_equipment_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+
+                                        @*<div class="row" style="margin-bottom: 20px;">
+                                                <div class="col-sm-12">
+                                                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                                        <label for="select2-single-input-sm" class="control-label"> Machine (เครื่องจักร)</label>
+                                                        <button id="btn_add_Mac" onclick="addr_Mac()" type="button" class="btn green pull-right fa fa-plus"></button>
+                                                    </div>
+                                                    <div id="Mac_box" class="custom-select" style="padding: 5px;border: solid 1px #c2cad8; max-width: 100%; height: auto; display: flex; flex-direction: column;">
+                                                         Existing options go here
+
+                                                        <div id="div_add_Mac" class="row" style="width: 100%; display: flex; margin-bottom: 10px; margin-top: 10px;">
+
+
+                                                            <div class="col-sm-2" style="min-width: 15%;">
+                                                                <input type="text" id="input_Mac_No_new" class="form-control" placeholder="หมายเลขเครื่อง">
+                                                            </div>
+
+                                                            <div class="col-sm-3" style="min-width: 30%;">
+                                                                <input type="text" id="input_Mac_Serial_new" class="form-control" placeholder="หมายเลขผลิตภัณฑ์">
+                                                            </div>
+
+                                                            <div class="col-sm-2" style="min-width: 25%;">
+                                                                <input type="text" id="input_Mac_Maker_new" class="form-control" placeholder="ผู้ผลิต">
+                                                            </div>
+
+                                                            <div class="col-sm-3" style="min-width: 20%;">
+                                                                <select id="select_Mac_Status_new" class=" form-control input-sm select2-multiple">
+                                                                    <option value="Y">Active</option>
+                                                                    <option value="N">Inactive</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div class="col-sm-2" style="min-width: 10%; display: flex; justify-content: center; align-items: center;">
+                                                                <span id="input_confirm_Mac_new" onclick="addnew_Mac()" class="fa fa-check" style="font-size: 24px; color: green; margin-right: 10px;"></span>
+                                                                <span id="input_cancel_Mac_new" onclick="addr_Mac()" class="fa fa-close" style="font-size: 24px; color: red; margin-right: 10px;"></span>
+                                                                <span id="input_edit_Mac_new" class="fa fa-pencil" style="font-size: 24px; color: #ffa100; display: none;"></span>
+                                                            </div>
+
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>*@
+
+                                        @*<div class="row" style=" margin-bottom: 20px;">
+
+                                                <div class="col-sm-4">
+                                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                                    <select id="select_add_equipment_status" class=" form-control input-sm select2-multiple">
+                                                        <option value="Y">Active</option>
+                                                        <option value="N">Inactive</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>*@
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_equipment" onclick="save_equipment_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> บันทึก </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Equipment List (รายการอุปกรณ์)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="equipment_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th> Project Name </th>
+                        @*<th> Production Line </th>*@
+                        <th> Equipment Name </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="equipment_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div id="edit_equipment" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Equipment (แก้ไขอุปกรณ์)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="select_add_project_status_edit_Equip" class="form-control" disabled>
+                                </p>
+
+
+                                @*<p>
+                                        <label for="select2-single-input-sm" class="control-label">Production Line (รายผลิต)</label>
+                                        <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                        <select id="select_add_equipment_Pord_line_edit" class=" form-control input-sm select2-multiple" multiple="multiple" disabled></select>
+                                    </p>*@
+
+
+                            </div>
+                            <div class="col-md-6">
+
+                                <p>
+                                    <label class="control-label">Equipment Name (ชื่ออุปกรณ์)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <input type="text" id="input_equipment_name_edit" class="form-control">
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ)</label>
+                                    <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                                    <select id="select_add_equipment_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_equipment()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var projects_ddl_eq;
+    var load_equipment;
+    var P_ID;
+    var equipment_ProdLines;
+    var TRPLproject_id = '@Html.Raw(ViewBag.project_id)';
+    var TRPL_ID = '';
+
+</script>
+
+@section scripts {
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $('#myLoader').hide();
+        getddlProject();
+        //load_data_table_equipment();
+
+    });
+
+    function back_filter_sheet() {
+        window.history.back();
+    }
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+function getddlProject() {
+
+
+    if (TRPLproject_id == '') {
+
+        $('#myLoader').show()
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("dropdown_project_EQ", "cEquipment")",
+        dataType: "json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            projects_ddl_eq = model.Master_Select_Project_EQ;
+            console.log("projects_ddl_eq", projects_ddl_eq);
+
+            $('#select_add_equipment_project').empty();
+            $('#select_add_equipment_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       
+            $.each(model.Master_Select_Project_EQ, function (index, e) {
+                $('#select_add_equipment_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+              
+            });
+
+            if (localStorage.permission_validate != '') {
+
+                $('#select_add_equipment_project').val(localStorage.permission_validate).trigger('change');
+
+            }
+
+        load_data_table_equipment();
+        $('#myLoader').hide()
+        }
+
+    });
+
+    } else {
+
+        $('#myLoader').show()
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("dropdown_project_EQ", "cEquipment")",
+        dataType: "json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            projects_ddl_eq = model.Master_Select_Project_EQ;
+            console.log("projects_ddl_eq", projects_ddl_eq);
+
+            $('#select_add_equipment_project').empty();
+            $('#select_add_equipment_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       
+            $.each(model.Master_Select_Project_EQ, function (index, e) {
+                $('#select_add_equipment_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+              
+            });
+        $('#myLoader').hide()
+        }
+
+        });
+
+        setTimeout(function () {
+            $('#select_add_equipment_project').val(TRPLproject_id).trigger('change');
+        }, 500);
+
+    }
+
+
+    
+
+}
+
+//----------------------------------------------- get list dropdown project ---------------------------------------------//
+
+//-- event --//
+
+    $('#select_add_equipment_project').change(function () {
+
+        TRPL_ID = $('#select_add_equipment_project').val();
+        load_data_table_equipment();
+
+    });
+
+
+
+//------------//
+
+//------------------ relet ----------------//
+
+    @*$('#select_add_equipment_project').change(function ()
+        {
+            console.log("project id changed.");
+
+        $('#select_add_equipment_Pord_line').empty()
+
+        var Project_Equip = $('#select_add_equipment_project').val();
+        console.log("Project_Equip", Project_Equip)
+
+        $('#myLoader').show();
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("dropdown_equipment_prodLine", "cEquipment")",
+                    data: { Project_Equip: Project_Equip },
+                    dataType: "json",
+                    contentType: "application/json",
+                    success: function (model) {
+                        console.log("succcc", model);
+
+                        equipment_ProdLines = model.Master_Select_Equipment_ProdL;
+                        console.log("equipment_ProdLines", equipment_ProdLines);
+
+                        $('#select_add_equipment_Pord_line').empty();
+                        $('#select_add_equipment_Pord_line').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                        // Loop through each process in the model and append an option for it
+                        $.each(model.Master_Select_Equipment_ProdL, function (index, e) {
+                            $('#select_add_equipment_Pord_line').append($('<option></option>').attr('value', e.prod_line_id).text(e.prod_line_name));
+                        });
+                        $('#myLoader').hide();
+                    }
+
+                });
+    });*@
+
+
+//-----------------------------------------//
+//---------------------------------------------- save equipment master start --------------------------------------------------//
+    var CEQ_SRNs;
+    var CENames;
+
+
+    function save_equipment_new() {
+
+        //var ProdL_Equip = $('#select_add_equipment_Pord_line').val();
+        //if (ProdL_Equip.length != 0) {
+        //    for (let i = 0; i < ProdL_Equip.length; i++) {
+        //        ProdL_Equip[i] = { prod_line_id: ProdL_Equip[i] };
+        //    }
+        //}
+
+    var project_eqs = $('#select_add_equipment_project').val();
+    var equipment_eqs = $('#input_equipment_name').val().trim();
+    var status_eqs = $('#select_add_equipment_status').val();
+    var create_by_eqs = Emp_No;
+
+    var data = {
+        pjName: project_eqs,
+        eqName: equipment_eqs,
+        Status: status_eqs,
+        Create_by: create_by_eqs,
+
+    };
+
+    $.ajax({
+        type: "GET",
+        url: "@Url.Action("Get_Equipment_Name", "cEquipment")",
+        data: { equipment_eqs: equipment_eqs },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("succcc", model);
+
+            CENames = model.CENames;
+            console.log("CENames", CENames);
+
+            if (!equipment_eqs.trim() || $('#select_add_equipment_project').val().trim() === '') {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณากรอกข้อมูลให้ครบ!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                });
+
+                $('#input_equipment_name').val('');
+
+            }
+            else if (CENames.length > 0) {
+
+                swal({
+                    title: 'เกิดข้อผิดพลาด!',
+                    text: 'รายผลิตนี้มีอุปกรณ์ ' + CENames[0].equipment_name + ' แล้ว',
+                    type: 'warning',
+                });
+
+            }
+            else if (!create_by_eqs.trim()) {
+
+                swal({
+                    title: 'ขออภัยในความไม่สะดวก',
+                    text: 'กรุณา Login ใหม่อีกครั้ง!',
+                    type: 'warning',
+                    customClass: 'swal-overlay',
+                    appendTo: '#edit_product'
+                }, function (willlogin) {
+
+                    if (willlogin) {
+                        window.location.href = '@Url.Action("Logout", "cLogin")';
+                    }
+
+                });
+
+
+            } else {
+
+                $('#myLoader').show()
+
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("save_equipment_new", "cEquipment")",
+                    data: JSON.stringify({ model: data}),
+                    dataType: "json",
+                    contentType: "application/json; charset=utf-8",
+                    success: function (Results) {
+
+                        $('#myLoader').hide();
+
+                        if (Results.sCode == "error") {
+
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error',
+                            });
+
+                        } else {
+
+                            $('#myLoader').hide();
+                            load_data_table_equipment();
+                            swal({
+                                title: 'บันทึก สำเร็จ!',
+                                type: 'success',
+                            });
+
+                        }
+
+
+                    },
+                    error: function (xhr, status, error) {
+
+                        $('#myLoader').hide();
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'บันทึก ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+
+                $('#input_equipment_name').val('');
+
+
+            }
+        }
+    });
+
+
+
+}
+//---------------------------------------------- save equipment master end --------------------------------------------------//
+
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+
+
+function load_data_table_equipment() {
+    $('#equipment_list_table').DataTable().destroy();
+    var table = $('#equipment_list_table').DataTable({
+        paging: true
+    });
+
+    $('#myLoader').show();
+    // เรียกใช้งาน Ajax request เพื่อโหลดข้อมูลสำหรับตาราง
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("load_table_equipment", "cEquipment")',
+        data: { TRPL_ID: TRPL_ID.trim() },
+        dataType: "json",
+        contentType: "application/json",
+        success: function (model) {
+            console.log("Success", model);
+            load_equipment = model.load_Equipments;
+            //LoadProdLine = model.LoadProdLines;
+            table.clear().draw();
+
+            load_equipment.forEach(function (item, index) {
+                var editButton = '<img src="assets/pages/img/pencil.png" equipment_id="' + item.equipment_id + '" onclick="openModal_edit_equipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" equipment_id="' + item.equipment_id + '" onclick="deleteEquipment(' + item.equipment_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style=" display: flex; justify-content: space-between; align-items: center; ">' + (index + 1) + '</div>',
+                    item.project_name,
+                    item.equipment_name,
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                // เข้าถึงเซลล์สุดท้ายของแถวที่เพิ่มลงในตารางและกำหนดสีพื้นหลัง
+                var cell = table.cell(index, 3).node(); // 4 คือ index ของคอลัมน์ Status
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+            $('#myLoader').hide();
+        },
+        error: function (xhr, status, error) {
+            // กรณีเกิดข้อผิดพลาดในการโหลดข้อมูล
+            $('#myLoader').hide();
+            console.error("Error loading data:", error);
+        }
+    });
+}
+
+
+
+$(document).ready(function () {
+    load_data_table_equipment();
+});
+
+
+
+
+
+
+
+
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- delete process master start --------------------------------------------------//
+    function deleteEquipment(id) {
+
+        swal({
+            title: 'ยืนยันการลบข้อมูล?',
+            text: "การลบข้อมูล จะไม่สามารถกู้คืนข้อมูลที่ลบไปแล้วได้!",
+            type: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'ยืนยันการลบ!',
+            cancelButtonText: 'ยกเลิก!',
+            confirmButtonClass: 'btn btn-success',
+            cancelButtonClass: 'btn btn-danger',
+            buttonsStyling: false,
+            closeOnConfirm: false
+        }, function (willDelete) {
+            if (willDelete) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("delete_equipment_new", "cEquipment")',
+                    //url: "/cEquipment/delete_equipment_new",
+                    data: { id: id },
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (Results) {
+                        load_data_table_equipment();
+
+                        if (Results.sCode == "error") {
+
+                            swal({
+                                title: 'เกิดข้อผิดพลาด!',
+                                text: Results.sMessage,
+                                type: 'error',
+                            });
+
+                        } else {
+                            swal({
+                                title: 'ลบข้อมูล สำเร็จ!',
+                                type: 'success',
+                            });
+                        }
+
+
+
+                    },
+                    error: function (xhr, status, error) {
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'ลบข้อมูล ล้มเหลว',
+                            type: 'error',
+                        });
+                    }
+                });
+            } else {
+                swal("Your imaginary file is safe!");
+            }
+        });
+    }
+//---------------------------------------------- delete process master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+    var CEQName;
+    var plss = [];
+    var equipment_ProdLineME;
+    function openModal_edit_equipment(id) {
+        console.log('id', id)
+        EEQ_ID = id;
+        var idSTR = id.toString();
+        
+        $('#edit_equipment').modal('show');
+
+        $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Equipment_Name_2", "cEquipment")",
+                data: { EEQ_ID: EEQ_ID },
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    CEQName = model.CEQ_names;
+                    console.log("CEQName", CEQName);
+                    
+                    for (var i = 0; i < load_equipment.length; i++) {
+                        if (load_equipment[i].equipment_id == id) {
+
+                            $('#input_equipment_name_edit').val(load_equipment[i].equipment_name);
+                            $('#select_add_project_status_edit_Equip').val(load_equipment[i].project_name);
+                            $('#select_add_equipment_status_edit').val(load_equipment[i].status).trigger('change');
+
+
+
+
+                        }
+                    }
+
+
+                }
+        });
+
+                
+
+    }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+    function save_edit_equipment() {
+
+        var e_equipment_id = CEQName[0].equipment_id;
+        var e_project_name = $('#select_add_project_status_edit_Equip').val().trim();
+        var e_equipment_name = $('#input_equipment_name_edit').val().trim();
+        var e_equipment_status = $('#select_add_equipment_status_edit').val();
+        var e_equipment_user_update = Emp_No;
+
+
+        var EC_EQName;
+        var EC_EQNameins;
+        var statusCEN = true;
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("Get_Equipment_Name", "cEquipment")",
+                data: { equipment_eqs: e_equipment_name},
+                dataType: "json",
+                contentType: "application/json",
+                success: function (model) {
+                    console.log("succcc", model);
+
+                    EC_EQName = model.CENames;
+                    console.log("EC_EQName", EC_EQName);
+
+                    EC_EQNameins = model.CENameCCs;
+                    console.log("EC_EQNameins", EC_EQNameins);
+
+                    var CENs = EC_EQNameins.filter(e => e.equipment_name === e_equipment_name);
+                    console.log("CENs", CENs);
+                    if (CENs.length > 0) {
+                        for (let i = 0; i < CENs.length; i++) {
+
+                            if (CENs[i].equipment_id != e_equipment_id && CENs[i].equipment_name == e_equipment_name) {
+                                statusCEN = false;
+                                console.log("statusCEN", statusCEN);
+                            }
+
+                        }
+                        console.log("statusCEN", statusCEN);
+                    }
+
+
+
+                    if (!e_equipment_name.trim()) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด',
+                            text: 'กรุณากรอกข้อมูลให้ครบ!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                        $('#input_product_name_edit').val('')
+
+
+                    }
+                    else if (statusCEN == false) {
+
+                        swal({
+                            title: 'เกิดข้อผิดพลาด!',
+                            text: 'มีอุปกรณ์นี้แล้ว',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                        });
+
+                    }
+                    else if (!e_equipment_user_update.trim()) {
+
+                        swal({
+                            title: 'ขออภัยในความไม่สะดวก',
+                            text: 'กรุณา Login ใหม่อีกครั้ง!',
+                            type: 'warning',
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project'
+                         }, function (willlogin) {
+
+                             if (willlogin) {
+                                 window.location.href = '@Url.Action("Logout", "cLogin")';
+                             }
+
+                         });
+
+                    } else {
+
+                        $('#myLoader').show()
+
+                        swal({
+                            title: 'ยืนยันการแก้ไข?',
+                            text: "คุณต้องการแก้ไขอุปกรณ์ " + e_equipment_name + " หรือไม่!",
+                            type: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'ยืนยันการแก้ไข!',
+                            cancelButtonText: 'ยกเลิก!',
+                            confirmButtonClass: 'btn btn-success',
+                            cancelButtonClass: 'btn btn-danger',
+                            buttonsStyling: false,
+                            customClass: 'swal-overlay',
+                            appendTo: '#edit_project',
+                            closeOnConfirm: false
+                        }, function (willEdit) {
+                            if (willEdit) {
+                                $.ajax({
+                                    type: "POST",
+                                    url: '@Url.Action("edit_equipment_detail", "cEquipment")',
+                                    //url: "/cEquipment/edit_equipment_detail",
+                                    data: { e_equipment_id: e_equipment_id, e_equipment_name: e_equipment_name, e_equipment_status: e_equipment_status, e_equipment_user_update: e_equipment_user_update },
+                                    dataType: "json",
+                                    contentType: "application/x-www-form-urlencoded",
+                                    success: function (model) {
+
+                                        $('#myLoader').hide();
+                                
+                                        load_data_table_equipment();
+
+                                        swal({
+                                            title: 'แก้ไขข้อมูล สำเร็จ!',
+                                            type: 'success',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+
+                                        $('#edit_equipment').modal('hide');
+                                    },
+                                    error: function (xhr, status, error) {
+
+                                        $('#myLoader').hide();
+                                        swal({
+                                            title: 'เกิดข้อผิดพลาด!',
+                                            text: 'แก้ไข ล้มเหลว',
+                                            type: 'error',
+                                            customClass: 'swal-overlay',
+                                            appendTo: '#edit_project'
+                                        });
+                                    }
+                                });
+                            } else {
+
+                                $('#myLoader').hide()
+                                swal({
+                                    title: 'ข้อมูลไม่ได้ถูกแก้ไข!',
+                                    type: 'error',
+                                    customClass: 'swal-overlay',
+                                    appendTo: '#edit_project'
+                                });
+                            }
+                        });
+
+
+                           }
+                }
+            });
+    }
+
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+</script>
+}

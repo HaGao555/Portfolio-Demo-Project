@@ -1,0 +1,490 @@
+﻿
+@{
+    ViewBag.Title = "vMethod";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Check Sheeet | Method</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Digital Check Sheeet System" name="description" />
+    <meta content="" name="author" />
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="~/assets2/pages/loading.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .swal-overlay {
+            z-index: 99999 !important;
+        }
+
+        .loading-text:after {
+            content: 'Loading';
+            animation: load 3s infinite;
+        }
+    </style>
+
+</head>
+<body>
+
+    @*<div id="myLoader" style="position: fixed; z-index: 9999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+        <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+    </div>*@
+
+    <div class="container" style="position: relative;width: 100%;font-family: 'Roboto', sans-serif;font-size: 2.0rem;margin: 5px 0px 20px -20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+            <a href="@Url.Action("Index", "cCheckSheetFilter")" class="fa fa-angle-left" style=" margin-right: 15px; font-size: 40px; cursor: pointer; "></a>
+            <div style="flex: 1; margin-top: 5px;">
+                Master Method (วิธีการตรวจสอบ)
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="frm_RequestType">
+        <div class="tab-pane active" id="tab_0">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="portlet box blue">
+                        <div class="portlet-title">
+                            <div class="caption">
+                                <i class="fa fa-plus" style="font-size:18px; "></i> Add Method (วิธีการตรวจสอบ)
+                            </div>
+                            <div class="tools">
+                                <a href="javascript:;" class="collapse"> </a>
+                            </div>
+                        </div>
+                        <div class="portlet-body form">
+                            <!-- BEGIN FORM-->
+                            <form action="#">
+                                <div class="form-body">
+                                    <div class="form-group">
+
+                                        <div class="row" style=" margin-bottom: 20px;">
+
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค) <span style="color: red;">*</span></label>
+                                                <select id="select_add_method_project" class=" form-control input-sm select2-multiple"></select>
+                                            </div>
+
+                                            <div class="col-sm-4">
+                                                <label class="control-label">Method Name (วิธีการตรวจสอบ) <span style="color: red;">*</span></label>
+                                                <input type="text" id="input_method_name" class="form-control">
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span></label>
+                                                <select id="select_add_method_status" class=" form-control input-sm select2-multiple">
+                                                    <option value="Y">Active</option>
+                                                    <option value="N">Inactive</option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                        <div class="row" style=" margin-bottom: 20px;">
+                                            <button id="btn_add_method" onclick="save_method_new()" type="button" class="btn green pull-right" style="margin-right: 15px;"> Save </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <!-- END FORM-->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="portlet box green">
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-globe"></i>Method List (รายการ วิธีการตรวจสอบ)
+            </div>
+            <div class="tools"> </div>
+        </div>
+        <div class="portlet-body">
+            <table class="table table-striped table-bordered table-hover" id="method_list_table">
+                <thead>
+                    <tr>
+                        <th style="max-width: 30px;"> No. </th>
+                        <th style="max-width: 100px;"> Project </th>
+                        <th> Method Name </th>
+                        <th style="max-width: 50px;"> Status </th>
+                        <th style="max-width: 50px;"> Setting </th>
+                    </tr>
+                </thead>
+                <tbody id="method_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    <div id="edit_method" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                    <h4 class="modal-title">Edit Method (แก้ไขวิธีการตรวจสอบ)</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="scroller" style="height:300px" data-always-visible="1" data-rail-visible1="1">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p style="display:none">
+                                    <label class="control-label">Method ID (รหัสวิธีการตรวจสอบ)</label>
+                                    <input type="text" id="input_method_id_edit" class="form-control" disabled>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Project Name (ชื่อโปรเจค) <span style="color: red;">*</span></label>
+                                    <select disabled id="select_add_method_project_edit" class=" form-control input-sm select2-multiple"></select>
+                                </p>
+
+                                <p>
+                                    <label for="select2-single-input-sm" class="control-label">Status (สถานะ) <span style="color: red;">*</span></label>
+                                    <select id="select_add_method_status_edit" class=" form-control input-sm select2-multiple">
+                                        <option value="Y">Active</option>
+                                        <option value="N">Inactive</option>
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    <label class="control-label">Method Name (วิธีการตรวจสอบ) <span style="color: red;">*</span></label>
+                                    <input type="text" id="input_method_name_edit" class="form-control">
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" data-dismiss="modal" class="btn dark btn-outline">ปิด</button>
+                    <button onclick="save_edit_method()" type="button" class="btn green">บันทึก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+</html>
+
+<script>
+
+    var load_method;
+    var CMTName;
+    var EMT_ID;
+
+</script>
+
+@section scripts {
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('#myLoader').hide()
+            load_data_table_method()
+            Get_DDl_project_MT();
+        });
+
+//--------------------- get ddl project --------------------//
+
+        var ProjectMTs = [];
+
+        function Get_DDl_project_MT() {
+            ProjectMTs = [
+                {
+                    "project_id": "2",
+                    "project_name": "MFP",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:06",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "4",
+                    "project_name": "KINGSTON",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "11/09/2024 17:29:31",
+                    "update_by": "",
+                    "update_date": ""
+                },
+                {
+                    "project_id": "6",
+                    "project_name": "ttt",
+                    "status": "Y",
+                    "create_by": "2404002",
+                    "create_date": "12/12/2024 17:20:03",
+                    "update_by": "",
+                    "update_date": ""
+                }
+            ];
+                       console.log("ProjectMTs", ProjectMTs);
+
+                       $('#select_add_method_project').empty();
+                       $('#select_add_method_project').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+                       $('#select_add_method_project_edit').empty();
+                       $('#select_add_method_project_edit').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                       $.each(ProjectMTs, function (index, e) {
+                           $('#select_add_method_project').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                           $('#select_add_method_project_edit').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                    });
+
+                       if (localStorage.permission_validate != '') {
+
+                           $('#select_add_method_project').val(localStorage.permission_validate).trigger('change');
+
+                       }
+
+                    $('#myLoader').hide();
+
+        }
+
+
+
+
+//-----------------------------------------------------------//
+//-- event --//
+
+        var MT_ID = '';
+
+        $('#select_add_method_project').change(function () {
+
+            MT_ID = $('#select_add_method_project').val();
+            load_data_table_method();
+
+        });
+
+//------------//
+
+
+
+//---------------------------------------------- สร้าง data table start --------------------------------------------------//
+function load_data_table_method() {
+
+    $('#method_list_table').DataTable().destroy();
+    var table = $('#method_list_table').DataTable({
+    paging: true
+    });
+
+    $('#myLoader').show()
+
+    load_method = [
+        {
+            "method_id": "3",
+            "method_name": "ตรวจสอบ",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "4",
+            "method_name": "เปลี่ยน",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "11/09/2024",
+            "create_by": "2404002",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "6",
+            "method_name": "ตรวจเช็ค",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "18/09/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "7",
+            "method_name": "ทำความสะอาด",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "18/09/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "19",
+            "method_name": "ชื่อโปรแกรมทดสอบและ Version /Product_FW No  / Check SUM of Product_FW",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "27/09/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "20",
+            "method_name": "ตรวจสอบ ก่อนเริ่มทำงาน",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "30/09/2024",
+            "create_by": "2207006",
+            "update_date": "30/09/2024",
+            "update_by": "2207006",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "21",
+            "method_name": "ตรวจสอบ หลังปฎิบัติงาน",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "30/09/2024",
+            "create_by": "2207006",
+            "update_date": "30/09/2024",
+            "update_by": "2207006",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "22",
+            "method_name": "ชื่อโปรแกรมทดสอบและ Version",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "09/10/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "23",
+            "method_name": "ตรวจสอบคุณภาพ",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "24/10/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        },
+        {
+            "method_id": "24",
+            "method_name": "ตรวจสอบเครื่อง",
+            "status": "Y",
+            "status_text": "Active",
+            "create_date": "24/10/2024",
+            "create_by": "2207006",
+            "update_date": "",
+            "update_by": "",
+            "project_id": "2",
+            "project_name": "MFP"
+        }
+    ];
+
+            table.clear().draw();
+
+            load_method.forEach(function (item, index) {
+
+                var editButton = '<img src="assets/pages/img/pencil.png" method_id="' + item.method_id + '" onclick="openModal_edit_method(' + item.method_id + ')" style="cursor: pointer; width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                var deleteButton = '<img src="assets/pages/img/bin.png" method_id="' + item.method_id + '" onclick="deleteMethod(' + item.method_id + ')" style="cursor: pointer; width: 20px; height: 20px; margin-left: 5px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                var buttons = '<div style="display: flex; justify-content: center;">' + editButton + deleteButton + '</div>';
+
+                var statusBackgroundColor = (item.status_text === "Active") ? "#d4edda" : "#f8d7da";
+
+                table.row.add([
+                    '<div style="text-align: right;">' + (index + 1) + '</div>',
+                    item.project_name,
+                    item.method_name,
+                    item.status_text,
+                    buttons
+                ]).draw();
+
+                var cell = table.cell(index, 3).node(); 
+                cell.style.backgroundColor = statusBackgroundColor;
+            });
+
+            $('#myLoader').hide()
+
+}
+//---------------------------------------------- สร้าง data table end --------------------------------------------------//
+//---------------------------------------------- save method master start --------------------------------------------------//
+function save_method_new() {
+   
+
+
+}
+//---------------------------------------------- save method master end --------------------------------------------------//
+//---------------------------------------------- delete product master start --------------------------------------------------//
+        function deleteMethod(id) {
+
+          
+        }
+//---------------------------------------------- delete product master end --------------------------------------------------//
+//---------------------------------------------- open modal and set value start --------------------------------------------------//
+        function openModal_edit_method(id) {
+            console.log('id', id)
+            EMT_ID = id;
+            $('#edit_method').modal('show');
+
+            CMTName = [
+                        {
+                            "method_id": "3",
+                            "method_name": "ตรวจสอบ",
+                            "project_id": null
+                        }
+                    ];
+                    console.log("CPName", CMTName);
+
+            for (var i = 0; i < load_method.length; i++) {
+                if (load_method[i].method_id == id) {
+                    $('#input_method_id_edit').val(load_method[i].method_id);
+                    $('#input_method_name_edit').val(load_method[i].method_name);
+                    $('#select_add_method_status_edit').val(load_method[i].status).trigger('change');
+                    $('#select_add_method_project_edit').val(load_method[i].project_id).trigger('change');
+                }
+            }
+        }
+//---------------------------------------------- open modal and set value end --------------------------------------------------//
+//---------------------------------------------- save edit start --------------------------------------------------//
+
+        function save_edit_method() {
+
+           
+
+        }
+
+//---------------------------------------------- save edit end --------------------------------------------------//
+
+
+
+    </script>
+}

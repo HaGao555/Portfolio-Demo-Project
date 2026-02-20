@@ -1,0 +1,1122 @@
+﻿
+@{
+    ViewBag.Title = "vManage_Operator";
+}
+
+<link href="~/Scripts/css/style_checkBox.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Manage Group</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Manage Group</p>
+</div>
+
+<div class="row" style="margin-bottom:10px">
+
+    <div class="col-sm-6">
+        <label for="select2-single-input-sm" class="control-label">Search</label>
+        <div class="input-icon">
+            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+            <input id="s_emp_mo" type="text" class="form-control" placeholder="ค้นหา">
+        </div>
+    </div>
+
+    <div class="col-sm-6">
+        <label for="select2-single-input-sm" class="control-label">Search</label>
+        <div class="input-icon">
+            <i style="margin: 9px 2px 4px 10px !important; " class="fa fa-search"></i>
+            <input id="s_emp_inline" type="text" class="form-control" placeholder="ค้นหา">
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style="margin-bottom: 15px;display: flex;justify-content: flex-end;flex-direction: row-reverse;align-items: center;" class="row">
+
+                    <div style=" font-size: 18px; margin-left: 15px;  " class=" caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-user-plus font-red"></i>
+                        <span style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Employee</span>
+                    </div>
+
+                    <div id="btn_add_GL" onclick="addGroupLine()" style="cursor: pointer;border: solid 1px #ceffb8;padding: 10px;background-color: #ceffb8;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;border-radius: 10px !important;width: 40px;height: 40px;display: flex;justify-content: center;align-items: center;"><img src="assets/pages/img/add.png" id="addBTN" style=" width: 20px; height: 20px; filter: invert(24%) sepia(96%) saturate(405%) hue-rotate(80deg) brightness(90%) contrast(110%);"></div>
+
+
+                </div>
+                <div class="row" style=" margin-bottom: 10px; ">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Department</label>
+                        <select id="select_emp_deptE" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Section</label>
+                        <select id="select_emp_secE" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+       
+
+                </div>
+                <div style=" display: flex; justify-content: flex-end; " class="row">
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Project</label>
+                        <select id="select_emp_projectE" class=" form-control input-sm select2-multiple"></select>
+                    </div>               
+                </div>
+
+            </div>
+
+            <div class="portlet-body form">
+                <form role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="mo_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="width: 10px; max-width:80px;">
+
+                                                        <label style=" margin: 0 10px 0 0; padding: 0; width: auto; " class="container">
+                                                            <input style="display:none; margin-right: 10px;" id="select_Allemp" type="checkbox" />
+                                                            <div class="checkmark"></div>
+                                                        </label> Select
+
+                                                    </th>
+                                                    <th style="width: 10px;"> Image </th>
+                                                    <th style="width: 100px;"> Detail </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="mo_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div style=" border-radius: 10px !important; " class="portlet light portlet-fit portlet-form bordered">
+
+            <div class="portlet-title">
+                <div style="margin-bottom: 15px;display: flex;align-items: center;justify-content: flex-end;flex-direction: row-reverse;" class="row">
+
+                    <div style=" font-size: 18px; margin-left: 15px; " class="caption">
+                        <i style=" color: #000382 !important; " class=" fa fa-exchange font-red"></i>
+                        <span id="role_text_mo" style=" color: #000382 !important; " class="caption-subject font-red sbold uppercase">Group (กรุณาเลือก Group)</span>
+
+                    </div>
+
+                    <div id="btn_add_GLR" onclick="removeGroupLine()" style="cursor: pointer;border: solid 1px #ffebeb;padding: 10px;background-color: #ffebeb;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;border-radius: 10px !important;width: 40px;height: 40px;display: flex;justify-content: center;align-items: center;"><img src="assets/pages/img/bin.png" id="removeBTN" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);"></div>
+
+
+                </div>
+                <div style="margin-bottom:10px;" class="row">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Department</label>
+                        <select id="select_emp_dept" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Section</label>
+                        <select id="select_emp_sec" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    
+
+                </div>
+
+
+                <div style="margin-bottom:10px;" class="row">
+
+                    <div class="col-sm-6">
+                        <label for="select2-single-input-sm" class="control-label">Project</label>
+                        <select id="select_emp_project" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                    <div class="col-sm-6 caption">
+                        <label for="select2-single-input-sm" class="control-label">Group</label>
+                        <select id="select_emp_g" class=" form-control input-sm select2-multiple"></select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="portlet-body form">
+                <form role="form">
+                    <div style="margin-top: -15px;" class="form-body">
+                        <div style="margin-top: -15px;" class="form-group form-md-line-input form-md-floating-label">
+                            <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table id="emp_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                                            <thead>
+                                                <tr role="row">
+                                                    <th style="width: 10px; max-width:80px;">
+
+                                                        <label style=" margin: 0 10px 0 0; padding: 0; width: auto; " class="container">
+                                                            <input style="display:none; margin-right: 10px;" id="remove_Allemp" type="checkbox" />
+                                                            <div class="checkmark"></div>
+                                                        </label> Select
+
+                                                    </th>
+                                                    <th style="width: 10px;"> Image </th>
+                                                    <th style="width: 100px;"> Detail </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="emp_list_body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_page();
+
+    });
+
+    // ---------- load page ---------- //
+
+    function load_page() {
+
+        $('#HmyLoader').show();
+
+        load_data_table_mo_emp();
+        //getDDLmo();
+        getDDLdept();
+
+        var postEmp = getCookie('PositionID');
+        var deptID = getCookie('DepartmentID');
+        var secID = getCookie('Section_Id');
+        if (postEmp == 'P11' || postEmp == 'P18') {
+            $(`#select_emp_secE , #select_emp_deptE ,#select_emp_dept ,#select_emp_sec`).prop('disabled', true);
+            setTimeout(function () {
+                $(`#select_emp_deptE`).val(deptID).trigger('change');
+                setTimeout(function () {
+                    $(`#select_emp_secE`).val(secID).trigger('change');
+                }, 300);
+            }, 300);
+
+            setTimeout(function () {
+                $(`#select_emp_dept`).val(deptID).trigger('change');
+                setTimeout(function () {
+                    $(`#select_emp_sec`).val(secID).trigger('change');
+                }, 300);
+            }, 300);
+        }
+
+        $('#HmyLoader').hide();
+
+    }
+
+    // ---------- search ---------- //
+
+    $('#s_emp_mo').on('keyup', function () {
+        load_data_table_mo_emp();
+    });
+
+    $('#select_emp_secE').on('change', function () {
+
+        selectedEmp = [];
+        $('#select_Allemp').prop('checked', false);
+        load_data_table_mo_emp();
+    });
+
+    $('#select_emp_g').on('change', function () {
+
+        if ($('#select_emp_g').val().trim() != '') {
+            $('#role_text_mo').text($('#select_emp_g option:selected').text().trim());
+        } else {
+
+            $('#role_text_mo').text('Group (กรุณาเลือก Group)');
+        }
+        removeEmp = [];
+        load_data_table_duty();
+    });
+
+    $('#s_emp_inline').on('keyup', function () {
+        load_data_table_duty();
+    });
+
+    // ---------- evant ---------- //
+
+    var selectedEmp = [];
+
+    $('#select_Allemp').on('change', function () {
+
+        if ($(this).prop('checked')) {
+            $('[id^="ct_"]').prop('checked', true);
+            selectedEmp = load_mo_emp.map(e => ({ Emp_No: e.Emp_No }));
+
+        } else {
+            $('[id^="ct_"]').prop('checked', false);
+            selectedEmp = [];
+        }
+
+    });
+
+    $(document).on('change', '[id^="ct_"]', function () {
+
+        var id = $(this).attr('id').split('_')[1];
+        var empIndex = selectedEmp.findIndex(e => e.Emp_No == id);
+
+        if ($(this).prop('checked')) {
+            if (empIndex === -1) {
+                selectedEmp.push({ Emp_No: id });
+            }
+        } else {
+            if (empIndex !== -1) {
+                selectedEmp.splice(empIndex, 1);
+            }
+        }
+
+    });
+
+    $('#mo_list_table').on('draw.dt', function () {
+        if (selectedEmp.length > 0) {
+            for (var i = 0; i < selectedEmp.length; i++) {
+                $(`#ct_${selectedEmp[i].Emp_No}`).prop('checked', true);
+            }
+        } else {
+            $('[id^="ct_"]').prop('checked', false);
+        }
+    });
+
+
+    var removeEmp = [];
+
+    $('#remove_Allemp').on('change', function () {
+
+        if ($(this).prop('checked')) {
+            $('[id^="ctd_"]').prop('checked', true);
+            removeEmp = load_duty.map(e => ({ Emp_No: e.Emp_No }));
+
+        } else {
+            $('[id^="ctd_"]').prop('checked', false);
+            removeEmp = [];
+        }
+
+    });
+
+    $(document).on('change', '[id^="ctd_"]', function () {
+
+        var id = $(this).attr('id').split('_')[1];
+        var empIndex = removeEmp.findIndex(e => e.Emp_No == id);
+
+        if ($(this).prop('checked')) {
+            if (empIndex === -1) {
+                removeEmp.push({ Emp_No: id });
+            }
+        } else {
+            if (empIndex !== -1) {
+                removeEmp.splice(empIndex, 1);
+            }
+        }
+
+    });
+
+    $('#emp_list_table').on('draw.dt', function () {
+        if (removeEmp.length > 0) {
+            for (var i = 0; i < removeEmp.length; i++) {
+                $(`#ctd_${removeEmp[i].Emp_No}`).prop('checked', true);
+            }
+        } else {
+            $('[id^="ctd_"]').prop('checked', false);
+        }
+    });
+
+
+    // ---------- add lineEmp ---------- //
+
+    var toastIndex = 0; 
+    var lastClickTime = 0;
+    var doubleClickThreshold = 300;
+
+    function add_lineEmp(emp_no) {
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            var p_emp_no = emp_no;
+            var p_section = $('#select_emp_sec').val().trim();
+            var p_line = $('#select_emp_g').val().trim();
+            var create_by = getCookie('Employee_No');
+
+            var p_dept = $('#select_emp_dept').val().trim();
+            var p_pj = $('#select_emp_project').val().trim();
+
+            var data = {
+                p_emp_no: p_emp_no,
+                p_section: p_section,
+                p_line: p_line,
+                create_by: create_by,
+                p_dept: p_dept,
+                p_pj: p_pj
+            };
+
+
+            Swal.fire({
+                title: "ยืนยันการเพิ่มข้อมูล?",
+            text: "ยืนยันที่จะเพิ่มข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+            }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                if (!p_line) {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณาเลือก Group!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+            } else {
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("add_lineEmp", "cManage_Operator")',
+                    data: data,
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        const Toast = Swal.mixin({
+                            toast: true,
+                            position: "top-end",
+                            showConfirmButton: false,
+                            timer: 2000,
+                            timerProgressBar: true,
+                            customClass: {
+                                popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                            },
+                            didOpen: (toast) => {
+                                toast.style.marginTop = "60px"; // ขยับลงมา
+                                toast.onmouseenter = Swal.stopTimer;
+                                toast.onmouseleave = Swal.resumeTimer;
+
+                            },
+                        });
+                        Toast.fire({
+                            icon: "success",
+                            title: "การบันทึกข้อมูลสำเร็จ!"
+                        });
+
+                        load_data_table_mo_emp();
+                        load_data_table_duty();
+
+                        selectedEmp = [];
+                        $('#select_Allemp').prop('checked', false);
+
+                        removeEmp = [];
+                        $('#remove_Allemp').prop('checked', false);
+
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การบันทึกข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+
+            }
+
+            }
+        });
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+    }
+
+    function remove_lineEmp(emp_no) {
+        const currentTime = new Date().getTime();
+
+        if (currentTime - lastClickTime < doubleClickThreshold) {
+
+            Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+                type: "POST",
+                url: '@Url.Action("remove_lineEmp", "cManage_Operator")',
+                data: { emp_no: emp_no},
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px"; // ขยับลงมา
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+
+                        }
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "การลบข้อมูลสำเร็จ!"
+                    });
+
+                    load_data_table_mo_emp();
+                    load_data_table_duty();
+
+                    selectedEmp = [];
+                    $('#select_Allemp').prop('checked', false);
+
+                    removeEmp = [];
+                    $('#remove_Allemp').prop('checked', false);
+
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "ล้มเหลว",
+                        text: "การลบข้อมูลล้มเหลว!",
+                        confirmButtonText: 'ตกลง'
+                    });
+                }
+            });
+
+            }
+        });
+
+            lastClickTime = 0;
+
+        } else {
+
+            lastClickTime = currentTime;
+        }
+    }
+
+    function addGroupLine() {
+
+        var p_section = $('#select_emp_sec').val().trim();
+        var p_line = $('#select_emp_g').val().trim();
+        var create_by = getCookie('Employee_No');
+
+        var p_dept = $('#select_emp_dept').val().trim();
+        var p_pj = $('#select_emp_project').val().trim();
+
+        var data = {
+            p_section: p_section,
+            p_line: p_line,
+            create_by: create_by,
+            selectedEmp: selectedEmp,
+            p_dept: p_dept,
+            p_pj: p_pj
+        };
+
+        if (selectedEmp.length == 0) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก พนักงาน!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else if (!p_line) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก Group!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else if (!create_by.trim()) {
+            Swal.fire({
+                title: 'เกิดข้อผิดพลาด',
+                text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                icon: 'warning',
+                confirmButtonText: 'ตกลง'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    go_Login();
+                }
+            });
+        } else {
+
+            $.ajax({
+                url: '@Url.Action("addGroupLine", "cManage_Operator")',
+                type: 'POST',
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (response) {
+
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px"; // ขยับลงมา
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+
+                        },
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "การบันทึกข้อมูลสำเร็จ!"
+                    });
+
+                    load_data_table_mo_emp();
+                    load_data_table_duty();
+
+                    selectedEmp = [];
+                    $('#select_Allemp').prop('checked', false);
+
+                    removeEmp = [];
+                    $('#remove_Allemp').prop('checked', false);
+
+
+                },
+                error: function (error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "ล้มเหลว",
+                        text: "การลบข้อมูลล้มเหลว!",
+                        confirmButtonText: 'ตกลง'
+                    });
+                }
+            });
+
+        }
+
+
+    }
+
+    function removeGroupLine() {
+
+        if (removeEmp == 0) {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "กรุณาเลือก พนักงาน!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else {
+
+            var data = {
+                removeEmp: removeEmp
+            };
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("removeGroupLine", "cManage_Operator")',
+                data: data,
+                dataType: "json",
+                contentType: "application/x-www-form-urlencoded",
+                success: function (model) {
+
+                    const Toast = Swal.mixin({
+                        toast: true,
+                        position: "top-end",
+                        showConfirmButton: false,
+                        timer: 2000,
+                        timerProgressBar: true,
+                        customClass: {
+                            popup: 'custom-toast' // เพิ่ม class กำหนดค่า z-index
+                        },
+                        didOpen: (toast) => {
+                            toast.style.marginTop = "60px"; // ขยับลงมา
+                            toast.onmouseenter = Swal.stopTimer;
+                            toast.onmouseleave = Swal.resumeTimer;
+
+                        }
+                    });
+                    Toast.fire({
+                        icon: "success",
+                        title: "การลบข้อมูลสำเร็จ!"
+                    });
+
+                    load_data_table_mo_emp();
+                    load_data_table_duty();
+
+                    selectedEmp = [];
+                    $('#select_Allemp').prop('checked', false);
+
+                    removeEmp = [];
+                    $('#remove_Allemp').prop('checked', false);
+
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "ล้มเหลว",
+                        text: "การลบข้อมูลล้มเหลว!",
+                        confirmButtonText: 'ตกลง'
+                    });
+                }
+            });
+
+        }
+
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_sec = [];
+    var ddl_list_pl = [];
+    var ddl_list_dept = [];
+
+    function getDDLdept() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLdept", "cManage_Operator")",
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_dept = [];
+                ddl_list_dept = model.ddl_dept;
+
+                $(`#select_emp_deptE , #select_emp_dept`).empty();
+                $(`#select_emp_deptE , #select_emp_dept`).append($('<option></option>').val(" ").html("กรุณาเลือก Department"));
+
+                $(`#select_emp_secE , #select_emp_sec`).empty();
+                $(`#select_emp_secE , #select_emp_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $(`#select_emp_projectE , #select_emp_project`).empty();
+                $(`#select_emp_projectE , #select_emp_project`).append($('<option></option>').val(" ").html("กรุณาเลือก Project"));
+
+                $(`#select_emp_g`).empty();
+                $(`#select_emp_g`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(ddl_list_dept, function (index, e) {
+                    $(`#select_emp_deptE , #select_emp_dept`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+            }
+        });
+    }
+
+    $('#select_emp_deptE').on('change', function () {
+
+        //load_data_table_duty();
+        load_data_table_mo_emp()
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked' , false);
+
+        var dept_id = $('#select_emp_deptE').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo", "cManage_Operator")",
+            data: { dept_id: dept_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_sec = [];
+                ddl_list_sec = model.ddl_sec;
+
+                $(`#select_emp_secE`).empty();
+                $(`#select_emp_secE`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#select_emp_secE`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        });
+    });
+
+    $('#select_emp_dept').on('change', function () {
+
+        //load_data_table_duty();
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked' , false);
+
+        var dept_id = $('#select_emp_dept').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo", "cManage_Operator")",
+            data: { dept_id: dept_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_sec = [];
+                ddl_list_sec = model.ddl_sec;
+
+                $(`#select_emp_sec`).empty();
+                $(`#select_emp_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#select_emp_sec`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        });
+    });
+
+
+    @*function getDDLmo() {
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo", "cManage_Operator")",
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_sec = [];
+                ddl_list_sec = model.ddl_sec;
+
+                $(`#select_emp_secE , #select_emp_sec`).empty();
+                $(`#select_emp_secE , #select_emp_sec`).append($('<option></option>').val(" ").html("กรุณาเลือก Section"));
+
+                $(`#select_emp_g`).empty();
+                $(`#select_emp_g`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#select_emp_secE , #select_emp_sec`).append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                });
+
+            }
+        });
+    }*@
+
+    var ddl_list_pj = [];
+    var ddl_list_pj2 = [];
+
+    $('#select_emp_secE').on('change', function () {
+
+        //load_data_table_duty();
+        load_data_table_mo_emp();
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked' , false);
+
+        var sec_id = $('#select_emp_secE').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo_pj", "cManage_Operator")",
+            data: { sec_id: sec_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_pj = [];
+                ddl_list_pj = model.ddl_pj;
+
+                $(`#select_emp_projectE`).empty();
+                $(`#select_emp_projectE`).append($('<option></option>').val(" ").html("กรุณาเลือก Project"));
+
+                $.each(ddl_list_pj, function (index, e) {
+                    $(`#select_emp_projectE`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                });
+
+            }
+        });
+    });
+
+    $('#select_emp_sec').on('change', function () {
+
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked' , false);
+
+        var sec_id = $('#select_emp_sec').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo_pj", "cManage_Operator")",
+            data: { sec_id: sec_id},
+            dataType: "json",
+            success: function (model) {
+
+                ddl_list_pj2 = [];
+                ddl_list_pj2 = model.ddl_pj;
+
+                $(`#select_emp_project`).empty();
+                $(`#select_emp_project`).append($('<option></option>').val(" ").html("กรุณาเลือก Project"));
+
+                $.each(ddl_list_pj2, function (index, e) {
+                    $(`#select_emp_project`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                });
+
+            }
+        });
+    });
+
+    $('#select_emp_projectE').on('change', function () {
+
+        load_data_table_mo_emp();
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked', false);
+
+    });
+
+    var list_g = [];
+
+    $('#select_emp_project').on('change', function () {
+
+        removeEmp = [];
+        $('#remove_Allemp').prop('checked' , false);
+
+        var pj_id = $('#select_emp_project').val();
+
+        $.ajax({
+            type: "GET",
+            url: "@Url.Action("getDDLmo_g", "cManage_Operator")",
+            data: { pj_id: pj_id},
+            dataType: "json",
+            success: function (model) {
+
+                list_g = [];
+                list_g = model.ddl_g;
+
+                $(`#select_emp_g`).empty();
+                $(`#select_emp_g`).append($('<option></option>').val(" ").html("กรุณาเลือก Group"));
+
+                $.each(list_g, function (index, e) {
+                    $(`#select_emp_g`).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                });
+
+            }
+        });
+
+    });
+
+    // ---------- load data table ---------- //
+
+    var load_mo_emp = [];
+
+    function load_data_table_mo_emp() {
+
+        var p_search = ($('#s_emp_mo').val() || '').trim();
+        var p_section = ($('#select_emp_secE').val() || '').trim();
+        var p_dept = ($('#select_emp_deptE').val() || '').trim();
+        var p_project = ($('#select_emp_projectE').val() || '').trim();
+
+        var data = {
+            p_search: p_search,
+            p_section: p_section,
+            p_dept: p_dept,
+            p_project: p_project
+        };
+
+        $('#mo_list_table').DataTable().destroy();
+        var table = $('#mo_list_table').DataTable({
+            paging: true,
+            searching: false,  
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+            columnDefs: [
+                { "orderable": false, "targets": 0 } // ปิดการ Sort คอลัมน์แรก
+            ]
+
+        });
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_mo_emp", "cManage_Operator")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                load_mo_emp = model.load_emp;
+
+                table.clear().draw();
+
+                load_mo_emp.forEach(function (item, index) {
+
+                    //var emp_image = findImageRole(item.Emp_No);
+                    var emp_image = '/Web_Overtime_Record/employee_image/' + item.Emp_No + '.jpg' || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                    table.row.add([
+                        `<div style=" display: flex; justify-content: center; align-items: center; height: 100px; ">
+
+                            <label style="width: auto !important; " class="container">
+                                <input style="display:none; margin-right: 10px;" id="ct_${item.Emp_No}" type="checkbox" />
+                                <div class="checkmark"></div>
+                            </label>
+
+                        </div>`,
+                        '<div onclick="add_lineEmp(\'' + item.Emp_No + '\')" style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                        '<div onclick="add_lineEmp(\'' + item.Emp_No + '\')" style=" height: 100px; cursor: pointer;" > (' + item.Emp_No + ') ' + item.Emp_Sur_Name_TH + '  ' + item.Emp_Last_Name_TH + '</div>',
+                    ]).draw();
+
+                });
+
+            },
+            error: function (xhr, status, error) {
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+    }
+
+    // ---------- load data table 2 ---------- //
+
+    var load_rmr = [];
+
+    function load_data_table_duty() {
+
+        var p_search = ($('#s_emp_inline').val() || '').trim();
+        var p_section = ($('#select_emp_sec').val() || '').trim();
+        var p_line = ($('#select_emp_g').val() || '').trim();
+
+        var p_dept = ($('#select_emp_dept').val() || '').trim();
+        var p_project = ($('#select_emp_project').val() || '').trim();
+
+        var data = {
+            p_search: p_search,
+            p_section: p_section,
+            p_line: p_line,
+            p_dept: p_dept,
+            p_project: p_project
+        };
+
+        $('#emp_list_table').DataTable().destroy();
+        var table = $('#emp_list_table').DataTable({
+            paging: true,
+            searching: false,  
+            info: false,
+            lengthChange: false,
+            deferRender: true,
+            dom: '<"row"<"col-md-12 text-center"p>>',
+            columnDefs: [
+                { "orderable": false, "targets": 0 } // ปิดการ Sort คอลัมน์แรก
+            ]
+        });
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_duty", "cManage_Operator")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                if ($('#select_emp_g').val().trim() != '') {
+                    load_duty = model.load_empduty;
+                } else {
+                    load_duty = [];
+                }
+
+                table.clear().draw();
+
+                load_duty.forEach(function (item, index) {
+
+                    //var emp_image = findImageRole(item.Emp_No);
+                    var emp_image = '/Web_Overtime_Record/employee_image/' + item.Emp_No + '.jpg' || '/Web_Overtime_Record/assets/pages/img/male-user-100.png';
+
+                    table.row.add([
+                        `<div style=" display: flex; justify-content: center; align-items: center; height: 100px; ">
+
+                        <label style="width: auto !important; " class="container">
+                                <input style="display:none; margin-right: 10px;" id="ctd_${item.Emp_No}" type="checkbox" />
+                                <div class="checkmark"></div>
+                        </label>
+
+                        </div>`,
+                        '<div onclick="remove_lineEmp(\'' + item.Emp_No + '\')" style=" cursor: pointer; display: flex; align-items: center; justify-content: center; "><img style=" width: 100px; height: 100px; " src="' + emp_image + '"></div>',
+                        '<div onclick="remove_lineEmp(\'' + item.Emp_No + '\')" style=" height: 100px; cursor: pointer;" > (' + item.Emp_No + ') ' + item.Emp_Sur_Name_TH + '  ' + item.Emp_Last_Name_TH + '</div>',
+                    ]).draw();
+                });
+
+            },
+            error: function (xhr, status, error) {
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+    }
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

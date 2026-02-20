@@ -1,0 +1,899 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Role";
+}
+
+<link href="~/Scripts/css/toggle.css" rel="stylesheet" type="text/css" />
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Role</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Role</p>
+    <button id="add_new_r" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Role </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px;overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1; ">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px;min-width: 100px; " class="control-label">More Master :</label>
+
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_pj" onclick="go_Master_Group()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Group </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+    </div>
+</div>
+
+<div id="div_search_r" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Department
+        </div>
+        <div class="tools">
+            <a id="oh_search_r" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_r" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Role</label>
+                            <input type="text" id="s_input_r" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_status_r" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div style=" margin-top: 25px; " class="col-sm-12">
+                                <button id="btn_clear_r" onclick="clear_r_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                                <button id="btn_search_r" onclick="search_r()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_add_r" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Role
+        </div>
+        <div class="tools">
+            <a id="oh_add_r" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_r" class="portlet-body form" style="display:none;">
+
+        <form class="form-horizontal" role="form">
+            <div class="form-body">
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Role <span style="color: red;">*</span></label>
+                    <div class="col-md-5">
+                        <input data-required="true" id="input_r_name" type="text" placeholder="" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Role Detail </label>
+                    <div class="col-md-5">
+                        <textarea data-required="false" id="input_r_detail" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style=" margin-bottom: 15px; " class="col-md-3 control-label">Control System</label>
+                    <div class="col-md-9">
+                        <div class="mt-checkbox-list">
+                            <div style="margin-bottom: 15px;display: flex;justify-content: flex-end;flex-direction: row-reverse;">
+                                <label style=" margin-left: 20px; " for="select2-single-input-sm" class="control-label">Dashboard</label>
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_cd"
+                                           id="switch_cd"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_cd"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;display: flex;justify-content: flex-end;flex-direction: row-reverse;">
+                                <label style=" margin-left: 20px; " for="select2-single-input-sm" class="control-label">Transection</label>
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_co"
+                                           id="switch_co"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_co"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;display: flex;justify-content: flex-end;flex-direction: row-reverse;">
+                                <label style=" margin-left: 20px; " for="select2-single-input-sm" class="control-label">Administrator</label>
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_cf"
+                                           id="switch_cf"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_cf"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;display: flex;justify-content: flex-end;flex-direction: row-reverse;">
+                                <label style=" margin-left: 20px; " for="select2-single-input-sm" class="control-label">Master</label>
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_cs"
+                                           id="switch_cs"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_cs"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                            </div>
+                            <div style="display: flex;justify-content: flex-end;flex-direction: row-reverse;">
+                                <label style=" margin-left: 20px; " for="select2-single-input-sm" class="control-label">Report</label>
+                                <div class="switch-wrap">
+                                    <input class="switch-input"
+                                           aria-label="switch"
+                                           name="switch_rp"
+                                           id="switch_rp"
+                                           type="checkbox"
+                                           hidden="" />
+                                    <label class="switch-label" for="switch_rp"></label>
+                                    <span class="switch-marbles"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-3 control-label">Status <span style="color: red;">*</span></label>
+                    <div class="col-md-5">
+                        <select id="input_r_status" class=" form-control input-sm select2-multiple">
+                            <option value=" ">กรุณาเลือก</option>
+                            <option value="Y">Active</option>
+                            <option value="N">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div style=" border-radius: 10px !important; " class="form-actions">
+                <div class="row">
+                    <div class="col-md-offset-3 col-md-9">
+                        <button id="btn_add_r" onclick="save_r_new()" type="button" class="btn green">บันทึก</button>
+                        <button style=" display: none; " id="btn_edit_r" onclick="edit_r_new()" type="button" class="btn green">บันทึก</button>
+                        <button style=" display: none; " id="switch_btn_r" onclick="switch_button_r()" type="button" class="fa fa-remove btn green"></button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="div_list_r" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Role List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="r_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 100px;"> Role </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="min-width: 100px;"> Dashboard </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="min-width: 100px;"> Transection </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="min-width: 100px;"> Administrator </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="min-width: 100px;"> Master </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="min-width: 100px;"> Report </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="6" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="r_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        load_data_table_r();
+        $('#input_r_status').val('Y').trigger('change');
+    });
+
+    // ---------- add new ---------- //
+
+    function add_new() {
+
+        $('#oh_add_r').addClass('collapse');
+        $('#box_add_r').css('display', 'block');
+        ScrollHelper.toElement('div_add_r');
+
+    }
+
+    // ---------- search sec ---------- //
+
+    function search_r() {
+
+        load_data_table_r();
+        ScrollHelper.toElement('div_list_r');
+
+    }
+
+
+    // ---------- clear value ---------- //
+
+    function clear_r_value() {
+
+        $('#s_input_r').val('');
+        $('#s_ddl_status_r').val(' ').trigger('change');
+
+        load_data_table_r();
+
+    }
+
+    // ---------- clear input ---------- //
+
+    function clear_input_r() {
+
+        $('#input_r_name').val('');
+        $('#input_r_detail').val('');
+        $('#switch_cd').prop('checked', false);
+        $('#switch_co').prop('checked', false);
+        $('#switch_cf').prop('checked', false);
+        $('#switch_cs').prop('checked', false);
+        $('#switch_rp').prop('checked', false);
+        $('#input_r_status').val('Y').trigger('change');
+
+    }
+
+    // ---------- load data table ---------- //
+
+    var load_r = [];
+
+    function load_data_table_r() {
+
+        var p_r_name = ($('#s_input_r').val() || '').trim();
+        var p_status = ($('#s_ddl_status_r').val() || '').trim();
+
+        var data = {
+            p_r_name: p_r_name,
+            p_status: p_status
+        };
+
+        $('#r_list_table').DataTable().destroy();
+        var table = $('#r_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("load_data_table_r", "cMaster_Role")',
+            data: data,
+            dataType: "json",
+            contentType: "application/json",
+            success: function (model) {
+
+                load_r = model.load_r;
+
+                table.clear().draw();
+
+                load_r.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.role_id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.role_id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var r_Id_p = item.role_id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_r(\'' + r_Id_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deleter(\'' + r_Id_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    var status_CD = (item.control_dashboard === "Y") ? 'assets/pages/img/check-mark-100.png' : 'assets/pages/img/cancel-100.png';
+                    var status_CO = (item.control_otcar === "Y") ? 'assets/pages/img/check-mark-100.png' : 'assets/pages/img/cancel-100.png';
+                    var status_CS = (item.control_system === "Y") ? 'assets/pages/img/check-mark-100.png' : 'assets/pages/img/cancel-100.png';
+                    var status_CM = (item.control_master === "Y") ? 'assets/pages/img/check-mark-100.png' : 'assets/pages/img/cancel-100.png';
+                    var status_RP = (item.control_report === "Y") ? 'assets/pages/img/check-mark-100.png' : 'assets/pages/img/cancel-100.png';
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.role_name,
+                        '<div style=" display: flex; align-items: center; justify-content: center; "><img style=" width: 40px; " src="' + status_CD + '"></img></div>',
+                        '<div style=" display: flex; align-items: center; justify-content: center; "><img style=" width: 40px; " src="' + status_CO + '"></img></div>',
+                        '<div style=" display: flex; align-items: center; justify-content: center; "><img style=" width: 40px; " src="' + status_CS + '"></img></div>',
+                        '<div style=" display: flex; align-items: center; justify-content: center; "><img style=" width: 40px; " src="' + status_CM + '"></img></div>',
+                        '<div style=" display: flex; align-items: center; justify-content: center; "><img style=" width: 40px; " src="' + status_RP + '"></img></div>',
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 7).node(); 
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+
+                });
+
+                $('#HmyLoader').hide();
+            },
+            error: function (xhr, status, error) {
+                $('#HmyLoader').hide();
+                console.error("โหลดข้อมูลล้มเหลว : ", error);
+            }
+        });
+    }
+
+    // ---------- save new data ---------- //
+    function save_r_new() {
+
+        var p_r_name = ($('#input_r_name').val() || '').trim();
+        var p_r_detail = ($('#input_r_detail').val() || '').trim();
+
+        var p_r_cd;
+        if ($('#switch_cd').prop('checked') == true) {
+            p_r_cd = 'Y';
+        } else {
+            p_r_cd = 'N';
+        }
+
+        var p_r_co;
+        if ($('#switch_co').prop('checked') == true) {
+            p_r_co = 'Y';
+        } else {
+            p_r_co = 'N';
+        }
+
+        var p_r_cf;
+        if ($('#switch_cf').prop('checked') == true) {
+            p_r_cf = 'Y';
+        } else {
+            p_r_cf = 'N';
+        }
+
+        var p_r_cs;
+        if ($('#switch_cs').prop('checked') == true) {
+            p_r_cs = 'Y';
+        } else {
+            p_r_cs = 'N';
+        }
+
+        var p_r_rp;
+        if ($('#switch_rp').prop('checked') == true) {
+            p_r_rp = 'Y';
+        } else {
+            p_r_rp = 'N';
+        }
+
+        var p_status = ($('#input_r_status').val() || '').trim();
+        var create_by = getCookie('Employee_No');
+
+        var data = {
+            p_r_name: p_r_name,
+            p_r_detail: p_r_detail,
+            p_r_cd: p_r_cd,
+            p_r_co: p_r_co,
+            p_r_cf: p_r_cf,
+            p_r_cs: p_r_cs,
+            p_r_rp: p_r_rp,
+            p_status: p_status,
+            create_by: create_by
+        };
+
+        $('#HmyLoader').show();
+
+        var filter_id = [];
+        if (load_r.length > 0) {
+
+            filter_id = (p_r_name.trim()) ?
+                load_r.filter(p => p_r_name.trim() ? p.role_name.trim() === p_r_name.trim() : true
+                )
+                : [];
+
+        }
+        if (!p_r_name || !p_status) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "กรุณากรอกข้อมูลให้ครบ!",
+                    confirmButtonText: 'ตกลง'
+                });
+        } else if (filter_id.length > 0) {
+                Swal.fire({
+                    icon: "warning",
+                    title: "เกิดข้อผิดพลาด",
+                    text: "มี Role นี้อยู่ในระบบแล้ว!",
+                    confirmButtonText: 'ตกลง'
+                });
+
+            $('#input_r_name').val('');
+
+            } else if (!create_by.trim()) {
+                Swal.fire({
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                    icon: 'warning',
+                    confirmButtonText: 'ตกลง'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        go_Login();
+                    }
+                });
+            } else {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("save_r_new", "cMaster_Role")',
+                    data: data,
+                    dataType: "json",
+                    contentType: "application/x-www-form-urlencoded",
+                    success: function (model) {
+
+                        Swal.fire({
+                            icon: "success",
+                            title: "สำเร็จ",
+                            text: "การบันทึกข้อมูลเสร็จสิ้น!",
+                            confirmButtonText: 'ตกลง'
+                        });
+
+                        load_data_table_r();
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การบันทึกข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });
+
+            clear_input_r();
+
+        }
+        $('#HmyLoader').hide();
+    }
+
+    // ---------- delete data ---------- //
+    function deleter(id) {
+
+        Swal.fire({
+            title: "ยืนยันการลบข้อมูล?",
+            text: "ยืนยันที่จะลบข้อมูลนี้หรือไม่!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "ตกลง",
+            cancelButtonText: "ยกเลิก",
+            reverseButtons: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $('#HmyLoader').show();
+
+                 $.ajax({
+                     type: "GET",
+                     url: '@Url.Action("getIDuse", "cMaster_Role")',
+                     data: { id: id },
+                     dataType: "json",
+                     contentType: "application/x-www-form-urlencoded",
+                     success: function (model) {
+
+                         var lu = [];
+                         lu = model.List_r;
+
+                         if (lu.length <= 0 || lu == null) {
+
+                             $.ajax({
+                                type: "POST",
+                                url: '@Url.Action("deleter", "cMaster_Role")',
+                                data: { id: id },
+                                dataType: "json",
+                                contentType: "application/x-www-form-urlencoded",
+                                success: function (model) {
+
+                                    load_data_table_r();
+
+                                    Swal.fire({
+                                        title: "ลบข้อมูล!",
+                                        text: "การลบข้อมูลเสร็จสิ้น",
+                                        icon: "success",
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                },
+                                error: function (xhr, status, error) {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "ล้มเหลว",
+                                        text: "การลบข้อมูลล้มเหลว!",
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                }
+                            });
+
+                         } else {
+
+                             Swal.fire({
+                                 icon: "warning",
+                                 title: "ไม่สามารถลบรายการได้",
+                                 text: "เนื่องจากรายการนี้ถูกใช้งานอยู่!",
+                                 confirmButtonText: 'ตกลง'
+                             });
+
+                         }
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire({
+                            icon: "error",
+                            title: "ล้มเหลว",
+                            text: "การแสดงข้อมูลล้มเหลว!",
+                            confirmButtonText: 'ตกลง'
+                        });
+                    }
+                });  
+
+                $('#HmyLoader').hide();
+
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                Swal.fire({
+                    title: "ยกเลิก",
+                    text: "ข้อมูลยังไม่ถูกลบ",
+                    icon: "error",
+                    confirmButtonText: 'ตกลง'
+                });
+            }
+        });
+    }
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+
+    function set_edit_r(id) {
+
+        load_r.forEach(function (item, index) {
+
+            if (id == item.role_id) {
+                $('#input_r_name').val(item.role_name);
+                $('#input_r_detail').val(item.role_detail);
+
+                if (item.control_dashboard == 'Y') {
+                    $('#switch_cd').prop('checked' , true);
+                } else {
+                    $('#switch_cd').prop('checked', false);
+                }
+
+                if (item.control_otcar == 'Y') {
+                    $('#switch_co').prop('checked', true);
+                } else {
+                    $('#switch_co').prop('checked', false);
+                }
+
+                if (item.control_system == 'Y') {
+                    $('#switch_cf').prop('checked', true);
+                } else {
+                    $('#switch_cf').prop('checked', false);
+                }
+
+                if (item.control_master == 'Y') {
+                    $('#switch_cs').prop('checked', true);
+                } else {
+                    $('#switch_cs').prop('checked', false);
+                }
+
+                if (item.control_report == 'Y') {
+                    $('#switch_rp').prop('checked', true);
+                } else {
+                    $('#switch_rp').prop('checked', false);
+                }
+
+                $('#input_r_status').val(item.status).trigger('change');
+
+                edit_no = item.role_id;
+                //edit_name = item.destination;
+
+                $('#switch_btn_r').show();
+                $('#btn_add_r').hide();
+                $('#btn_edit_r').show();
+            }
+        });
+        $('#oh_add_r').addClass('collapse');
+        $('#box_add_r').css('display', 'block');
+        ScrollHelper.toElement('div_add_r');
+    }
+
+    function switch_button_r() {
+
+        $('#switch_btn_r').hide();
+        $('#btn_add_r').show();
+        $('#btn_edit_r').hide();
+
+        edit_no = '';
+
+        clear_input_r();
+
+        ScrollHelper.toElement('div_list_r');
+
+    }
+
+    // ---------- edit data ---------- //
+
+    function edit_r_new() {
+
+        if (edit_no == '') {
+
+            Swal.fire({
+                icon: "warning",
+                title: "เกิดข้อผิดพลาด",
+                text: "ไม่พบข้อมูลที่จะแก้ไข!",
+                confirmButtonText: 'ตกลง'
+            });
+
+        } else {
+
+            var p_r_name = ($('#input_r_name').val() || '').trim();
+            var p_r_detail = ($('#input_r_detail').val() || '').trim();
+
+            var p_r_cd;
+            if ($('#switch_cd').prop('checked') == true) {
+                p_r_cd = 'Y';
+            } else {
+                p_r_cd = 'N';
+            }
+
+            var p_r_co;
+            if ($('#switch_co').prop('checked') == true) {
+                p_r_co = 'Y';
+            } else {
+                p_r_co = 'N';
+            }
+
+            var p_r_cf;
+            if ($('#switch_cf').prop('checked') == true) {
+                p_r_cf = 'Y';
+            } else {
+                p_r_cf = 'N';
+            }
+
+            var p_r_cs;
+            if ($('#switch_cs').prop('checked') == true) {
+                p_r_cs = 'Y';
+            } else {
+                p_r_cs = 'N';
+            }
+
+            var p_r_rp;
+            if ($('#switch_rp').prop('checked') == true) {
+                p_r_rp = 'Y';
+            } else {
+                p_r_rp = 'N';
+            }
+
+            var p_status = ($('#input_r_status').val() || '').trim();
+            var create_by = getCookie('Employee_No');
+
+            var data = {
+                p_r_name: p_r_name,
+                p_r_detail: p_r_detail,
+                p_r_cd: p_r_cd,
+                p_r_co: p_r_co,
+                p_r_cf: p_r_cf,
+                p_r_cs: p_r_cs,
+                p_r_rp: p_r_rp,
+                p_status: p_status,
+                create_by: create_by,
+                edit_no: edit_no
+            };
+
+            var filter_id = [];
+            var name_old;
+            if (p_r_name.trim()) {
+                filter_id = load_r.filter(p =>
+                    p.role_name.trim() === p_r_name.trim() &&
+                    p.role_id.trim() != edit_no.trim()
+                );
+            }
+
+            if (!p_r_name || !p_status) {
+                Swal.fire({
+                        icon: "warning",
+                        title: "เกิดข้อผิดพลาด",
+                        text: "กรุณากรอกข้อมูลให้ครบ!",
+                        confirmButtonText: 'ตกลง'
+                    });
+            } else if (filter_id.length > 0) {
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'เกิดข้อผิดพลาด',
+                    text: `มี Role นี้อยู่ในระบบแล้ว!`,
+                    confirmButtonText: 'ตกลง'
+                });
+
+                $('#input_r_name').val('');
+
+            } else if (!create_by.trim()) {
+                    Swal.fire({
+                        title: 'เกิดข้อผิดพลาด',
+                        text: 'กรุณาเข้าสู่ระบบใหม่อีกครั้ง!',
+                        icon: 'warning',
+                        confirmButtonText: 'ตกลง'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            go_Login();
+                        }
+                    });
+                } else {
+
+                    $('#HmyLoader').show();
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("edit_r_new", "cMaster_Role")',
+                        data: data,
+                        dataType: "json",
+                        contentType: "application/x-www-form-urlencoded",
+                        success: function (model) {
+
+                            load_data_table_r();
+
+                            Swal.fire({
+                                icon: "success",
+                                title: "สำเร็จ",
+                                text: "การแก้ไขข้อมูลเสร็จสิ้น!",
+                                confirmButtonText: 'ตกลง'
+                            });
+
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: "error",
+                                title: "ล้มเหลว",
+                                text: "การแก้ไขข้อมูลล้มเหลว!",
+                                confirmButtonText: 'ตกลง'
+                            });
+                        }
+                    });
+                    $('#HmyLoader').hide();
+                    switch_button_r();
+                }
+        }
+    }
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

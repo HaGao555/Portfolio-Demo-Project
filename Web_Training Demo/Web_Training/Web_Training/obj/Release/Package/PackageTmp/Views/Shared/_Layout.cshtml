@@ -1,0 +1,428 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Training</title>
+    <link rel="shortcut icon" type="image/png" href="~/assets/images/logos/favicon.png" />
+    <link rel="stylesheet" href="~/assets/css/styles.min.css" />
+    <link rel="stylesheet" href="~/assets/css/icons/tabler-icons/tabler-icons.min.css" />
+    <link href="~/assets/css/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/animate.min.css" rel="stylesheet" type="text/css" />
+    @*<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css" rel="stylesheet">*@
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />*@
+    <link href="~/assets/css/loading.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+
+    <div id="HmyLoader" style=" display:none; ">
+        <div id="myLoader" style=" position: fixed; z-index: 99999999; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(49, 49, 49, 0.8); display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div id="loader-wheel" style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50% !important; width: 60px; height: 60px; animation: spin 2s linear infinite;"></div>
+            <div class="loading-text" style="color: #fff; margin-top: 16px; font-family: Arial, sans-serif; font-size: 18px;"></div>
+        </div>
+    </div>
+
+    <!--  Body Wrapper -->
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+         data-sidebar-position="fixed" data-header-position="fixed">
+        <!-- Sidebar Start -->
+        <aside class="left-sidebar">
+            <!-- Sidebar scroll-->
+            <div class="scroll-sidebar" data-simplebar>
+                <div class="d-flex mb-4 align-items-center justify-content-between">
+                    <a onclick="go_Page('T1')" class="text-nowrap logo-img ms-0 ms-md-1">
+                        @*<img src="~/assets/images/logos/favicon.png" width="35" alt="">*@
+                        <h5 class="form-label animate__bounceIn " style=" text-align: center; "> <img style=" margin-bottom: 5px; " src="~/assets/images/logos/favicon.png" width="35" alt="">  Environmental Training </h5>
+                    </a>
+                    <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+                        <i class="ti ti-x fs-8"></i>
+                    </div>
+                </div>
+                <!-- Sidebar navigation-->
+                <nav class="sidebar-nav">
+                    <ul id="sidebarnav" class="mb-4 pb-2">
+                        @*<li class="nav-small-cap">
+            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+            <span class="hide-menu">Home</span>
+        </li>
+        <li class="sidebar-item" onclick="go_Page('Dashboard')">
+            <a class="sidebar-link sidebar-link primary-hover-bg"
+
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-primary rounded-3">
+                    <i class="ti ti-layout-dashboard fs-7 text-primary"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Dashboard</span>
+            </a>
+        </li>
+        <li class="nav-small-cap">
+            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+            <span class="hide-menu">Training Management</span>
+        </li>
+        <li class="sidebar-item" onclick="go_Page('Create_New_Training')">
+            <a class="sidebar-link sidebar-link success-hover-bg"
+
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-success rounded-3">
+                    <i class="ti ti-circle-plus fs-7 text-success"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Create New Training</span>
+            </a>
+        </li>
+        <li class="sidebar-item" onclick="go_Page('Training_Form')">
+            <a class="sidebar-link sidebar-link warning-hover-bg"
+
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-warning rounded-3">
+                    <i class="ti ti-article fs-7 text-warning"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Training Form</span>
+            </a>
+        </li>*@
+                        <li class="nav-small-cap">
+                            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+                            <span class="hide-menu">Training Class</span>
+                        </li>
+                        <li id="t_2024" style="display:none" class="sidebar-item" onclick="go_Page('T1')">
+                            <a class="sidebar-link sidebar-link primary-hover-bg"
+                               aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-primary rounded-3">
+                                    <i class="ti ti-hexagon-letter-t fs-7 text-primary"></i>
+                                </span>
+                                <span style=" text-wrap: auto; " class="hide-menu ms-2 ps-1">Environmental Training 2024</span>
+                            </a>
+                        </li>
+
+                        <li id="t_2025" style="display:none" class="sidebar-item" onclick="go_Page('T2')">
+                            <a class="sidebar-link sidebar-link primary-hover-bg"
+                               aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-primary rounded-3">
+                                    <i class="ti ti-hexagon-letter-t fs-7 text-primary"></i>
+                                </span>
+                                <span style=" text-wrap: auto; " class="hide-menu ms-2 ps-1">Environmental Training 2025</span>
+                            </a>
+                        </li>
+
+                        <li id="div_H_Report" style="display:none" class="nav-small-cap">
+                            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+                            <span class="hide-menu">Training Report</span>
+                        </li>
+                        <li id="div_Report" style="display:none" class="sidebar-item">
+                            <a href="@Url.Action("Index", "cExport")" class="sidebar-link sidebar-link indigo-hover-bg"
+                               aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-indigo rounded-3">
+                                    <i class="ti ti-file-description fs-7 text-indigo"></i>
+                                </span>
+                                <span style=" text-wrap: auto; " class="hide-menu ms-2 ps-1">Environmental Training 2024 Report</span>
+                            </a>
+                        </li>
+
+                        <li id="div_Report2025" style="display:none" class="sidebar-item">
+                            <a href="@Url.Action("Index", "cExport2025")" class="sidebar-link sidebar-link indigo-hover-bg"
+                               aria-expanded="false">
+                                <span class="aside-icon p-2 bg-light-indigo rounded-3">
+                                    <i class="ti ti-file-description fs-7 text-indigo"></i>
+                                </span>
+                                <span style=" text-wrap: auto; " class="hide-menu ms-2 ps-1">Environmental Training 2025 Report</span>
+                            </a>
+                        </li>
+
+                        @*<li class="sidebar-item">
+            <a class="sidebar-link sidebar-link success-hover-bg"
+               href="./ui-card.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-success rounded-3">
+                    <i class="ti ti-cards fs-7 text-success"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Card</span>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link primary-hover-bg"
+               href="./ui-forms.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-primary rounded-3">
+                    <i class="ti ti-file-description fs-7 text-primary"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Forms</span>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link indigo-hover-bg"
+               href="./ui-typography.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-indigo rounded-3">
+                    <i class="ti ti-typography fs-7 text-indigo"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Typography</span>
+            </a>
+        </li>
+        <li class="nav-small-cap">
+            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+            <span class="hide-menu">Auth</span>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link warning-hover-bg"
+               href="./authentication-login.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-warning rounded-3">
+                    <i class="ti ti-login fs-7 text-warning"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Login</span>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link danger-hover-bg"
+               href="./authentication-register.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-danger rounded-3">
+                    <i class="ti ti-user-plus fs-7 text-danger"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Register</span>
+            </a>
+        </li>
+        <li class="nav-small-cap">
+            <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+            <span class="hide-menu">Extra</span>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link success-hover-bg"
+               href="./icon-tabler.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-success rounded-3">
+                    <i class="ti ti-mood-happy fs-7 text-success"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Icons</span>
+            </a>
+        </li>
+        <li class="sidebar-item">
+            <a class="sidebar-link sidebar-link primary-hover-bg"
+               href="./sample-page.html"
+               aria-expanded="false">
+                <span class="aside-icon p-2 bg-light-primary rounded-3">
+                    <i class="ti ti-aperture fs-7 text-primary"></i>
+                </span>
+                <span class="hide-menu ms-2 ps-1">Sample Page</span>
+            </a>
+        </li>*@
+                    </ul>
+                    @*<div class="pb-3 options text-nowrap">
+                            <div class="nav-small-cap">
+                                <i class="ti ti-dots nav-small-cap-icon fs-5"></i>
+                                <span class="hide-menu">More options</span>
+                            </div>
+
+                            <ul class="sidebar-list">
+                                <li class="sidebar-list-item">
+                                    <i class="ti ti-circle text-primary fs-4"></i>
+                                    <span class="hide-menu ms-2">Applications</span>
+                                </li>
+                                <li class="sidebar-list-item">
+                                    <i class="ti ti-circle text-danger fs-4"></i>
+                                    <span class="hide-menu ms-2">Form Options</span>
+                                </li>
+                                <li class="sidebar-list-item">
+                                    <i class="ti ti-circle text-warning fs-4"></i>
+                                    <span class="hide-menu ms-2">Table Variations</span>
+                                </li>
+                                <li class="sidebar-list-item">
+                                    <i class="ti ti-circle text-success fs-4"></i>
+                                    <span class="hide-menu ms-2">Charts Selection</span>
+                                </li>
+                                <li class="sidebar-list-item">
+                                    <i class="ti ti-circle text-indigo fs-4"></i>
+                                    <span class="hide-menu ms-2">Widgets</span>
+                                </li>
+                            </ul>
+                        </div>*@
+
+                    @*<div class="mt-5 blocks-card sidebar-ad">
+                            <div class="card bg-light-primary">
+                                <div class="card-body">
+                                    <div class="text-center">
+                                        <img src="~/assets/images/backgrounds/education-blocks.png"
+                                             width="136"
+                                             height="136"
+                                             class="mt-n9"
+                                             alt="" />
+
+                                        <h5>Are you<br /> satisfied ?</h5>
+
+                                        <div class="mt-4">
+                                            <a href="" target="_blank" class="btn btn-primary buynow-link w-100 px-2">
+                                                Buy Now
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+                </nav>
+                <!-- End Sidebar navigation -->
+            </div>
+            <!-- End Sidebar scroll-->
+        </aside>
+        <!--  Sidebar End -->
+        <!--  Main wrapper -->
+        <div class="body-wrapper">
+            <!--  Header Start -->
+            <header class="app-header">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <ul class="navbar-nav">
+                        <li class="nav-item d-block d-xl-none">
+                            <a class="nav-link sidebartoggler nav-icon-hover" id="headerCollapse" href="javascript:void(0)">
+                                <i class="ti ti-menu-2"></i>
+                            </a>
+                        </li>
+                        @*<li class="nav-item">
+                                <a class="nav-link nav-icon-hover" href="javascript:void(0)">
+                                    <i class="ti ti-bell-ringing"></i>
+                                    <div class="notification bg-primary rounded-circle"></div>
+                                </a>
+                            </li>*@
+                    </ul>
+                    <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
+
+                        <div class="dropdown top-0 end-0 p-3">
+                            <button class="btn btn-primary btn-lg dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img style=" margin-bottom: 5px; " src="~/assets/images/flags/4x3/gb.svg" width="20" alt="">
+                                <span class="flag-icon flag-icon-us me-1"></span> <span>English</span>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <img src="~/assets/images/flags/4x3/gb.svg" width="20" alt="">
+                                        <span value="EN" class="flag-icon flag-icon-jp me-1"></span>
+                                        <span>English</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <img src="~/assets/images/flags/4x3/th.svg" width="20" alt="">
+                                        <span value="TH" class="flag-icon flag-icon-jp me-1"></span>
+                                        <span>Thai</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <img src="~/assets/images/flags/4x3/jp.svg" width="20" alt="">
+                                        <span value="JP" class="flag-icon flag-icon-jp me-1"></span>
+                                        <span>Japan</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
+
+                            <li class="hide-menu">
+                                <div>
+                                    <p id="hNameEmp" class="mb-0 fs-3">Name</p>
+                                    <p id="hEmpNo" class="mb-0 fs-3">Employee No</p>
+                                </div>
+                            </li>
+
+
+                            @*<a href="https://adminmart.com/product/Spike-free-bootstrap-admin-dashboard/" target="_blank" class="btn btn-primary">Download Free</a>*@
+                            <li class="nav-item dropdown">
+                                <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    <img src="~/assets/images/profile/user1.jpg" alt="" width="35" height="35" class="rounded-circle">
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
+                                    <div class="message-body">
+                                        @*<a onclick="go_Page('Login')" class="d-flex align-items-center gap-2 dropdown-item">
+                                            <i class="ti ti-user fs-6"></i>
+                                            <p class="mb-0 fs-3">My Profile</p>
+                                        </a>*@
+                                        @*<a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
+                                                <i class="ti ti-mail fs-6"></i>
+                                                <p class="mb-0 fs-3">My Account</p>
+                                            </a>
+                                            <a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
+                                                <i class="ti ti-list-check fs-6"></i>
+                                                <p class="mb-0 fs-3">My Task</p>
+                                            </a>*@
+                                        <a onclick="go_Page('Login')" class="btn-outline-primary mx-3 mt-2 d-block shadow-none">Logout</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </header>
+            <!--  Header End -->
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/sweetalert2@11.js"></script>
+    <script src="~/assets/js/cookieHelper.js"></script>
+    <script src="~/assets/js/sidebarmenu.js"></script>
+    <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+    <script src="~/assets/libs/simplebar/dist/simplebar.js"></script>
+    <script src="~/assets/js/dashboard.js"></script>
+
+
+    <script>
+
+        var apiUrl = '@System.Configuration.ConfigurationManager.AppSettings["url"]';
+
+        //--- โหลด หน้าต่าง ---
+        var go_Dashboard = '@Url.Action("Index", "cDashboard")';
+        var go_Training_Form = '@Url.Action("Index", "cTraining_Form")';
+        var go_Create_New_Training = '@Url.Action("Index", "cCreate_New_Training")';
+        var go_Login = '@Url.Action("Index", "cLogin")';
+        var go_T1 = '@Url.Action("Index", "cT1")';
+        var go_T2 = '@Url.Action("Index", "cT2")';
+
+
+        //--- Controller T1 ---
+
+        var Load_User_StatusURL = '@Url.Action("Load_User_Status", "cT1")';
+        var Submit_AnswerURL  = '@Url.Action("Submit_Answer", "cT1")';
+        var Load_User_Statuss = [];
+        var sEmp_Test_Status;
+
+         //--- Controller T2 ---
+
+        var Load_User_StatusURL_2025 = '@Url.Action("Load_User_Status", "cT2")';
+        var Submit_AnswerURL_2025  = '@Url.Action("Submit_Answer", "cT2")';
+        var Load_User_Statuss_2025 = [];
+        var sEmp_Test_Status_2025;
+
+        $(document).ready(function () {
+
+            if (localStorage.Employee_No_Login == '2404002' || localStorage.Employee_No_Login == '0210003' || localStorage.Employee_No_Login == '0001003' || localStorage.Employee_No_Login == '2207001') {
+                $('#div_H_Report').show();
+                $('#div_Report').show();
+                $('#div_Report2025').show();
+                $('#t_2025').show();
+                $('#t_2024').show();
+            } else {
+                $('#div_H_Report').hide();
+                $('#div_Report').hide();
+                $('#div_Report2025').hide();
+                $('#t_2025').show();
+                $('#t_2024').hide();
+            }
+
+        });
+
+    </script>
+    <script src="~/Scripts/fjs/jsFunction.js"></script>
+    @*<script type="module" src="~/Scripts/fjs/jsT1.js"></script>*@
+    @*<script src="~/Scripts/fjs/jsDashboard.js"></script>*@
+
+</body>
+
+</html>

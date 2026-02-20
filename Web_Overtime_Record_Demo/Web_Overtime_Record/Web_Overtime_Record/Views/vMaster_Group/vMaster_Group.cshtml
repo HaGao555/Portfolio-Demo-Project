@@ -1,0 +1,826 @@
+﻿
+@{
+    ViewBag.Title = "vMaster_Project";
+}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a style=" color: #000382;" onclick="go_Dashboard()">Dashboard</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <span style=" color: #000382;">Master Group</span>
+        </li>
+    </ul>
+</div>
+
+<div style=" display: flex; align-items: center; ">
+    <p style="color: #000382; font-size: 30px; font-weight: bold; ">Master Group</p>
+    <button id="add_new_pj" onclick="add_new()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 20px; display:block;"> Add New Group </button>
+</div>
+
+<div class="row" style=" margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; padding: 10px; scrollbar-color: #000256 #f1f1f1;">
+    <div class="col-sm-12" style=" display: flex; align-items: center; ">
+        <label style="color: #000382; font-size: 15px; min-width: 100px; " class="control-label">More Master :</label>
+        <button id="hb_go_dv" onclick="go_Master_Division()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Division </button>
+        <button id="hb_go_dm" onclick="go_Master_Department()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Department </button>
+        <button id="hb_go_st" onclick="go_Master_Section()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Section </button>
+        <button id="hb_go_pt" onclick="go_Master_Position()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Position </button>
+
+        <button id="hb_go_jp" onclick="go_Master_Project()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Project </button>
+
+
+        <button id="hb_go_ll" onclick="go_Master_Level()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Level </button>
+        <button id="hb_go_ep" onclick="go_Master_Employee()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Employee </button>
+        <button id="hb_go_r" onclick="go_Master_Role()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Role </button>
+        <button id="hb_go_t" onclick="go_Master_Time()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Time Period </button>
+        <button id="hb_go_rs" onclick="go_Master_Reason()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Reason </button>
+        <button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> BusRoute </button>
+
+        <button id="hb_go_bg" onclick="go_Master_Budget()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Budget </button>
+
+
+        @*<button id="hb_go_br" onclick="go_Master_BusRoute()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Bus Route </button>
+        <button id="hb_go_brt" onclick="go_Master_BusRouteType()" type="button" class="stlye_snow_button stlye_snow btn green" style="margin-left: 10px; display:block;"> Bus Route Type </button>*@
+
+    </div>
+</div>
+
+<div id="div_search_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-search"></i>Search Master Group
+        </div>
+        <div class="tools">
+            <a id="oh_serach_pj" href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_search_pj" class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <select id="s_dll_pj_dept" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section</label>
+                            <select id="s_dll_pj_section" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Project</label>
+                            <select id="s_dll_pj_pj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+     
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Group</label>
+                            <select id="s_dll_pj_project" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <select id="s_ddl_pj_status" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="s_btn_pj_clear" onclick="clear_pj_value()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ล้างค่าค้นหา </button>
+                            <button id="s_btn_pj_search" onclick="search_pj()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> ค้นหา </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_add_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-plus"></i>Add Master Group
+        </div>
+        <div class="tools">
+            <a id="oh_add_pj" href="javascript:;" class="expand" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div id="box_add_pj" class="portlet-body form" style="display:none;">
+        <!-- BEGIN FORM-->
+        <form action="#">
+            <div class="form-body">
+                <div class="form-group">
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Department</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_pj_dept" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Section</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_pj_section" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Project</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="dll_pj_pj" class=" form-control input-sm select2-multiple"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Group</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <input type="text" id="input_pj_project" class=" form-control">
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="select2-single-input-sm" class="control-label">Status</label>
+                            <label for="select2-single-input-sm" class="control-label" style=" font-size: 18px; color: red; ">*</label>
+                            <select id="ddl_status_pj" class=" form-control input-sm select2-multiple">
+                                <option value=" ">กรุณาเลือก</option>
+                                <option value="Y">Active</option>
+                                <option value="N">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row" style="margin-bottom: 20px;">
+
+                        <div style=" margin-top: 30px; " class="col-sm-12">
+                            <button id="switch_btn_pj" onclick="switch_button_pj()" type="button" class="fa fa-remove stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"></button>
+                            <button id="btn_add_pj" onclick="save_pj_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:block; margin-left: 10px;"> บันทึก </button>
+                            <button id="btn_edit_pj" onclick="edit_pj_new()" type="button" class="stlye_snow_button stlye_snow btn green pull-right" style="display:none; margin-left: 10px;"> บันทึก </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>
+
+<div id="div_list_pj" class="portlet box red">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="fa fa-reorder"></i>Master Group List
+        </div>
+        <div class="tools">
+            <a href="javascript:;" class="collapse" data-original-title="" title=""> </a>
+        </div>
+        <div class="tools"> </div>
+    </div>
+    <div class="portlet-body">
+        <div id="sample_2_wrapper" class="dataTables_wrapper no-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    <table id="pj_list_table" class="table table-striped table-bordered table-hover dataTable no-footer" role="grid" aria-describedby="sample_2_info" style="position: relative;">
+                        <thead>
+                            <tr role="row">
+                                <th class="sorting_asc" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="0" aria-label=" Rendering engine : activate to sort column descending" aria-sort="ascending" style="width: 10px;"> No. </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="1" aria-label=" Browser : activate to sort column ascending" style="width: 150px;"> Group </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="2" aria-label=" Browser : activate to sort column ascending" style="width: 300px;"> Department </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="3" aria-label=" Browser : activate to sort column ascending" style="width: 300px;"> Section </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="4" aria-label=" Browser : activate to sort column ascending" style="width: 300px;"> Project </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="5" aria-label=" Platform(s) : activate to sort column ascending" style="width: 100px;"> Status </th>
+                                <th class="sorting" tabindex="0" aria-controls="sample_2" rowspan="1" colspan="1" data-column-index="6" aria-label=" Engine version : activate to sort column ascending" style="width: 100px;"> Action </th>
+                            </tr>
+                        </thead>
+                        <tbody id="pj_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        getDDLpj();
+        load_data_table_pj();
+        $('#ddl_status_pj').val('Y').trigger('change');
+
+        if (getCookie('role_id') != '1' && (getCookie('PositionID') == 'P11' || getCookie('PositionID') == 'P04' || getCookie('PositionID') == 'P03')) {
+
+            setTimeout(function () {
+                $('#s_dll_pj_dept').val(getCookie('DepartmentID')).trigger('change');
+                $('#dll_pj_dept').val(getCookie('DepartmentID')).trigger('change');
+                setTimeout(function () {
+                    $('#s_dll_pj_section').val(getCookie('Section_Id')).trigger('change');
+                    $('#dll_pj_section').val(getCookie('Section_Id')).trigger('change');
+                }, 200);
+            }, 200);
+
+            $('#s_dll_pj_dept').attr('disabled', true);
+            $('#s_dll_pj_section').attr('disabled', true);
+            $('#dll_pj_dept').attr('disabled', true);
+            $('#dll_pj_section').attr('disabled', true);
+        }
+
+    });
+
+    // ---------- add new ---------- //
+
+    function add_new() {
+
+        $('#oh_add_pj').addClass('collapse');
+        $('#box_add_pj').css('display', 'block');
+        ScrollHelper.toElement('div_add_pj');
+
+    }
+
+    // ---------- search ---------- //
+
+    function search_pj() {
+
+        load_data_table_pj();
+        ScrollHelper.toElement('div_list_pj');
+
+    }
+
+    // ---------- clear value ---------- //
+
+    function clear_pj_value() {
+
+        $('#s_ddl_pj_status').val(' ').trigger('change');
+        $('#s_dll_pj_project').val(' ').trigger('change');
+        $('#s_dll_pj_dept').val(' ').trigger('change');
+        $('#s_dll_pj_section').val(' ').trigger('change');
+        $('#s_dll_pj_pj').val(' ').trigger('change');
+
+        load_data_table_pj();
+
+    }
+
+    // ---------- clear input ---------- //
+
+    function clear_input_pj() {
+
+        $('#input_pj_project').val('');
+        $('#dll_pj_dept').val(' ').trigger('change');
+        $('#dll_pj_section').val(' ').trigger('change');
+        $('#ddl_status_pj').val('Y').trigger('change');
+    }
+
+    // ----------  getDDL ---------- //
+
+    var ddl_list_dept = [];
+    var ddl_list_sec = [];
+    var ddl_list_pj = [];
+    var ddl_list_dm = [];
+    var ddl_list_pj2 = [];
+
+    function getDDLpj() {
+
+        $('#HmyLoader').show();
+
+        ddl_list_dept = [
+            {
+                "group_id": null,
+                "group_name": null,
+                "dept_id": "D01",
+                "dept_name": "System Integration"
+            },
+            {
+                "group_id": null,
+                "group_name": null,
+                "dept_id": "D10",
+                "dept_name": "Module"
+            }
+        ];
+
+        ddl_list_sec = [
+            {
+                "group_id": null,
+                "group_name": null,
+                "section_id": "S01",
+                "section_name": "System Integration_Improvement&Network"
+            },
+            {
+                "group_id": null,
+                "group_name": null,
+                "section_id": "S10",
+                "section_name": "Module SMT"
+            }
+        ];
+
+        ddl_list_pj = [
+            {
+                "group_id": "4",
+                "group_name": "g1",
+                "dept_id": "D01",
+                "section_id": "S01",
+                "status": "Y"
+            },
+            {
+                "group_id": "5",
+                "group_name": "Mounting Line 2A",
+                "dept_id": "D10",
+                "section_id": "S10",
+                "status": "Y"
+            }
+        ];
+
+        ddl_list_pj2 = [
+            {
+                "project_id": "9",
+                "project_name": "TEL",
+                "dept_id": "D12",
+                "section_id": "S12",
+                "status": "Y"
+            },
+            {
+                "project_id": "10",
+                "project_name": "SAXA",
+                "dept_id": "D12",
+                "section_id": "S12",
+                "status": "Y"
+            },
+            {
+                "project_id": "11",
+                "project_name": "KTU",
+                "dept_id": "D12",
+                "section_id": "S12",
+                "status": "Y"
+            },
+            {
+                "project_id": "12",
+                "project_name": "KSU",
+                "dept_id": "D12",
+                "section_id": "S12",
+                "status": "Y"
+            },
+            {
+                "project_id": "13",
+                "project_name": "DDPT",
+                "dept_id": "D12",
+                "section_id": "S12",
+                "status": "Y"
+            },
+            {
+                "project_id": "14",
+                "project_name": "Projector",
+                "dept_id": "D12",
+                "section_id": "S29",
+                "status": "Y"
+            },
+            {
+                "project_id": "15",
+                "project_name": "MFP",
+                "dept_id": "D12",
+                "section_id": "S29",
+                "status": "Y"
+            },
+            {
+                "project_id": "16",
+                "project_name": "Kingston",
+                "dept_id": "D12",
+                "section_id": "S30",
+                "status": "Y"
+            },
+            {
+                "project_id": "17",
+                "project_name": "Kastoria",
+                "dept_id": "D12",
+                "section_id": "S30",
+                "status": "Y"
+            },
+            {
+                "project_id": "18",
+                "project_name": "Transtron",
+                "dept_id": "D12",
+                "section_id": "S30",
+                "status": "Y"
+            },
+            {
+                "project_id": "19",
+                "project_name": "Scanner",
+                "dept_id": "D12",
+                "section_id": "S30",
+                "status": "Y"
+            },
+            {
+                "project_id": "20",
+                "project_name": "test",
+                "dept_id": "D01",
+                "section_id": "S01",
+                "status": "Y"
+            },
+            {
+                "project_id": "21",
+                "project_name": "Mounting A",
+                "dept_id": "D10",
+                "section_id": "S10",
+                "status": "Y"
+            },
+            {
+                "project_id": "22",
+                "project_name": "Mounting B",
+                "dept_id": "D10",
+                "section_id": "S10",
+                "status": "Y"
+            },
+            {
+                "project_id": "23",
+                "project_name": "SMT A",
+                "dept_id": "D10",
+                "section_id": "S10",
+                "status": "Y"
+            }
+        ];
+
+        ddl_list_dm = [
+            {
+                "Dept_Id": "D01",
+                "Dept_Short_Name": "SI",
+                "Dept_Full_Name": "System Integration"
+            },
+            {
+                "Dept_Id": "D02",
+                "Dept_Short_Name": "FA",
+                "Dept_Full_Name": "Finance & Accounting"
+            },
+            {
+                "Dept_Id": "D03",
+                "Dept_Short_Name": "PU",
+                "Dept_Full_Name": "Purchasing"
+            },
+            {
+                "Dept_Id": "D04",
+                "Dept_Short_Name": "BOI",
+                "Dept_Full_Name": "BOI"
+            },
+            {
+                "Dept_Id": "D05",
+                "Dept_Short_Name": "BP",
+                "Dept_Full_Name": "Business Planning"
+            },
+            {
+                "Dept_Id": "D06",
+                "Dept_Short_Name": "GA",
+                "Dept_Full_Name": "General Affairs"
+            },
+            {
+                "Dept_Id": "D07",
+                "Dept_Short_Name": "HR",
+                "Dept_Full_Name": "Human Resources"
+            },
+            {
+                "Dept_Id": "D08",
+                "Dept_Short_Name": "IA",
+                "Dept_Full_Name": "Internal Audit"
+            },
+            {
+                "Dept_Id": "D09",
+                "Dept_Short_Name": "ME",
+                "Dept_Full_Name": "ME"
+            },
+            {
+                "Dept_Id": "D10",
+                "Dept_Short_Name": "MO",
+                "Dept_Full_Name": "Module"
+            },
+            {
+                "Dept_Id": "D11",
+                "Dept_Short_Name": "PP",
+                "Dept_Full_Name": "Production Planning"
+            },
+            {
+                "Dept_Id": "D12",
+                "Dept_Short_Name": "PR",
+                "Dept_Full_Name": "Production"
+            },
+            {
+                "Dept_Id": "D13",
+                "Dept_Short_Name": "QC",
+                "Dept_Full_Name": "Quality Control"
+            },
+            {
+                "Dept_Id": "D14",
+                "Dept_Short_Name": "SEM",
+                "Dept_Full_Name": "Safety&Environtment"
+            },
+            {
+                "Dept_Id": "D15",
+                "Dept_Short_Name": "TPM",
+                "Dept_Full_Name": "Total Productive Management"
+            },
+            {
+                "Dept_Id": "D16",
+                "Dept_Short_Name": "JP",
+                "Dept_Full_Name": "JP"
+            },
+            {
+                "Dept_Id": "D17",
+                "Dept_Short_Name": "MD",
+                "Dept_Full_Name": "Managing Director"
+            },
+            {
+                "Dept_Id": "D18",
+                "Dept_Short_Name": "AD",
+                "Dept_Full_Name": "Administration Division"
+            }
+        ];
+
+                $(`#s_dll_pj_pj ,#dll_pj_pj ,#s_dll_pj_dept, #s_dll_pj_section, #s_dll_pj_project, #dll_pj_dept, #dll_pj_section`).empty();
+                $(`#s_dll_pj_pj ,#dll_pj_pj ,#s_dll_pj_dept, #s_dll_pj_section, #s_dll_pj_project, #dll_pj_dept, #dll_pj_section`).append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                $.each(ddl_list_pj2, function (index, e) {
+                    $(`#s_dll_pj_pj`).append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                });
+
+                $.each(ddl_list_dept, function (index, e) {
+                    $(`#s_dll_pj_dept`).append($('<option></option>').attr('value', e.dept_id).text(e.dept_name));
+                });
+
+                $.each(ddl_list_dm, function (index, e) {
+                    $(`#dll_pj_dept`).append($('<option></option>').attr('value', e.Dept_Id).text(e.Dept_Full_Name));
+                });
+
+                $.each(ddl_list_sec, function (index, e) {
+                    $(`#s_dll_pj_section`).append($('<option></option>').attr('value', e.section_id).text(e.section_name));
+                });
+
+                $.each(ddl_list_pj, function (index, e) {
+                    $(`#s_dll_pj_project`).append($('<option></option>').attr('value', e.group_id).text(e.group_name));
+                });
+
+                $('#HmyLoader').hide();
+
+        //setTimeout(function () {
+        //    if (dept_no_form_dept != '') {
+        //        console.log(dept_no_form_dept);
+        //        $('#s_dll_dept_no').val(dept_no_form_dept).trigger('change');
+        //        load_data_table_section();
+        //    }
+        //}, 500);
+
+    }
+
+    $('#dll_pj_dept').change(async function () {
+
+        var p_dept = $('#dll_pj_dept').val();
+
+        if (p_dept) {
+
+            ddl_list_sec = [
+                {
+                    "group_id": null,
+                    "group_name": null,
+                    "section_id": "S01",
+                    "section_name": "System Integration_Improvement&Network"
+                },
+                {
+                    "group_id": null,
+                    "group_name": null,
+                    "section_id": "S10",
+                    "section_name": "Module SMT"
+                }
+            ];
+
+                        $('#dll_pj_section').empty();
+                        $('#dll_pj_section').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(ddl_list_sec, function (index, e) {
+                            $('#dll_pj_section').append($('<option></option>').attr('value', e.Section_Id).text(e.Section_Full_Name));
+                        });
+
+        } else {
+
+            $('#dll_pj_section').empty();
+            $('#dll_pj_section').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        }   
+    });
+
+    var ddl_list_pjj = [];
+
+    $('#dll_pj_section').change(async function () {
+
+        var p_sec = $('#dll_pj_section').val();
+
+        if (p_sec) {
+
+            ddl_list_pjj = [
+                {
+                    "project_id": "20",
+                    "project_name": "test",
+                    "section_id": null
+                }
+            ];
+
+                        $('#dll_pj_pj').empty();
+                        $('#dll_pj_pj').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+                        $.each(ddl_list_pjj, function (index, e) {
+                            $('#dll_pj_pj').append($('<option></option>').attr('value', e.project_id).text(e.project_name));
+                        });
+
+        } else {
+
+            $('#dll_pj_pj').empty();
+            $('#dll_pj_pj').append($('<option></option>').val(" ").html("กรุณาเลือก"));
+
+        }   
+    });
+
+    // ---------- load data table ---------- //
+
+    var load_pj = [];
+
+    function load_data_table_pj() {
+
+        var p_pj_dept = ($('#s_dll_pj_dept').val() || '').trim();
+        var p_pj_sec = ($('#s_dll_pj_section').val() || '').trim();
+        var p_pj = ($('#s_dll_pj_project').val() || '').trim();
+        var p_pjj = ($('#s_dll_pj_pj').val() || '').trim();
+        var p_status = ($('#s_ddl_pj_status').val() || '').trim();
+
+        var data = {
+            p_pj_dept: p_pj_dept,
+            p_pj_sec: p_pj_sec,
+            p_pj: p_pj,
+            p_pjj: p_pjj,
+            p_status: p_status
+        };
+
+        $('#pj_list_table').DataTable().destroy();
+        var table = $('#pj_list_table').DataTable({
+            paging: true
+        });
+
+        $('#HmyLoader').show();
+
+        load_pj = [
+            {
+                "group_id": "5",
+                "group_name": "Mounting Line 2A",
+                "project_id": "21",
+                "project_name": "Mounting A",
+                "dept_id": "D10",
+                "dept_name": "Module",
+                "section_id": "S10",
+                "section_name": "Module SMT",
+                "status": "Y",
+                "status_text": "Active",
+                "create_date": null,
+                "create_by": null,
+                "update_date": null,
+                "update_by": null
+            },
+            {
+                "group_id": "4",
+                "group_name": "g1",
+                "project_id": "20",
+                "project_name": "test",
+                "dept_id": "D01",
+                "dept_name": "System Integration",
+                "section_id": "S01",
+                "section_name": "System Integration_Improvement&Network",
+                "status": "Y",
+                "status_text": "Active",
+                "create_date": null,
+                "create_by": null,
+                "update_date": null,
+                "update_by": null
+            }
+        ];
+
+                table.clear().draw();
+
+                load_pj.forEach(function (item, index) {
+
+                    var editButton = '<img src="assets/pages/img/pencil.png" id="' + item.group_id + '" style=" width: 20px; height: 20px; filter: invert(38%) sepia(98%) saturate(1482%) hue-rotate(355deg) brightness(101%) contrast(105%); stroke-width: 2;" />';
+                    var deleteButton = '<img src="assets/pages/img/bin.png" id="' + item.group_id + '" style=" width: 20px; height: 20px; filter: invert(16%) sepia(97%) saturate(7470%) hue-rotate(0deg) brightness(100%) contrast(107%);" />';
+
+                    var button_style = ' cursor: pointer; margin-right: 10px; border: solid 1px #fff4dd; padding: 10px; background-color: #fff4dd; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+                    var button_style_2 = ' cursor: pointer; border: solid 1px #ffebeb; padding: 10px; background-color: #ffebeb; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; border-radius: 10px !important;!i;!; '
+
+                    var pjid_p = item.group_id;
+                    var buttons = '<div style="display: flex; justify-content: center;">' + '<div onclick="set_edit_pj(\'' + pjid_p + '\')" style="' + button_style + '" >' + editButton + '</div>' + '<div onclick="deletepj(\'' + pjid_p + '\')" style="' + button_style_2 + '">' + deleteButton + '</div>' + '</div>';
+
+                    var statusBackgroundColor = (item.status_text === "Active") ? "#009b00" : "#ae1100";
+                    var status_style = 'border: solid 1px ' + statusBackgroundColor + '; background-color: ' + statusBackgroundColor + '; color: white; border-radius: 20px !important;!i;!; padding: 5px 10px 5px 10px; width: auto; text-align: center; box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px; font-weight: bold;'
+
+                    table.row.add([
+                        '<div style="text-align: right;">' + (index + 1) + '</div>',
+                        item.group_name,
+                        item.dept_name,
+                        item.section_name,
+                        item.project_name,
+                        '<div style="' + status_style + '">' + item.status_text + '</div>',
+                        buttons
+                    ]).draw();
+
+                    var cell = table.cell(index, 5).node(); // 4 คือ index ของคอลัมน์ Status
+                    cell.style.display = "flex";
+                    cell.style.alignItems = "center";
+                    cell.style.justifyContent = "center";
+                });
+
+                $('#HmyLoader').hide();
+    }
+
+    // ---------- save new data ---------- //
+    function save_pj_new() {
+
+      
+    }
+
+    // ---------- delete data ---------- //
+    function deletepj(id) {
+
+    }
+
+    // ---------- set edit data ---------- //
+
+    var edit_no;
+
+    function set_edit_pj(id) {
+
+        load_pj.forEach(function (item, index) {
+
+            if (id == item.group_id) {
+
+                $('#dll_pj_dept').val(item.dept_id).trigger('change');
+                setTimeout(function () {
+                    $('#dll_pj_section').val(item.section_id).trigger('change');
+                    setTimeout(function () {
+                        $('#dll_pj_pj').val(item.project_id).trigger('change');
+                    }, 300);
+                }, 300);
+                $('#input_pj_project').val(item.group_name);
+                $('#ddl_status_pj').val(item.status).trigger('change');
+
+                edit_no = item.group_id;
+                //edit_name = item.destination;
+
+                $('#switch_btn_pj').show();
+                $('#btn_add_pj').hide();
+                $('#btn_edit_pj').show();
+            }
+        });
+        $('#oh_add_pj').addClass('collapse');
+        $('#box_add_pj').css('display', 'block');
+        ScrollHelper.toElement('div_add_pj');
+    }
+
+    function switch_button_pj() {
+
+        $('#switch_btn_pj').hide();
+        $('#btn_add_pj').show();
+        $('#btn_edit_pj').hide();
+
+        edit_no = '';
+
+        clear_input_pj();
+
+        ScrollHelper.toElement('div_list_pj');
+
+    }
+
+    // ---------- edit data ---------- //
+
+    function edit_pj_new() {
+
+    }
+
+
+
+
+
+</script>
+

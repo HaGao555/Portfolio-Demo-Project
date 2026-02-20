@@ -1,0 +1,376 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{91394DC9-3E2C-4131-9D1E-318B9C05B591}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>Traceability_For_Genesis.My.MyApplication</StartupObject>
+    <RootNamespace>Traceability_For_Genesis</RootNamespace>
+    <AssemblyName>Traceability_For_Genesis</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>Traceability_For_Genesis.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>Traceability_For_Genesis.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icons8-chip-100.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BarcodeLib.Barcode.WinForms, Version=7.4.2.50317, Culture=neutral, PublicKeyToken=ef1bae04ecfd0461, processorArchitecture=MSIL">
+      <HintPath>..\packages\BarcodeLib.Barcode.Generator.WinForms.NET.Framework.7.4.2\lib\net40\BarcodeLib.Barcode.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="zxing, Version=0.16.11.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.11\lib\net45\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.16.11.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.11\lib\net45\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Add_New_Serial_InTray.Designer.vb">
+      <DependentUpon>Add_New_Serial_InTray.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Add_New_Serial_InTray.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AlarmInfo.vb" />
+    <Compile Include="Frm_Alert_Alarm_Process.Designer.vb">
+      <DependentUpon>Frm_Alert_Alarm_Process.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Alert_Alarm_Process.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Alert_Dupplicate_Serial.Designer.vb">
+      <DependentUpon>Frm_Alert_Dupplicate_Serial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Alert_Dupplicate_Serial.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Alert_Test_PKG.Designer.vb">
+      <DependentUpon>Frm_Alert_Test_PKG.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Alert_Test_PKG.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Boxed_Packing.Designer.vb">
+      <DependentUpon>Frm_Boxed_Packing.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Boxed_Packing.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Call_Model_Form_IFS.Designer.vb">
+      <DependentUpon>Frm_Call_Model_Form_IFS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Call_Model_Form_IFS.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Confirm_Close_Pallet.Designer.vb">
+      <DependentUpon>Frm_Confirm_Close_Pallet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Confirm_Close_Pallet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Find_My_Serial.Designer.vb">
+      <DependentUpon>Frm_Find_My_Serial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Find_My_Serial.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Find_Serial.Designer.vb">
+      <DependentUpon>Frm_Find_Serial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Find_Serial.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Login.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Login.Designer.vb">
+      <DependentUpon>Frm_Login.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Main.Designer.vb">
+      <DependentUpon>Frm_Main.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Master_Line.Designer.vb">
+      <DependentUpon>Frm_Master_Line.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Master_Line.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Mix_Pallet.Designer.vb">
+      <DependentUpon>Frm_Mix_Pallet.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Mix_Pallet.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Model_Config.Designer.vb">
+      <DependentUpon>Frm_Model_Config.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Model_Config.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Model_Config_Main.Designer.vb">
+      <DependentUpon>Frm_Model_Config_Main.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Model_Config_Main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Model_Setting.Designer.vb">
+      <DependentUpon>Frm_Model_Setting.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Model_Setting.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Packing_Main.Designer.vb">
+      <DependentUpon>Frm_Packing_Main.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Packing_Main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Find_My_Product.Designer.vb">
+      <DependentUpon>Frm_Find_My_Product.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Find_My_Product.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Quantity_Cutting_Report.Designer.vb">
+      <DependentUpon>Frm_Quantity_Cutting_Report.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Quantity_Cutting_Report.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Serial_Intray.Designer.vb">
+      <DependentUpon>Frm_Serial_Intray.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Serial_Intray.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Frm_Shop_Floor_Main.Designer.vb">
+      <DependentUpon>Frm_Shop_Floor_Main.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Frm_Shop_Floor_Main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Model_Serial_Print.vb" />
+    <Compile Include="ModuleEditID.vb" />
+    <Compile Include="ModuleFunction.vb" />
+    <Compile Include="ModuleModelDetail.vb" />
+    <Compile Include="ModuleParameterModel.vb" />
+    <Compile Include="ModuleStrConn.vb" />
+    <Compile Include="ModuleUserSession.vb" />
+    <Compile Include="ModuleVariableFixed.vb" />
+    <Compile Include="ModuleWorkOrder.vb" />
+    <Compile Include="ModuleWoStatus.vb" />
+    <Compile Include="Module_Boxed_Packing.vb" />
+    <Compile Include="Module_Find_My_Product.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Noti_Finish.Designer.vb">
+      <DependentUpon>Noti_Finish.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Noti_Finish.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Packing_Method.vb" />
+    <Compile Include="Packing_Variable.vb" />
+    <Compile Include="PKG_Test_Info.vb" />
+    <Compile Include="Universal_Noti.Designer.vb">
+      <DependentUpon>Universal_Noti.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Universal_Noti.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Variable_Find_My_Product.vb" />
+    <Compile Include="Var_OCK.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Add_New_Serial_InTray.resx">
+      <DependentUpon>Add_New_Serial_InTray.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Alert_Alarm_Process.resx">
+      <DependentUpon>Frm_Alert_Alarm_Process.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Alert_Dupplicate_Serial.resx">
+      <DependentUpon>Frm_Alert_Dupplicate_Serial.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Alert_Test_PKG.resx">
+      <DependentUpon>Frm_Alert_Test_PKG.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Boxed_Packing.resx">
+      <DependentUpon>Frm_Boxed_Packing.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Call_Model_Form_IFS.resx">
+      <DependentUpon>Frm_Call_Model_Form_IFS.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Confirm_Close_Pallet.resx">
+      <DependentUpon>Frm_Confirm_Close_Pallet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Find_My_Serial.resx">
+      <DependentUpon>Frm_Find_My_Serial.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Find_Serial.resx">
+      <DependentUpon>Frm_Find_Serial.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Login.resx">
+      <DependentUpon>Frm_Login.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Main.resx">
+      <DependentUpon>Frm_Main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Master_Line.resx">
+      <DependentUpon>Frm_Master_Line.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Mix_Pallet.resx">
+      <DependentUpon>Frm_Mix_Pallet.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Model_Config.resx">
+      <DependentUpon>Frm_Model_Config.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Model_Config_Main.resx">
+      <DependentUpon>Frm_Model_Config_Main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Model_Setting.resx">
+      <DependentUpon>Frm_Model_Setting.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Packing_Main.resx">
+      <DependentUpon>Frm_Packing_Main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Find_My_Product.resx">
+      <DependentUpon>Frm_Find_My_Product.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Quantity_Cutting_Report.resx">
+      <DependentUpon>Frm_Quantity_Cutting_Report.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Serial_Intray.resx">
+      <DependentUpon>Frm_Serial_Intray.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Frm_Shop_Floor_Main.resx">
+      <DependentUpon>Frm_Shop_Floor_Main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Noti_Finish.resx">
+      <DependentUpon>Noti_Finish.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Universal_Noti.resx">
+      <DependentUpon>Universal_Noti.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icons8-chip-100.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>
